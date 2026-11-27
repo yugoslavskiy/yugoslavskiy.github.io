@@ -86,17 +86,20 @@
 .theme-toggle:hover { opacity: 1; }
 
 /* ---------- главная: карта империи, цвета ---------- */
-.emp { --emp-sea: #dde5eb; --emp-land: #f9f9f7; --emp-coast: rgba(24, 32, 40, .30); --emp-bord: rgba(24, 32, 40, .17); --emp-grat: rgba(24, 32, 40, .07); --emp-edge: rgba(24, 32, 40, .12); --emp-chip: rgba(24, 32, 40, .22);
+.emp { --emp-sea: #dde5eb; --emp-land: #f9f9f7; --emp-coast: rgba(24, 32, 40, .30); --emp-bord: rgba(24, 32, 40, .50); --emp-grat: rgba(24, 32, 40, .07); --emp-edge: rgba(24, 32, 40, .12); --emp-chip: rgba(24, 32, 40, .22);
   --emp-red: #c2301f; --emp-line: #8a1a10; --emp-hatch: rgba(194, 48, 31, .62); --emp-dot: #c2301f; --emp-ink: #1c2126; --emp-ink2: #46505a; --emp-mark: #2563eb; }
-:root[data-theme=dark] .emp { --emp-sea: #14171a; --emp-land: #272b2e; --emp-coast: rgba(255, 255, 255, .20); --emp-bord: rgba(255, 255, 255, .11); --emp-grat: rgba(255, 255, 255, .045); --emp-edge: rgba(255, 255, 255, .07); --emp-chip: rgba(255, 255, 255, .18);
+:root[data-theme=dark] .emp { --emp-sea: #14171a; --emp-land: #272b2e; --emp-coast: rgba(255, 255, 255, .20); --emp-bord: rgba(255, 255, 255, .40); --emp-grat: rgba(255, 255, 255, .045); --emp-edge: rgba(255, 255, 255, .07); --emp-chip: rgba(255, 255, 255, .18);
   --emp-red: #ad2619; --emp-line: #ea4f35; --emp-hatch: rgba(234, 79, 53, .62); --emp-dot: #e0492f; --emp-ink: #f5f5f5; --emp-ink2: #b9c0c6; --emp-mark: #3b82f6; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .emp { --emp-sea: #14171a; --emp-land: #272b2e; --emp-coast: rgba(255, 255, 255, .20); --emp-bord: rgba(255, 255, 255, .11); --emp-grat: rgba(255, 255, 255, .045); --emp-edge: rgba(255, 255, 255, .07); --emp-chip: rgba(255, 255, 255, .18);
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .emp { --emp-sea: #14171a; --emp-land: #272b2e; --emp-coast: rgba(255, 255, 255, .20); --emp-bord: rgba(255, 255, 255, .40); --emp-grat: rgba(255, 255, 255, .045); --emp-edge: rgba(255, 255, 255, .07); --emp-chip: rgba(255, 255, 255, .18);
   --emp-red: #ad2619; --emp-line: #ea4f35; --emp-hatch: rgba(234, 79, 53, .62); --emp-dot: #e0492f; --emp-ink: #f5f5f5; --emp-ink2: #b9c0c6; --emp-mark: #3b82f6; } }
 
 /* ---------- карта: устройство ---------- */
 .emp { margin: 0; min-width: 0; container-type: inline-size; container-name: emp; }
 .emp-panel { position: relative; container-type: inline-size; background: var(--emp-sea); border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--emp-edge); }
 .emp-svg { display: block; width: 100%; height: auto; }
+/* живая карта поверх картинки: до сообщения карты о готовности не видна и нажатий не берёт */
+.emp-live { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.emp--live .emp-live { opacity: 1; pointer-events: auto; }
 .emp-grat { fill: none; stroke: var(--emp-grat); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .emp-land { fill: var(--emp-land); stroke: var(--emp-coast); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .emp-bord { fill: none; stroke: var(--emp-bord); stroke-width: 1; vector-effect: non-scaling-stroke; }

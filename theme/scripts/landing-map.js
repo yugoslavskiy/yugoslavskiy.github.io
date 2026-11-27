@@ -4,9 +4,21 @@
 // В страницу записана копия шагов на день сборки. При открытии скрипт берёт свежий файл шагов
 // с сайта карты (data-src) и перерисовывает блок, если отпечаток файла (stamp) не тот, что у копии.
 // Файл не пришёл или не прошёл проверку - остаётся копия.
+// Поверх картинки встаёт живая карта: страница карты в режиме главной (data-live) в iframe. На ней то же, что на
+// картинке, её можно приближать и двигать, отъехать дальше кадра картинки нельзя. Картинка остаётся под картой:
+// она видна, пока карта грузится, и если карта не показалась.
 (function () {
     var SVG = 'http://www.w3.org/2000/svg', FORMAT = 1;
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // кадр в метрах проекции: строка «x0,y0,x1,y1» из страницы или список из файла шагов
+    function rectOf(v) {
+        var r = typeof v === 'string' ? v.split(',') : v;
+        if (!r || r.length !== 4) return null;
+        r = [Number(r[0]), Number(r[1]), Number(r[2]), Number(r[3])];
+        for (var i = 0; i < 4; i++) if (!isFinite(r[i])) return null;
+        return (r[2] > r[0] && r[3] > r[1]) ? r : null;
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-emp]'), function (root) {
         var svg = root.querySelector('.emp-svg'), bord = root.querySelector('.emp-bord');
         var steps = root.querySelectorAll('.emp-step'), years = root.querySelectorAll('.emp-y');
@@ -19,6 +31,9 @@
         var picked = false;                     // читатель сам выбрал шаг, открыл описание или экскурсию: автопрогон не нужен
         var fresh = null;                       // свежие шаги, которые ждут конца прогона
         var settled = false, wantRun = false;   // автопрогон ждёт ответа сайта карты, но недолго
+        // живая карта: адрес страницы карты, кадр всей картинки в метрах проекции (поле frame файла шагов)
+        var panel = root.querySelector('.emp-panel'), liveUrl = root.getAttribute('data-live') || '';
+        var liveRect = rectOf(root.getAttribute('data-rect') || ''), liveFrame = null, liveReady = false, liveOrigin = '';
 
         // Неразрывные пробелы в тексте шага: короткое слово не остаётся в конце строки, число не отрывается от слова
         // за ним, тире не начинает строку, составное слово и диапазон лет не рвутся по дефису. Слова не меняются.
@@ -46,6 +61,7 @@
             // узкий экран: ряд лет прокручивается, выбранный год - по центру; страницу не двигаем
             if (strip.scrollWidth > strip.clientWidth) strip.scrollLeft = years[i].offsetLeft - strip.offsetLeft - (strip.clientWidth - years[i].offsetWidth) / 2;
             edges();
+            livePost({ t: 'emp', op: 'step', i: i });
         }
 
         // край ряда лет затухает только там, где ряд продолжается
@@ -143,6 +159,9 @@
             steps = root.querySelectorAll('.emp-step');
             years = root.querySelectorAll('.emp-y');
             frame();
+            // кадр свежей картинки: нет его в файле - живая карта не ставится, остаётся картинка
+            liveRect = rectOf(m.frame && m.frame.rect);
+            if (!liveRect) liveDrop(); else liveSize();
             show(keep);
             if (focused) years[keep].focus();
         }
@@ -176,6 +195,95 @@
             settled = true;
             apply();
             if (wantRun) { wantRun = false; start(); }
+            // живая карта - после загрузки страницы, чтобы не спорить с ней за сеть
+            if (document.readyState === 'complete') liveMake(); else window.addEventListener('load', liveMake);
+        }
+
+        // ---------- живая карта поверх картинки ----------
+        function liveTheme() {
+            var t = document.documentElement.getAttribute('data-theme');
+            if (t === 'light' || t === 'dark') return t;
+            return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+
+        // часть картинки, видимая в блоке, в метрах проекции: это кадр карты и предел её отъезда
+        function liveView() {
+            var p = panel.getBoundingClientRect(), s = svg.getBoundingClientRect();
+            if (!liveRect || !(s.width > 0) || !(s.height > 0)) return null;
+            var kx = (liveRect[2] - liveRect[0]) / s.width, ky = (liveRect[3] - liveRect[1]) / s.height;
+            return [liveRect[0] + (p.left - s.left) * kx, liveRect[3] - (p.bottom - s.top) * ky,
+                    liveRect[0] + (p.right - s.left) * kx, liveRect[3] - (p.top - s.top) * ky];
+        }
+
+        function livePost(m) {
+            if (liveFrame && liveReady && liveFrame.contentWindow) liveFrame.contentWindow.postMessage(m, liveOrigin);
+        }
+
+        // Места блока поверх карты - год с площадью и кнопка «Полная карта» - в долях окна карты от левого
+        // верхнего угла: названия стран карта под них не ставит. Запас по ширине - под строку площади, которая
+        // на узком экране от шага к шагу меняет длину: места тогда не меняются при смене шага.
+        var liveOver = [root.querySelector('.emp-readout'), root.querySelector('.emp-full--map')];
+        function liveBusy() {
+            var p = panel.getBoundingClientRect(), out = [];
+            if (!(p.width > 0) || !(p.height > 0)) return out;
+            for (var k = 0; k < liveOver.length; k++) {
+                var r = liveOver[k] && liveOver[k].getBoundingClientRect();
+                if (!r || !(r.width > 0) || !(r.height > 0)) continue;   // скрытая кнопка места не занимает
+                var b = [(r.left - 12 - p.left) / p.width, (r.top - 6 - p.top) / p.height,
+                         (r.right + 12 - p.left) / p.width, (r.bottom + 6 - p.top) / p.height];
+                for (var j = 0; j < 4; j++) b[j] = Math.round(Math.min(1, Math.max(0, b[j])) * 1000) / 1000;
+                if (b[2] > b[0] && b[3] > b[1]) out.push(b);
+            }
+            return out;
+        }
+
+        function liveSize() {
+            var v = liveView();
+            if (v) livePost({ t: 'emp', op: 'frame', rect: v, busy: liveBusy() });
+        }
+
+        function liveDrop() {
+            if (liveFrame && liveFrame.parentNode) liveFrame.parentNode.removeChild(liveFrame);
+            liveFrame = null;
+            liveReady = false;
+            root.classList.remove('emp--live');
+        }
+
+        function liveMake() {
+            var saving = navigator.connection && navigator.connection.saveData;
+            liveDrop();
+            if (!liveUrl || saving || !window.postMessage || !window.ResizeObserver) return;
+            var v = liveView();
+            if (!v) return;
+            var a = document.createElement('a');
+            a.href = liveUrl;
+            liveOrigin = a.protocol + '//' + a.host;
+            liveFrame = document.createElement('iframe');
+            liveFrame.className = 'emp-live';
+            liveFrame.title = svg.getAttribute('aria-label') || '';
+            liveFrame.setAttribute('referrerpolicy', 'no-referrer');
+            for (var k = 0; k < 4; k++) v[k] = Math.round(v[k]);
+            var busy = liveBusy();
+            for (k = 0; k < busy.length; k++) busy[k] = busy[k].join(',');
+            // язык страницы - для подписей самой карты (русская версия - без ключа); названия стран от него не зависят
+            liveFrame.src = liveUrl + '?embed=empire&bare=1' + (lang === 'en' || lang === 'uk' ? '&lang=' + lang : '') +
+                '&theme=' + liveTheme() + '&rect=' + v.join(',') + (busy.length ? '&busy=' + busy.join(';') : '');
+            panel.insertBefore(liveFrame, svg.nextSibling);
+        }
+
+        window.addEventListener('message', function (e) {
+            if (!liveFrame || e.source !== liveFrame.contentWindow || e.origin !== liveOrigin || !e.data || e.data.t !== 'emp') return;
+            if (e.data.ev === 'ready') { liveReady = true; liveSize(); livePost({ t: 'emp', op: 'step', i: current }); }
+            else if (e.data.ev === 'painted') { livePost({ t: 'emp', op: 'step', i: current }); root.classList.add('emp--live'); }
+            else if (e.data.ev === 'error') liveDrop();   // карта не показалась: остаётся картинка
+        });
+        if (window.ResizeObserver) new ResizeObserver(liveSize).observe(panel);
+        // смена темы: карта пересоздаётся в новых цветах, на это время видна картинка
+        function liveRetheme() { if (liveFrame) liveMake(); }
+        if (window.MutationObserver) new MutationObserver(liveRetheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        if (window.matchMedia) {
+            var scheme = window.matchMedia('(prefers-color-scheme: dark)');
+            if (scheme.addEventListener) scheme.addEventListener('change', liveRetheme);
         }
 
         play.addEventListener('click', function () { picked = true; if (timer) stop(); else start(); });
