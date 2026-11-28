@@ -34,6 +34,7 @@
         // живая карта: адрес страницы карты, кадр всей картинки в метрах проекции (поле frame файла шагов)
         var panel = root.querySelector('.emp-panel'), liveUrl = root.getAttribute('data-live') || '';
         var liveRect = rectOf(root.getAttribute('data-rect') || ''), liveFrame = null, liveReady = false, liveOrigin = '';
+        var liveWait = false;                   // живую карту пробовали поставить, а кадра не было
 
         // Неразрывные пробелы в тексте шага: короткое слово не остаётся в конце строки, число не отрывается от слова
         // за ним, тире не начинает строку, составное слово и диапазон лет не рвутся по дефису. Слова не меняются.
@@ -159,9 +160,12 @@
             steps = root.querySelectorAll('.emp-step');
             years = root.querySelectorAll('.emp-y');
             frame();
-            // кадр свежей картинки: нет его в файле - живая карта не ставится, остаётся картинка
+            // кадр свежей картинки: нет его в файле - живая карта не ставится, остаётся картинка;
+            // файл пришёл после попытки поставить живую карту без кадра (в странице кадра нет) - карта ставится сейчас
             liveRect = rectOf(m.frame && m.frame.rect);
-            if (!liveRect) liveDrop(); else liveSize();
+            if (!liveRect) liveDrop();
+            else if (liveWait) liveMake();
+            else liveSize();
             show(keep);
             if (focused) years[keep].focus();
         }
@@ -252,9 +256,10 @@
         function liveMake() {
             var saving = navigator.connection && navigator.connection.saveData;
             liveDrop();
+            liveWait = false;
             if (!liveUrl || saving || !window.postMessage || !window.ResizeObserver) return;
             var v = liveView();
-            if (!v) return;
+            if (!v) { liveWait = true; return; }   // кадра ещё нет: карта встанет, когда придёт свежий файл шагов
             var a = document.createElement('a');
             a.href = liveUrl;
             liveOrigin = a.protocol + '//' + a.host;
