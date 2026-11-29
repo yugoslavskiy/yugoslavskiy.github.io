@@ -240,6 +240,18 @@ body.dc { --dc-col: 700px; --dc-rule: var(--c-body-border); --dc-muted: var(--c-
 .dc .dc-mx-sub a { padding: 6px 10px 5px; font-size: 14px; line-height: 19px; }
 .dc .dc-mx-t:hover, .dc .dc-mx-sub a:hover { z-index: 1; border-color: var(--dc-link); background: color-mix(in srgb, var(--dc-link) 12%, transparent); color: var(--c-body-on-emph); text-decoration: none; }
 .dc .dc-mx-t:focus-visible, .dc .dc-mx-sub a:focus-visible { z-index: 2; outline-offset: -2px; border-radius: 0; }
+/* подтехники свёрнуты: кнопка - полоса у левого края ячейки техники, стрелка вправо - свёрнуто, вниз - раскрыто.
+   Полосу и отступ под неё ставит скрипт (dc-mx-fold): без него кнопки нет */
+.dc-mx-row { position: relative; }
+.dc-mx-fold .dc-mx-row .dc-mx-t { padding-left: 26px; }
+/* под прилипшей шапкой столбцов (z-index 3) и над закрашенной ячейкой (1); отступ 3 px оставляет видной рамку фокуса ячейки */
+.dc .dc-mx-tog { position: absolute; z-index: 2; left: 3px; top: 3px; bottom: 3px; width: 20px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 2px; background: none; color: var(--c-body-on); cursor: pointer; }
+.dc .dc-mx-tog[hidden] { display: none; }
+.dc-mx-tog svg { width: 14px; height: 14px; transition: transform .15s ease-out; }
+.dc-mx-tog[aria-expanded=true] svg { transform: rotate(90deg); }
+.dc .dc-mx-tog:hover { background: color-mix(in srgb, var(--dc-link) 12%, transparent); color: var(--c-body-on-emph); }
+.dc .dc-mx-tog:focus-visible { outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .dc-mx-tog svg { transition: none; } }
 /* Переносы в узких столбцах. Без скрипта слова переносит браузер: он рвёт любое слово на конце строки.
    Со скриптом (dc.js ставит класс dc-mx-words) по слогам переносится только слово, которое не помещается
    в строку целиком: оно обёрнуто в .dc-hy; остальные слова уходят на новую строку целыми */
@@ -453,3 +465,36 @@ body.dc { --dc-raise: var(--c-body); --dc-raise-line: color-mix(in srgb, var(--c
   .dc .popover.dc-tour .popover-header, .dc .popover.dc-tour .popover-navigation { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .dc .dc-tour-next, .dc .dc-tour-next::after, .dc .dc-tour-end { transition: none; } }
+
+/* Шапка: за знаком - подпись «база знаний о российском колониализме» размером знака, через тире. */
+/* в строку: знак - подпись, тема, языки | разделы | поиск. Так от 1440 и в 720-1279 (там разделы второй строкой или в меню) */
+.dc-brand { display: flex; align-items: baseline; column-gap: .35em; flex-shrink: 0; margin-right: 28px; }
+.dc-brand .dc-logo { margin-right: 0; }
+.dc .dc-tag { margin: 0; font: 17px/24px "Roboto-Regular", system-ui, -apple-system, "Segoe UI", sans-serif; color: color-mix(in srgb, var(--c-primary-on) 62%, var(--c-primary)); white-space: nowrap; }
+@media (max-width: 1279px) { .dc .dc-tag { font-size: 15px; line-height: 20px; } }
+@media (max-width: 1023px) { .dc .dc-tag { font-size: 13px; line-height: 16px; } .dc-brand { margin-right: 16px; } }
+@media (max-width: 379px) { .dc .dc-tag { font-size: 12px; } }
+@media (min-width: 1280px) { .dc-top-in { grid-template-columns: auto 1fr auto; } .dc-nav { justify-self: end; } }
+@media (min-width: 1440px) { .dc .dc-nav a { padding: 0 10px; } .dc .dc-nav a[aria-current]::after { left: 10px; right: 10px; } }
+@media (min-width: 1440px) and (max-width: 1679px) { .dc .dc-search { width: 40px; min-width: 0; padding: 0; justify-content: center; } .dc .dc-search span { display: none; } }
+/* подпись под знаком - только где в строке тесно: 1280-1439 (разделы в той же строке) и уже 720 */
+@media (min-width: 1280px) and (max-width: 1439px), (max-width: 719px) {
+  .dc-top-l { display: grid; grid-template-columns: auto auto auto; grid-template-rows: 40px auto; grid-template-areas: "logo theme langs" "tag tag tag"; justify-content: start; align-items: center; column-gap: 4px; min-height: 0; }
+  .dc-brand { display: contents; }
+  .dc-top-l .dc-logo { grid-area: logo; margin-right: 10px; } .dc-top-l .dc-theme { grid-area: theme; } .dc-top-l .dc-langs { grid-area: langs; }
+  .dc-brand .dclst-line { margin: 0; }
+  .dc .dc-tag { grid-area: tag; align-self: start; width: 0; overflow: visible; }
+  .dc-tag .dash { display: none; }
+  .dc-top-in { align-items: start; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .dc-top-l { padding: 8px 0 8px; } .dc .dc-tag { margin-top: -8px; }
+  .dc-top-r { margin-top: 11px; }
+  .dc-nav { align-self: stretch; } .dc .dc-nav a { align-items: flex-start; padding-top: 18px; }
+}
+@media (max-width: 719px) {
+  .dc-top-l { padding: 6px 0 10px; column-gap: 0; } .dc .dc-tag { margin-top: -8px; }
+  .dc-top-l .dc-logo { margin-right: 4px; }
+  .dc-top-r { margin-top: 6px; }
+}
+@media (max-width: 339px) { .dc-top-l .dc-theme { width: 18px; } .dc-top-l { grid-template-columns: auto auto minmax(0, 1fr); } .dc-top-l .dc-langs { justify-self: start; } .dc .dc-tag { width: 228px; white-space: normal; text-wrap: balance; } }

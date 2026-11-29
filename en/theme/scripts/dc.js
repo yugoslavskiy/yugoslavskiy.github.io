@@ -136,6 +136,29 @@
         });
     });
 
+    // ---- матрица: подтехники свёрнуты, кнопка у левого края ячейки техники раскрывает их.
+    // Свёрнутый список - hidden="until-found": поиск по странице в браузере находит подтехнику и раскрывает список сам.
+    // Без скрипта кнопки нет и подтехники раскрыты.
+    var mxToggles = document.querySelectorAll('.dc-mx-tog');
+    Array.prototype.forEach.call(mxToggles, function (btn) {
+        var list = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!list) return;
+        var set = function (open) {
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.title = open ? btn.getAttribute('data-hide') : btn.getAttribute('data-show');
+            if (open) list.removeAttribute('hidden'); else list.setAttribute('hidden', 'until-found');
+        };
+        set(false);
+        btn.hidden = false;
+        btn.addEventListener('click', function () {
+            set(btn.getAttribute('aria-expanded') !== 'true');
+            // раскрытые ячейки до этого не мерились: они были скрыты
+            if (fitWords) fitWords();
+        });
+        list.addEventListener('beforematch', function () { set(true); if (fitWords) requestAnimationFrame(fitWords); });
+    });
+    if (mxToggles.length) Array.prototype.forEach.call(document.querySelectorAll('.dc-mx-wrap'), function (wrap) { wrap.classList.add('dc-mx-fold'); });
+
     // ---- матрица: переносы
     // Слово переносится по слогам, только если не помещается в строку ячейки целиком: такое слово скрипт
     // оборачивает в span.dc-hy (у него hyphens: auto). Остальные слова уходят на новую строку целыми.

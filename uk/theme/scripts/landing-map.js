@@ -1,5 +1,6 @@
 // Карта империи на главной: выбор шага по году, один автопрогон от первого шага до последнего,
-// описание шага. Данные шагов лежат в атрибутах кнопок лет. Условные знаки показаны все и не меняются от шага к шагу.
+// описание шага (если у шагов есть подписи). Данные шагов лежат в атрибутах кнопок лет; на главной ряд кнопок скрыт,
+// шаг выбирает шкала лет (home-matrix.js), она же забирает себе кнопку прогона. Условные знаки показаны все и не меняются от шага к шагу.
 // Страница открывается первым шагом; при отключённой анимации - последним, без прогона.
 // В страницу записана копия шагов на день сборки. При открытии скрипт берёт свежий файл шагов
 // с сайта карты (data-src) и перерисовывает блок, если отпечаток файла (stamp) не тот, что у копии.
@@ -33,6 +34,7 @@
         var settled = false, wantRun = false;   // автопрогон ждёт ответа сайта карты, но недолго
         // живая карта: адрес страницы карты, кадр всей картинки в метрах проекции (поле frame файла шагов)
         var panel = root.querySelector('.emp-panel'), liveUrl = root.getAttribute('data-live') || '';
+        var liveEmbed = root.getAttribute('data-embed') || 'empire';   // режим главной на сайте карты
         var liveRect = rectOf(root.getAttribute('data-rect') || ''), liveFrame = null, liveReady = false, liveOrigin = '';
         var liveWait = false;                   // живую карту пробовали поставить, а кадра не было
 
@@ -94,7 +96,7 @@
                 if (current >= years.length - 1) return stop();
                 show(current + 1);
                 if (current >= years.length - 1) stop();
-            }, 1300);
+            }, years.length > 20 ? 500 : 1300);   // около 50 дат - прогон за 25 секунд
         }
 
         // ---------- свежие шаги с сайта карты ----------
@@ -109,7 +111,7 @@
             for (var i = 0; i < m.steps.length; i++) {
                 var s = m.steps[i];
                 if (!s || !str(s.year) || !str(s.red) || !s.red || !str(s.pale) || !str(s.dots)) return false;
-                if (!local(s.date) || !local(s.area) || !local(s.text)) return false;
+                if (!local(s.date) || !local(s.area)) return false;   // подписи шага (text) может не быть
             }
             return true;
         }
@@ -145,6 +147,7 @@
                 b.setAttribute('data-area', local(s.area));
                 b.setAttribute('data-date', local(s.date));
                 b.setAttribute('data-text', local(s.text));
+                b.setAttribute('data-d', s.d || s.year);   // дата шага: по ней шкала лет ставит шаг внутри года
                 b.textContent = s.year;
                 strip.appendChild(b);
             });
@@ -271,7 +274,7 @@
             var busy = liveBusy();
             for (k = 0; k < busy.length; k++) busy[k] = busy[k].join(',');
             // язык страницы - для подписей самой карты (русская версия - без ключа); названия стран от него не зависят
-            liveFrame.src = liveUrl + '?embed=empire&bare=1' + (lang === 'en' || lang === 'uk' ? '&lang=' + lang : '') +
+            liveFrame.src = liveUrl + '?embed=' + encodeURIComponent(liveEmbed) + '&bare=1' + (lang === 'en' || lang === 'uk' ? '&lang=' + lang : '') +
                 '&theme=' + liveTheme() + '&rect=' + v.join(',') + (busy.length ? '&busy=' + busy.join(';') : '');
             panel.insertBefore(liveFrame, svg.nextSibling);
         }
