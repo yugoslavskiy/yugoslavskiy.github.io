@@ -30,7 +30,7 @@ if (typeof tour_steps['matrix'] != 'undefined'){
         {
             container: "#tour-start-container",
             element: "#tour-start",
-            placement: "top",   // ссылка экскурсии - в подвале, под ней места нет
+            placement: "bottom",
             title: T("tour.intro.title"),
             content: T("tour.intro.content"),
         },
@@ -46,7 +46,7 @@ else{
         {
             container: "#tour-start-container",
             element: "#tour-start",
-            placement: "top",
+            placement: "bottom",
             title: T("tour.intro.missing.title"),
             content: T("tour.intro.missing.content"),
         }

@@ -10,10 +10,6 @@
   const cfgEl = document.getElementById('home-mx-data'), fig = document.querySelector('figure.emp');
   const head = document.querySelector('#matrix-header'), mxWrap = document.querySelector('#matrix-enterprise');
 
-  // экскурсия - ссылкой в подвале; на главной она запускается на месте
-  const tourA = document.getElementById('tour-start');
-  if (tourA) tourA.addEventListener('click', e => { if (typeof start_tour === 'function') { e.preventDefault(); start_tour(); } });
-
   if (!cfgEl || !fig || !head || !mxWrap) return;
   let cfg;
   try { cfg = JSON.parse(cfgEl.textContent); } catch (e) { return; }
