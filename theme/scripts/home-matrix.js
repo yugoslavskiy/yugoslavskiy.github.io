@@ -5,6 +5,7 @@
 // конец промежутка - время карты с долей года, карта стоит на своей последней дате не позже него;
 // матрица показывает технику, которую колонизатор применял против выбранных народов за промежуток.
 // Техника против всех выбранных народов - сплошной красный, против части - бледный, без текста в базе - бледная ячейка.
+// Ячейки в столбце стоят в этом же порядке; шкала и народы меняют только цвет, переставляет кнопка «Отсортировать» у легенды.
 // У матрицы шкала прилипает под шапкой; на низком экране (телефон боком), пока на экране карта, - к низу окна.
 (function () {
   const cfgEl = document.getElementById('home-mx-data'), fig = document.querySelector('figure.emp');
@@ -41,7 +42,7 @@
   const bar = document.createElement('div'); bar.className = 'cx';
   bar.innerHTML =
     '<div class="cx-peoples" role="group" aria-label="' + esc(T.peoples || '') + '">' + PEOPLE.map(([p, n]) => '<button type="button" class="cx-p" data-p="' + esc(p) + '"><span class="cx-ck"></span>' + glyph(p) + esc(n) + '</button>').join('') + '</div>' +
-    '<p class="cx-key"></p>';
+    '<p class="cx-key"><button type="button" class="cx-sort">' + esc(T.sort || '') + '</button></p>';
   head.appendChild(bar);
   // шкала - под картой, на месте ряда лет; кнопка показа карты по годам переезжает в неё
   const tl = document.createElement('div'); tl.className = 'cx cx-tl'; tl.innerHTML = TIME;
@@ -65,6 +66,23 @@
   // dc.js переносит слова в ячейках заново (шрифты догрузились, сменилась ширина) и стирает их содержимое: точки ставятся обратно
   new MutationObserver(() => { for (const c of cells) if (!c.a.contains(c.d)) c.a.append(c.d, c.sr); })
     .observe(mxWrap, {subtree: true, childList: true});
+
+  // порядок ячеек в столбце: против всех выбранных народов, против части, без текста; внутри группы - место из сборки
+  // (data-i: техники по алфавиту, подтехники по номеру). Страница приходит уже в этом порядке для всех лет и народов.
+  // Сам порядок не меняется, что бы читатель ни двигал: ячейки переставляет только кнопка у легенды, сразу, без движения.
+  const lists = [...mxWrap.querySelectorAll('.dc-mx-list, .dc-mx-sub')];
+  // сборка без мест (прежняя страница в кэше): место - порядок в странице
+  for (const ul of lists) [...ul.children].forEach((li, i) => { if (li.dataset.i == null) li.dataset.i = i; });
+  const rankOf = li => { const a = li.querySelector(':scope > a, :scope > .dc-mx-row > a'); return !a ? 3 : a.classList.contains('cx-all') ? 0 : a.classList.contains('cx-part') ? 1 : 2; };
+  const inOrder = ul => [...ul.children].map(li => [rankOf(li), +li.dataset.i, li]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(p => p[2]);
+  const unsorted = ul => { const w = inOrder(ul); return [...ul.children].some((li, i) => li !== w[i]) ? w : null; };
+  const sortBtn = bar.querySelector('.cx-sort');
+  // кнопка бледная, пока ячейки уже стоят по порядку
+  const sortState = () => sortBtn.setAttribute('aria-disabled', lists.some(unsorted) ? 'false' : 'true');
+  sortBtn.addEventListener('click', () => {
+    for (const ul of lists) { const w = unsorted(ul); if (w) ul.append(...w); }
+    sortState();
+  });
 
   // карта: её даты - риски на шкале; карта стоит на последней дате не позже конца промежутка
   const ys = () => [...fig.querySelectorAll('.emp-y')];
@@ -115,11 +133,13 @@
     const yr = $('.cx-yrs'); if (b && ma.offsetTop > yr.offsetTop + 4) ma.textContent = fmt(T.mapat, {d: yearWord(b.textContent)});
     if (b) th.to.setAttribute('aria-valuetext', yearWord(st.to) + ', ' + fmt(T.mapat, {d: dateOf(b)}));
     tl.classList.toggle('cx-has-band', !!band);
-    $('.cx-key').innerHTML = (sel.length > 1
+    // пункты легенды перерисовываются, кнопка сортировки остаётся последней в том же ряду
+    for (const x of $$('.cx-key > span')) x.parentNode.removeChild(x);
+    sortBtn.insertAdjacentHTML('beforebegin', (sel.length > 1
       ? '<span><i class="cx-k cx-k-all"></i>' + esc(T.all2) + '</span><span><i class="cx-k cx-k-part"></i>' + esc(T.part) + '</span>'
       : '<span><i class="cx-k cx-k-all"></i>' + esc(T.all1) + '</span>') +
       '<span><i class="cx-k cx-k-none"></i>' + esc(T.none) + '</span>' +
-      PEOPLE.filter(([p]) => st.peoples.has(p)).map(([p, n]) => '<span>' + glyph(p) + esc(n) + '</span>').join('');
+      PEOPLE.filter(([p]) => st.peoples.has(p)).map(([p, n]) => '<span>' + glyph(p) + esc(n) + '</span>').join(''));
     const fits = r => band ? r[3].some(x => band[3].includes(x)) : (r[1] >= st.from && r[0] <= st.to);
     for (const c of cells) {
       const has = new Set(c.rows.filter(r => fits(r) && st.peoples.has(r[2])).map(r => r[2]));
@@ -129,6 +149,7 @@
       [...c.d.children].forEach((el, n) => { const p = PEOPLE[n][0]; el.className = !st.peoples.has(p) ? 'off' : has.has(p) ? 'on' : ''; });
       c.sr.textContent = has.size ? ', ' + fmt(T.against, {list: PEOPLE.filter(([p]) => has.has(p)).map(x => x[2]).join(T.and || ', ')}) : '';
     }
+    sortState();
   }
 
   let touched = false;

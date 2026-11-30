@@ -53,6 +53,14 @@
 .cx-k-all { background: var(--cx-red); box-shadow: inset 0 0 0 1px var(--cx-line); }
 .cx-k-part { background: var(--cx-pale); box-shadow: inset 0 0 0 1px var(--cx-part-line); }
 .cx-k-none { box-shadow: inset 0 0 0 1px var(--dc-muted); }
+/* кнопка сортировки - последний пункт легенды: ставит ячейки в порядке легенды; бледная, пока порядок уже верный.
+   Стоит у правого края ряда: место не зависит от числа пунктов легенды, и кнопка не читается подписью соседнего пункта.
+   Размер один на всех экранах; на сенсорном экране область нажатия шире и выше самой кнопки: кнопка 32 px с рамкой, область 46 px */
+.cx-key { align-items: center; }
+.cx .cx-sort { position: relative; height: 32px; margin: 4px 0 4px auto; padding: 0 12px; border: 1px solid var(--dc-muted); border-radius: 4px; background: none; font: 15px/20px "Roboto-Regular", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--c-body-on-emph); cursor: pointer; }
+.cx .cx-sort:hover { border-color: var(--c-body-on-emph); background: color-mix(in srgb, var(--c-body-on) 8%, transparent); }
+.cx .cx-sort[aria-disabled=true] { border-color: var(--dc-cell, var(--dc-rule)); background: none; color: var(--dc-muted); cursor: default; }
+@media (pointer: coarse) { .cx .cx-sort::before { content: ""; position: absolute; inset: -7px -5px; } }
 
 /* ячейки: точки на постоянном месте в правом верхнем углу, текст их не обтекает - матрица не прыгает */
 .dc .dc-mx-wrap .dc-mx-t, .dc .dc-mx-wrap .dc-mx-sub a { padding-right: 34px; }
@@ -103,7 +111,9 @@
 .cx-slot { margin-top: 16px; }
 .cx.cx-tl { margin: 0; }
 .cx-tl .cx-time, .cx-tl .cx-row { min-width: 0; }
-.cx-tl .emp-play { flex: 0 0 44px; height: 44px; border: 1px solid var(--dc-cell, var(--dc-rule)); border-radius: 4px; }
+/* ширина кнопки задана и свойством width: WebKit считает ширину строки по содержимому кнопки (значок 16 px), а не по flex-basis;
+   без неё строка выходила на 16 px уже, и в прилипшей шкале левая ручка наезжала на последнюю цифру года */
+.cx-tl .emp-play { flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid var(--dc-cell, var(--dc-rule)); border-radius: 4px; }
 .cx-tl .cx-yrs { max-width: none; white-space: nowrap; }
 /* даты карты - риски под линией, ниже ручек; дата, на которой стоит карта, - красная риска, та же метка у слов «карта на» */
 .cx-tl .cx-track { height: 34px; }
@@ -120,7 +130,7 @@
   .cx-tl .cx-yrs span { display: none; }
   .cx-tl.cx-stuck.cx-has-band .cx-yrs span { display: inline; font-size: 13px; }
   .cx-tl.cx-stuck.cx-has-band .cx-mapat { display: none; }
-  .cx-tl.cx-stuck .emp-play { position: relative; height: 32px; flex-basis: 32px; }
+  .cx-tl.cx-stuck .emp-play { position: relative; height: 32px; flex-basis: 32px; width: 32px; }
   .cx-tl.cx-stuck .emp-play::after { content: ""; position: absolute; inset: -6px; }
 }
 .dc-mx-hd { top: calc(var(--cx-top, 52px) + var(--cx-stuck-h, 0px)) !important; }
@@ -134,7 +144,7 @@
   .cx-tl.cx-stuck .cx-mapat { display: none; }
   /* годы и кнопка - во всю свою ширину, линия бегунка забирает остаток */
   .cx-tl.cx-stuck .cx-track { flex: 1 1 0; min-width: 96px; height: 30px; margin-top: 4px; }
-  .cx-tl.cx-stuck .emp-play { position: relative; height: 32px; flex-basis: 32px; }
+  .cx-tl.cx-stuck .emp-play { position: relative; height: 32px; flex-basis: 32px; width: 32px; }
   .cx-tl.cx-stuck .emp-play::after { content: ""; position: absolute; inset: -6px; }
   .dc-mx-h { padding: 4px 4px 3px !important; min-height: 0 !important; }
   .dc-mx-name { line-height: 16px !important; }
