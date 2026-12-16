@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0088/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0088/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0088/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0088/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0088/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0088/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0088/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Fiktivní smlouvy, technika T0088 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0088/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Fiktivní smlouvy, technika T0088 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0088/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0088/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0088/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0088/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0088/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0002/">Příprava na zabrání</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Fiktivní smlouvy</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0088</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0002/">Příprava na zabrání</a>, <a href="/cs/tactics/TA0003/">Uchvácení správy</a></span> <span id="card-platforms">Nochčiové (Čečenci), Ukrajinci</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou diplomatické dohody používat jako nástroj právní pasti na původní národ. Když kolonizátor uzavírá smlouvu o protektorátu nebo spojenectví, od počátku odmítá převzít symetrické závazky a text dohody využívá výhradně k okleštění práv místního obyvatelstva. Vytváří to legální základ pro pozdější jednostranné vměšování a demontáž nezávislých institucí bez formálního vyhlášení války.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">5</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="fiktivní smlouvy okupační správa vnutila vazalství pod rouškou rovnoprávného spojenectví: historik murat yasar poznamenává, že vládci „považovali šerť spíše za vojenské spojenectví“(citation: the north caucasus borderland: between muscovy and the ottoman empire, 1555–1605 2022), avšak historik michael khodarkovsky uvádí, že „v očích moskvy šerť nyní znamenala přísahu věrnosti nových a oddaných carových poddaných“(citation: russia&#39;s steppe frontier: the making of a colonial empire 1500-1800 2002)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1588-01-01 00:00:00+00:00" data-seen="Leden 1588">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1588–1591</span>
+                <span class="dc-proc-t">
+Začátek politického podřizování Nochčiů                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1112/" data-kind="campaign" data-id="C1112">Začátek politického podřizování Nochčiů (1588–1591)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Okupační správa vnutila vazalství pod rouškou rovnoprávného spojenectví: historik Murat Yasar poznamenává, že vládci „považovali šerť spíše za vojenské spojenectví“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Yaşar M. The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605. 2022." data-reference="The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/72" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>, avšak historik Michael Khodarkovsky uvádí, že „v očích Moskvy šerť nyní znamenala přísahu věrnosti nových a oddaných carových poddaných“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Khodarkovsky M. Russia&#x27;s Steppe Frontier: The Making of a Colonial Empire 1500-1800. 2002." data-reference="Russia's Steppe Frontier: The Making of a Colonial Empire 1500-1800 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/70" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1112.T0088/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1112.T0088</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="fiktivní smlouvy moskevské carství využilo kritické situace hetmanátu, aby mu vnutilo podobu podřízenosti, a od počátku odmítalo přijmout symetrické závazky. na požadavek kozáků, aby přísaha byla vzájemná, odpověděl carský vyslanec odmítnutím - podle zprávy samotného poselstva přísahat za panovníka, „to nikdy nebylo a nebude a hetmanovi se ani nesluší o něčem takovém mluvit, neboť každý poddaný má přísahat svému panovníkovi“(citation: історія україни-руси: т. ix 1931); chmelnický musel 18. (8.) ledna 1654 třikrát za den svolat radu, ale buturlin se odvolal na samoděržavnou povahu moci ruského monarchy a odmítl i podruhé(citation: енциклопедія історії україни: т. 8 2011). samotná „smlouva“ nebyla dvoustranným aktem: „originály dokumentů smlouvy se nedochovaly. známy jsou jen jejich opisy a koncepty“; ukrajinská strana předkládala podmínky „ve formě proseb a suplik k carovi“ a „akty carské vlády měly formu ‚milostivých udělení‘ ze strany cara“(citation: енциклопедія історії україни: т. 1 2003) - písemné podmínky byly sepsány až v moskvě v březnu 1654."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1654-01-01 00:00:00+00:00" data-seen="Leden 1654">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1654</span>
+                <span class="dc-proc-t">
+Perejaslavská rada                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0001/" data-kind="campaign" data-id="C0001">Perejaslavská rada (1654)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Moskevské carství využilo kritické situace Hetmanátu, aby mu vnutilo podobu podřízenosti, a od počátku odmítalo přijmout symetrické závazky. Na požadavek kozáků, aby přísaha byla vzájemná, odpověděl carský vyslanec odmítnutím - podle zprávy samotného poselstva přísahat za panovníka, „to nikdy nebylo a nebude a hetmanovi se ani nesluší o něčem takovém mluvit, neboť každý poddaný má přísahat svému panovníkovi“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Грушевський М. С. Історія України-Руси: Т. IX. 1931." data-reference="Історія України-Руси: Т. IX 1931"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/249" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>; Chmelnický musel 18. (8.) ledna 1654 třikrát za den svolat radu, ale Buturlin se odvolal na samoděržavnou povahu moci ruského monarchy a odmítl i podruhé<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/195" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Samotná „smlouva“ nebyla dvoustranným aktem: „Originály dokumentů smlouvy se nedochovaly. Známy jsou jen jejich opisy a koncepty“; ukrajinská strana předkládala podmínky „ve formě proseb a suplik k carovi“ a „akty carské vlády měly formu ‚milostivých udělení‘ ze strany cara“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span> - písemné podmínky byly sepsány až v Moskvě v březnu 1654.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0001.T0088/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0001.T0088</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="fiktivní smlouvy využití formátu „svazové smlouvy“ z 1. června 1919 a 28. prosince 1920 ne k vytvoření rovnoprávné federace, ale jako nástroje k legalizaci přímého tvrdého řízení z moskvy(citation: відносини держави, суспільства і особи під час створення радянського ладу в україні (1917 – 1938 рр.) 2013)."
+                 data-people="Ukrajinci"
+                 data-groups="G0013"
+                 data-tools="S0009"
+                 data-date="1919-06-01 00:00:00+00:00" data-seen="Červen 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1919–1921</span>
+                <span class="dc-proc-t">
+Institucionální pohlcení prostřednictvím „vojensko-politického svazu“                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0075/" data-kind="campaign" data-id="C0075">Institucionální pohlcení prostřednictvím „vojensko-politického svazu“ (1919–1921)</a></span> <span><a href="/cs/groups/G0013/" data-kind="group" data-id="G0013">Sovětské Rusko (RSFSR)</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Využití formátu „svazové smlouvy“ z 1. června 1919 a 28. prosince 1920 ne k vytvoření rovnoprávné federace, ale jako nástroje k legalizaci přímého tvrdého řízení z Moskvy<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/22" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0075.T0088/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0075.T0088</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="fiktivní smlouvy využití smlouvy o vytvoření sssr (prosinec 1922) k formálnímu vyhlášení svazu rovnoprávných republik, které zakrývalo konečnou centralizaci moci v moskvě(citation: україна й українці в постімперську добу (1917—1939) 2021)."
+                 data-people="Ukrajinci"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1922-12-30 00:00:00+00:00" data-seen="Prosinec 1922">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1922–1924</span>
+                <span class="dc-proc-t">
+Právní pohlcení vytvořením SSSR                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0076/" data-kind="campaign" data-id="C0076">Právní pohlcení vytvořením SSSR (1922–1924)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Využití Smlouvy o vytvoření SSSR (prosinec 1922) k formálnímu vyhlášení svazu rovnoprávných republik, které zakrývalo konečnou centralizaci moci v Moskvě<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/25" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0076.T0088/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0076.T0088</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="fiktivní smlouvy na podzim 1994 rusko napadlo čečenskou republiku ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. rusko podepisovalo s ičkerií a jejími vesnicemi dohody, podle nichž obránci odevzdávali zbraně a ruská vojska zůstávala v republice, a tyto dohody porušovalo.
+
+ruské delegace zapisovaly do dohod, že ruské útvary odcházejí z republiky postupně, jak ozbrojené síly ičkerie odevzdávají zbraně(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: the war in chechnya 1999). zatímco probíhala jednání, ruský prezident jelcin dekrety ponechával vojska v republice trvale(citation: указ президента российской федерации от 3 июля 1995 г. № 663 «о дислокации органов военного управления, соединений, воинских частей, учреждений и организаций вооруженных сил российской федерации на территории чеченской республики» 1995)(citation: указ президента российской федерации от 25 июня 1996 г. № 985 о выводе сил и средств, входящих в состав временных объединенных сил, с территории чеченской республики 1996).
+
+14. června 1995 bojovníci ozbrojených sil ičkerie vzali rukojmí v buďonnovsku, ruskem ovládaném městě severozápadně od republiky, a požadovali ukončení války. 19. června rusko zahájilo jednání s ičkerií v grozném(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 20. a 21. června delegace podepsaly protokoly, podle nichž ruská vojska odcházela z republiky okres po okrese(citation: protocol of the meeting of delegations on the issue of peaceful resolution of the crisis in the chechen republic with osce support 1995)(citation: conflicting parties agree to cease hostilities during talks on chechnya (press release, 22 june 1995) 1995). 3. července ruský prezident jelcin podepsal dekret č. 663: „povolit dislokovat [rozmisťovat] trvale na území čečenské republiky… vojenské útvary… ozbrojených sil ruské federace“(citation: указ президента российской федерации от 3 июля 1995 г. № 663 «о дислокации органов военного управления, соединений, воинских частей, учреждений и организаций вооруженных сил российской федерации на территории чеченской республики» 1995). 27. července vedoucí ruské delegace, ministr pro národnostní záležitosti michajlov, na jednáních v grozném prohlásil, že rusko „už nespojuje podpis dohody o vojenských otázkách s politickou dohodou a statusem čečenska“(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 30. července delegace podepsaly dohodu o zastavení bojových akcí. armádu ičkerie v ní nazvali „nezákonnými ozbrojenými formacemi“ a zapsali, že zbraně odevzdává nejdřív ona, potom čečenci, kteří se zbraní střežili své vesnice, a potom všichni ostatní(citation: чечня (нохчичьо) - взгляд изнутри 1995)(citation: agreement on the peaceful regulation of the situation in the chechen republic (on a set of military issues) 1995). ruská vojska podle dohody odcházela „současně s odzbrojením“, kdežto brigáda vnitřních vojsk ruského ministerstva vnitra (předchůdců dnešní rosgvardie) a brigáda ruské armády v republice zůstávaly. ruská delegace připsala k textu poznámku, že legislativa ruska ičkerii neuznává (více: „zbavování subjektivity“)(citation: чечня (нохчичьо) - взгляд изнутри 1995)(citation: agreement on the peaceful regulation of the situation in the chechen republic (on a set of military issues) 1995).
+
+po dohodě začali bojovníci armády ičkerie odevzdávat zbraně a vrátili se do svých vesnic, ale ruské útvary z republiky neodešly(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: the war in chechnya 1999). 9. října 1995, deset týdnů po dohodě, rusko obvinilo z atentátu na velitele okupačních vojsk romanova stoupence džochara dudajeva, prezidenta ičkerie, přerušilo jednání a nařídilo vojskům obnovit ofenzivu (více: „přivlastnění statusu oběti agresorem“)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+na jaře 1996 velení okupačních vojsk a loutková vláda v grozném podepisovaly s vesnicemi ičkerie „protokoly o míru a shodě“, podle nichž se vesnice zavazovala nepouštět k sobě bojovníky armády ičkerie a rusko slibovalo, že ji ušetří bojů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: supporting the doves against the hawks: experiences of the osce assistance group to chechnya 1998). do 28. března 1996 podle údajů francouzské agentury afp takové protokoly podepsalo více než 120 vesnic(citation: rfe/rl newsline, 28 march 1996 1996). před podpisem ruská vojska vesnici obkličovala a ostřelovala ji (více: „kolektivní tresty“)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). ruští letci bombardovali vesnice, které protokoly podepsaly (více: „falešné záruky bezpečnosti“)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+27. května 1996 předseda ruské vlády černomyrdin a zelimchan jandarbijev, úřadující prezident ičkerie, podepsali v moskvě ujednání o zastavení palby(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 10. června v nazrani, městě v ingušsku ovládaném ruskem, delegace ruska a ičkerie ujednání doplnily protokolem, v němž se rusko zavázalo stáhnout svá vojska z republiky do konce srpna 1996(citation: протокол заседания комиссий по переговорам о прекращении огня, военных действий и мерах по урегулированию вооруженного конфликта на территории чеченской республики 1996). 25. června ruský prezident jelcin dekretem č. 985 nařídil stáhnout do 1. září jen útvary čtyř vojenských okruhů, kdežto svazkům, které byly v republice rozmístěny trvale, budovat zázemí(citation: указ президента российской федерации от 25 июня 1996 г. № 985 о выводе сил и средств, входящих в состав временных объединенных сил, с территории чеченской республики 1996). 9. července, šest dní poté, co jelcin vyhrál volby ruského prezidenta, zahájili okupanti novou ofenzivu (více: „falešné příměří“)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 22. srpna, když ozbrojené síly ičkerie obklíčily okupanty v grozném, generál lebeď, tajemník rady bezpečnosti ruska, a aslan maschadov, náčelník hlavního štábu ozbrojených sil ičkerie, podepsali ve vesnici novyje atagi jižně od grozného dohodu o zastavení palby. rusko se v ní zavázalo stáhnout vojska z grozného do 26. srpna a z celé republiky - do konce srpna, ale z města začalo odcházet 28. srpna(citation: «за три года после хасавюрта мы проиграли мир» 2023)(citation: agreement «on urgent measures to stop fire and combat operations in the city of grozny and on the territory of chechnya» 1996)(citation: the war in chechnya 1999).
+
+ochránci lidských práv z memorialu píší, že rusko nebralo jednání s ičkerií vážně(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+31. srpna 1996, poté co ozbrojené síly ičkerie osvobodily groznyj od okupantů(citation: the war in chechnya 1999), generál lebeď a aslan maschadov podepsali v chasavjurtu, městě v dagestánu ovládaném ruskem, mírové dohody. rusko a ičkerie v nich zapsaly, že se při řešení sporných otázek zříkají síly a hrozeb silou. strany se dohodly, že do 31. prosince 2001 uzavřou dohodu o základech svých vztahů(citation: хасавюртовские соглашения 1996). poslední ruská vojska odešla z republiky 31. prosince 1996, čtyři měsíce po lhůtě z dohody z vesnice novyje atagi(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). tři roky po dohodách z chasavjurtu rusko ičkerii znovu napadlo. 21. září 1999 začali ruští letci bombardovat groznyj a 29. září ruská armáda vtrhla do republiky(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0011"
+                 data-tools="S0009"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Září 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1994–1996</span>
+                <span class="dc-proc-t">
+První rusko-čečenská válka                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1193/" data-kind="campaign" data-id="C1193">První rusko-čečenská válka (1994–1996)</a></span> <span><a href="/cs/groups/G0011/" data-kind="group" data-id="G0011">Ruská federace</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na podzim 1994 Rusko napadlo Čečenskou republiku Ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. Rusko podepisovalo s Ičkerií a jejími vesnicemi dohody, podle nichž obránci odevzdávali zbraně a ruská vojska zůstávala v republice, a tyto dohody porušovalo.</p><p>Ruské delegace zapisovaly do dohod, že ruské útvary odcházejí z republiky postupně, jak Ozbrojené síly Ičkerie odevzdávají zbraně<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Zatímco probíhala jednání, ruský prezident Jelcin dekrety ponechával vojska v republice trvale<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ельцин Б. Н. Указ Президента Российской Федерации от 3 июля 1995 г. № 663 «О дислокации органов военного управления, соединений, воинских частей, учреждений и организаций Вооруженных Сил Российской Федерации на территории Чеченской Республики». 1995." data-reference="Указ Президента Российской Федерации от 3 июля 1995 г. № 663 «О дислокации органов военного управления, соединений, воинских частей, учреждений и организаций Вооруженных Сил Российской Федерации на территории Чеченской Республики» 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1123" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Ельцин Б. Н. Указ Президента Российской Федерации от 25 июня 1996 г. № 985 о выводе сил и средств, входящих в состав Временных объединенных сил, с территории Чеченской Республики. 1996." data-reference="Указ Президента Российской Федерации от 25 июня 1996 г. № 985 о выводе сил и средств, входящих в состав Временных объединенных сил, с территории Чеченской Республики 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/671" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p><p>14. června 1995 bojovníci Ozbrojených sil Ičkerie vzali rukojmí v Buďonnovsku, Ruskem ovládaném městě severozápadně od republiky, a požadovali ukončení války. 19. června Rusko zahájilo jednání s Ičkerií v Grozném<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. 20. a 21. června delegace podepsaly protokoly, podle nichž ruská vojska odcházela z republiky okres po okrese<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Delegations of the Russian Federation and the Chechen Republic of Ichkeria. Protocol of the Meeting of Delegations on the Issue of Peaceful Resolution of the Crisis in the Chechen Republic with OSCE Support. 1995." data-reference="Protocol of the Meeting of Delegations on the Issue of Peaceful Resolution of the Crisis in the Chechen Republic with OSCE Support 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1325" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="OSCE. Conflicting parties agree to cease hostilities during talks on Chechnya (press release, 22 June 1995). 1995." data-reference="Conflicting parties agree to cease hostilities during talks on Chechnya (press release, 22 June 1995) 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1319" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. 3. července ruský prezident Jelcin podepsal dekret č. 663: „Povolit dislokovat [rozmisťovat] trvale na území Čečenské republiky… vojenské útvary… Ozbrojených sil Ruské federace“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ельцин Б. Н. Указ Президента Российской Федерации от 3 июля 1995 г. № 663 «О дислокации органов военного управления, соединений, воинских частей, учреждений и организаций Вооруженных Сил Российской Федерации на территории Чеченской Республики». 1995." data-reference="Указ Президента Российской Федерации от 3 июля 1995 г. № 663 «О дислокации органов военного управления, соединений, воинских частей, учреждений и организаций Вооруженных Сил Российской Федерации на территории Чеченской Республики» 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1123" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. 27. července vedoucí ruské delegace, ministr pro národnostní záležitosti Michajlov, na jednáních v Grozném prohlásil, že Rusko „už nespojuje podpis dohody o vojenských otázkách s politickou dohodou a statusem Čečenska“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. 30. července delegace podepsaly dohodu o zastavení bojových akcí. Armádu Ičkerie v ní nazvali „nezákonnými ozbrojenými formacemi“ a zapsali, že zbraně odevzdává nejdřív ona, potom Čečenci, kteří se zbraní střežili své vesnice, a potom všichni ostatní<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Сосламбеков Ю. Чечня (Нохчичьо) - взгляд изнутри. 1995." data-reference="Чечня (Нохчичьо) - взгляд изнутри 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1580" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Delegations of the Russian Federation and the Chechen Republic of Ichkeria. Agreement on the peaceful regulation of the situation in the Chechen Republic (on a set of military issues). 1995." data-reference="Agreement on the peaceful regulation of the situation in the Chechen Republic (on a set of military issues) 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1131" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Ruská vojska podle dohody odcházela „současně s odzbrojením“, kdežto brigáda vnitřních vojsk ruského ministerstva vnitra (předchůdců dnešní Rosgvardie) a brigáda ruské armády v republice zůstávaly. Ruská delegace připsala k textu poznámku, že legislativa Ruska Ičkerii neuznává (více: „Zbavování subjektivity“)<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Сосламбеков Ю. Чечня (Нохчичьо) - взгляд изнутри. 1995." data-reference="Чечня (Нохчичьо) - взгляд изнутри 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1580" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Delegations of the Russian Federation and the Chechen Republic of Ichkeria. Agreement on the peaceful regulation of the situation in the Chechen Republic (on a set of military issues). 1995." data-reference="Agreement on the peaceful regulation of the situation in the Chechen Republic (on a set of military issues) 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1131" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p><p>Po dohodě začali bojovníci armády Ičkerie odevzdávat zbraně a vrátili se do svých vesnic, ale ruské útvary z republiky neodešly<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. 9. října 1995, deset týdnů po dohodě, Rusko obvinilo z atentátu na velitele okupačních vojsk Romanova stoupence Džochara Dudajeva, prezidenta Ičkerie, přerušilo jednání a nařídilo vojskům obnovit ofenzivu (více: „Přivlastnění statusu oběti agresorem“)<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p><p>Na jaře 1996 velení okupačních vojsk a loutková vláda v Grozném podepisovaly s vesnicemi Ičkerie „Protokoly o míru a shodě“, podle nichž se vesnice zavazovala nepouštět k sobě bojovníky armády Ičkerie a Rusko slibovalo, že ji ušetří bojů<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Guldimann T. Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya. 1998." data-reference="Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/681" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. Do 28. března 1996 podle údajů francouzské agentury AFP takové protokoly podepsalo více než 120 vesnic<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="RFE/RL Newsline. RFE/RL Newsline, 28 March 1996. 1996." data-reference="RFE/RL Newsline, 28 March 1996 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1385" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Před podpisem ruská vojska vesnici obkličovala a ostřelovala ji (více: „Kolektivní tresty“)<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. Ruští letci bombardovali vesnice, které protokoly podepsaly (více: „Falešné záruky bezpečnosti“)<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p><p>27. května 1996 předseda ruské vlády Černomyrdin a Zelimchan Jandarbijev, úřadující prezident Ičkerie, podepsali v Moskvě ujednání o zastavení palby<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. 10. června v Nazrani, městě v Ingušsku ovládaném Ruskem, delegace Ruska a Ičkerie ujednání doplnily protokolem, v němž se Rusko zavázalo stáhnout svá vojska z republiky do konce srpna 1996<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Комиссии по переговорам Правительства Российской Федерации и Кабинета министров Чеченской Республики Ичкерия. Протокол заседания Комиссий по переговорам о прекращении огня, военных действий и мерах по урегулированию вооруженного конфликта на территории Чеченской Республики. 1996." data-reference="Протокол заседания Комиссий по переговорам о прекращении огня, военных действий и мерах по урегулированию вооруженного конфликта на территории Чеченской Республики 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1124" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. 25. června ruský prezident Jelcin dekretem č. 985 nařídil stáhnout do 1. září jen útvary čtyř vojenských okruhů, kdežto svazkům, které byly v republice rozmístěny trvale, budovat zázemí<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Ельцин Б. Н. Указ Президента Российской Федерации от 25 июня 1996 г. № 985 о выводе сил и средств, входящих в состав Временных объединенных сил, с территории Чеченской Республики. 1996." data-reference="Указ Президента Российской Федерации от 25 июня 1996 г. № 985 о выводе сил и средств, входящих в состав Временных объединенных сил, с территории Чеченской Республики 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/671" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 9. července, šest dní poté, co Jelcin vyhrál volby ruského prezidenta, zahájili okupanti novou ofenzivu (více: „Falešné příměří“)<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. 22. srpna, když Ozbrojené síly Ičkerie obklíčily okupanty v Grozném, generál Lebeď, tajemník Rady bezpečnosti Ruska, a Aslan Maschadov, náčelník Hlavního štábu Ozbrojených sil Ičkerie, podepsali ve vesnici Novyje Atagi jižně od Grozného dohodu o zastavení palby. Rusko se v ní zavázalo stáhnout vojska z Grozného do 26. srpna a z celé republiky - do konce srpna, ale z města začalo odcházet 28. srpna<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Мемориал. «За три года после Хасавюрта мы проиграли мир». 2023." data-reference="«За три года после Хасавюрта мы проиграли мир» 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/697" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span><span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Лебедь А., Масхадов А. Agreement «On Urgent Measures to Stop Fire and Combat Operations in the City of Grozny and on the Territory of Chechnya». 1996." data-reference="Agreement «On Urgent Measures to Stop Fire and Combat Operations in the City of Grozny and on the Territory of Chechnya» 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1316" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p><p>Ochránci lidských práv z Memorialu píší, že Rusko nebralo jednání s Ičkerií vážně<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p><p>31. srpna 1996, poté co Ozbrojené síly Ičkerie osvobodily Groznyj od okupantů<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>, generál Lebeď a Aslan Maschadov podepsali v Chasavjurtu, městě v Dagestánu ovládaném Ruskem, mírové dohody. Rusko a Ičkerie v nich zapsaly, že se při řešení sporných otázek zříkají síly a hrozeb silou. Strany se dohodly, že do 31. prosince 2001 uzavřou dohodu o základech svých vztahů<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. Poslední ruská vojska odešla z republiky 31. prosince 1996, čtyři měsíce po lhůtě z dohody z vesnice Novyje Atagi<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Tři roky po dohodách z Chasavjurtu Rusko Ičkerii znovu napadlo. 21. září 1999 začali ruští letci bombardovat Groznyj a 29. září ruská armáda vtrhla do republiky<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1193.T0088/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0088</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0002/">Příprava na zabrání</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0108/"><span aria-hidden="true">←</span>Ekonomická blokáda</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0150/"><span aria-hidden="true">→</span>Komplexní průzkum území</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/72" target="_blank">
+                        Yaşar M. The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/70" target="_blank">
+                        Khodarkovsky M. Russia's Steppe Frontier: The Making of a Colonial Empire 1500-1800. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/249" target="_blank">
+                        Грушевський М. С. Історія України-Руси: Т. IX. 1931.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/195" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/185" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/22" target="_blank">
+                        Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/25" target="_blank">
+                        Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/1127" target="_blank">
+                        Knezys S., Sedlickas R. The War in Chechnya. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/1123" target="_blank">
+                        Ельцин Б. Н. Указ Президента Российской Федерации от 3 июля 1995 г. № 663 «О дислокации органов военного управления, соединений, воинских частей, учреждений и организаций Вооруженных Сил Российской Федерации на территории Чеченской Республики». 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/671" target="_blank">
+                        Ельцин Б. Н. Указ Президента Российской Федерации от 25 июня 1996 г. № 985 о выводе сил и средств, входящих в состав Временных объединенных сил, с территории Чеченской Республики. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/1325" target="_blank">
+                        Delegations of the Russian Federation and the Chechen Republic of Ichkeria. Protocol of the Meeting of Delegations on the Issue of Peaceful Resolution of the Crisis in the Chechen Republic with OSCE Support. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/1319" target="_blank">
+                        OSCE. Conflicting parties agree to cease hostilities during talks on Chechnya (press release, 22 June 1995). 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/1580" target="_blank">
+                        Сосламбеков Ю. Чечня (Нохчичьо) - взгляд изнутри. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/1131" target="_blank">
+                        Delegations of the Russian Federation and the Chechen Republic of Ichkeria. Agreement on the peaceful regulation of the situation in the Chechen Republic (on a set of military issues). 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/681" target="_blank">
+                        Guldimann T. Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/1385" target="_blank">
+                        RFE/RL Newsline. RFE/RL Newsline, 28 March 1996. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/988" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/1124" target="_blank">
+                        Комиссии по переговорам Правительства Российской Федерации и Кабинета министров Чеченской Республики Ичкерия. Протокол заседания Комиссий по переговорам о прекращении огня, военных действий и мерах по урегулированию вооруженного конфликта на территории Чеченской Республики. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/697" target="_blank">
+                        Мемориал. «За три года после Хасавюрта мы проиграли мир». 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/1316" target="_blank">
+                        Лебедь А., Масхадов А. Agreement «On Urgent Measures to Stop Fire and Combat Operations in the City of Grozny and on the Territory of Chechnya». 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 9. srpna 2026</span> <span>verze 1.1</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0088" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0088.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

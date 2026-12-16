@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0151/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0151/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0151/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0151/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0151/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0151/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0151/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Narzucanie obcych rządów, technika T0151 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0151/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Narzucanie obcych rządów, technika T0151 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0151/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0151/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0151/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0151/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0151/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Narzucanie obcych rządów</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0151</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a>, <a href="/pl/tactics/TA0005/">Utrwalenie</a></span> <span id="card-platforms">Nochczi (Czeczeni)</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Administracja okupacyjna sztucznie pozbawia podporządkowane społeczeństwa prawa do samorządu, wyznaczając nad nimi lojalnych przedstawicieli elit innych ludów. W odróżnieniu od tworzenia rządów marionetkowych (T0037) ta technika nie ma na celu pozorowania konfliktu wewnętrznego ani stwarzania pozorów prawowitej władzy miejscowej. Metropolia posługuje się obcymi nadzorcami, by otwarcie dominować, niszczyć tradycyjne więzi społeczne rdzennego narodu i bez przerw mobilizować zasoby.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">4</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="narzucanie obcych rządów administracja okupacyjna carstwa moskiewskiego utrzymywała reżim pozbawiania podporządkowanych społeczności nochczi (okoczan) samodzielności, oficjalnie utrwalając przekazanie władzy nad nimi nowemu feudałowi lojalnemu wobec metropolii: w 1661 roku car aleksy michajłowicz wydał kabardyjskiemu księciu kaspułatowi mucałowiczowi czerkasskiemu przywilej, w którym nakazał mu „być księciem nad okoczanami i nad czerkiesami, którzy nam, wielkiemu władcy, służą nad terekiem, oraz zarządzać nimi w sprawach wojskowych i we wszelkich naszych sprawach i sądzić ich”(citation: русско-чеченские отношения. вторая пол. xvi-xvii в. 1997)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0008"
+                 data-tools="S0012"
+                 data-date="1661-01-01 00:00:00+00:00" data-seen="Styczeń 1661">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1661–1676</span>
+                <span class="dc-proc-t">
+Narzucenie obcych rządów i mobilizacja Nochczi na wyprawy krymskie                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1122/" data-kind="campaign" data-id="C1122">Narzucenie obcych rządów i mobilizacja Nochczi na wyprawy krymskie (1661–1676)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Administracja okupacyjna Carstwa Moskiewskiego utrzymywała reżim pozbawiania podporządkowanych społeczności Nochczi (Okoczan) samodzielności, oficjalnie utrwalając przekazanie władzy nad nimi nowemu feudałowi lojalnemu wobec metropolii: w 1661 roku car Aleksy Michajłowicz wydał kabardyjskiemu księciu Kaspułatowi Mucałowiczowi Czerkasskiemu przywilej, w którym nakazał mu „być księciem nad Okoczanami i nad Czerkiesami, którzy nam, wielkiemu władcy, służą nad Terekiem, oraz zarządzać nimi w sprawach wojskowych i we wszelkich naszych sprawach i sądzić ich”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/82" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1122.T0151/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1122.T0151</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="narzucanie obcych rządów historycy j. z. achmadow i e. ch. chasmagomadow piszą: „w 1867 r. naczelnikiem środkowego otdiełu wojskowego mianowano generała-majora księcia tumanowa, a z ośmiu naczelników okręgów górskich sześciu było pułkownikami, a dwóch - majorami”(citation: история чечни в xix-xx веках 2005). naczelnik obwodu terskiego łączył w jednych rękach władzę cywilną, wojskową i kozacką i wobec górali mógł, według tych samych historyków, „według własnej woli użyć... broni i podnieść przeciw nim podległe mu wojska i kozaków, oddawać górali pod sąd wojenny i w trybie administracyjnym wydalać z obwodu «niepożądane elementy»”(citation: история чечни в xix-xx веках 2005). od września 1866 roku namiestnik dostał prawo zastępować górali na stanowiskach prystawów (nadzorców mianowanych przez imperium) oficerami z zewnątrz - historyczka z. ch. ibragimowa odnotowuje skutek: górale w systemie zarządu obwodu terskiego długo nie mogli wznieść się wyżej niż stanowisko starszyny wiejskiego(citation: царское прошлое чеченцев. власть и общество 2009). samych starszynów władza dobierała i zaprzysięgała na „bezwzględne wykonywanie... wszystkich poleceń i żądań administracji”; ludności nie zostawiano wyboru - „miejscowa zwierzchność nie uważała za możliwe przyznać nawet prawa wyboru starszynów aułów, ponieważ «nie znajdowała dostatecznych rękojmi, że nie pociągnie to za sobą poważnych niedogodności w zarządzaniu góralami»”(citation: царское прошлое чеченцев. власть и общество 2009). na szczycie systemu sądowego stali ci sami oficerowie: w 1862 roku utworzono obwodowy główny sąd ludowy, którego wszystkich członków mianował naczelnik obwodu, a w 1870 roku - okręgowe „górskie sądy słowne” pod przewodnictwem oficerów administracji; historycy j. z. achmadow i e. ch. chasmagomadow podsumowują: „tak więc system sądowy stworzony dla górali obwodu terskiego nie tylko nie został wyjęty spod kontroli władz wojskowych, lecz przeciwnie, bezpośrednio im podlegał”(citation: история чечни в xix-xx веках 2005). przepisami z 1895 roku o wspólnotach wiejskich prawo zebrania wiejskiego przekazano ograniczonej liczbie „delegatów”, przy czym naczelnik okręgu mógł pozbawić „delegata” stanowiska i rozwiązać całe zgromadzenie wiejskie(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1858-04-01 00:00:00+00:00" data-seen="Kwiecień 1858">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1858–1917</span>
+                <span class="dc-proc-t">
+„Zarząd wojskowo-ludowy”: kolonialny reżim obwodu terskiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1170/" data-kind="campaign" data-id="C1170">„Zarząd wojskowo-ludowy”: kolonialny reżim obwodu terskiego (1858-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „w 1867 r. naczelnikiem Środkowego otdiełu wojskowego mianowano generała-majora księcia Tumanowa, a z ośmiu naczelników okręgów górskich sześciu było pułkownikami, a dwóch - majorami”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Naczelnik obwodu terskiego łączył w jednych rękach władzę cywilną, wojskową i kozacką i wobec górali mógł, według tych samych historyków, „według własnej woli użyć... broni i podnieść przeciw nim podległe mu wojska i Kozaków, oddawać górali pod sąd wojenny i w trybie administracyjnym wydalać z obwodu «niepożądane elementy»”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Od września 1866 roku namiestnik dostał prawo zastępować górali na stanowiskach prystawów (nadzorców mianowanych przez imperium) oficerami z zewnątrz - historyczka Z. Ch. Ibragimowa odnotowuje skutek: górale w systemie zarządu obwodu terskiego długo nie mogli wznieść się wyżej niż stanowisko starszyny wiejskiego<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Samych starszynów władza dobierała i zaprzysięgała na „bezwzględne wykonywanie... wszystkich poleceń i żądań administracji”; ludności nie zostawiano wyboru - „Miejscowa zwierzchność nie uważała za możliwe przyznać nawet prawa wyboru starszynów aułów, ponieważ «nie znajdowała dostatecznych rękojmi, że nie pociągnie to za sobą poważnych niedogodności w zarządzaniu góralami»”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Na szczycie systemu sądowego stali ci sami oficerowie: w 1862 roku utworzono obwodowy Główny Sąd Ludowy, którego wszystkich członków mianował naczelnik obwodu, a w 1870 roku - okręgowe „Górskie sądy słowne” pod przewodnictwem oficerów administracji; historycy J. Z. Achmadow i E. Ch. Chasmagomadow podsumowują: „Tak więc system sądowy stworzony dla górali obwodu terskiego nie tylko nie został wyjęty spod kontroli władz wojskowych, lecz przeciwnie, bezpośrednio im podlegał”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Przepisami z 1895 roku o wspólnotach wiejskich prawo zebrania wiejskiego przekazano ograniczonej liczbie „delegatów”, przy czym naczelnik okręgu mógł pozbawić „delegata” stanowiska i rozwiązać całe zgromadzenie wiejskie<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1170.T0151/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1170.T0151</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="narzucanie obcych rządów kolonizator zostawił najwyższe stanowiska przywróconej republiki rosyjskim kierownikom. historycy j. z. achmadow i e. ch. chasmagomadow piszą, że wokół pierwszego sekretarza obwodowego komitetu partii bolszewickiej („obkomu kpzr”) jakowlewa „utworzyło się ugrupowanie pracowników kierowniczych, które negatywnie odnosiło się «...do aktu przywrócenia autonomii narodu czeczeńsko-inguskiego...»”, a sam jakowlew „otwarcie oświadczał, że uważa za wielki błąd decyzję o rehabilitacji represjonowanych narodów”(citation: история чечни в xix-xx веках 2005). urzędnik rządu rfsrr fiedin meldował 29 sierpnia 1957 roku, że trzej członkowie komitetu organizacyjnego spośród czeczenów i inguszów - dukuzow, malsagow i tepsajew - „od ponad ośmiu miesięcy nie zostali mianowani na żadne stanowiska i w istocie za nic konkretnego nie odpowiadają”, chociaż „w republice odczuwa się duży niedobór kadr spośród czeczenów i inguszów”(citation: вайнахи и имперская власть 2011). pisarz a. j. kostierin, świadek wydarzeń, pisał: „wszystko prowadzono i prowadzi się tak, żeby wywołać ekscesy ze strony wygnańców i przeciw organizacjom partyjno-sowieckim, i przeciw tym, którzy zasiedlili ich wsie... te ekscesy były, są i, niestety, będą, jeśli nie zmienią się stanowisko i taktyka obkomu”(citation: история чечни в xix-xx веках 2005). ci sami historycy piszą: „bardzo szybko w socjalistycznej czeczeno-inguszetii kształtuje się nieoficjalny system podziału najwyższych stanowisk” - stanowiska pierwszego sekretarza obwodowego komitetu partii, ministra spraw wewnętrznych, prokuratora, szefa kgb (poprzednika dzisiejszej fsb), kierownika „groznieftu” i inne „zostają zastrzeżone dla rosyjskich kierowników”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1949-03-01 00:00:00+00:00" data-seen="Marzec 1949">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1949–1965</span>
+                <span class="dc-proc-t">
+„Zesłani na zawsze”: życie na specjalnym osiedleniu i powrót do zajętej ojczyzny                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1181/" data-kind="campaign" data-id="C1181">„Zesłani na zawsze”: życie na specjalnym osiedleniu i powrót do zajętej ojczyzny (1949-1965)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Kolonizator zostawił najwyższe stanowiska przywróconej republiki rosyjskim kierownikom. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą, że wokół pierwszego sekretarza obwodowego komitetu partii bolszewickiej („obkomu KPZR”) Jakowlewa „utworzyło się ugrupowanie pracowników kierowniczych, które negatywnie odnosiło się «...do aktu przywrócenia autonomii narodu czeczeńsko-inguskiego...»”, a sam Jakowlew „otwarcie oświadczał, że uważa za wielki błąd decyzję o rehabilitacji represjonowanych narodów”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Urzędnik rządu RFSRR Fiedin meldował 29 sierpnia 1957 roku, że trzej członkowie Komitetu Organizacyjnego spośród Czeczenów i Inguszów - Dukuzow, Malsagow i Tepsajew - „od ponad ośmiu miesięcy nie zostali mianowani na żadne stanowiska i w istocie za nic konkretnego nie odpowiadają”, chociaż „w republice odczuwa się duży niedobór kadr spośród Czeczenów i Inguszów”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Pisarz A. J. Kostierin, świadek wydarzeń, pisał: „Wszystko prowadzono i prowadzi się tak, żeby wywołać ekscesy ze strony wygnańców i przeciw organizacjom partyjno-sowieckim, i przeciw tym, którzy zasiedlili ich wsie... Te ekscesy były, są i, niestety, będą, jeśli nie zmienią się stanowisko i taktyka obkomu”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Ci sami historycy piszą: „Bardzo szybko w socjalistycznej Czeczeno-Inguszetii kształtuje się nieoficjalny system podziału najwyższych stanowisk” - stanowiska pierwszego sekretarza obwodowego komitetu partii, ministra spraw wewnętrznych, prokuratora, szefa KGB (poprzednika dzisiejszej FSB), kierownika „Groznieftu” i inne „zostają zastrzeżone dla rosyjskich kierowników”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1181.T0151/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1181.T0151</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="narzucanie obcych rządów po powrocie czeczenów i inguszów z zesłania zsrr nie pozwalał rdzennym mieszkańcom zajmować kluczowych stanowisk kierowniczych we władzach i w przemyśle, rezerwując je dla rosyjskich osadników. historycy j. z. achmadow i e. ch. chasmagomadow piszą: „czołowe stanowiska (pierwszego sekretarza obkomu kpzr [szefa okupacyjnej administracji regionu], ministra spraw wewnętrznych, prokuratora republiki, szefa kgb [poprzednika dzisiejszej fsb], ministra finansów, sekretarza groznieńskiego gorkomu kpzr [szefa miasta] i przewodniczącego groznieńskiego gorispołkomu [szefa administracji miejskiej], szefa «groznieftu», komisarza wojskowego republiki i niektóre inne) są zastrzeżone dla rosyjskich kierowników”; dla czeczenów i inguszów, stanowiących 70 % ludności, „rezerwowano mniej więcej 30% stanowisk”(citation: история чечни в xix-xx веках 2005). według listu 26 komunistów z 1972 roku, który cytują historycy, „na początku lat 70. spośród 60 ministerstw i urzędów rady ministrów cziasrr [republiki czeczeńsko-inguskiej] na czele zaledwie 17 stali czeczeni i ingusze. w większości rejonów wiejskich pierwszymi sekretarzami rajkomów [szefami rejonów] byli rosjanie”(citation: история чечни в xix-xx веках 2005). historycy piszą: „właśnie dlatego kc kpzr [władza centralna w moskwie] stale kieruje do czeczeno-inguszetii nowych pierwszych sekretarzy obkomu [szefów regionu]” - w latach 1966-1989 byli to przysłani z innych obwodów apriatkin, własow i fotiejew(citation: история чечни в xix-xx веках 2005). kiedy ingusze na wiecu w styczniu 1973 roku zażądali, by na stanowiska kierownicze brać miejscowych, członek kierownictwa okupacyjnej administracji regionu bokow odpowiedział na zebraniu pracowników partyjnych 21 stycznia: „posuwali się w swoich wystąpieniach do tego, że trzeba tu przeprowadzić akcję, żeby uwzględniać kadrę kierowniczą spośród czeczenów i inguszów, czyli przeprowadzić korienizację”(citation: общегражданский митинг ингушей 1973 года (публикация архивных документов чечено-ингушского обкома кпсс) 2008). historyczka a. b. kuzniecowa pisze na podstawie słów świadka b. ch. torijewa: „czeczeni i ingusze byli brutalnie dyskryminowani przy przyjmowaniu do kpzr – przyjmowano ich tylko spośród robotników, przez co ci, którzy mieli stanowiska inżynierskie, byli zmuszeni iść do fabryki jako robotnicy, żeby móc wstąpić do partii”(citation: этнополитические процессы в чечено-ингушской асср в 1957-1990 гг. 2005). historycy j. z. achmadow i e. ch. chasmagomadow piszą, że czeczeni i ingusze dopiero w połowie lat 80. stanęli na czele 155 rad wiejskich ze 194 oraz 11 rad miejskich i rejonowych z 19, a „w rękach rosyjskiej nomenklatury pozostawały najważniejsze stanowiska szczebla średniego i republikańskiego, a także kierownictwo groznego i komitetu obwodowego kpzr”(citation: история чечни в xix-xx веках 2005). historycy piszą, że 1 lipca 1989 roku okupacyjna administracja regionu na swoim zebraniu „po raz pierwszy w całej historii czeczeńsko-inguskiej organizacji partyjnej odrzuciła zaproponowaną przez kc kpzr kandydaturę (n. i. siemionowa) i wybrała na pierwszego sekretarza dokku zawgajewa”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1965-01-01 00:00:00+00:00" data-seen="Styczeń 1965">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1965–1989</span>
+                <span class="dc-proc-t">
+„Tylko ułaskawieni”: obca władza i tłumienie życia narodowego Czeczenów i Inguszów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1182/" data-kind="campaign" data-id="C1182">„Tylko ułaskawieni”: obca władza i tłumienie życia narodowego Czeczenów i Inguszów (1965-1989)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Po powrocie Czeczenów i Inguszów z zesłania ZSRR nie pozwalał rdzennym mieszkańcom zajmować kluczowych stanowisk kierowniczych we władzach i w przemyśle, rezerwując je dla rosyjskich osadników. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „Czołowe stanowiska (pierwszego sekretarza obkomu KPZR [szefa okupacyjnej administracji regionu], ministra spraw wewnętrznych, prokuratora republiki, szefa KGB [poprzednika dzisiejszej FSB], ministra finansów, sekretarza groznieńskiego gorkomu KPZR [szefa miasta] i przewodniczącego groznieńskiego gorispołkomu [szefa administracji miejskiej], szefa «Groznieftu», komisarza wojskowego republiki i niektóre inne) są zastrzeżone dla rosyjskich kierowników”; dla Czeczenów i Inguszów, stanowiących 70 % ludności, „rezerwowano mniej więcej 30% stanowisk”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Według listu 26 komunistów z 1972 roku, który cytują historycy, „na początku lat 70. spośród 60 ministerstw i urzędów Rady Ministrów CzIASRR [republiki czeczeńsko-inguskiej] na czele zaledwie 17 stali Czeczeni i Ingusze. W większości rejonów wiejskich pierwszymi sekretarzami rajkomów [szefami rejonów] byli Rosjanie”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Historycy piszą: „Właśnie dlatego KC KPZR [władza centralna w Moskwie] stale kieruje do Czeczeno-Inguszetii nowych pierwszych sekretarzy obkomu [szefów regionu]” - w latach 1966-1989 byli to przysłani z innych obwodów Apriatkin, Własow i Fotiejew<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Kiedy Ingusze na wiecu w styczniu 1973 roku zażądali, by na stanowiska kierownicze brać miejscowych, członek kierownictwa okupacyjnej administracji regionu Bokow odpowiedział na zebraniu pracowników partyjnych 21 stycznia: „Posuwali się w swoich wystąpieniach do tego, że trzeba tu przeprowadzić akcję, żeby uwzględniać kadrę kierowniczą spośród Czeczenów i Inguszów, czyli przeprowadzić korienizację”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Яндиева М. Д. Общегражданский митинг ингушей 1973 года (публикация архивных документов Чечено-Ингушского обкома КПСС). 2008." data-reference="Общегражданский митинг ингушей 1973 года (публикация архивных документов Чечено-Ингушского обкома КПСС) 2008"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/638" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Historyczka A. B. Kuzniecowa pisze na podstawie słów świadka B. Ch. Torijewa: „Czeczeni i Ingusze byli brutalnie dyskryminowani przy przyjmowaniu do KPZR – przyjmowano ich tylko spośród robotników, przez co ci, którzy mieli stanowiska inżynierskie, byli zmuszeni iść do fabryki jako robotnicy, żeby móc wstąpić do partii”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Кузнецова А. Б. Этнополитические процессы в Чечено-Ингушской АССР в 1957-1990 гг. 2005." data-reference="Этнополитические процессы в Чечено-Ингушской АССР в 1957-1990 гг. 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/265" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą, że Czeczeni i Ingusze dopiero w połowie lat 80. stanęli na czele 155 rad wiejskich ze 194 oraz 11 rad miejskich i rejonowych z 19, a „w rękach rosyjskiej nomenklatury pozostawały najważniejsze stanowiska szczebla średniego i republikańskiego, a także kierownictwo Groznego i komitetu obwodowego KPZR”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Historycy piszą, że 1 lipca 1989 roku okupacyjna administracja regionu na swoim zebraniu „po raz pierwszy w całej historii czeczeńsko-inguskiej organizacji partyjnej odrzuciła zaproponowaną przez KC KPZR kandydaturę (N. I. Siemionowa) i wybrała na pierwszego sekretarza Dokku Zawgajewa”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1182.T0151/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1182.T0151</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0104/"><span aria-hidden="true">←</span>Masowe zabójstwa cywilów</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0020/"><span aria-hidden="true">→</span>Organizowanie zamachu stanu</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/82" target="_blank">
+                        Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/252" target="_blank">
+                        Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/638" target="_blank">
+                        Яндиева М. Д. Общегражданский митинг ингушей 1973 года (публикация архивных документов Чечено-Ингушского обкома КПСС). 2008.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/265" target="_blank">
+                        Кузнецова А. Б. Этнополитические процессы в Чечено-Ингушской АССР в 1957-1990 гг. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 15 czerwca 2026</span> <span>wersja 1.0</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0151" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0151.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

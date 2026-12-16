@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0162/003/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0162/003/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0162/003/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0162/003/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0162/003/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0162/003/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0162/003/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Rozprawianie się z jeńcami i zatrzymanymi: Zabijanie jeńców i zatrzymanych, podtechnika T0162.003 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0162/003/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Rozprawianie się z jeńcami i zatrzymanymi: Zabijanie jeńców i zatrzymanych, podtechnika T0162.003 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0162/003/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0162/003/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0162/003/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0162/003/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0162/003/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0004/">Osłabianie obrony</a><span aria-hidden="true">›</span><a href="/pl/techniques/T0162/">Rozprawianie się z jeńcami i zatrzymanymi</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1 data-title="Rozprawianie się z jeńcami i zatrzymanymi: Zabijanie jeńców i zatrzymanych">Zabijanie jeńców i zatrzymanych</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0162.003</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0004/">Osłabianie obrony</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą zabijać jeńców i zatrzymanych - ludzi, którzy są już w ich władzy: bez sądu, według list, „przy próbie ucieczki”. Umyślne zabójstwo jeńca wojennego to „ciężkie naruszenie” III konwencji genewskiej (artykuł 130), osoby cywilnej w rękach strony - IV konwencji (artykuł 147); zabójstwa każdego zatrzymanego poza walką zabrania wspólny artykuł 3 konwencji genewskich.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">9</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych czerwonogwardziści rozstrzelali jeńców pod krutami (stacja na czernihowszczyźnie) za pozwoleniem dowódcy pierwszej armii rewolucyjnej jegorowa. komisarz 1 moskiewskiego oddziału czerwonej gwardii łapidus, który był przy jeńcach na stacji i dzień wcześniej razem z dowódcą pociągu pancernego zombartem odwiódł czerwonogwardzistów od natychmiastowego rozprawienia się z nimi, w swoich zeznaniach dla śledztwa w sprawie głównodowodzącego murawjowa opowiedział: „następnego dnia, kiedy odjeżdżaliśmy ze stacji kruty, pociąg zatrzymał się po drodze na rozkaz jegorowa, z wagonu wyprowadzono wszystkich zatrzymanych i 300 kroków od pociągu rozstrzelano ich kulami rozrywającymi. podszedłem do zabitych, potem podszedłem do jegorowa i zapytałem, dlaczego ich rozstrzelano. jegorow, popalając papierosa i uśmiechając się, odpowiedział, że pozwolił czerwonogwardzistom, bo na to nalegali”(citation: слідча справа м.а.муравйова: документована історія 2001). członek komitetu pierwszej armii rewolucyjnej mojsiejew opisał w zeznaniach, kogo rozstrzelano: „na stacji kruty wzięto do niewoli około 20 hajdamaków, wśród których było wielu gimnazjalistów w wieku około 17 lat. wywieziono ich za stację i zaczęto rozstrzeliwać w najbardziej bezpardonowy sposób. był oburzający przypadek, kiedy jeden młodzieniec uciekł z tego miejsca, ale go dogoniono, przyprowadzono na poprzednie miejsce w samej bieliźnie i rozstrzelano”, - i uściślił: „zrobiono to w pociągu, którym dowodził jegorow”(citation: слідча справа м.а.муравйова: документована історія 2001). dowódca oddziału moskiewskiego babienko pojmał jeńców, a murawjow mianował jegorowa dowódcą pierwszej armii - oba powiązania są zapisane w materiałach śledztwa(citation: слідча справа м.а.муравйова: документована історія 2001). śledztwo uściśliło liczbę rozstrzelanych: sekretarz komitetu armijnego cwanger poprawiła swoje zeznanie, podając 24 osoby zamiast wcześniejszych 150, a członek komisji śledczej poświadczył poprawkę(citation: бій під крутами в національній пам&#39;яті: збірник документів і матеріалів 2013). źródła różnią się w opisie sposobu egzekucji: sotnik awerkij honczarenko, który dowodził ukraińskim oddziałem pod krutami, pisał we wspomnieniach, że jeńców nie rozstrzeliwano, tylko kłuto bagnetami, natomiast w dokumentach sowieckiego śledztwa figuruje rozstrzelanie kulami rozrywającymi(citation: бій під крутами в національній пам&#39;яті: збірник документів і матеріалів 2013)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0010"
+                 data-date="1917-12-27 00:00:00+00:00" data-seen="Grudzień 1917">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1918</span>
+                <span class="dc-proc-t">
+Bitwa pod Krutami i rozstrzelanie jeńców                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0019/" data-kind="campaign" data-id="C0019">Bitwa pod Krutami i rozstrzelanie jeńców (styczeń 1918)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Czerwonogwardziści rozstrzelali jeńców pod Krutami (stacja na Czernihowszczyźnie) za pozwoleniem dowódcy Pierwszej Armii Rewolucyjnej Jegorowa. Komisarz 1 Moskiewskiego Oddziału Czerwonej Gwardii Łapidus, który był przy jeńcach na stacji i dzień wcześniej razem z dowódcą pociągu pancernego Zombartem odwiódł czerwonogwardzistów od natychmiastowego rozprawienia się z nimi, w swoich zeznaniach dla śledztwa w sprawie głównodowodzącego Murawjowa opowiedział: „Następnego dnia, kiedy odjeżdżaliśmy ze stacji Kruty, pociąg zatrzymał się po drodze na rozkaz Jegorowa, z wagonu wyprowadzono wszystkich zatrzymanych i 300 kroków od pociągu rozstrzelano ich kulami rozrywającymi. Podszedłem do zabitych, potem podszedłem do Jegorowa i zapytałem, dlaczego ich rozstrzelano. Jegorow, popalając papierosa i uśmiechając się, odpowiedział, że pozwolił czerwonogwardzistom, bo na to nalegali”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гриневич В. А., Гриневич Л. В. Слідча справа М.А.Муравйова: Документована історія. 2001." data-reference="Слідча справа М.А.Муравйова: Документована історія 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/496" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Członek komitetu Pierwszej Armii Rewolucyjnej Mojsiejew opisał w zeznaniach, kogo rozstrzelano: „Na stacji Kruty wzięto do niewoli około 20 hajdamaków, wśród których było wielu gimnazjalistów w wieku około 17 lat. Wywieziono ich za stację i zaczęto rozstrzeliwać w najbardziej bezpardonowy sposób. Był oburzający przypadek, kiedy jeden młodzieniec uciekł z tego miejsca, ale go dogoniono, przyprowadzono na poprzednie miejsce w samej bieliźnie i rozstrzelano”, - i uściślił: „zrobiono to w pociągu, którym dowodził Jegorow”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гриневич В. А., Гриневич Л. В. Слідча справа М.А.Муравйова: Документована історія. 2001." data-reference="Слідча справа М.А.Муравйова: Документована історія 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/496" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Dowódca Oddziału Moskiewskiego Babienko pojmał jeńców, a Murawjow mianował Jegorowa dowódcą Pierwszej Armii - oba powiązania są zapisane w materiałach śledztwa<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гриневич В. А., Гриневич Л. В. Слідча справа М.А.Муравйова: Документована історія. 2001." data-reference="Слідча справа М.А.Муравйова: Документована історія 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/496" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Śledztwo uściśliło liczbę rozstrzelanych: sekretarz komitetu armijnego Cwanger poprawiła swoje zeznanie, podając 24 osoby zamiast wcześniejszych 150, a członek komisji śledczej poświadczył poprawkę<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Український інститут національної пам&#x27;яті. Бій під Крутами в національній пам&#x27;яті: Збірник документів і матеріалів. 2013." data-reference="Бій під Крутами в національній пам'яті: Збірник документів і матеріалів 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/497" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Źródła różnią się w opisie sposobu egzekucji: sotnik Awerkij Honczarenko, który dowodził ukraińskim oddziałem pod Krutami, pisał we wspomnieniach, że jeńców nie rozstrzeliwano, tylko kłuto bagnetami, natomiast w dokumentach sowieckiego śledztwa figuruje rozstrzelanie kulami rozrywającymi<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Український інститут національної пам&#x27;яті. Бій під Крутами в національній пам&#x27;яті: Збірник документів і матеріалів. 2013." data-reference="Бій під Крутами в національній пам'яті: Збірник документів і матеріалів 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/497" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0019.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0019.T0162.003</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych wycofując się z charkowa w czerwcu 1919 roku, tajna policja bolszewików zabijała swoich więźniów i zakładników - ukraińców, którzy siedzieli w jej więzieniach bez sądu. według obliczenia przytoczonego w zestawieniu oddziału informacyjnego białych w ciągu miesięcy bolszewickiej okupacji charkowa rozstrzelano ponad 1000 osób: zabijali codziennie po 40-50, „przy czym w ostatnich dniach liczba ta mocno wzrosła”; wśród zabitych wymieniono byłego gubernatora bantysza z synem, generałów nieczajewa i kuskowa, księcia putiatina(citation: красный террор в годы гражданской войны 2004). ekshumacje po odejściu bolszewików ujawniły 239 ciał; badanie sądowo-lekarskie stwierdziło fakty grzebania żywcem, znęcania się i tortur. w urządzonym przez tajną policję obozie koncentracyjnym przy ulicy czajkowskiej wykopano 33 ciała rozstrzelanych zakładników(citation: красный террор в годы гражданской войны 2004). świadek z obozu wrogiego białym - lewicowy eser karielin, który siedział w charkowskim więzieniu - potwierdził i rutynę, i ostatni dzień: komendant charkowskiej tajnej policji sajenko „zazwyczaj wszystkich skazanych... rozstrzeliwał własnoręcznie”, a „w ostatnim dniu naszego pobytu w charkowskim więzieniu... rozstrzelano 120 osób na tylnym podwórku naszego więzienia”(citation: красный террор в россии 1924). wyroków nie było: śledczy charkowskiej tajnej policji portugiejs i feldman, według dokumentów zbadanych przez historyka mielgunowa, „rozstrzeliwali w 1919 r. już bez żadnych protokołów” - na podstawie adnotacji ołówkiem „bajewę, jako niepoprawną przestępczynię, rozstrzelać”(citation: красный террор в россии 1924). przed odejściem z sąsiedniego wołczańska bolszewicy rozstrzelali 64 zakładników, wśród nich - przełożoną gimnazjum żeńskiego(citation: красный террор в годы гражданской войны 2004). w słobodzie wielki burłuk w tym samym powiecie wołczańskim bolszewicy zgładzili całą rodzinę księcia wadbolskiego - dziewięć osób, wśród nich dwie 80-letnie staruszki i bonę angielkę; autorzy zestawienia zapisali: „rozebrano ich do naga, zaprowadzono za domową cerkiew, zapalono świece, kazano uklęknąć i modlić się, a potem wśród gwizdów i krzyków zaczęto obcinać im uszy, rąbać szablami i, kiedy ofiary traciły przytomność, dobijano je strzałami”(citation: красный террор в годы гражданской войны 2004)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0017"
+                 data-date="1919-01-01 00:00:00+00:00" data-seen="Styczeń 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1919</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0074/" data-kind="campaign" data-id="C0074">Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów (1919)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Wycofując się z Charkowa w czerwcu 1919 roku, tajna policja bolszewików zabijała swoich więźniów i zakładników - Ukraińców, którzy siedzieli w jej więzieniach bez sądu. Według obliczenia przytoczonego w zestawieniu Oddziału Informacyjnego białych w ciągu miesięcy bolszewickiej okupacji Charkowa rozstrzelano ponad 1000 osób: zabijali codziennie po 40-50, „przy czym w ostatnich dniach liczba ta mocno wzrosła”; wśród zabitych wymieniono byłego gubernatora Bantysza z synem, generałów Nieczajewa i Kuskowa, księcia Putiatina<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004." data-reference="Красный террор в годы гражданской войны 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/574" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Ekshumacje po odejściu bolszewików ujawniły 239 ciał; badanie sądowo-lekarskie stwierdziło fakty grzebania żywcem, znęcania się i tortur. W urządzonym przez tajną policję obozie koncentracyjnym przy ulicy Czajkowskiej wykopano 33 ciała rozstrzelanych zakładników<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004." data-reference="Красный террор в годы гражданской войны 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/574" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Świadek z obozu wrogiego białym - lewicowy eser Karielin, który siedział w charkowskim więzieniu - potwierdził i rutynę, i ostatni dzień: komendant charkowskiej tajnej policji Sajenko „zazwyczaj wszystkich skazanych... rozstrzeliwał własnoręcznie”, a „w ostatnim dniu naszego pobytu w charkowskim więzieniu... rozstrzelano 120 osób na tylnym podwórku naszego więzienia”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Мельгунов С. П. Красный террор в России. 1924." data-reference="Красный террор в России 1924"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/562" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Wyroków nie było: śledczy charkowskiej tajnej policji Portugiejs i Feldman, według dokumentów zbadanych przez historyka Mielgunowa, „rozstrzeliwali w 1919 r. już bez żadnych protokołów” - na podstawie adnotacji ołówkiem „Bajewę, jako niepoprawną przestępczynię, rozstrzelać”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Мельгунов С. П. Красный террор в России. 1924." data-reference="Красный террор в России 1924"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/562" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Przed odejściem z sąsiedniego Wołczańska bolszewicy rozstrzelali 64 zakładników, wśród nich - przełożoną gimnazjum żeńskiego<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004." data-reference="Красный террор в годы гражданской войны 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/574" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. W słobodzie Wielki Burłuk w tym samym powiecie wołczańskim bolszewicy zgładzili całą rodzinę księcia Wadbolskiego - dziewięć osób, wśród nich dwie 80-letnie staruszki i bonę Angielkę; autorzy zestawienia zapisali: „rozebrano ich do naga, zaprowadzono za domową cerkiew, zapalono świece, kazano uklęknąć i modlić się, a potem wśród gwizdów i krzyków zaczęto obcinać im uszy, rąbać szablami i, kiedy ofiary traciły przytomność, dobijano je strzałami”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004." data-reference="Красный террор в годы гражданской войны 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/574" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0074.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0074.T0162.003</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych jesienią 1921 roku żołnierze armii ukraińskiej republiki ludowej, którzy w listopadzie 1920 roku wycofali się za rzekę zbrucz, zebrali oddziały i wrócili do ukrainy, żeby wzniecić powstanie przeciw władzy sowieckiej. ten rajd nazywa się drugim pochodem zimowym(citation: енциклопедія історії україни: т. 2 2004). 17 listopada 1921 roku wojska okupacyjne pod dowództwem kotowskiego okrążyły oddział ukraińskiej republiki ludowej koło wsi małe mińki na północy obwodu żytomierskiego(citation: енциклопедія історії україни: т. 2 2004).
+
+wziętych do niewoli ukraińców przewieziono do sąsiedniej wsi bazar i zamknięto w cerkwi. sądzić ich przyjechała z kijowa komisja wyjazdowa czeki - tajnej policji sowieckiej rosji, poprzedniczki dzisiejszej fsb; komuniści nazywali ją „nadzwyczajną piątką”. jej postanowienie, podpisane w bazarze 22 listopada 1921 roku, weszło do zbioru rozkazów dla wojsk kijowskiego okręgu wojskowego pod numerem 2578 z 26 listopada 1921 roku(citation: вигнати окупанта 1963).
+
+przebieg walki rosyjska komisja opisała tak: „zarąbano w walce ponad 400 ludzi i schwytano 537 ludzi, w tym także rannych… ogółem przed komisją nadzwyczajną (piątką) stanęło 443 ludzi, pozostali zmarli z ran przed przybyciem komisji albo byli w ciężkim stanie i zostali pozostawieni do wyleczenia”(citation: вигнати окупанта 1963).
+
+motyw egzekucji komisja zapisała w tym samym dokumencie: „kierując się nakazem rewolucyjnego sumienia… i aby zapobiec podobnym przestępstwom… i pokazać całemu światu kapitalistycznemu i jego najmitom, że władza rad bezlitośnie karze każdego, kto usiłuje zakłócić jej pokojową pracę, nadzwyczajna piątka postanawia: 1. osoby wymienione w załączonej do niniejszego liście, w liczbie 359 ludzi, jako zatwardziałych, aktywnych bandytów — rozstrzelać”(citation: вигнати окупанта 1963).
+
+los pozostałych ukraińskich jeńców komisja opisała w tym samym dokumencie: czterdziestu jeden ludzi z wyższego dowództwa i zarządu cywilnego kazała skierować na dodatkowe przesłuchanie do organów śledczych, a czterdziestu dwóch byłych czerwonoarmistów, którzy rok wcześniej dostali się do niewoli, - do wydziału specjalnego kijowskiego okręgu wojskowego na sprawdzenie(citation: вигнати окупанта 1963).
+
+postanowienie podpisali przewodniczący komisji garkawy, członkowie liwszyc, iwanow, kotowski i frinowski, sekretarz litwinow. kotowski, który złożył podpis pod wyrokiem, dowodził tymi samymi wojskami, które okrążyły oddział pod małymi mińkami. rozkaz dla okręgu podpisali dowódca wojsk okręgu jakir, członek rewolucyjnej rady wojskowej okręgu zatonski i szef sztabu okręgu pauka(citation: вигнати окупанта 1963).
+
+dowództwo sowieckie zaproponowało jeńcom przejście na służbę do armii czerwonej; nie zgodził się nikt(citation: україна й українці в постімперську добу (1917—1939) 2021)(citation: енциклопедія історії україни: т. 1 2003). rozstrzelanie kolonizatorzy przeprowadzili na oczach spędzonych ludzi: w przeddzień zmusili miejscowych chłopów do wykopania długiego rowu w jarze pod bazarem, a na miejsce egzekucji zwieźli mieszkańców okolicznych wsi(citation: вигнати окупанта 1963). przed rowem jeden z komisarzy jeszcze raz zapytał, kto chce wstąpić do armii czerwonej. z szeregu odpowiedziano: „do was służyty ne pidemo!.. strilajte!.. narod wam toho ne prostyt’!” - „do was na służbę nie pójdziemy!.. strzelajcie!.. naród wam tego nie wybaczy!”(citation: вигнати окупанта 1963). skazani objęli się i zaśpiewali „szcze ne wmerła ukrajina” - pieśń, która siedemdziesiąt lat później, po ogłoszeniu niepodległości ukrainy w 1991 roku, stała się hymnem państwowym ukrainy i pozostaje nim do dziś(citation: енциклопедія історії україни: т. 10 2013). przy śpiewie hymnu wojska sowieckie rozstrzelały wszystkich 359 ukraińskich jeńców koło wsi bazar(citation: вигнати окупанта 1963)(citation: україна й українці в постімперську добу (1917—1939) 2021). świadectwa zebrała łączniczka ukraińskiego podziemia, która była w małych mińkach i bazarze zaraz po egzekucji(citation: вигнати окупанта 1963).
+
+źródła podają różny dokładny dzień egzekucji, między 21 a 23 listopada(citation: вигнати окупанта 1963)(citation: енциклопедія історії україни: т. 1 2003)(citation: енциклопедія історії україни: т. 2 2004).
+
+imienną listę wszystkich 359 rozstrzelanych wydrukował sotnik o. szpilinski w kaliszu w 1932 roku; później listę przedrukowano razem z tekstem postanowienia(citation: вигнати окупанта 1963).
+
+historyczka łarysa jakubowa pisze: „ta egzekucja stała się tragicznym symbolem rewolucji ukraińskiej lat 1917—1921. walka zbrojna regularnej armii ukraińskiej republiki ludowej zakończyła się”(citation: україна й українці в постімперську добу (1917—1939) 2021)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0010"
+                 data-date="1919-12-06 00:00:00+00:00" data-seen="Grudzień 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1919–1921</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: trzecia inwazja i ostateczna okupacja sowiecka                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0104/" data-kind="campaign" data-id="C0104">Wojna sowiecko-ukraińska: trzecia inwazja i ostateczna okupacja sowiecka (grudzień 1919 - listopad 1921)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Jesienią 1921 roku żołnierze Armii Ukraińskiej Republiki Ludowej, którzy w listopadzie 1920 roku wycofali się za rzekę Zbrucz, zebrali oddziały i wrócili do Ukrainy, żeby wzniecić powstanie przeciw władzy sowieckiej. Ten rajd nazywa się Drugim Pochodem Zimowym<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/186" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. 17 listopada 1921 roku wojska okupacyjne pod dowództwem Kotowskiego okrążyły oddział Ukraińskiej Republiki Ludowej koło wsi Małe Mińki na północy obwodu żytomierskiego<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/186" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p><p>Wziętych do niewoli Ukraińców przewieziono do sąsiedniej wsi Bazar i zamknięto w cerkwi. Sądzić ich przyjechała z Kijowa komisja wyjazdowa Czeki - tajnej policji sowieckiej Rosji, poprzedniczki dzisiejszej FSB; komuniści nazywali ją „nadzwyczajną piątką”. Jej postanowienie, podpisane w Bazarze 22 listopada 1921 roku, weszło do zbioru rozkazów dla wojsk Kijowskiego Okręgu Wojskowego pod numerem 2578 z 26 listopada 1921 roku<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p><p>Przebieg walki rosyjska komisja opisała tak: „Zarąbano w walce ponad 400 ludzi i schwytano 537 ludzi, w tym także rannych… Ogółem przed komisją nadzwyczajną (piątką) stanęło 443 ludzi, pozostali zmarli z ran przed przybyciem komisji albo byli w ciężkim stanie i zostali pozostawieni do wyleczenia”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p><p>Motyw egzekucji komisja zapisała w tym samym dokumencie: „Kierując się nakazem rewolucyjnego sumienia… i aby zapobiec podobnym przestępstwom… i pokazać całemu światu kapitalistycznemu i jego najmitom, że władza Rad bezlitośnie karze każdego, kto usiłuje zakłócić jej pokojową pracę, Nadzwyczajna Piątka postanawia: 1. Osoby wymienione w załączonej do niniejszego liście, w liczbie 359 ludzi, jako zatwardziałych, aktywnych bandytów — ROZSTRZELAĆ”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p><p>Los pozostałych ukraińskich jeńców komisja opisała w tym samym dokumencie: czterdziestu jeden ludzi z wyższego dowództwa i zarządu cywilnego kazała skierować na dodatkowe przesłuchanie do organów śledczych, a czterdziestu dwóch byłych czerwonoarmistów, którzy rok wcześniej dostali się do niewoli, - do wydziału specjalnego Kijowskiego Okręgu Wojskowego na sprawdzenie<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p><p>Postanowienie podpisali przewodniczący komisji Garkawy, członkowie Liwszyc, Iwanow, Kotowski i Frinowski, sekretarz Litwinow. Kotowski, który złożył podpis pod wyrokiem, dowodził tymi samymi wojskami, które okrążyły oddział pod Małymi Mińkami. Rozkaz dla okręgu podpisali dowódca wojsk okręgu Jakir, członek Rewolucyjnej Rady Wojskowej okręgu Zatonski i szef sztabu okręgu Pauka<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p><p>Dowództwo sowieckie zaproponowało jeńcom przejście na służbę do Armii Czerwonej; nie zgodził się nikt<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/25" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Rozstrzelanie kolonizatorzy przeprowadzili na oczach spędzonych ludzi: w przeddzień zmusili miejscowych chłopów do wykopania długiego rowu w jarze pod Bazarem, a na miejsce egzekucji zwieźli mieszkańców okolicznych wsi<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Przed rowem jeden z komisarzy jeszcze raz zapytał, kto chce wstąpić do Armii Czerwonej. Z szeregu odpowiedziano: „Do was służyty ne pidemo!.. Strilajte!.. Narod wam toho ne prostyt’!” - „Do was na służbę nie pójdziemy!.. Strzelajcie!.. Naród wam tego nie wybaczy!”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Skazani objęli się i zaśpiewali „Szcze ne wmerła Ukrajina” - pieśń, która siedemdziesiąt lat później, po ogłoszeniu niepodległości Ukrainy w 1991 roku, stała się hymnem państwowym Ukrainy i pozostaje nim do dziś<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 10. 2013." data-reference="Енциклопедія історії України: Т. 10 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/334" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Przy śpiewie hymnu wojska sowieckie rozstrzelały wszystkich 359 ukraińskich jeńców koło wsi Bazar<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/25" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Świadectwa zebrała łączniczka ukraińskiego podziemia, która była w Małych Mińkach i Bazarze zaraz po egzekucji<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p><p>Źródła podają różny dokładny dzień egzekucji, między 21 a 23 listopada<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/186" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p><p>Imienną listę wszystkich 359 rozstrzelanych wydrukował sotnik O. Szpilinski w Kaliszu w 1932 roku; później listę przedrukowano razem z tekstem postanowienia<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Герчанівський Д. Вигнати окупанта. 1963." data-reference="Вигнати окупанта 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/500" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p><p>Historyczka Łarysa Jakubowa pisze: „Ta egzekucja stała się tragicznym symbolem Rewolucji Ukraińskiej lat 1917—1921. Walka zbrojna regularnej Armii Ukraińskiej Republiki Ludowej zakończyła się”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/25" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0104.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0104.T0162.003</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych wydział specjalny kaukaskiej armii pracy prowadził masowe rozstrzeliwania bez kontroli nawet ze strony własnego dowództwa: komisarz armii wraczew skarżył się, że o nich „...prawie nic nie wiadomo nie tylko trybunałowi rewolucyjnemu czy wydziałowi politycznemu armii, ale ani mnie, ani dowódcy armii”(citation: история чечни в xix-xx веках 2005). przy rozbrajaniu w maju 1922 roku ludzi najpierw chwytano, potem rozstrzeliwano: „schwytano i rozstrzelano do 30 «bandytów», których mienie władze skonfiskowały”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0013"
+                 data-tools="S0017"
+                 data-date="1920-04-03 00:00:00+00:00" data-seen="Kwiecień 1920">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1920–1924</span>
+                <span class="dc-proc-t">
+Sowietyzacja Czeczenii: rewkomy zamiast rad, operacje karne i egzekucje Czeka                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1176/" data-kind="campaign" data-id="C1176">Sowietyzacja Czeczenii: rewkomy zamiast rad, operacje karne i egzekucje Czeka (1920-1924)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Wydział Specjalny Kaukaskiej Armii Pracy prowadził masowe rozstrzeliwania bez kontroli nawet ze strony własnego dowództwa: komisarz armii Wraczew skarżył się, że o nich „...prawie nic nie wiadomo nie tylko Trybunałowi Rewolucyjnemu czy Wydziałowi Politycznemu armii, ale ani mnie, ani dowódcy armii”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Przy rozbrajaniu w maju 1922 roku ludzi najpierw chwytano, potem rozstrzeliwano: „schwytano i rozstrzelano do 30 «bandytów», których mienie władze skonfiskowały”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1176.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1176.T0162.003</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych zsrr rozstrzelał prawie wszystkich aresztowanych w czasie operacji 1925 roku - ludzi, którzy byli już w rękach wojsk i ogpu (policji politycznej, poprzedniczki dzisiejszej fsb). historycy j. z. achmadow i e. ch. chasmagomadow piszą: „ogólna liczba aresztowanych przekroczyła 300 osób. z ogólnej liczby aresztowanych 105 osób rozstrzelano na miejscu, wobec 183 osób wszczęto śledztwo, które też zakończyło się pozasądowym rozstrzelaniem, 21 osób zesłano”(citation: история чечни в xix-xx веках 2005). „aktywnych” nawet według własnych rachunków ogpu było wśród nich niewielu: w przeglądzie przedłożonym stalinowi wymieniono 50 „aktywnych bandytów i wybitnych działaczy kontrrewolucyjnych”, choć „ogółem aresztowano 400 bandytów i wspierających ich elementów”(citation: совершенно секретно: лубянка - сталину о положении в стране. том 3, 1925 год 2002) - rozstrzeliwano głównie nie przywódców, lecz szeregowych zatrzymanych, których winy nie ustalał żaden sąd. tak zabito też głównego jeńca operacji: imama nażmuddina gocinskiego - duchowego przywódcę oporu w dagestanie i czeczenii, zatrzymanego 5 września 1925 roku i skazanego w rostowie nad donem - rozstrzelano, jak napisał góral-emigrant w paryskim czasopiśmie „prométhée” w 1930 roku, „il fut fusillé sans jugement dans les souterrains du guépéou de rostov” - bez sądu, w piwnicach gpu w rostowie(citation: la situation de la religion dans la république des montagnards 1930)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1925-07-31 00:00:00+00:00" data-seen="Lipiec 1925">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1925</span>
+                <span class="dc-proc-t">
+Rozbrojenie Czeczenii: operacja wojskowa z ostrzałem artyleryjskim i bombardowaniem aułów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1177/" data-kind="campaign" data-id="C1177">Rozbrojenie Czeczenii: operacja wojskowa z ostrzałem artyleryjskim i bombardowaniem aułów (1925)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>ZSRR rozstrzelał prawie wszystkich aresztowanych w czasie operacji 1925 roku - ludzi, którzy byli już w rękach wojsk i OGPU (policji politycznej, poprzedniczki dzisiejszej FSB). Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „Ogólna liczba aresztowanych przekroczyła 300 osób. Z ogólnej liczby aresztowanych 105 osób rozstrzelano na miejscu, wobec 183 osób wszczęto śledztwo, które też zakończyło się pozasądowym rozstrzelaniem, 21 osób zesłano”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. „Aktywnych” nawet według własnych rachunków OGPU było wśród nich niewielu: w przeglądzie przedłożonym Stalinowi wymieniono 50 „aktywnych bandytów i wybitnych działaczy kontrrewolucyjnych”, choć „Ogółem aresztowano 400 bandytów i wspierających ich elementów”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Информационный отдел ОГПУ. Совершенно секретно: Лубянка - Сталину о положении в стране. Том 3, 1925 год. 2002." data-reference="Совершенно секретно: Лубянка - Сталину о положении в стране. Том 3, 1925 год 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/476" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span> - rozstrzeliwano głównie nie przywódców, lecz szeregowych zatrzymanych, których winy nie ustalał żaden sąd. Tak zabito też głównego jeńca operacji: imama Nażmuddina Gocinskiego - duchowego przywódcę oporu w Dagestanie i Czeczenii, zatrzymanego 5 września 1925 roku i skazanego w Rostowie nad Donem - rozstrzelano, jak napisał góral-emigrant w paryskim czasopiśmie „Prométhée” w 1930 roku, „Il fut fusillé sans jugement dans les souterrains du Guépéou de Rostov” - bez sądu, w piwnicach GPU w Rostowie<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Un Montagnard (аноним, горец Северного Кавказа). La Situation de la Religion dans la République des Montagnards. 1930." data-reference="La Situation de la Religion dans la République des Montagnards 1930"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/486" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1177.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1177.T0162.003</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych zsrr rozstrzeliwał aresztowanych czeczenów - w tym schwytanych przywódców powstań. w marcu 1932 roku przeciw przymusowemu łączeniu gospodarstw w kołchozy („kolektywizacji”) powstał rejon nożaj-jurtowski czeczenii; historycy j. z. achmadow i e. ch. chasmagomadow piszą: „pięciu schwytanych przywódców powstania wkrótce rozstrzelano”(citation: история чечни в xix-xx веках 2005). zaraz potem czekiści przyszli po duchowieństwo - j. z. achmadow i e. ch. chasmagomadow piszą dalej: „aresztowano niektórych znanych czeczeńskich szejchów, a kana-szejch chantijew został rozstrzelany w kwietniu 1933 r.”(citation: история чечни в xix-xx веках 2005). kana-szejch chantijew to duchowy przewodnik muzułmanów (szejch) ze wsi łacha-newre, dzisiejszego nadterecznego; badacz a. duchajew, którego cytuje historyk k. g. dendijew, pisze o nim: „po raz ostatni aresztowano go 17 marca 1933 roku, w wieku 85 lat... i 9 kwietnia tego samego roku skazano na najwyższy wymiar kary. wyrok wykonano 10 maja 1933 r. w 1990 roku kana-szejch chantijew został zrehabilitowany”(citation: политические репрессии в чечне 1920-1930-х годов 2019). źródła różnią się co do daty rozstrzelania: kwiecień albo 10 maja 1933 roku. rachunek rozstrzelanych nie kończy się na przywódcach: czeczeński historyk a. g. awtorchanow, który w tamtych latach pracował w czeczenii, a pisał o tym na emigracji, pisze, że w sprawie „czeczeńskiego centrum nacjonalistycznego”, sfabrykowanej przez ogpu (policję polityczną, poprzedniczkę dzisiejszej fsb), rozstrzeliwano też szeregowych - ilu, ustalić się nie da(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1927-01-01 00:00:00+00:00" data-seen="Styczeń 1927">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1927–1936</span>
+                <span class="dc-proc-t">
+Kolektywizacja Czeczenii                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1178/" data-kind="campaign" data-id="C1178">Kolektywizacja Czeczenii (1927-1936)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>ZSRR rozstrzeliwał aresztowanych Czeczenów - w tym schwytanych przywódców powstań. W marcu 1932 roku przeciw przymusowemu łączeniu gospodarstw w kołchozy („kolektywizacji”) powstał rejon nożaj-jurtowski Czeczenii; historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „Pięciu schwytanych przywódców powstania wkrótce rozstrzelano”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Zaraz potem czekiści przyszli po duchowieństwo - J. Z. Achmadow i E. Ch. Chasmagomadow piszą dalej: „Aresztowano niektórych znanych czeczeńskich szejchów, a Kana-szejch Chantijew został rozstrzelany w kwietniu 1933 r.”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Kana-szejch Chantijew to duchowy przewodnik muzułmanów (szejch) ze wsi Łacha-Newre, dzisiejszego Nadterecznego; badacz A. Duchajew, którego cytuje historyk K. G. Dendijew, pisze o nim: „Po raz ostatni aresztowano go 17 marca 1933 roku, w wieku 85 lat... i 9 kwietnia tego samego roku skazano na najwyższy wymiar kary. Wyrok wykonano 10 maja 1933 r. W 1990 roku Kana-Szejch Chantijew został zrehabilitowany”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Źródła różnią się co do daty rozstrzelania: kwiecień albo 10 maja 1933 roku. Rachunek rozstrzelanych nie kończy się na przywódcach: czeczeński historyk A. G. Awtorchanow, który w tamtych latach pracował w Czeczenii, a pisał o tym na emigracji, pisze, że w sprawie „Czeczeńskiego Centrum Nacjonalistycznego”, sfabrykowanej przez OGPU (policję polityczną, poprzedniczkę dzisiejszej FSB), rozstrzeliwano też szeregowych - ilu, ustalić się nie da<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1178.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1178.T0162.003</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych 11 lipca 1937 roku władze okupacyjne zatwierdziły liczbę ludzi „podlegających rozstrzelaniu” w czeczenii: 862 „kułaków” (chłopi, których kolonizator uznał za „zamożnych”) i 555 „kryminalistów” - razem 1417 osób(citation: политические репрессии в чечне 1920-1930-х годов 2019); w rozkazie operacyjnym ludowego komisarza (ministra) spraw wewnętrznych zsrr jeżowa nr 00447 z 30 lipca dla czeczeno-inguskiej asrr zapisano: 500 osób - rozstrzelać („pierwsza kategoria” rozkazu)(citation: приказ нквд ссср № 00447 1937). historycy j. z. achmadow i e. ch. chasmagomadow piszą o rozstrzelanych pisarzach: „z 12 członków czeczeno-inguskiego związku pisarzy aresztowano 9, skazano 7, w tym czterech - s. badujewa, a. dudajewa, sz. ajschanowa, s. ozijewa - skazano na rozstrzelanie”(citation: история чечни в xix-xx веках 2005). nkwd (poprzednik dzisiejszej fsb) aresztowało jednego z tych czterech - pisarza abdiego dudajewa - 24 listopada 1937 roku „bez sankcji prokuratora”, ze standardowym zarzutem „agitacji antysowieckiej”, a 2 grudnia na mocy decyzji „trójki przy nkwd cziasrr” czekiści go rozstrzelali - osiem dni od aresztowania do zabójstwa; w orzeczeniu w tej sprawie z 13 maja 1958 roku napisano: „śledztwo w sprawie dudajewa prowadzono z naruszeniem prawa, konfrontacji ze świadkami nie przeprowadzono”(citation: политические репрессии в чечне 1920-1930-х годов 2019). moskwa osobiście zatwierdzała listy zatrzymanych do rozstrzelania: stalin, mołotow i żdanow podpisali listę z 7 grudnia 1937 roku, a 28 grudnia kolegium wojskowe sądu najwyższego zsrr wydało na jej podstawie 32 wyroki śmierci(citation: политические репрессии в чечне 1920-1930-х годов 2019); 12 września 1938 roku politbiuro zatwierdziło nową listę osób, które miało sądzić to kolegium: z 61 osób objętych śledztwem 50 występowało w sprawie „centrum burżuazyjno-nacjonalistycznego”, a 55 z nich figurowało „w rubryce rozstrzelań”(citation: политические репрессии в чечне 1920-1930-х годов 2019). 29 czerwca 1938 roku kolegium wojskowe skazało na różne wyroki dużą grupę inteligencji technicznej republiki, a 30 osób skazało na rozstrzelanie - czekiści rozstrzelali je tego samego dnia(citation: политические репрессии в чечне 1920-1930-х годов 2019). w oskarżeniu w sprawie porubaja - zastępcy ludowego komisarza (ministra) spraw wewnętrznych republiki, którego sądzono po zmianie kursu - napisano: „sfałszował sprawy śledcze chamzatchanowa, alijewa, chasijewa, kadiłowa, uchujewa, mutuszewa, wszystkie te osoby decyzją trójki skazano na wmn” - „wmn” oznaczało rozstrzelanie(citation: политические репрессии в чечне 1920-1930-х годов 2019). czekiści wrzucali ciała zabitych do dwóch dołów-rowów na centralnym cmentarzu groznego - historyczka t. u. elbuzdukajewa pisze: tam „w październiku, listopadzie i grudniu 1937 r.” wrzucano „ciała rozstrzelanych”(citation: политические репрессии в чечне 1920-1930-х годов 2019). a. bożedomow otworzył to miejsce pochówku latem 1990 roku - podczas wykopalisk z udziałem członków czeczeno-inguskiego „memoriału” i pracowników muzeum krajoznawczego(citation: политические репрессии в чечне 1920-1930-х годов 2019)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1937-07-02 00:00:00+00:00" data-seen="Lipiec 1937">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1937–1940</span>
+                <span class="dc-proc-t">
+Wielki Terror w Czeczeno-Inguszetii                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1179/" data-kind="campaign" data-id="C1179">Wielki Terror w Czeczeno-Inguszetii (1937-1940)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>11 lipca 1937 roku władze okupacyjne zatwierdziły liczbę ludzi „podlegających rozstrzelaniu” w Czeczenii: 862 „kułaków” (chłopi, których kolonizator uznał za „zamożnych”) i 555 „kryminalistów” - razem 1417 osób<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>; w rozkazie operacyjnym ludowego komisarza (ministra) spraw wewnętrznych ZSRR Jeżowa nr 00447 z 30 lipca dla Czeczeno-Inguskiej ASRR zapisano: 500 osób - rozstrzelać („pierwsza kategoria” rozkazu)<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Ежов Н. И. Приказ НКВД СССР № 00447. 1937." data-reference="Приказ НКВД СССР № 00447 1937"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/545" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą o rozstrzelanych pisarzach: „z 12 członków Czeczeno-Inguskiego Związku Pisarzy aresztowano 9, skazano 7, w tym czterech - S. Badujewa, A. Dudajewa, Sz. Ajschanowa, S. Ozijewa - skazano na rozstrzelanie”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. NKWD (poprzednik dzisiejszej FSB) aresztowało jednego z tych czterech - pisarza Abdiego Dudajewa - 24 listopada 1937 roku „bez sankcji prokuratora”, ze standardowym zarzutem „agitacji antysowieckiej”, a 2 grudnia na mocy decyzji „trójki przy NKWD CzIASRR” czekiści go rozstrzelali - osiem dni od aresztowania do zabójstwa; w orzeczeniu w tej sprawie z 13 maja 1958 roku napisano: „Śledztwo w sprawie Dudajewa prowadzono z naruszeniem prawa, konfrontacji ze świadkami nie przeprowadzono”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Moskwa osobiście zatwierdzała listy zatrzymanych do rozstrzelania: Stalin, Mołotow i Żdanow podpisali listę z 7 grudnia 1937 roku, a 28 grudnia Kolegium Wojskowe Sądu Najwyższego ZSRR wydało na jej podstawie 32 wyroki śmierci<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>; 12 września 1938 roku Politbiuro zatwierdziło nową listę osób, które miało sądzić to kolegium: z 61 osób objętych śledztwem 50 występowało w sprawie „centrum burżuazyjno-nacjonalistycznego”, a 55 z nich figurowało „w rubryce rozstrzelań”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. 29 czerwca 1938 roku Kolegium Wojskowe skazało na różne wyroki dużą grupę inteligencji technicznej republiki, a 30 osób skazało na rozstrzelanie - czekiści rozstrzelali je tego samego dnia<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. W oskarżeniu w sprawie Porubaja - zastępcy ludowego komisarza (ministra) spraw wewnętrznych republiki, którego sądzono po zmianie kursu - napisano: „Sfałszował sprawy śledcze Chamzatchanowa, Alijewa, Chasijewa, Kadiłowa, Uchujewa, Mutuszewa, wszystkie te osoby decyzją trójki skazano na WMN” - „WMN” oznaczało rozstrzelanie<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Czekiści wrzucali ciała zabitych do dwóch dołów-rowów na centralnym cmentarzu Groznego - historyczka T. U. Elbuzdukajewa pisze: tam „w październiku, listopadzie i grudniu 1937 r.” wrzucano „ciała rozstrzelanych”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. A. Bożedomow otworzył to miejsce pochówku latem 1990 roku - podczas wykopalisk z udziałem członków czeczeno-inguskiego „Memoriału” i pracowników muzeum krajoznawczego<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1179.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1179.T0162.003</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych w kwietniu-maju 1943 roku funkcjonariusze sowieckiego nkwd (poprzednika dzisiejszej fsb) na czele z zastępcą ludowego komisarza (ministra) spraw wewnętrznych republiki kolesnikowem podczas „operacji zwalczania bandytyzmu” zatrzymywali czeczenów „podejrzanych o związki z bandytami” i rozstrzeliwali ich „bezprawnie, bez sądu i śledztwa” - w dwa miesiące 25 osób, „niczemu niewinnych obywateli”: we wsi baczi-jurt na rozkaz dowódcy plutonu kawalerii wołosowa konwój rozstrzelał 17 z 19 zatrzymanych, wśród nich 15-letnią dziewczynę; we wsi belty konwój na czele z dowódcą drużyny sowieckiej milicji dubasowem „bez żadnego powodu” rozstrzelał cztery osoby i przywiózł do rejonowego oddziału nkwd ich trupy; na chutorze kułoj dowódca batalionu wojsk nkwd (poprzedników dzisiejszej rosgwardii) meiszwili rozstrzelał braci bajsara i baima batajewów, dżamalaniego pitałowa i mawłę czebijewa(citation: вайнахи и имперская власть 2011). oprawcy tłumaczyli rozstrzelania „próbą ucieczki”, kolesnikow wydawał „orzeczenie o prawidłowości użycia broni”; wszystko to ustaliła główna prokuratura wojskowa po liście czeczena dochtukajewa z zesłania - wynik w 1957 roku przedstawiono szefowi rządu zsrr bułganinowi, ale przed sądem nikogo nie postawiono: upłynął dziesięcioletni termin przedawnienia(citation: вайнахи и имперская власть 2011)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1943-02-11 00:00:00+00:00" data-seen="Luty 1943">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1943–1949</span>
+                <span class="dc-proc-t">
+Operacja „Czeczewica”: totalna deportacja narodu czeczeńskiego i reżim specjalnego osiedlenia                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1180/" data-kind="campaign" data-id="C1180">Operacja „Czeczewica”: totalna deportacja narodu czeczeńskiego i reżim specjalnego osiedlenia (1943-1949)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W kwietniu-maju 1943 roku funkcjonariusze sowieckiego NKWD (poprzednika dzisiejszej FSB) na czele z zastępcą ludowego komisarza (ministra) spraw wewnętrznych republiki Kolesnikowem podczas „operacji zwalczania bandytyzmu” zatrzymywali Czeczenów „podejrzanych o związki z bandytami” i rozstrzeliwali ich „bezprawnie, bez sądu i śledztwa” - w dwa miesiące 25 osób, „niczemu niewinnych obywateli”: we wsi Baczi-Jurt na rozkaz dowódcy plutonu kawalerii Wołosowa konwój rozstrzelał 17 z 19 zatrzymanych, wśród nich 15-letnią dziewczynę; we wsi Belty konwój na czele z dowódcą drużyny sowieckiej milicji Dubasowem „bez żadnego powodu” rozstrzelał cztery osoby i przywiózł do rejonowego oddziału NKWD ich trupy; na chutorze Kułoj dowódca batalionu wojsk NKWD (poprzedników dzisiejszej Rosgwardii) Meiszwili rozstrzelał braci Bajsara i Baima Batajewów, Dżamalaniego Pitałowa i Mawłę Czebijewa<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. Oprawcy tłumaczyli rozstrzelania „próbą ucieczki”, Kolesnikow wydawał „orzeczenie o prawidłowości użycia broni”; wszystko to ustaliła Główna Prokuratura Wojskowa po liście Czeczena Dochtukajewa z zesłania - wynik w 1957 roku przedstawiono szefowi rządu ZSRR Bułganinowi, ale przed sądem nikogo nie postawiono: upłynął dziesięcioletni termin przedawnienia<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1180.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1180.T0162.003</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabijanie jeńców i zatrzymanych jesienią 1994 roku rosja napadła na czeczeńską republikę iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. okupanci bez sądu zabijali zatrzymanych czeczenów.
+
+na początku 1995 roku podczas „zaczystek” (tak rosjanie nazywali przeszukania domów i zatrzymania czeczenów) w groznym rosyjscy wojskowi rozstrzeliwali czeczeńskich cywilów zaraz po zatrzymaniu(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). rosyjscy konwojenci zabijali ich w drodze, na skrzyniach ciężarówek i w pieszych kolumnach(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995).
+
+w bazach i na pozycjach swoich jednostek rosyjscy wojskowi katowali na śmierć albo rozstrzeliwali zatrzymanych czeczenów. okupanci potajemnie zakopywali ciała zabitych przy swoich pozycjach i nie oddawali ich rodzinom (więcej: „bezczeszczenie zwłok”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+na początku stycznia 1995 roku rosyjscy żołnierze zatrzymali koło fabryki konserw w groznym ponad 60 mężczyzn. 3 stycznia konwojenci powieźli ich do obozu filtracyjnego w mozdoku, mieście w kontrolowanej przez rosję osetii północnej. gdy jedna z dwóch ciężarówek się zepsuła, strażnicy ułożyli wszystkich na skrzyni drugiej, w sześciu warstwach i więcej. ci, którzy leżeli w dolnych warstwach, dusili się, a do tych, którzy próbowali się poruszyć, konwojenci strzelali(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). zakraił wajrajew jechał tą ciężarówką. 28 lutego 1995 roku w nazraniu, mieście w kontrolowanej przez rosję inguszetii, opowiedział o tej drodze obrońcy praw człowieka z amerykańskiej organizacji freedom house. w zapisie jego zeznań napisano: „w samochodzie przewozili 63 osoby. po drodze dwóch się udusiło, a sześciu rozstrzelali od razu, w samochodzie. tak też martwi jechali razem z pozostałymi aż do mozdoku. bili przez całą drogę”(citation: условия содержания задержанных в зоне вооруженного конфликта в чеченской республике. обращение с задержанными 1995). wśród zastrzelonych na skrzyni ciężarówki był młody chłopak z groznego rusłan kasajew(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+28 stycznia 1995 roku rosyjscy żołnierze prowadzili pod konwojem braci chamidowów przez teren jednostki wojsk wewnętrznych msw rosji (poprzedników dzisiejszej rosgwardii) przy ulicy majakowskiego w groznym. sąsiadka usłyszała, jak jeden z braci krzyknął, że prowadzą ich na rozstrzelanie, i opowiedziała o tym ich ojcu chusejnowi chamidowowi, który od stycznia 1995 roku szukał ludzi zaginionych w iczkerii i otwierał masowe groby. kierując się słowami sąsiadki, ojciec znalazł grób tam, skąd odeszła rosyjska jednostka wojskowa(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 24 kwietnia 1996 roku chusejn chamidow opowiedział w moskwie trybunałowi społecznemu rosyjskiej fundacji „głasnost”: „2 kwietnia [1995 roku] rozkopałem grób z pięcioma ciałami na podwórzu prywatnego domu przy ulicy majakowskiego 16 i byli wśród nich moi synowie. … nogi mieli związane sznurem, wszystkie zęby mieli wybite, na ciele były ślady ciężkiego pobicia”. o innych grobach ojciec braci powiedział trybunałowi: „na podstawie przeprowadzanych przez nas ekshumacji mogę stwierdzić, że w dawnych miejscach stacjonowania [rosyjskich] jednostek wojskowych rozstrzeliwano ludzi. zabierano ich w kaloszach, w domowych ubraniach, na głowy mieli naciągnięte pokrowce z poduszek (poszewki). u wielu wykopanych ciał ręce i nogi były związane drutem kolczastym, było mnóstwo ran od noża”(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 17 maja 1995 roku prokurator administracji okupacyjnej w rejonie zawodskim groznego wszczął śledztwo w sprawie zabójstwa braci. rosyjscy prokuratorzy wojskowi dostali tę sprawę i zawiesili ją, bo nie znaleźli winnych(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+w kwietniu 1995 roku rosyjscy wojskowi zatrzymali koło obozu filtracyjnego na północno-wschodnim skraju groznego trzech czeczenów, którzy przyjechali po zwolnionego krewnego. krewny znalazł ich ciała w rurze kanalizacyjnej półtora kilometra stamtąd: zabici mieli wykłute oczy i obcięte uszy, u każdego - po 15 ran postrzałowych(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). 7-8 kwietnia 1995 roku żołnierze wojsk wewnętrznych msw rosji i rosyjscy milicjanci podczas przeszukań w samaszkach, wsi na zachodzie iczkerii, rozstrzeliwali na podwórzach zatrzymanych czeczeńskich mężczyzn, a misja obserwacyjna rosyjskich organizacji praw człowieka wymieniła z imienia i nazwiska 27 z nich (więcej: „masowe zabójstwa cywilów”)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). rosyjscy konwojenci, którzy prowadzili zatrzymanych czeczenów z samaszek do jednostki wojskowej na wzgórzach na północ od wsi, zastrzelili po drodze trzech: rannego spośród nich żołnierz zabił na rozkaz dowódcy konwoju(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 9 maja 1995 roku żołnierze 503 pułku armii rosyjskiej zatrzymali na posterunku kontrolnym trzech czeczenów z szali, miasta na południowy wschód od groznego. po tym, jak 3 czerwca pułk odszedł, bliscy znaleźli ciała dwóch potajemnie zakopane na polu koło szali, a 6 czerwca ciało trzeciego - na cmentarzu, na wszystkich ciałach były ślady tortur(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+23 lutego 1996 roku, gdy rosyjska 58 armia nacierała na bamut, wieś na południowy zachód od groznego, żołnierze tej armii wsadzili na transporter opancerzony szaripa batajewa, czeczena z arszty, wsi w kontrolowanej przez rosję inguszetii. 20 marca śledczy z inguszetii znaleźli jego ciało w płytkim grobie przy pozycji zwiadowców 693 pułku 58 armii: okupanci połamali mu nadgarstki i zastrzelili go strzałem w tył głowy(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). od 3 do 9 marca 1996 roku wojska rosyjskie szturmowały sernowodsk, wieś na zachodzie iczkerii, a żołnierze zatrzymali na ulicy młodą czeczenkę i zaprowadzili ją do sąsiedniego domu, gdzie później znaleziono jej ciało(citation: chechen republic - russian federation: civilians in sernovodsk (eur 46/14/96) 1996)(citation: russian federation: human rights violations in the chechen republic (eur 46/20/96) 1996). 20 marca siedmiu rosyjskich wojskowych wysiadło ze śmigłowca przy fermie mlecznej koło nagornego, wsi w pobliżu groznego, ustawiło w szeregu czeczeńskich cywilów, którzy chowali się w szopie, i rozstrzelało najmłodszych mężczyzn. źródła się różnią: human rights watch pisze o dwóch zabitych braciach, czeczeński komitet kobiet wymienił pięciu rozstrzelanych przy fermie oraz umara tużujewa, którego wojskowi żywcem zrzucili ze śmigłowca(citation: russia/chechnya: a legacy of abuse 1997)(citation: russia/chechnya: report to the 1996 osce review conference 1996)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+28 marca 1996 roku okupanci oddali za pięciu swoich żołnierzy trzech czeczenów i ciała jeszcze dwóch zatrzymanych, a na jednym z ciał jeden z dowódców sił zbrojnych iczkerii sułtan kaczejew zobaczył ranę od bagnetu (więcej: „branie zakładników”)(citation: russia/chechnya: a legacy of abuse 1997)(citation: russia/chechnya: report to the 1996 osce review conference 1996). 30 kwietnia żołnierze wojsk wewnętrznych msw rosji zatrzymali na posterunku kontrolnym w groznym czeczenów, mieszkańców miasta, i wrzucili ich do dołu w chankale, głównej bazie wojsk okupacyjnych na wschodnim skraju groznego. strażnicy zakatowali na śmierć dwóch, pozostałych 3 maja rosyjska milicja kryminalna wywiozła z chankały, a prokurator marionetkowego rządu potwierdził, że obaj zmarli od pobicia i nie mieli związków z armią iczkerii(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 12 maja wojska rosyjskie zagarnęły charsenoj, górską wieś na południu iczkerii, i żołnierze rozstrzelali na drodze sześciu młodych czeczenów, którzy wyszli ze wsi, a ich ciał nie oddali bliskim. we wsi żołnierze rozstrzelali jeszcze jednego młodego czeczena, który prosił ich, żeby nie wchodzili do meczetu(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 17 sierpnia 1996 roku rosyjscy wojskowi w maskach przeszukiwali domy koło szpitala republikańskiego w groznym. gdy okupanci odeszli z kwartału, bliscy znaleźli na sąsiednim podwórzu ciała dwóch czeczenów, kuzynów, z rękami związanymi drutem i śladami tortur(citation: за спинами мирных жителей. захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками россии в ходе вооруженного конфликта в чечне 1996).
+
+26 marca 1996 roku sekretarz generalny onz przekazał komisji praw człowieka onz doniesienia, że wojska rosyjskie bez sądu dokonywały egzekucji schwytanych czeczeńskich mężczyzn: cywilów i bojowników armii iczkerii(citation: the situation of human rights in the republic of chechnya of the russian federation. report of the secretary-general (e/cn.4/1996/13) 1996). obrońcy praw człowieka z „memoriału” piszą, że funkcjonariusze msw rosji i rosyjscy wojskowi dokonywali w iczkerii egzekucji ludzi bez sądu. według ich wniosków konwojenci i strażnicy czuli się bezkarni w pierwszych godzinach i dniach po zatrzymaniu, bo msw rosji liczyło czas przetrzymywania zatrzymanego od godziny, w której przywożono go do obozu filtracyjnego(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). nie wiadomo, ilu zatrzymanych czeczenów okupanci zabili od grudnia 1994 roku do sierpnia 1996 roku. na początku 1997 roku obrońcy praw człowieka z „memoriału” pisali o zatrzymanych i zaginionych bez wieści czeczenach: „wielu z nich zginęło i obecnie trzeba odnaleźć miejsca ich pochówku, ekshumować i zidentyfikować zwłoki”(citation: неизвестный солдат кавказской войны, 1994-1996: потери российских войск: погибшие, пропавшие без вести, пленные 1997).
+
+rosyjscy prokuratorzy wojskowi postawili przed sądem byłego dowódcę 503 pułku sokołowa za zabójstwo trzech czeczenów z szali, ale sąd wojskowy zwrócił sprawę prokuratorom i do wiosny 1998 roku jej nie zakończyli (więcej: „bezkarność sprawców”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+w sierpniu 1996 roku siły zbrojne iczkerii wyzwoliły grozny od okupantów, zmuszając rosję, by zasiadła do stołu rokowań(citation: the war in chechnya 1999). 31 sierpnia 1996 roku podpisano porozumienia pokojowe w chasawjurcie (więcej: „fikcyjne traktaty”)(citation: хасавюртовские соглашения 1996). 31 grudnia 1996 roku ostatnie wojska rosyjskie opuściły republikę(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0011"
+                 data-tools="S0010"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Wrzesień 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1994–1996</span>
+                <span class="dc-proc-t">
+Pierwsza wojna rosyjsko-czeczeńska                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1193/" data-kind="campaign" data-id="C1193">Pierwsza wojna rosyjsko-czeczeńska (1994–1996)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Jesienią 1994 roku Rosja napadła na Czeczeńską Republikę Iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. Okupanci bez sądu zabijali zatrzymanych Czeczenów.</p><p>Na początku 1995 roku podczas „zaczystek” (tak Rosjanie nazywali przeszukania domów i zatrzymania Czeczenów) w Groznym rosyjscy wojskowi rozstrzeliwali czeczeńskich cywilów zaraz po zatrzymaniu<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Rosyjscy konwojenci zabijali ich w drodze, na skrzyniach ciężarówek i w pieszych kolumnach<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span><span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>.</p><p>W bazach i na pozycjach swoich jednostek rosyjscy wojskowi katowali na śmierć albo rozstrzeliwali zatrzymanych Czeczenów. Okupanci potajemnie zakopywali ciała zabitych przy swoich pozycjach i nie oddawali ich rodzinom (więcej: „Bezczeszczenie zwłok”)<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span><span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>.</p><p>Na początku stycznia 1995 roku rosyjscy żołnierze zatrzymali koło fabryki konserw w Groznym ponad 60 mężczyzn. 3 stycznia konwojenci powieźli ich do obozu filtracyjnego w Mozdoku, mieście w kontrolowanej przez Rosję Osetii Północnej. Gdy jedna z dwóch ciężarówek się zepsuła, strażnicy ułożyli wszystkich na skrzyni drugiej, w sześciu warstwach i więcej. Ci, którzy leżeli w dolnych warstwach, dusili się, a do tych, którzy próbowali się poruszyć, konwojenci strzelali<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Zakraił Wajrajew jechał tą ciężarówką. 28 lutego 1995 roku w Nazraniu, mieście w kontrolowanej przez Rosję Inguszetii, opowiedział o tej drodze obrońcy praw człowieka z amerykańskiej organizacji Freedom House. W zapisie jego zeznań napisano: „W samochodzie przewozili 63 osoby. Po drodze dwóch się udusiło, a sześciu rozstrzelali od razu, w samochodzie. Tak też martwi jechali razem z pozostałymi aż do Mozdoku. Bili przez całą drogę”<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Наблюдательная миссия правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. Условия содержания задержанных в зоне вооруженного конфликта в Чеченской Республике. Обращение с задержанными. 1995." data-reference="Условия содержания задержанных в зоне вооруженного конфликта в Чеченской Республике. Обращение с задержанными 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/922" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span>. Wśród zastrzelonych na skrzyni ciężarówki był młody chłopak z Groznego Rusłan Kasajew<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>28 stycznia 1995 roku rosyjscy żołnierze prowadzili pod konwojem braci Chamidowów przez teren jednostki wojsk wewnętrznych MSW Rosji (poprzedników dzisiejszej Rosgwardii) przy ulicy Majakowskiego w Groznym. Sąsiadka usłyszała, jak jeden z braci krzyknął, że prowadzą ich na rozstrzelanie, i opowiedziała o tym ich ojcu Chusejnowi Chamidowowi, który od stycznia 1995 roku szukał ludzi zaginionych w Iczkerii i otwierał masowe groby. Kierując się słowami sąsiadki, ojciec znalazł grób tam, skąd odeszła rosyjska jednostka wojskowa<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 24 kwietnia 1996 roku Chusejn Chamidow opowiedział w Moskwie trybunałowi społecznemu rosyjskiej fundacji „Głasnost”: „2 kwietnia [1995 roku] rozkopałem grób z pięcioma ciałami na podwórzu prywatnego domu przy ulicy Majakowskiego 16 i byli wśród nich moi synowie. … Nogi mieli związane sznurem, wszystkie zęby mieli wybite, na ciele były ślady ciężkiego pobicia”. O innych grobach ojciec braci powiedział trybunałowi: „Na podstawie przeprowadzanych przez nas ekshumacji mogę stwierdzić, że w dawnych miejscach stacjonowania [rosyjskich] jednostek wojskowych rozstrzeliwano ludzi. Zabierano ich w kaloszach, w domowych ubraniach, na głowy mieli naciągnięte pokrowce z poduszek (poszewki). U wielu wykopanych ciał ręce i nogi były związane drutem kolczastym, było mnóstwo ran od noża”<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. 17 maja 1995 roku prokurator administracji okupacyjnej w rejonie zawodskim Groznego wszczął śledztwo w sprawie zabójstwa braci. Rosyjscy prokuratorzy wojskowi dostali tę sprawę i zawiesili ją, bo nie znaleźli winnych<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>W kwietniu 1995 roku rosyjscy wojskowi zatrzymali koło obozu filtracyjnego na północno-wschodnim skraju Groznego trzech Czeczenów, którzy przyjechali po zwolnionego krewnego. Krewny znalazł ich ciała w rurze kanalizacyjnej półtora kilometra stamtąd: zabici mieli wykłute oczy i obcięte uszy, u każdego - po 15 ran postrzałowych<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. 7-8 kwietnia 1995 roku żołnierze wojsk wewnętrznych MSW Rosji i rosyjscy milicjanci podczas przeszukań w Samaszkach, wsi na zachodzie Iczkerii, rozstrzeliwali na podwórzach zatrzymanych czeczeńskich mężczyzn, a Misja Obserwacyjna rosyjskich organizacji praw człowieka wymieniła z imienia i nazwiska 27 z nich (więcej: „Masowe zabójstwa cywilów”)<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. Rosyjscy konwojenci, którzy prowadzili zatrzymanych Czeczenów z Samaszek do jednostki wojskowej na wzgórzach na północ od wsi, zastrzelili po drodze trzech: rannego spośród nich żołnierz zabił na rozkaz dowódcy konwoju<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span><span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 9 maja 1995 roku żołnierze 503 pułku armii rosyjskiej zatrzymali na posterunku kontrolnym trzech Czeczenów z Szali, miasta na południowy wschód od Groznego. Po tym, jak 3 czerwca pułk odszedł, bliscy znaleźli ciała dwóch potajemnie zakopane na polu koło Szali, a 6 czerwca ciało trzeciego - na cmentarzu, na wszystkich ciałach były ślady tortur<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span><span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>23 lutego 1996 roku, gdy rosyjska 58 Armia nacierała na Bamut, wieś na południowy zachód od Groznego, żołnierze tej armii wsadzili na transporter opancerzony Szaripa Batajewa, Czeczena z Arszty, wsi w kontrolowanej przez Rosję Inguszetii. 20 marca śledczy z Inguszetii znaleźli jego ciało w płytkim grobie przy pozycji zwiadowców 693 pułku 58 Armii: okupanci połamali mu nadgarstki i zastrzelili go strzałem w tył głowy<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. Od 3 do 9 marca 1996 roku wojska rosyjskie szturmowały Sernowodsk, wieś na zachodzie Iczkerii, a żołnierze zatrzymali na ulicy młodą Czeczenkę i zaprowadzili ją do sąsiedniego domu, gdzie później znaleziono jej ciało<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Amnesty International. CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians in Sernovodsk (EUR 46/14/96). 1996." data-reference="CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians in Sernovodsk (EUR 46/14/96) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1403" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Amnesty International. Russian Federation: Human rights violations in the Chechen Republic (EUR 46/20/96). 1996." data-reference="Russian Federation: Human rights violations in the Chechen Republic (EUR 46/20/96) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/659" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>. 20 marca siedmiu rosyjskich wojskowych wysiadło ze śmigłowca przy fermie mlecznej koło Nagornego, wsi w pobliżu Groznego, ustawiło w szeregu czeczeńskich cywilów, którzy chowali się w szopie, i rozstrzelało najmłodszych mężczyzn. Źródła się różnią: Human Rights Watch pisze o dwóch zabitych braciach, Czeczeński Komitet Kobiet wymienił pięciu rozstrzelanych przy fermie oraz Umara Tużujewa, którego wojskowi żywcem zrzucili ze śmigłowca<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Human Rights Watch. Russia/Chechnya: A Legacy of Abuse. 1997." data-reference="Russia/Chechnya: A Legacy of Abuse 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/657" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span><span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia/Chechnya: Report to the 1996 OSCE Review Conference. 1996." data-reference="Russia/Chechnya: Report to the 1996 OSCE Review Conference 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1152" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>.</p><p>28 marca 1996 roku okupanci oddali za pięciu swoich żołnierzy trzech Czeczenów i ciała jeszcze dwóch zatrzymanych, a na jednym z ciał jeden z dowódców Sił Zbrojnych Iczkerii Sułtan Kaczejew zobaczył ranę od bagnetu (więcej: „Branie zakładników”)<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Human Rights Watch. Russia/Chechnya: A Legacy of Abuse. 1997." data-reference="Russia/Chechnya: A Legacy of Abuse 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/657" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span><span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia/Chechnya: Report to the 1996 OSCE Review Conference. 1996." data-reference="Russia/Chechnya: Report to the 1996 OSCE Review Conference 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1152" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>. 30 kwietnia żołnierze wojsk wewnętrznych MSW Rosji zatrzymali na posterunku kontrolnym w Groznym Czeczenów, mieszkańców miasta, i wrzucili ich do dołu w Chankale, głównej bazie wojsk okupacyjnych na wschodnim skraju Groznego. Strażnicy zakatowali na śmierć dwóch, pozostałych 3 maja rosyjska milicja kryminalna wywiozła z Chankały, a prokurator marionetkowego rządu potwierdził, że obaj zmarli od pobicia i nie mieli związków z armią Iczkerii<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 12 maja wojska rosyjskie zagarnęły Charsenoj, górską wieś na południu Iczkerii, i żołnierze rozstrzelali na drodze sześciu młodych Czeczenów, którzy wyszli ze wsi, a ich ciał nie oddali bliskim. We wsi żołnierze rozstrzelali jeszcze jednego młodego Czeczena, który prosił ich, żeby nie wchodzili do meczetu<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. 17 sierpnia 1996 roku rosyjscy wojskowi w maskach przeszukiwali domy koło szpitala republikańskiego w Groznym. Gdy okupanci odeszli z kwartału, bliscy znaleźli na sąsiednim podwórzu ciała dwóch Czeczenów, kuzynów, z rękami związanymi drutem i śladami tortur<span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Правозащитный центр «Мемориал». За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне. 1996." data-reference="За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/921" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>.</p><p>26 marca 1996 roku Sekretarz Generalny ONZ przekazał Komisji Praw Człowieka ONZ doniesienia, że wojska rosyjskie bez sądu dokonywały egzekucji schwytanych czeczeńskich mężczyzn: cywilów i bojowników armii Iczkerii<span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="UN Commission on Human Rights, 52nd session. The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13). 1996." data-reference="The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/658" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span>. Obrońcy praw człowieka z „Memoriału” piszą, że funkcjonariusze MSW Rosji i rosyjscy wojskowi dokonywali w Iczkerii egzekucji ludzi bez sądu. Według ich wniosków konwojenci i strażnicy czuli się bezkarni w pierwszych godzinach i dniach po zatrzymaniu, bo MSW Rosji liczyło czas przetrzymywania zatrzymanego od godziny, w której przywożono go do obozu filtracyjnego<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span><span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. Nie wiadomo, ilu zatrzymanych Czeczenów okupanci zabili od grudnia 1994 roku do sierpnia 1996 roku. Na początku 1997 roku obrońcy praw człowieka z „Memoriału” pisali o zatrzymanych i zaginionych bez wieści Czeczenach: „Wielu z nich zginęło i obecnie trzeba odnaleźć miejsca ich pochówku, ekshumować i zidentyfikować zwłoki”<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Трусевич О., Черкасов А. В. Неизвестный солдат кавказской войны, 1994-1996: Потери российских войск: погибшие, пропавшие без вести, пленные. 1997." data-reference="Неизвестный солдат кавказской войны, 1994-1996: Потери российских войск: погибшие, пропавшие без вести, пленные 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/987" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>.</p><p>Rosyjscy prokuratorzy wojskowi postawili przed sądem byłego dowódcę 503 pułku Sokołowa za zabójstwo trzech Czeczenów z Szali, ale sąd wojskowy zwrócił sprawę prokuratorom i do wiosny 1998 roku jej nie zakończyli (więcej: „Bezkarność sprawców”)<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>W sierpniu 1996 roku Siły Zbrojne Iczkerii wyzwoliły Grozny od okupantów, zmuszając Rosję, by zasiadła do stołu rokowań<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. 31 sierpnia 1996 roku podpisano porozumienia pokojowe w Chasawjurcie (więcej: „Fikcyjne traktaty”)<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>. 31 grudnia 1996 roku ostatnie wojska rosyjskie opuściły republikę<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1193.T0162.003/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0162.003</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/techniques/T0162/">Rozprawianie się z jeńcami i zatrzymanymi</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0162/002/"><span aria-hidden="true">←</span>Zabijanie poddających się</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0162/004/"><span aria-hidden="true">→</span>Tortury i znęcanie się</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/496" target="_blank">
+                        Гриневич В. А., Гриневич Л. В. Слідча справа М.А.Муравйова: Документована історія. 2001.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/497" target="_blank">
+                        Український інститут національної пам'яті. Бій під Крутами в національній пам'яті: Збірник документів і матеріалів. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/574" target="_blank">
+                        Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/562" target="_blank">
+                        Мельгунов С. П. Красный террор в России. 1924.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/186" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/500" target="_blank">
+                        Герчанівський Д. Вигнати окупанта. 1963.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/25" target="_blank">
+                        Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/185" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/334" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 10. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/476" target="_blank">
+                        Информационный отдел ОГПУ. Совершенно секретно: Лубянка - Сталину о положении в стране. Том 3, 1925 год. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/486" target="_blank">
+                        Un Montagnard (аноним, горец Северного Кавказа). La Situation de la Religion dans la République des Montagnards. 1930.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/544" target="_blank">
+                        Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/369" target="_blank">
+                        Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/545" target="_blank">
+                        Ежов Н. И. Приказ НКВД СССР № 00447. 1937.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/662" target="_blank">
+                        Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/986" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/988" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/922" target="_blank">
+                        Наблюдательная миссия правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. Условия содержания задержанных в зоне вооруженного конфликта в Чеченской Республике. Обращение с задержанными. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/1403" target="_blank">
+                        Amnesty International. CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians in Sernovodsk (EUR 46/14/96). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/en/659" target="_blank">
+                        Amnesty International. Russian Federation: Human rights violations in the Chechen Republic (EUR 46/20/96). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/en/657" target="_blank">
+                        Human Rights Watch. Russia/Chechnya: A Legacy of Abuse. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/en/1152" target="_blank">
+                        Human Rights Watch/Helsinki. Russia/Chechnya: Report to the 1996 OSCE Review Conference. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/en/921" target="_blank">
+                        Правозащитный центр «Мемориал». За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/en/658" target="_blank">
+                        UN Commission on Human Rights, 52nd session. The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-28" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-28" href="https://archive.decolonial.ist/en/987" target="_blank">
+                        Трусевич О., Черкасов А. В. Неизвестный солдат кавказской войны, 1994-1996: Потери российских войск: погибшие, пропавшие без вести, пленные. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-29" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-29" href="https://archive.decolonial.ist/en/1127" target="_blank">
+                        Knezys S., Sedlickas R. The War in Chechnya. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-30" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-30" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 29 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0162.003" data-test-ignore="true">Dyskutuj na Telegramie</a>
+</p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

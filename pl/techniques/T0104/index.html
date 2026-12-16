@@ -1,0 +1,1282 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0104/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0104/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0104/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0104/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0104/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0104/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0104/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Masowe zabójstwa cywilów, technika T0104 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0104/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Masowe zabójstwa cywilów, technika T0104 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0104/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0104/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0104/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0104/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0104/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Masowe zabójstwa cywilów</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0104</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a>, <a href="/pl/tactics/TA0004/">Osłabianie obrony</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą masowo zabijać cywilów. Bezpośrednio: rozstrzeliwać ludzi, o których widzą, że są nieuzbrojeni - kolumny uchodźców, mieszkańców w domach i piwnicach, tych, którzy zbiegli się na pomoc rannym - albo zwabiać ich w pułapkę i uderzać w skupisko ludzi. Przez uderzenia w miejscowości: kiedy powtarzają bombardowania i ostrzały tego samego miejsca, dobierają broń przeciw skupiskom ludzi, nie oszczędzają cywilów, a suma uderzeń staje się eksterminacją ludności. Ta forma terroru jest stosowana do fizycznej likwidacji oporu (osłabiania obrony) i zagarnięcia władzy przez strach i paraliż woli obrony. IV Konwencja genewska (artykuł 147) i wspólny artykuł 3 zakazują umyślnego zabójstwa; Protokoły dodatkowe I (artykuł 51(2)) i II (artykuł 13(2)) zakazują czynić ludność cywilną celem ataków i ją terroryzować; Statut rzymski kryminalizuje zabójstwo i eksterminację jako zbrodnie przeciwko ludzkości (artykuł 7(1)(a)-(b); Elementy Definicji Zbrodni Międzynarodowego Trybunału Karnego: zabójstwo „jako część masowego zabójstwa osób należących do ludności cywilnej”) oraz zamierzone kierowanie ataków przeciwko ludności cywilnej jako takiej (artykuły 8(2)(b)(i) i 8(2)(e)(i)); Międzynarodowy Trybunał Karny dla byłej Jugosławii wnioskuje o ataku na cywilów z tego, że broń razi bez rozróżnienia, i z powtarzania uderzeń (sprawy Galić, apelacja 2006, § 132; Martić, 2007, § 472; Kupreškić, 2000, § 526).</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">21</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów oddziały karne fizycznie eksterminowały miejscową ludność: w petycji do cara michała fiodorowicza kabardyjski książę sunczalej janglyczewicz czerkasski relacjonował, że w osadach „zabiły wielu innych lu[dzi]”(citation: русско-чеченские отношения. вторая пол. xvi-xvii в. 1997)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0008"
+                 data-tools="S0012"
+                 data-date="1617-01-01 00:00:00+00:00" data-seen="Styczeń 1617">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1617–1618</span>
+                <span class="dc-proc-t">
+Wyprawa karna i spustoszenie ziem górskich społeczności Nochczi                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1120/" data-kind="campaign" data-id="C1120">Wyprawa karna i spustoszenie ziem górskich społeczności Nochczi (1617–1618)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Oddziały karne fizycznie eksterminowały miejscową ludność: w petycji do cara Michała Fiodorowicza kabardyjski książę Sunczalej Janglyczewicz Czerkasski relacjonował, że w osadach „zabiły wielu innych lu[dzi]”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/82" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1120.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1120.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów armia regularna carstwa moskiewskiego fizycznie eksterminowała mieszkańców, którzy odmawiali podporządkowania się okupacji: historyk j. z. achmadow stwierdza, że w 1708 roku „nad terek wysłano oddziały wojskowe, które fizycznie unicestwiały ludność okazującą najmniejsze nieposłuszeństwo”(citation: чечено-русские отношения в xviii веке. исследования и материалы. том i 2019)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0008"
+                 data-tools="S0010"
+                 data-date="1708-01-01 00:00:00+00:00" data-seen="Styczeń 1708">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1708</span>
+                <span class="dc-proc-t">
+Stłumienie powstania Murata Kuczukowa i terror wobec ludności rdzennej                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1126/" data-kind="campaign" data-id="C1126">Stłumienie powstania Murata Kuczukowa i terror wobec ludności rdzennej (1708)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Armia regularna Carstwa Moskiewskiego fizycznie eksterminowała mieszkańców, którzy odmawiali podporządkowania się okupacji: historyk J. Z. Achmadow stwierdza, że w 1708 roku „nad Terek wysłano oddziały wojskowe, które fizycznie unicestwiały ludność okazującą najmniejsze nieposłuszeństwo”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/94" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1126.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1126.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów imperium rosyjskie przy szturmie aułu nochczi wybijało jego mieszkańców bez różnicy płci i wieku. historyk d. a. chożajew pisze, że „rozbestwieni oprawcy nie oszczędzali ani kobiet, ani dzieci”, a wdzierając się do domów, „wyrzynali wszystkich bez litości”(citation: чеченцы в русско-кавказской войне 1998). sam organizator, generał jermołow, w swoich „zapiskach” przyznaje rachunek: „wszyscy, którzy mieli broń, zostali wybici, a ich liczba nie mogła być mniejsza niż czterysta osób”, a „o wiele większa liczba została wyrżnięta albo zginęła w domach od działania artylerii i pożaru”(citation: записки а.п. ермолова. 1798-1826 гг. 1991). imperialny historyk potto potwierdza, że auł zdobyto dopiero wtedy, gdy „wybici zostali co do jednego wszyscy jego obrońcy”, a wyrżniętych i tych, którzy zginęli w pożarze, było dwa razy więcej niż stu czterdziestu ocalałych(citation: кавказская война. в 5 томах. том 2. ермоловское время 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1819-07-18 00:00:00+00:00" data-seen="Lipiec 1819">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1819</span>
+                <span class="dc-proc-t">
+Pokazowe zniszczenie aułu Dadi-Jurt i budowa twierdzy Wniezapnaja w celu wyparcia Nochczi z równiny kumyckiej                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1143/" data-kind="campaign" data-id="C1143">Pokazowe zniszczenie aułu Dadi-Jurt i budowa twierdzy Wniezapnaja w celu wyparcia Nochczi z równiny kumyckiej (1819)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium Rosyjskie przy szturmie aułu Nochczi wybijało jego mieszkańców bez różnicy płci i wieku. Historyk D. A. Chożajew pisze, że „rozbestwieni oprawcy nie oszczędzali ani kobiet, ani dzieci”, a wdzierając się do domów, „wyrzynali wszystkich bez litości”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Sam organizator, generał Jermołow, w swoich „Zapiskach” przyznaje rachunek: „wszyscy, którzy mieli broń, zostali wybici, a ich liczba nie mogła być mniejsza niż czterysta osób”, a „o wiele większa liczba została wyrżnięta albo zginęła w domach od działania artylerii i pożaru”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ермолов А. П. Записки А.П. Ермолова. 1798-1826 гг. 1991." data-reference="Записки А.П. Ермолова. 1798-1826 гг. 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/96" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Imperialny historyk Potto potwierdza, że auł zdobyto dopiero wtedy, gdy „wybici zostali co do jednego wszyscy jego obrońcy”, a wyrżniętych i tych, którzy zginęli w pożarze, było dwa razy więcej niż stu czterdziestu ocalałych<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Потто В. А. Кавказская война. В 5 томах. Том 2. Ермоловское время. 2007." data-reference="Кавказская война. В 5 томах. Том 2. Ермоловское время 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/75" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1143.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1143.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów imperialny historyk potto opisuje, jak w nocy na 6 marca 1820 roku grebieński pułk kozacki „bez oporu wdarł się do aułu [topli], pogrążonego jeszcze w głębokim śnie”, kozacy „rzucili się po saklach z kindżałami”, i „część mieszkańców wyrżnięto, zanim zdążyli wstać z posłań”(citation: кавказская война. в 5 томах. том 2. ермоловское время 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1820-03-06 00:00:00+00:00" data-seen="Marzec 1820">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1820</span>
+                <span class="dc-proc-t">
+Nocny napad na auł Topli, spalenie Germenczuka i zmuszanie Nochczi do wyrębu własnych lasów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1145/" data-kind="campaign" data-id="C1145">Nocny napad na auł Topli, spalenie Germenczuka i zmuszanie Nochczi do wyrębu własnych lasów (1820)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperialny historyk Potto opisuje, jak w nocy na 6 marca 1820 roku grebieński pułk kozacki „bez oporu wdarł się do aułu [Topli], pogrążonego jeszcze w głębokim śnie”, Kozacy „rzucili się po saklach z kindżałami”, i „część mieszkańców wyrżnięto, zanim zdążyli wstać z posłań”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Потто В. А. Кавказская война. В 5 томах. Том 2. Ермоловское время. 2007." data-reference="Кавказская война. В 5 томах. Том 2. Ермоловское время 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/75" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1145.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1145.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów imperium rosyjskie wybijało bezbronnych ludzi, których samo zwołało pod pretekstem dochodzenia. historyk d. a. chożajew pisze, że po tym, jak generał griekow spróbował „czynnie znieważyć” czeczena mułłę uczara-hadżiego ze wsi majrtup i został przez niego zabity, „po komendzie lisaniewicza «kłuj!» zaczęło się masowe wybijanie przez żołnierzy wszystkich bezbronnych górali, którzy byli w umocnieniu”(citation: чеченцы в русско-кавказской войне 1998). imperialny historyk potto potwierdza, że obaj generałowie „padli z ręki fanatyka”(citation: кавказская война. в 5 томах. том 2. ермоловское время 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1825-07-18 00:00:00+00:00" data-seen="Lipiec 1825">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1825</span>
+                <span class="dc-proc-t">
+Masowe zabójstwo starszyzny zwołanej na pokazową egzekucję w Gerzel-aule                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1147/" data-kind="campaign" data-id="C1147">Masowe zabójstwo starszyzny zwołanej na pokazową egzekucję w Gerzel-aule (1825)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium Rosyjskie wybijało bezbronnych ludzi, których samo zwołało pod pretekstem dochodzenia. Historyk D. A. Chożajew pisze, że po tym, jak generał Griekow spróbował „czynnie znieważyć” Czeczena mułłę Uczara-Hadżiego ze wsi Majrtup i został przez niego zabity, „po komendzie Lisaniewicza «Kłuj!» zaczęło się masowe wybijanie przez żołnierzy wszystkich bezbronnych górali, którzy byli w umocnieniu”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Imperialny historyk Potto potwierdza, że obaj generałowie „padli z ręki fanatyka”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Потто В. А. Кавказская война. В 5 томах. Том 2. Ермоловское время. 2007." data-reference="Кавказская война. В 5 томах. Том 2. Ермоловское время 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/75" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1147.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1147.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów o świcie 10 stycznia 1827 roku kozacy z oddziału generała łaptiewa, dowódcy lewego skrzydła linii kaukaskiej, wdarłszy się do wsi uzeni-jurt, rąbali bezbronnych mieszkańców uciekających za argun. imperialny historyk potto odnotował: kozacy, „którzy ledwie zdążyli dopaść ogon uciekających, schwytali tylko trzy kobiety oraz zabili i ranili jakieś piętnaście osób”(citation: кавказская война. в 5 томах. том 5. время паскевича, или бунт чечни 2006). zabici i ranni to nieuzbrojeni ludzie dopadnięci w ucieczce. zbrojny opór, jak pisał ten sam potto, podjęli później tylko ci mieszkańcy, którzy zdążyli schronić się w lesie."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1826-01-01 00:00:00+00:00" data-seen="Styczeń 1826">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1826–1827</span>
+                <span class="dc-proc-t">
+Zniszczenie aułu uchodźców Uzeni-Jurt, wymuszenie zakładników od Geldigenu i pojmanie mieszkańców Samaszek podczas żniw                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1149/" data-kind="campaign" data-id="C1149">Zniszczenie aułu uchodźców Uzeni-Jurt, wymuszenie zakładników od Geldigenu i pojmanie mieszkańców Samaszek podczas żniw (1826-1827)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>O świcie 10 stycznia 1827 roku Kozacy z oddziału generała Łaptiewa, dowódcy lewego skrzydła Linii Kaukaskiej, wdarłszy się do wsi Uzeni-Jurt, rąbali bezbronnych mieszkańców uciekających za Argun. Imperialny historyk Potto odnotował: Kozacy, „którzy ledwie zdążyli dopaść ogon uciekających, schwytali tylko trzy kobiety oraz zabili i ranili jakieś piętnaście osób”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006." data-reference="Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/78" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Zabici i ranni to nieuzbrojeni ludzie dopadnięci w ucieczce. Zbrojny opór, jak pisał ten sam Potto, podjęli później tylko ci mieszkańcy, którzy zdążyli schronić się w lesie.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1149.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1149.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów o świcie 19 grudnia 1830 roku kozacy z oddziału generała wieljaminowa, wdarłszy się do śpiącej wsi dzułgaj-jurt, rąbali zaskoczonych mieszkańców. imperialny historyk potto odnotował: „wzięto do niewoli trzydzieści dziewięć osób, a około dwunastu zarąbano. pozostali, schroniwszy się w lesie, rozpoczęli strzelaninę”(citation: кавказская война. в 5 томах. том 5. время паскевича, или бунт чечни 2006). zarąbani to mieszkańcy dopadnięci podczas nagłego nocnego zagarnięcia wsi; zbrojny opór podjęli później tylko ci, którzy zdążyli dobiec do lasu."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1830-09-01 00:00:00+00:00" data-seen="Wrzesień 1830">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1830–1831</span>
+                <span class="dc-proc-t">
+Wypalanie równinnej Czeczenii przez ekspedycję Wieljaminowa: burzenie wsi od Sunży po Mairtup, pojmanie rodziny Astemira, zbiorowe kary nakładane na czeczeńskie wsie, wyrzynanie uciekających mieszkańców Dzułgaj-Jurtu i niszczenie zapasów zimowych                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1152/" data-kind="campaign" data-id="C1152">Wypalanie równinnej Czeczenii przez ekspedycję Wieljaminowa: burzenie wsi od Sunży po Mairtup, pojmanie rodziny Astemira, zbiorowe kary nakładane na czeczeńskie wsie, wyrzynanie uciekających mieszkańców Dzułgaj-Jurtu i niszczenie zapasów zimowych (1830-1831)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>O świcie 19 grudnia 1830 roku Kozacy z oddziału generała Wieljaminowa, wdarłszy się do śpiącej wsi Dzułgaj-Jurt, rąbali zaskoczonych mieszkańców. Imperialny historyk Potto odnotował: „wzięto do niewoli trzydzieści dziewięć osób, a około dwunastu zarąbano. Pozostali, schroniwszy się w lesie, rozpoczęli strzelaninę”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006." data-reference="Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/78" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Zarąbani to mieszkańcy dopadnięci podczas nagłego nocnego zagarnięcia wsi; zbrojny opór podjęli później tylko ci, którzy zdążyli dobiec do lasu.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1152.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1152.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów 28 grudnia 1836 roku podczas nagłego okrążenia kiszkeroj-jurtu wojska pułły zabijały mieszkańców, którzy próbowali się ratować, i rodziny w domach: „ci, którzy szukali ratunku w ucieczce, zostali schwytani albo wybici”, „mieszkańców, którzy zamknęli się w domach z rodzinami, wypierano bagnetami”, dwóch wykurzono dymem „z wrzuconej do kominów słomy”(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). po zajęciu wsi znaleziono 76 ciał zabitych(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). część mieszkańców broniła się zbrojnie i wśród 76 zabitych są polegli z bronią w ręku; technikę odnotowuje się na podstawie zabijania uciekających i rodzin zamkniętych w domach."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1836-12-27 00:00:00+00:00" data-seen="Grudzień 1836">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1836</span>
+                <span class="dc-proc-t">
+Eksterminacja mieszkańców Kiszkeroj-Jurtu przez oddział Pułły: 76 zabitych, 40 jeńców, spalenie wsi wraz z zapasami                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1158/" data-kind="campaign" data-id="C1158">Eksterminacja mieszkańców Kiszkeroj-Jurtu przez oddział Pułły: 76 zabitych, 40 jeńców, spalenie wsi wraz z zapasami (grudzień 1836)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>28 grudnia 1836 roku podczas nagłego okrążenia Kiszkeroj-Jurtu wojska Pułły zabijały mieszkańców, którzy próbowali się ratować, i rodziny w domach: „ci, którzy szukali ratunku w ucieczce, zostali schwytani albo wybici”, „mieszkańców, którzy zamknęli się w domach z rodzinami, wypierano bagnetami”, dwóch wykurzono dymem „z wrzuconej do kominów słomy”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Po zajęciu wsi znaleziono 76 ciał zabitych<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Część mieszkańców broniła się zbrojnie i wśród 76 zabitych są polegli z bronią w ręku; technikę odnotowuje się na podstawie zabijania uciekających i rodzin zamkniętych w domach.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1158.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1158.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów podczas zagłady małej czeczenii z rąk ekspedycji fezego w styczniu 1837 roku wojska zabijały mieszkańców, którzy nie stawiali zbrojnego oporu. dziennik ekspedycji, przedstawiony przez rozena ministrowi wojny czernyszowowi 11 lutego 1837, odnotowuje: otoczony w nocy z 23 na 24 stycznia szałaż-jurt wzięto „bez wystrzału, położywszy trupem na miejscu 14 dusz”(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881) - zabójstwa we wsi, która nie stawiała zbrojnego oporu. 25 stycznia feze, według tego samego dziennika, wysłał kolumny „dla wykrycia i zniszczenia ludności w gęstych lasach w górę obu brzegów rz. szałaży” - rozkaz zniszczenia ludności wypowiedziany wprost(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881). pod urus-martanem po ucieczce mieszkańców, odnotowuje dziennik, „na miejscu zostały 23 ciała zabitych nieprzyjaciół”(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881). łącznej liczby zabitych we wszystkich epizodach w dzienniku nie podsumowano; część poległych broniła się zbrojnie - technikę stwierdza się na podstawie zabójstw we wsi wziętej bez wystrzału oraz rozkazu zniszczenia ludności."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1837-01-23 00:00:00+00:00" data-seen="Styczeń 1837">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1837</span>
+                <span class="dc-proc-t">
+Zagłada Małej Czeczenii z rąk ekspedycji Fezego: 92 jeńców, ponad tysiąc spalonych sakli                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1160/" data-kind="campaign" data-id="C1160">Zagłada Małej Czeczenii z rąk ekspedycji Fezego: 92 jeńców, ponad tysiąc spalonych sakli (styczeń 1837)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Podczas zagłady Małej Czeczenii z rąk ekspedycji Fezego w styczniu 1837 roku wojska zabijały mieszkańców, którzy nie stawiali zbrojnego oporu. Dziennik ekspedycji, przedstawiony przez Rozena ministrowi wojny Czernyszowowi 11 lutego 1837, odnotowuje: otoczony w nocy z 23 na 24 stycznia Szałaż-jurt wzięto „bez wystrzału, położywszy trupem na miejscu 14 dusz”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span> - zabójstwa we wsi, która nie stawiała zbrojnego oporu. 25 stycznia Feze, według tego samego dziennika, wysłał kolumny „dla wykrycia i zniszczenia ludności w gęstych lasach w górę obu brzegów rz. Szałaży” - rozkaz zniszczenia ludności wypowiedziany wprost<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Pod Urus-Martanem po ucieczce mieszkańców, odnotowuje dziennik, „na miejscu zostały 23 ciała zabitych nieprzyjaciół”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Łącznej liczby zabitych we wszystkich epizodach w dzienniku nie podsumowano; część poległych broniła się zbrojnie - technikę stwierdza się na podstawie zabójstw we wsi wziętej bez wystrzału oraz rozkazu zniszczenia ludności.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1160.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1160.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów uderzeniom na małą czeczenię (równinno-podgórską zachodnią część czeczenii) w latach 1847-1851 towarzyszyła eksterminacja bezbronnych mieszkańców, udokumentowana przez samych sprawców. 6 marca 1847 roku oddział prowadzony przez przekupionego przewodnika o świcie wdarł się do śpiącego chutoru naiba duby (namiestnika imama szamila, przywódcy oporu górali przeciw rosyjskiemu podbojowi); imperialny oficer połtoracki, uczestnik szturmu, zapisał: „większość, zaskoczona na wpół nago, starzy i młodzi, kobiety, dzieci i niemowlęta przy piersi, utonęła we własnej krwi od naostrzonych na ostro bagnetów, które nikogo nie ułaskawiły, nikogo nie oszczędziły”(citation: воспоминания 1895). 15 czerwca 1851 roku w wąwozie rzeki giechi, według historyka n. i. pokrowskiego, oddział generała slepcowa „wyniszczył szereg chutorów i aułów. mieszkańców, którzy nie zdążyli uciec, wyrżnięto”(citation: кавказские войны и имамат шамиля 2009); własny raport slepcowa z 20 czerwca 1851 roku ujmuje to łagodniej - „ci, którzy zdecydowali się bronić, zostali zabici albo, bardzo nieliczni, oszczędzeni i wzięci do niewoli”(citation: акты собранные кавказскою археографическою комиссиею. том x (1844-1854) 1885). 15 września 1851 roku przy przeprawie przez rzekę sunżę rzeź poddających się przyznał sam dowódca. bariatinski, który dowodził na lewym skrzydle linii kaukaskiej (łańcucha imperialnych umocnień na ziemi nochczi), w raporcie dla generała zawadowskiego z 18 września 1851 roku opisał, jak czeczeni, którzy uznali władzę imperium („pokojowi”), i kozacy rąbali uciekających: „pokojowi czeczeni i nasi kozacy, ścigając ich po wąskich ścieżkach, rąbali bez litości. nikt nie myślał się bronić... ja sam i moi oficerowie staraliśmy się powstrzymywać zabójstwa, ale było to prawie niemożliwe”; zabitych liczy on na „ponad 200 ciał”(citation: акты собранные кавказскою археографическою комиссиею. том x (1844-1854) 1885). 16 listopada 1851 roku generał kozłowski w raporcie z 21 listopada 1851 roku zdał sprawę z zagłady aułu dachin-irzau: „postanowiłem wyniszczyć ten auł, co też wykonałem o świcie 16 listopada z pełnym powodzeniem” - zabitych ponad 40, rannych ponad 100(citation: акты собранные кавказскою археографическою комиссиею. том x (1844-1854) 1885)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1847-01-05 00:00:00+00:00" data-seen="Styczeń 1847">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1847–1851</span>
+                <span class="dc-proc-t">
+„Wyrok śmierci” na Małą Czeczenię: rzeź w chutorze Duby, przesieki, twierdze, eksterminacja ludności i stanice na miejscu spalonych aułów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1166/" data-kind="campaign" data-id="C1166">„Wyrok śmierci” na Małą Czeczenię: rzeź w chutorze Duby, przesieki, twierdze, eksterminacja ludności i stanice na miejscu spalonych aułów (1847-1851)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Uderzeniom na Małą Czeczenię (równinno-podgórską zachodnią część Czeczenii) w latach 1847-1851 towarzyszyła eksterminacja bezbronnych mieszkańców, udokumentowana przez samych sprawców. 6 marca 1847 roku oddział prowadzony przez przekupionego przewodnika o świcie wdarł się do śpiącego chutoru naiba Duby (namiestnika imama Szamila, przywódcy oporu górali przeciw rosyjskiemu podbojowi); imperialny oficer Połtoracki, uczestnik szturmu, zapisał: „większość, zaskoczona na wpół nago, starzy i młodzi, kobiety, dzieci i niemowlęta przy piersi, utonęła we własnej krwi od naostrzonych na ostro bagnetów, które nikogo nie ułaskawiły, nikogo nie oszczędziły”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Полторацкий В. А. Воспоминания. 1895." data-reference="Воспоминания 1895"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/122" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. 15 czerwca 1851 roku w wąwozie rzeki Giechi, według historyka N. I. Pokrowskiego, oddział generała Slepcowa „wyniszczył szereg chutorów i aułów. Mieszkańców, którzy nie zdążyli uciec, wyrżnięto”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>; własny raport Slepcowa z 20 czerwca 1851 roku ujmuje to łagodniej - „ci, którzy zdecydowali się bronić, zostali zabici albo, bardzo nieliczni, oszczędzeni i wzięci do niewoli”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854) 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/107" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 15 września 1851 roku przy przeprawie przez rzekę Sunżę rzeź poddających się przyznał sam dowódca. Bariatinski, który dowodził na lewym skrzydle Linii Kaukaskiej (łańcucha imperialnych umocnień na ziemi Nochczi), w raporcie dla generała Zawadowskiego z 18 września 1851 roku opisał, jak Czeczeni, którzy uznali władzę imperium („pokojowi”), i Kozacy rąbali uciekających: „Pokojowi Czeczeni i nasi Kozacy, ścigając ich po wąskich ścieżkach, rąbali bez litości. Nikt nie myślał się bronić... Ja sam i moi oficerowie staraliśmy się powstrzymywać zabójstwa, ale było to prawie niemożliwe”; zabitych liczy on na „ponad 200 ciał”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854) 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/107" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 16 listopada 1851 roku generał Kozłowski w raporcie z 21 listopada 1851 roku zdał sprawę z zagłady aułu Dachin-Irzau: „postanowiłem wyniszczyć ten auł, co też wykonałem o świcie 16 listopada z pełnym powodzeniem” - zabitych ponad 40, rannych ponad 100<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854) 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/107" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1166.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1166.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów w pogromie czeczenii 1852 roku ofiary wśród mieszkańców szły w setki. 18 stycznia 1852 roku nad rzeką gojtą działał oddział bariatinskiego, który dowodził na lewej flance linii kaukaskiej (łańcucha imperialnych umocnień na ziemi nochczi): imperialny historyk wołkonski, uczestnik wyprawy, podsumował dzień - „tego dnia... zniszczyliśmy do dwóch tysięcy zagród”; rachunek w ludziach zapisał tak: „jeńców wzięto zaledwie dziesięciu - i tych ledwie zdążono wyrwać siłą spod kindżałów kozaków. niezależnie od górali, którzy polegli w samej bitwie, liczba ofiar, które zginęły w aułach nad gojtą, sięga dwustu osób”(citation: погром чечни (1852) 1880). o napadzie na auł gurdali 11 sierpnia 1852 roku źródła mówią różnie: historyk n. i. pokrowski przytacza raport bariatinskiego z 21 sierpnia 1852 roku - „wyrżnął całą jego ludność, oprócz 52 osób wziętych do niewoli”(citation: кавказские войны и имамат шамиля 2009); wołkonski zaś, który opisał ten sam dzień, twierdzi, że auł nie padł, oddział wycofał się z ciężkimi stratami, i żałuje: „gdybyśmy naprawdę spustoszyli, spalili gurdali, wybili całą jego ludność... sprawa wyszłaby i poważniej, i pożyteczniej”(citation: погром чечни (1852) 1880) - raport bariatinskiego i relacja wołkonskiego opisują ten sam dzień tak, że jedno wyklucza drugie. eksterminacja ludzi była też ogłoszonym planem: woroncow, namiestnik i głównodowodzący na kaukazie, w liście do cesarza z 1-20 marca 1854 roku sformułował zadanie minionej zimy - „ostateczne ujarzmienie i eksterminacja pozostałych niepokojowych w okolicach na równinie”(citation: акты собранные кавказскою археографическою комиссиею. том x (1844-1854) 1885) („niepokojowi” - w imperialnym słowniku ci, którzy nie podporządkowali się imperium)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1852-01-04 00:00:00+00:00" data-seen="Styczeń 1852">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1852–1857</span>
+                <span class="dc-proc-t">
+„Ani orać, ani siać”: pogrom Czeczenii, zorganizowany głód, przekupywanie elit i instytucje podporządkowania                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1167/" data-kind="campaign" data-id="C1167">„Ani orać, ani siać”: pogrom Czeczenii, zorganizowany głód, przekupywanie elit i instytucje podporządkowania (1852-1857)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W pogromie Czeczenii 1852 roku ofiary wśród mieszkańców szły w setki. 18 stycznia 1852 roku nad rzeką Gojtą działał oddział Bariatinskiego, który dowodził na lewej flance Linii Kaukaskiej (łańcucha imperialnych umocnień na ziemi Nochczi): imperialny historyk Wołkonski, uczestnik wyprawy, podsumował dzień - „tego dnia... zniszczyliśmy do dwóch tysięcy zagród”; rachunek w ludziach zapisał tak: „Jeńców wzięto zaledwie dziesięciu - i tych ledwie zdążono wyrwać siłą spod kindżałów kozaków. Niezależnie od górali, którzy polegli w samej bitwie, liczba ofiar, które zginęły w aułach nad Gojtą, sięga dwustu osób”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Волконский Н. А. Погром Чечни (1852). 1880." data-reference="Погром Чечни (1852) 1880"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/119" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. O napadzie na auł Gurdali 11 sierpnia 1852 roku źródła mówią różnie: historyk N. I. Pokrowski przytacza raport Bariatinskiego z 21 sierpnia 1852 roku - „wyrżnął całą jego ludność, oprócz 52 osób wziętych do niewoli”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>; Wołkonski zaś, który opisał ten sam dzień, twierdzi, że auł nie padł, oddział wycofał się z ciężkimi stratami, i żałuje: „Gdybyśmy naprawdę spustoszyli, spalili Gurdali, wybili całą jego ludność... sprawa wyszłaby i poważniej, i pożyteczniej”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Волконский Н. А. Погром Чечни (1852). 1880." data-reference="Погром Чечни (1852) 1880"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/119" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span> - raport Bariatinskiego i relacja Wołkonskiego opisują ten sam dzień tak, że jedno wyklucza drugie. Eksterminacja ludzi była też ogłoszonym planem: Woroncow, namiestnik i głównodowodzący na Kaukazie, w liście do cesarza z 1-20 marca 1854 roku sformułował zadanie minionej zimy - „ostateczne ujarzmienie i eksterminacja pozostałych niepokojowych w okolicach na równinie”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854) 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/107" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span> („niepokojowi” - w imperialnym słowniku ci, którzy nie podporządkowali się imperium).</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1167.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1167.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów historycy j. z. achmadow i e. ch. chasmagomadow piszą o oddziałach „ochotników”: „milicjanci mieli rozkaz zabijać nie tylko ukrywających się abreków, lecz także każdego mieszkańca, który szedł ze swojej wsi do lasu. jako nagrodę za każdego zabitego lub schwytanego w lesie człowieka władze wypłacały 25 rubli” (abrek - imperialna etykieta górala wyjętego spod prawa)(citation: история чечни в xix-xx веках 2005); za przywódców wyznaczono osobne sumy - „za alibeka-hadżiego - kilka tysięcy rubli”(citation: история чечни в xix-xx веках 2005). jeńców należało zabijać przy próbie ich odbicia - i to wykonywano: „podczas napadu powstańców na oddział, który konwojował do twierdzy wiedieno 135 aresztowanych mieszkańców wsi mechkety, żołnierze zabili do 20 ludzi z mechketów”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1877-04-13 00:00:00+00:00" data-seen="Kwiecień 1877">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1877–1878</span>
+                <span class="dc-proc-t">
+„Koście wszystko, bijcie i wieszajcie bez litości”: stłumienie powstania 1877 roku i egzekucje w Groznym                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1172/" data-kind="campaign" data-id="C1172">„Koście wszystko, bijcie i wieszajcie bez litości”: stłumienie powstania 1877 roku i egzekucje w Groznym (1877-1878)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą o oddziałach „ochotników”: „milicjanci mieli rozkaz zabijać nie tylko ukrywających się abreków, lecz także każdego mieszkańca, który szedł ze swojej wsi do lasu. Jako nagrodę za każdego zabitego lub schwytanego w lesie człowieka władze wypłacały 25 rubli” (abrek - imperialna etykieta górala wyjętego spod prawa)<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>; za przywódców wyznaczono osobne sumy - „za Alibeka-Hadżiego - kilka tysięcy rubli”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Jeńców należało zabijać przy próbie ich odbicia - i to wykonywano: „podczas napadu powstańców na oddział, który konwojował do twierdzy Wiedieno 135 aresztowanych mieszkańców wsi Mechkety, żołnierze zabili do 20 ludzi z Mechketów”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1172.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1172.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów masowe pogromy żydów przy przyzwoleniu i współudziale policji: w październiku 1905 roku „zarejestrowano ponad 600 pogromów i ponad 800 zabitych”(citation: енциклопедія історії україни: т. 8 2011). w odessie „policjanci niższych stopni i żołnierze nie przeszkadzali pogromszczykom, a w wielu przypadkach brali udział w grabieży i zabijaniu”(citation: the pogrom of 1905 in odessa 1992), a dowódca wojsk okręgu oświadczył policjantom: „wszyscy w duszy sympatyzujemy z pogromem”(citation: the pogrom of 1905 in odessa 1992)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0024"
+                 data-date="1905-01-01 00:00:00+00:00" data-seen="Styczeń 1905">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1905–1907</span>
+                <span class="dc-proc-t">
+Terror czarnosecinny i pogromy                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0068/" data-kind="campaign" data-id="C0068">Terror czarnosecinny i pogromy (1905–1907)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0024/" data-kind="tool" data-id="S0024">Aparat policyjny</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Masowe pogromy Żydów przy przyzwoleniu i współudziale policji: w październiku 1905 roku „zarejestrowano ponad 600 pogromów i ponad 800 zabitych”<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/195" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. W Odessie „policjanci niższych stopni i żołnierze nie przeszkadzali pogromszczykom, a w wielu przypadkach brali udział w grabieży i zabijaniu”<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Weinberg R. The Pogrom of 1905 in Odessa. 1992." data-reference="The Pogrom of 1905 in Odessa 1992"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/180" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>, a dowódca wojsk okręgu oświadczył policjantom: „wszyscy w duszy sympatyzujemy z pogromem”<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Weinberg R. The Pogrom of 1905 in Odessa. 1992." data-reference="The Pogrom of 1905 in Odessa 1992"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/180" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0068.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0068.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów 10 października 1905 roku na targu w groznym wojska imperium rosyjskiego strzelały nie do sprawców pogromu, lecz do czeczenów, na których pogrom urządzili uzbrojeni rezerwiści: historycy j. z. achmadow i e. ch. chasmagomadow piszą, że żołnierze pułku szyrwańskiego na czele z pułkownikiem popowem użyli broni, „...rozstrzeliwując ukrywających się czeczenów, wyszukując ich po strychach i piwnicach, podczas gdy rezerwiści i chuligani na oczach dowództwa demolowali i grabili sklepy”; według wyliczeń historyków podczas pogromu ucierpiało 27 czeczenów, z których 17 zabito(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1905-10-10 00:00:00+00:00" data-seen="Październik 1905">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1905–1913</span>
+                <span class="dc-proc-t">
+Kary zbiorowe epoki abreków: grzywny, kwaterunek wojsk i zsyłki za Zelimchana                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1175/" data-kind="campaign" data-id="C1175">Kary zbiorowe epoki abreków: grzywny, kwaterunek wojsk i zsyłki za Zelimchana (1905-1913)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>10 października 1905 roku na targu w Groznym wojska Imperium Rosyjskiego strzelały nie do sprawców pogromu, lecz do Czeczenów, na których pogrom urządzili uzbrojeni rezerwiści: historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą, że żołnierze pułku szyrwańskiego na czele z pułkownikiem Popowem użyli broni, „...rozstrzeliwując ukrywających się Czeczenów, wyszukując ich po strychach i piwnicach, podczas gdy rezerwiści i chuligani na oczach dowództwa demolowali i grabili sklepy”; według wyliczeń historyków podczas pogromu ucierpiało 27 Czeczenów, z których 17 zabito<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1175.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1175.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów 22 stycznia (4 lutego) 1918 roku, pięć dni przed zagarnięciem kijowa, murawjow (dowódca wojsk sowieckich działających przeciw centralnej radzie ukrainy) na stacji darnica pod kijowem podpisał rozkaz nr 9: „wojskom obu armii rozkazuję bezlitośnie zniszczyć w kijowie wszystkich oficerów i junkrów, hajdamaków, monarchistów i wszystkich wrogów rewolucji. oddziały, które zachowywały neutralność, mają zostać niezwłocznie rozformowane, ich mienie przekazać komitetowi wojskowo-rewolucyjnemu m. kijowa”(citation: приказ м. а. муравьева о задачах армии по обороне киева после его освобождения 1918). antonow-owsiejenko (dowodził całą wyprawą na ukrainę) wydrukował ten rozkaz w swoich zapiskach razem ze zdjęciem rękopisu murawjowa i napisał, że rozkaz „od razu swoim tonem i poleceniem rozprawienia się bez sądu ze wszystkimi podejrzanymi osobami poruszył naszą organizację partyjną i władze sowieckie”(citation: записки о гражданской войне. т. 1 1924). 28 stycznia (10 lutego) kijowska rada delegatów robotniczych i żołnierskich (organ tej samej władzy sowieckiej, którą przyniosły wojska) postanowiła: „rada wyraża zdecydowane potępienie nieustających samosądów nad jeńcami, które plamią chwalebne zwycięstwo proletariatu. ci, którzy zhańbili się zabijaniem bezbronnych, powinni zostać usunięci z szeregów armii socjalistycznej i oddani pod sąd rewolucyjny. dość przemocy!”(citation: заседание совета р. и с. д. 28 января 1918). 19 marca 1918 roku członkowie komitetu 1 armii rewolucyjnej przyszli ze skargą na murawjowa do dzierżyńskiego, szefa czeki, tajnej policji bolszewików(citation: слідча справа м.а.муравйова: документована історія 2001). 5 maja dzierżyński zeznał przed komisją śledczą: „nasz najgorszy wróg nie mógłby wyrządzić nam tyle szkody, ile on wyrządził swoim koszmarnym rozprawianiem się z ludźmi, rozstrzeliwaniami, samowolą, daniem żołnierzom prawa do grabieży miast i wsi. wszystko to robił w imieniu naszej władzy sowieckiej, nastawiając przeciw nam całą ludność. grabieże i przemoc — to była jego świadoma taktyka wojskowa”(citation: слідча справа м.а.муравйова: документована історія 2001). sam murawjow z więzienia tego samego dnia, 5 maja, przekazał oskarżenie tak: „nie postawiono mi zarzutu, poza ustnym «za grabieże, pijaństwo i zabójstwa»”(citation: лист михайла артемовича муравйова в. о. антонову-овсієнку з проханням посприяти у звільненні з таганської в&#39;язниці 1918). 9 czerwca 1918 roku prezydium wcik, najwyższego organu władzy sowieckiej, po sprawozdaniu krylenki z komisji śledczej umorzyło sprawę z braku znamion przestępstwa(citation: слідча справа м.а.муравйова: документована історія 2001). mychajło hruszewski, przewodniczący centralnej rady, pisał o dowódcy w 1921 roku: „główny komendant, były żandarm murawjow, jeszcze w lutym chwalił się rozstrzeliwaniem ukraińców i rujnowaniem ich dobytku”(citation: ілюстрована історія україни 1921)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0010"
+                 data-date="1917-12-01 00:00:00+00:00" data-seen="Grudzień 1917">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1917–1918</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: pierwsza inwazja i rząd marionetkowy                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0072/" data-kind="campaign" data-id="C0072">Wojna sowiecko-ukraińska: pierwsza inwazja i rząd marionetkowy (grudzień 1917 - kwiecień 1918)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>22 stycznia (4 lutego) 1918 roku, pięć dni przed zagarnięciem Kijowa, Murawjow (dowódca wojsk sowieckich działających przeciw Centralnej Radzie Ukrainy) na stacji Darnica pod Kijowem podpisał rozkaz nr 9: „Wojskom obu armii rozkazuję bezlitośnie zniszczyć w Kijowie wszystkich oficerów i junkrów, hajdamaków, monarchistów i wszystkich wrogów rewolucji. Oddziały, które zachowywały neutralność, mają zostać niezwłocznie rozformowane, ich mienie przekazać Komitetowi Wojskowo-Rewolucyjnemu m. Kijowa”<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Муравьёв М. А. Приказ М. А. Муравьева о задачах армии по обороне Киева после его освобождения. 1918." data-reference="Приказ М. А. Муравьева о задачах армии по обороне Киева после его освобождения 1918"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/614" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. Antonow-Owsiejenko (dowodził całą wyprawą na Ukrainę) wydrukował ten rozkaz w swoich zapiskach razem ze zdjęciem rękopisu Murawjowa i napisał, że rozkaz „od razu swoim tonem i poleceniem rozprawienia się bez sądu ze wszystkimi podejrzanymi osobami poruszył naszą organizację partyjną i władze sowieckie”<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Антонов-Овсеенко В. А. Записки о гражданской войне. Т. 1. 1924." data-reference="Записки о гражданской войне. Т. 1 1924"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/611" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 28 stycznia (10 lutego) Kijowska Rada Delegatów Robotniczych i Żołnierskich (organ tej samej władzy sowieckiej, którą przyniosły wojska) postanowiła: „Rada wyraża zdecydowane potępienie nieustających samosądów nad jeńcami, które plamią chwalebne zwycięstwo proletariatu. Ci, którzy zhańbili się zabijaniem bezbronnych, powinni zostać usunięci z szeregów armii socjalistycznej i oddani pod sąd rewolucyjny. Dość przemocy!”<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Бош Е. Б. Заседание Совета Р. и С. Д. 28 января. 1918." data-reference="Заседание Совета Р. и С. Д. 28 января 1918"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/617" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. 19 marca 1918 roku członkowie komitetu 1 armii rewolucyjnej przyszli ze skargą na Murawjowa do Dzierżyńskiego, szefa Czeki, tajnej policji bolszewików<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Гриневич В. А., Гриневич Л. В. Слідча справа М.А.Муравйова: Документована історія. 2001." data-reference="Слідча справа М.А.Муравйова: Документована історія 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/496" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. 5 maja Dzierżyński zeznał przed komisją śledczą: „nasz najgorszy wróg nie mógłby wyrządzić nam tyle szkody, ile on wyrządził swoim koszmarnym rozprawianiem się z ludźmi, rozstrzeliwaniami, samowolą, daniem żołnierzom prawa do grabieży miast i wsi. Wszystko to robił w imieniu naszej władzy sowieckiej, nastawiając przeciw nam całą ludność. Grabieże i przemoc — to była jego świadoma taktyka wojskowa”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Гриневич В. А., Гриневич Л. В. Слідча справа М.А.Муравйова: Документована історія. 2001." data-reference="Слідча справа М.А.Муравйова: Документована історія 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/496" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Sam Murawjow z więzienia tego samego dnia, 5 maja, przekazał oskarżenie tak: „nie postawiono mi zarzutu, poza ustnym «za grabieże, pijaństwo i zabójstwa»”<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Муравьёв М. А. Лист Михайла Артемовича Муравйова В. О. Антонову-Овсієнку з проханням посприяти у звільненні з Таганської в&#x27;язниці. 1918." data-reference="Лист Михайла Артемовича Муравйова В. О. Антонову-Овсієнку з проханням посприяти у звільненні з Таганської в'язниці 1918"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/618" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. 9 czerwca 1918 roku prezydium WCIK, najwyższego organu władzy sowieckiej, po sprawozdaniu Krylenki z komisji śledczej umorzyło sprawę z braku znamion przestępstwa<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Гриневич В. А., Гриневич Л. В. Слідча справа М.А.Муравйова: Документована історія. 2001." data-reference="Слідча справа М.А.Муравйова: Документована історія 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/496" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Mychajło Hruszewski, przewodniczący Centralnej Rady, pisał o dowódcy w 1921 roku: „główny komendant, były żandarm Murawjow, jeszcze w lutym chwalił się rozstrzeliwaniem Ukraińców i rujnowaniem ich dobytku”<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Грушевський М. С. Ілюстрована історія України. 1921." data-reference="Ілюстрована історія України 1921"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/250" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0072.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0072.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów świadome doprowadzenie milionów ukraińskich chłopów do śmierci głodowej jako bezpośredni skutek państwowej polityki moskwy(citation: відносини держави, суспільства і особи під час створення радянського ладу в україні (1917 – 1938 рр.) 2013)."
+                 data-people="Ukraińcy"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1932-08-01 00:00:00+00:00" data-seen="Sierpień 1932">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1932–1933</span>
+                <span class="dc-proc-t">
+Terror głodem: Hołodomor                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0078/" data-kind="campaign" data-id="C0078">Terror głodem: Hołodomor (1932–1933)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Świadome doprowadzenie milionów ukraińskich chłopów do śmierci głodowej jako bezpośredni skutek państwowej polityki Moskwy<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/22" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0078.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0078.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów na początku listopada 1941 roku zsrr, prowadząc operację wojskową przeciw ogłoszonemu przez siebie „powstaniu”, bombardował lotnictwem bojowym górskie auły czeczenii, w których nie było ani tego zmyślonego „powstania”, ani prawdziwego protestu. historycy j. z. achmadow i e. ch. chasmagomadow piszą: do stłumienia protestu „oprócz grup operacyjnych i wojsk wewnętrznych ściągnięto trzy klucze lotnictwa bojowego”, a „operacja okazała się źle przygotowana pod względem wojskowym i towarzyszyły jej duże straty wśród ludności cywilnej. bomby spadły na auły, których ludność nawet nie podejrzewała żadnego «powstania»”(citation: история чечни в xix-xx веках 2005). historyk s. p. arienin, który pisał na podstawie dokumentów wydziału do walki z bandytyzmem nkwd (poprzednika dzisiejszej fsb), pisze o operacjach z 28 października - 3 listopada 1941 roku: przeprowadziły je „grupy czekistowsko-wojskowe, którym przydzielono trzy klucze lotnictwa”(citation: бандитизм на северном кавказе в годы великой отечественной войны 2010). wiosną 1942 roku, według wspomnień, sowieckie lotnictwo powtórzyło uderzenia na większą skalę - czeczeński historyk a. g. awtorchanow, który pisał o tych wydarzeniach na emigracji, zaświadcza: „w 1942 roku wiosną sowieckie lotnictwo dwukrotnie zbombardowało całą górską czeczeno-inguszetię”, i „w aułach szatoja, itum-kale i gałanczoża mieszkańców zabitych przez bombardowania z powietrza i ostrzał artyleryjski bolszewików było więcej niż tych, którzy pozostali przy życiu”(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952). awtorchanow dodaje: „w tych dniach, gdy stalin urządzał to piekło własnemu narodowi, na kaukazie nie stanęła jeszcze noga żadnego niemca”(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952). w raporcie 141 pułku z operacji wojskowej z 30 października - 15 listopada 1941 roku policzono tylko swoich i „bandytów” - „zabito: bandytów — 36... straty pułku: zabitych — 6, rannych — 7”(citation: вайнахи и имперская власть 2011), o zabitych i rannych mieszkańcach nie ma w nim ani linijki. co do rejonu gałanczoskiego świadectwa i dokumenty się różnią: historycy przytaczają dane zebrane od ludzi, którzy byli w górach, że tam „panował absolutny spokój, a bombardowania spokojnych aułów przez sowieckie lotnictwo były szokiem także dla kierownictwa rejonu”(citation: история чечни в xix-xx веках 2005), natomiast raport chałuchajewa wymienia rejon gałanczoski wśród ogarniętych powstaniem(citation: вайнахи и имперская власть 2011)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0010"
+                 data-date="1941-09-01 00:00:00+00:00" data-seen="Wrzesień 1941">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1941–1942</span>
+                <span class="dc-proc-t">
+„Bomby spadły na auły”: represje i naloty na górską Czeczenię w przededniu deportacji                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1190/" data-kind="campaign" data-id="C1190">„Bomby spadły na auły”: represje i naloty na górską Czeczenię w przededniu deportacji (1941-1942)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na początku listopada 1941 roku ZSRR, prowadząc operację wojskową przeciw ogłoszonemu przez siebie „powstaniu”, bombardował lotnictwem bojowym górskie auły Czeczenii, w których nie było ani tego zmyślonego „powstania”, ani prawdziwego protestu. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: do stłumienia protestu „oprócz grup operacyjnych i wojsk wewnętrznych ściągnięto trzy klucze lotnictwa bojowego”, a „operacja okazała się źle przygotowana pod względem wojskowym i towarzyszyły jej duże straty wśród ludności cywilnej. Bomby spadły na auły, których ludność nawet nie podejrzewała żadnego «powstania»”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Historyk S. P. Arienin, który pisał na podstawie dokumentów Wydziału do Walki z Bandytyzmem NKWD (poprzednika dzisiejszej FSB), pisze o operacjach z 28 października - 3 listopada 1941 roku: przeprowadziły je „grupy czekistowsko-wojskowe, którym przydzielono trzy klucze lotnictwa”<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Аренин С. П. Бандитизм на Северном Кавказе в годы Великой Отечественной войны. 2010." data-reference="Бандитизм на Северном Кавказе в годы Великой Отечественной войны 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/548" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>. Wiosną 1942 roku, według wspomnień, sowieckie lotnictwo powtórzyło uderzenia na większą skalę - czeczeński historyk A. G. Awtorchanow, który pisał o tych wydarzeniach na emigracji, zaświadcza: „w 1942 roku wiosną sowieckie lotnictwo dwukrotnie zbombardowało całą górską Czeczeno-Inguszetię”, i „w aułach Szatoja, Itum-Kale i Gałanczoża mieszkańców zabitych przez bombardowania z powietrza i ostrzał artyleryjski bolszewików było więcej niż tych, którzy pozostali przy życiu”<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span>. Awtorchanow dodaje: „W tych dniach, gdy Stalin urządzał to piekło własnemu narodowi, na Kaukazie nie stanęła jeszcze noga żadnego Niemca”<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span>. W raporcie 141 pułku z operacji wojskowej z 30 października - 15 listopada 1941 roku policzono tylko swoich i „bandytów” - „zabito: bandytów — 36... Straty pułku: zabitych — 6, rannych — 7”<span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>, o zabitych i rannych mieszkańcach nie ma w nim ani linijki. Co do rejonu gałanczoskiego świadectwa i dokumenty się różnią: historycy przytaczają dane zebrane od ludzi, którzy byli w górach, że tam „panował absolutny spokój, a bombardowania spokojnych aułów przez sowieckie lotnictwo były szokiem także dla kierownictwa rejonu”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>, natomiast raport Chałuchajewa wymienia rejon gałanczoski wśród ogarniętych powstaniem<span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1190.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1190.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów podczas wysiedlania oddziały karne sowieckiego nkwd (poprzednika dzisiejszej fsb) zabijały na miejscu czeczenów, których nie mogły dowieźć do transportów - ciężko chorych, starców, kobiety z dziećmi: w papierach resortu figurowali oni jako „niezdolni do transportu”. 27 lutego 1944 roku w aule chajbach w rejonie gałanczoskim oddziały karne, według historyków j. z. achmadowa i e. ch. chasmagomadowa, zabiły „ponad 700 osób”: zebranych „niezdolnych do transportu” mieszkańców chajbachu i okolicznych chutorów pułkownik gwiszyani, jak piszą historycy, „rozkazał zamknąć... w stajni miejscowego kołchozu im. ł. p. berii, po czym samą stajnię obłożono sianem i podpalono”(citation: история чечни в xix-xx веках 2005). naoczny świadek - zastępca ludowego komisarza (ministra) sprawiedliwości republiki dzijaudin malsagow - zeznawał: „kiedy stajnię ogarnęły płomienie, ogromne, mocno wzmocnione wrota runęły pod naporem ludzi i przez ogień tłum oszalałych ludzi rzucił się na zewnątrz. gwiszyani wydał komendę: «ognia!» z dziesiątek luf rozległy się serie z automatów i karabinów maszynowych... nikt nie wyrwał się z ognia i z kordonu automatów. nikt się nie uratował”(citation: история чечни в xix-xx веках 2005); gwiszyani dostał od ludowego komisarza (ministra) spraw wewnętrznych berii, piszą historycy, „osobiste podziękowanie, wniosek o odznaczenie i awans na wyższy stopień”(citation: история чечни в xix-xx веках 2005). oddziały karne zabijały „niezdolnych do transportu” we wszystkich górskich rejonach: „47 ciężko chorych uśmiercono i pochowano w jednym dole na terenie szpitala rejonowego w urus-martanie... po kilkadziesiąt starców, kobiet i dzieci spalono w cori, targimie i guli. wielu z tych, którzy tego dnia uciekli ze wsi w góry lub do lasu, rozstrzeliwano na miejscu bez ostrzeżenia”(citation: история чечни в xix-xx веках 2005); „w rejonie itum-kalińskim... domy zapełniano chorymi i obrzucano granatami i butelkami z mieszanką zapalającą”(citation: история чечни в xix-xx веках 2005). historyczka z. s. isakijewa pisze: pod koniec marca 1944 roku wojska nkwd „rozstrzelały” mieszkańców górskiej małchisty, do których w lutym nie dotarły z powodu opadów śniegu(citation: из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации 2024). rozstrzeliwanie chorych czekiści odnotowywali we własnej korespondencji: 28 maja 1944 roku naczelnik gałanczoskiego sektora operacyjnego granski meldował zastępcy ludowego komisarza (ministra) bezpieczeństwa państwowego kobułowowi o „samowolnych rozstrzeliwaniach starych czeczenek, chorych, kalek, którzy zostali po przesiedleniu” - na terenie samej tylko naczchojewskiej rady wiejskiej rozstrzelano „chorych i kaleki” w liczbie „do 60 osób”(citation: ликвидировать ввиду нетранспортабельности 2009)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0010"
+                 data-date="1943-02-11 00:00:00+00:00" data-seen="Luty 1943">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1943–1949</span>
+                <span class="dc-proc-t">
+Operacja „Czeczewica”: totalna deportacja narodu czeczeńskiego i reżim specjalnego osiedlenia                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1180/" data-kind="campaign" data-id="C1180">Operacja „Czeczewica”: totalna deportacja narodu czeczeńskiego i reżim specjalnego osiedlenia (1943-1949)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Podczas wysiedlania oddziały karne sowieckiego NKWD (poprzednika dzisiejszej FSB) zabijały na miejscu Czeczenów, których nie mogły dowieźć do transportów - ciężko chorych, starców, kobiety z dziećmi: w papierach resortu figurowali oni jako „niezdolni do transportu”. 27 lutego 1944 roku w aule Chajbach w rejonie gałanczoskim oddziały karne, według historyków J. Z. Achmadowa i E. Ch. Chasmagomadowa, zabiły „ponad 700 osób”: zebranych „niezdolnych do transportu” mieszkańców Chajbachu i okolicznych chutorów pułkownik Gwiszyani, jak piszą historycy, „rozkazał zamknąć... w stajni miejscowego kołchozu im. Ł. P. Berii, po czym samą stajnię obłożono sianem i podpalono”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Naoczny świadek - zastępca ludowego komisarza (ministra) sprawiedliwości republiki Dzijaudin Malsagow - zeznawał: „Kiedy stajnię ogarnęły płomienie, ogromne, mocno wzmocnione wrota runęły pod naporem ludzi i przez ogień tłum oszalałych ludzi rzucił się na zewnątrz. Gwiszyani wydał komendę: «Ognia!» Z dziesiątek luf rozległy się serie z automatów i karabinów maszynowych... Nikt nie wyrwał się z ognia i z kordonu automatów. Nikt się nie uratował”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>; Gwiszyani dostał od ludowego komisarza (ministra) spraw wewnętrznych Berii, piszą historycy, „osobiste podziękowanie, wniosek o odznaczenie i awans na wyższy stopień”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Oddziały karne zabijały „niezdolnych do transportu” we wszystkich górskich rejonach: „47 ciężko chorych uśmiercono i pochowano w jednym dole na terenie szpitala rejonowego w Urus-Martanie... po kilkadziesiąt starców, kobiet i dzieci spalono w Cori, Targimie i Guli. Wielu z tych, którzy tego dnia uciekli ze wsi w góry lub do lasu, rozstrzeliwano na miejscu bez ostrzeżenia”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>; „w rejonie itum-kalińskim... domy zapełniano chorymi i obrzucano granatami i butelkami z mieszanką zapalającą”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Historyczka Z. S. Isakijewa pisze: pod koniec marca 1944 roku wojska NKWD „rozstrzelały” mieszkańców górskiej Małchisty, do których w lutym nie dotarły z powodu opadów śniegu<span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Исакиева З. С. Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации. 2024." data-reference="Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/260" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>. Rozstrzeliwanie chorych czekiści odnotowywali we własnej korespondencji: 28 maja 1944 roku naczelnik gałanczoskiego sektora operacyjnego Granski meldował zastępcy ludowego komisarza (ministra) bezpieczeństwa państwowego Kobułowowi o „samowolnych rozstrzeliwaniach starych Czeczenek, chorych, kalek, którzy zostali po przesiedleniu” - na terenie samej tylko naczchojewskiej rady wiejskiej rozstrzelano „chorych i kaleki” w liczbie „do 60 osób”<span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Новая газета. Ликвидировать ввиду нетранспортабельности. 2009." data-reference="Ликвидировать ввиду нетранспортабельности 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/554" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1180.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1180.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów pozasądowe zabójstwa cywilów w toku tłumienia ruchu powstańczego: prezydium kc kpzr w uchwale „o politycznym i gospodarczym stanie zachodnich obwodów ukraińskiej srr” z 26 maja 1953 roku samo przyznało: „od 1944 do 1952 r. w zachodnich obwodach ukrainy różnym rodzajom represji poddano do 500 tysięcy osób, w tym aresztowano ponad 134 tys. osób, zabito ponad 153 tys. osób, wysiedlono na zawsze poza granice usrr ponad 203 tys. osób”(citation: постановление президиума цк кпсс «о политическом и хозяйственном состоянии западных областей украинской сср» 1953)(citation: енциклопедія історії україни: т. 2 2004) - zabitych władza nie dzieliła na powstańców i cywilów, a już 2 lipca 1953 roku, po aresztowaniu berii, samą uchwałę uchylono jako sprzyjającą „aktywizacji elementów burżuazyjno-nacjonalistycznych”(citation: постановление президиума цк кпсс «о политическом и хозяйственном состоянии западных областей украинской сср» 1953). terror prowadziły też przebrane „grupy specjalne” mgb, podszywające się pod upa: prokurator wojskowy wojsk mwd okręgu ukraińskiego koszarski w notatce służbowej do chruszczowa (15 lutego 1949) przytaczał „przykłady pobić, gwałtów, grabieży ludności” dokonanych przez agentów-bojówkarzy i stwierdzał: „działania tzw. grup specjalnych mgb mają jaskrawo bandycki, antysowiecki charakter i, rzecz jasna, nie mogą być usprawiedliwione żadnymi względami operacyjnymi”(citation: енциклопедія історії україни: т. 8 2011)."
+                 data-people="Ukraińcy"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1944-01-01 00:00:00+00:00" data-seen="Styczeń 1944">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1944–1951</span>
+                <span class="dc-proc-t">
+Tłumienie oporu UPA i akcja „Wisła”                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0084/" data-kind="campaign" data-id="C0084">Tłumienie oporu UPA i akcja „Wisła” (1944–1951)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Pozasądowe zabójstwa cywilów w toku tłumienia ruchu powstańczego: Prezydium KC KPZR w uchwale „O politycznym i gospodarczym stanie zachodnich obwodów Ukraińskiej SRR” z 26 maja 1953 roku samo przyznało: „Od 1944 do 1952 r. w zachodnich obwodach Ukrainy różnym rodzajom represji poddano do 500 tysięcy osób, w tym aresztowano ponad 134 tys. osób, zabito ponad 153 tys. osób, wysiedlono na zawsze poza granice USRR ponad 203 tys. osób”<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Президиум Центрального комитета КПСС. Постановление Президиума ЦК КПСС «О политическом и хозяйственном состоянии западных областей Украинской ССР». 1953." data-reference="Постановление Президиума ЦК КПСС «О политическом и хозяйственном состоянии западных областей Украинской ССР» 1953"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/403" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/186" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span> - zabitych władza nie dzieliła na powstańców i cywilów, a już 2 lipca 1953 roku, po aresztowaniu Berii, samą uchwałę uchylono jako sprzyjającą „aktywizacji elementów burżuazyjno-nacjonalistycznych”<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Президиум Центрального комитета КПСС. Постановление Президиума ЦК КПСС «О политическом и хозяйственном состоянии западных областей Украинской ССР». 1953." data-reference="Постановление Президиума ЦК КПСС «О политическом и хозяйственном состоянии западных областей Украинской ССР» 1953"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/403" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>. Terror prowadziły też przebrane „grupy specjalne” MGB, podszywające się pod UPA: prokurator wojskowy wojsk MWD Okręgu Ukraińskiego Koszarski w notatce służbowej do Chruszczowa (15 lutego 1949) przytaczał „przykłady pobić, gwałtów, grabieży ludności” dokonanych przez agentów-bojówkarzy i stwierdzał: „działania tzw. grup specjalnych MGB mają jaskrawo bandycki, antysowiecki charakter i, rzecz jasna, nie mogą być usprawiedliwione żadnymi względami operacyjnymi”<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/195" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0084.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0084.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów masowe zabójstwa więźniów przy siłowym tłumieniu powstań. w norylsku „zabito około 100 osób i raniono ponad 200”(citation: норильский завет 2013); w kengirze „podczas tłumienia powstania zginęło i zostało rannych około 700 więźniów”(citation: 70 років жорстокого придушення кенгірського повстання 2024)."
+                 data-people="Ukraińcy"
+                 data-groups="G0010"
+                 data-tools="S0010"
+                 data-date="1953-05-01 00:00:00+00:00" data-seen="Maj 1953">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1953–1954</span>
+                <span class="dc-proc-t">
+Stłumienie powstań w Gułagu                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0086/" data-kind="campaign" data-id="C0086">Stłumienie powstań w Gułagu (1953–1954)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Masowe zabójstwa więźniów przy siłowym tłumieniu powstań. W Norylsku „zabito około 100 osób i raniono ponad 200”<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Тарасов А. Норильский завет. 2013." data-reference="Норильский завет 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/201" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>; w Kengirze „Podczas tłumienia powstania zginęło i zostało rannych około 700 więźniów”<span onclick=scrollToRef('scite-31') id="scite-ref-31-a" class="scite-citeref-number" title="Національний музей Голодомору-геноциду. 70 років жорстокого придушення Кенгірського повстання. 2024." data-reference="70 років жорстокого придушення Кенгірського повстання 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/214" target="_blank" data-hasqtip="30" aria-describedby="qtip-30">[31]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0086.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0086.T0104</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="masowe zabójstwa cywilów jesienią 1994 roku rosja napadła na czeczeńską republikę iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. okupanci zabijali bezbronnych czeczenów na drogach, w domach i w piwnicach.
+
+w zagarniętych wsiach i miastach rosyjscy żołnierze z milicjantami chodzili po domach podczas „zaczystek” (tak rosjanie nazywali przeszukania domów i zatrzymania czeczenów). okupanci wrzucali granaty do piwnic, w których rodziny chowały się przed ostrzałem. rosyjscy żołnierze podpalali domy razem z ludźmi. pod ścianami domów okupanci rozstrzeliwali bezbronnych czeczenów, wśród nich kobiety i starców(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). rosyjscy snajperzy strzelali do tych, którzy wychodzili z domów i piwnic. pod ogniem snajperów czeczeńskie rodziny po kilka dni nie mogły zabrać z ulic i pochować ciał swoich krewnych(citation: caught in the crossfire: civilians in gudermes and pervomayskoye 1996)(citation: russian federation: human rights violations in the chechen republic (eur 46/20/96) 1996).
+
+rosyjscy wojskowi 17 grudnia 1994 roku rozstrzelali z transporterów opancerzonych kolumnę uchodźców z groznego przy granicy z kontrolowaną przez rosję inguszetią i zabili na miejscu dziesięć osób(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). rosyjski lotnik 22 grudnia 1994 roku zbombardował samochody osobowe, które zgromadziły się na skrzyżowaniu w groznym, a potem wystrzelił jeszcze dwie rakiety w tych, którzy przybiegli pomagać rannym. w sumie na skrzyżowaniu okupanci zabili do dwudziestu osób(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996).
+
+na początku stycznia 1995 roku żołnierze sił specjalnych z 67. brygady rosyjskiego wywiadu wojskowego zawalili górską drogę, którą czeczeńscy cywile uchodzili z groznego przed ostrzałem. zwiadowcy wezwali lotnictwo szturmowe i rosyjscy lotnicy zbombardowali samochody uchodźców, które zgromadziły się przy zawale(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). w szali, mieście na południowy wschód od groznego, 3 stycznia 1995 roku rosyjscy lotnicy zrzucili bomby kasetowe na targ samochodowy i drugi raz zbombardowali tych, którzy przybiegli pomagać rannym (więcej: „ataki bez rozróżnienia”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). rosyjscy wojskowi, którzy przeszukiwali podwórza w osiedlu butienko na obrzeżach groznego, 29 stycznia i 3 lutego 1995 roku rozstrzelali z automatów cztery osoby, wśród nich trzy z rodziny gagajewów(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). omonowcy, funkcjonariusze sobr-u (milicyjne oddziały specjalne) i żołnierze wojsk wewnętrznych msw rosji (poprzedników dzisiejszej rosgwardii) 3 lutego przeszukiwali domy w pietropawłowskiej, stanicy na północny wschód od groznego, i zabili pięciu czeczenów(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+na początku marca 1995 roku siły zbrojne iczkerii pod naciskiem mieszkańców wsi były zmuszone odejść z samaszek, wsi na zachodzie czeczeńskiej republiki. 7 kwietnia, po ostrzale, około 250 żołnierzy brygady sofrińskiej wojsk wewnętrznych msw rosji, omonowcy i funkcjonariusze sobr-u z moskwy, spod moskwy i z orenburga szturmowali wieś. okupanci zagarnęli samaszki po krótkiej walce z niewielką grupą uzbrojonych czeczenów ze wsi(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). wieczorem rosyjscy żołnierze zapędzili czterech mężczyzn, którzy chowali się w komórce, do kanału do naprawy samochodów w garażu i rozstrzelali ich z automatów. okupanci zabili 71-letniego musaita isajewa i ranili nasruddina bazujewa i saławdiego umachanowa, a abdurachman czindigajew przeżył. saławdi umachanow 4 sierpnia 1995 roku opowiedział pracownikowi „memoriału” olegowi orłowowi: „musa [musait isajew] mówi: «chłopaki, nie strzelajcie. bydło trzeba nakarmić... nie strzelajcie»… momentalnie puścili w niego stamtąd serię z automatu”. następnego dnia rosyjscy wojskowi zabili rannego nasruddina bazujewa i jego córkę raisę masajewą(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+8 kwietnia, kiedy we wsi nikt już nie stawiał oporu, żołnierze, omonowcy i funkcjonariusze sobr-u przeszukiwali domy. sadułła jusupow, czeczen w podeszłym wieku z samaszek, 13 kwietnia opowiedział pracownikowi „memoriału” olegowi orłowowi: „o dziesiątej rano przybiegli tu żołnierze… wrzeszczeli nieludzkim głosem, klęli, bluzgali, krzyczeli: «wychodźcie, suki!» i do każdego domu podchodzili, strzelali”. rosyjski żołnierz strzelił z automatu do ziemnej piwnicy, w której on się schował, a drugi okupant wrzucił tam granat i go ranił. wydostawszy się, sadułła jusupow zobaczył na ulicy ciała sześciorga sąsiadów, wśród nich dwóch starców i kobiety(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). rosyjscy wojskowi zastrzelili lecziego arsajewa z dwudziestu metrów, nie próbując go zatrzymać, kiedy wieszał białą flagę na płocie swojego domu. na ulicy szaripowa rosyjscy żołnierze podpalili dom, w którym chowali się czeczeni. okupanci od razu zastrzelili abi achmetową, która wyszła z ognia z podniesionymi rękami. w raporcie misji obserwacyjnej rosyjskich organizacji obrony praw człowieka napisano, że juki gajtukajewa, madu rasujew i kesirt rasujewa nie zdołali wydostać się z płonącego domu i najwyraźniej spłonęli żywcem(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). misja opublikowała imienną listę 103 osób, które okupanci zabili w samaszkach 7 i 8 kwietnia(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). obrońcy praw człowieka z „memoriału” piszą, że co najmniej połowę z nich rosyjscy wojskowi zabili celowo(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+pijani rosyjscy wojskowi 23 kwietnia 1995 roku wszczęli strzelaninę przy sklepie w centrum gudermesu, drugiego co do wielkości miasta iczkerii, a żołnierze innych rosyjskich oddziałów wzięli ją za atak i trzy i pół godziny strzelali w mieście. według wyliczeń prokuratury, którą rosja osadziła w groznym, okupanci zabili tego dnia dziesięć bezbronnych osób i ranili osiem(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 7 lipca 1995 roku, podczas rokowań rosji z iczkerią, rosyjscy wojskowi zabili w prigorodnoje, wsi pod groznym, siedmioro czeczenów z rodziny czapanowów, wśród nich dzieci i starców(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). od 15 grudnia 1995 roku załogi rosyjskich śmigłowców rozstrzeliwały czeczenów, którzy uchodzili przed ostrzałem z gudermesu. na drodze na wschód od miasta lotnicy zabili albo ranili około piętnastu osób(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: caught in the crossfire: civilians in gudermes and pervomayskoye 1996). 19-20 grudnia 1995 roku, ponownie zagarnąwszy gudermes, który pięć dni wcześniej wyzwoliły siły zbrojne iczkerii, rosyjscy żołnierze obchodzili domy i wrzucali granaty do piwnic, w których chowali się starcy, chorzy i ranni. dowódca wojsk okupacyjnych szkirko podał liczbę 267 cywilów zabitych w gudermesie (więcej: „kłamstwa o własnych działaniach”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+rosyjscy żołnierze, którzy wdarli się do siernowodska, wsi na zachodzie iczkerii, 3 marca 1996 roku rozstrzelali z transportera opancerzonego trzech mężczyzn w samochodzie osobowym i ranili czwartego(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 17 marca, podczas drugiego szturmu na samaszki, rosyjscy żołnierze wyprowadzili z piwnicy na podwórzu przy ulicy kalinina około 40 czeczenów, wśród nich 10-15 dzieci, i ustawili ich pod ścianą. wyszedłszy za bramę, okupanci wrzucili na podwórze trzy granaty i ranili 17 osób, z których dwie kobiety zmarły od ran(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 19 marca rosyjscy żołnierze wyprowadzili z piwnic jednego z podwórzy w samaszkach chowających się tam czeczenów i ustawili ich pod ścianą. okupanci zabili serią z automatu czeczenkę zachud żadijewą, która nie zrozumiała wydanego po rosyjsku rozkazu „stanąć pod ścianą”(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 25 kwietnia 1996 roku żołnierze z rosyjskiego posterunku ostrzelali autobusy, którymi z okrążonego szali wywożono kobiety i dzieci. okupanci ranili dziewięć osób, z których jedna kobieta zmarła od ran(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: chechen republic - russian federation: civilians under russian bombardment - continued fear for safety of civilians in shali (eur 46/24/96) 1996). nocą 15 lipca 1996 roku na północno-zachodnim przedmieściu groznego żołnierze wojsk wewnętrznych msw rosji z dwóch transporterów opancerzonych rozstrzelali bezbronnych ludzi w samochodach osobowych i zabili 12 albo 13 osób. okupanci podpalili samochody i niektórym ciałom obcięli uszy (więcej: „bezczeszczenie zwłok”)(citation: daily report: central eurasia (fbis-sov-96-139) 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 1 sierpnia omonowcy msw rosji napadli na osiedle dolinskij na północny zachód od groznego i zastrzelili dwóch młodych mężczyzn, którzy spali w samochodzie przy domach (więcej: „porwania ludzi”)(citation: chechen republic - russian federation: &#34;disappearance&#34; / possible extrajudicial execution (ua 196/96, eur 46/35/96) 1996). 10 sierpnia rosyjscy żołnierze, którzy zagarniali rejon ulicy abakanskiej w groznym, strzelali z miotaczy ognia do piwnic domów, nie sprawdzając, czy są tam ludzie. w piwnicy domu nr 40 okupanci spalili 12 czeczenów z dwóch rodzin, wśród nich dwoje dzieci w wieku trzech i czterech lat i 85-letnią kobietę(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 19 sierpnia 1996 roku dowództwo wojsk okupacyjnych zażądało od wszystkich, którzy pozostawali w groznym, żeby w ciągu 48 godzin opuścili miasto (więcej: „kary zbiorowe”). następnego dnia koło wsi gojty na południe od groznego załoga rosyjskiego śmigłowca ostrzelała uchodźców, którzy wyjeżdżali ze stolicy autobusami i samochodami osobowymi, i zabiła od dziesięciu do dwunastu osób(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: human rights watch world report 1997: the russian federation 1997).
+
+według wniosków „memoriału” wojska rosyjskie przez całą wojnę celowo atakowały cywilów, a najwięcej z nich zabiły bombardowaniami i ostrzałami(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). tim guldimann, szef misji organizacji bezpieczeństwa i współpracy w europie w groznym, pisał, że w marcu 1996 roku jego współpracownicy nazwali działania rosji w raporcie dla kierownictwa organizacji wojną przeciw ludności cywilnej bez konieczności wojskowej(citation: supporting the doves against the hawks: experiences of the osce assistance group to chechnya 1998).
+
+obrońcy praw człowieka z „memoriału” piszą, że rosja nie liczyła bezbronnych czeczenów, których zabiła(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). misja obserwacyjna wypytała 265 rodzin uchodźców z groznego i na podstawie ich relacji oszacowała, że od grudnia 1994 roku do marca 1995 roku okupanci zabili w mieście 25-29 tysięcy osób(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). w marcu 1996 roku sekretarz generalny onz w raporcie dla komisji praw człowieka onz przytoczył wyliczenie rosyjskich organizacji obrony praw człowieka: od 25 listopada 1994 roku do 15 kwietnia 1995 roku w iczkerii wskutek wojny rosji zginęło 26 550 cywilów, wśród nich 2300 dzieci poniżej 15 lat i 5050 kobiet(citation: the situation of human rights in the republic of chechnya of the russian federation. report of the secretary-general (e/cn.4/1996/13) 1996). w dorocznym raporcie za 1996 rok human rights watch oszacowała liczbę cywilów zabitych w iczkerii od grudnia 1994 roku na od 18 500 do 80 000(citation: human rights watch world report 1997: the russian federation 1997).
+
+przez całą wojnę rosyjskie sądy wojskowe skazały za zabójstwa cywilów siedmiu wojskowych (więcej: „bezkarność sprawców”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+w sierpniu 1996 roku siły zbrojne iczkerii wyzwoliły grozny od okupantów, zmuszając rosję, by zasiadła do stołu rokowań(citation: the war in chechnya 1999). 31 sierpnia 1996 roku podpisano porozumienia pokojowe w chasawjurcie (więcej: „fikcyjne traktaty”)(citation: хасавюртовские соглашения 1996). 31 grudnia 1996 roku ostatnie wojska rosyjskie opuściły republikę(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0011"
+                 data-tools="S0010"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Wrzesień 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1994–1996</span>
+                <span class="dc-proc-t">
+Pierwsza wojna rosyjsko-czeczeńska                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1193/" data-kind="campaign" data-id="C1193">Pierwsza wojna rosyjsko-czeczeńska (1994–1996)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Jesienią 1994 roku Rosja napadła na Czeczeńską Republikę Iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. Okupanci zabijali bezbronnych Czeczenów na drogach, w domach i w piwnicach.</p><p>W zagarniętych wsiach i miastach rosyjscy żołnierze z milicjantami chodzili po domach podczas „zaczystek” (tak Rosjanie nazywali przeszukania domów i zatrzymania Czeczenów). Okupanci wrzucali granaty do piwnic, w których rodziny chowały się przed ostrzałem. Rosyjscy żołnierze podpalali domy razem z ludźmi. Pod ścianami domów okupanci rozstrzeliwali bezbronnych Czeczenów, wśród nich kobiety i starców<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Rosyjscy snajperzy strzelali do tych, którzy wychodzili z domów i piwnic. Pod ogniem snajperów czeczeńskie rodziny po kilka dni nie mogły zabrać z ulic i pochować ciał swoich krewnych<span onclick=scrollToRef('scite-33') id="scite-ref-33-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/656" target="_blank" data-hasqtip="32" aria-describedby="qtip-32">[33]</a></sup></span><span onclick=scrollToRef('scite-34') id="scite-ref-34-a" class="scite-citeref-number" title="Amnesty International. Russian Federation: Human rights violations in the Chechen Republic (EUR 46/20/96). 1996." data-reference="Russian Federation: Human rights violations in the Chechen Republic (EUR 46/20/96) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/659" target="_blank" data-hasqtip="33" aria-describedby="qtip-33">[34]</a></sup></span>.</p><p>Rosyjscy wojskowi 17 grudnia 1994 roku rozstrzelali z transporterów opancerzonych kolumnę uchodźców z Groznego przy granicy z kontrolowaną przez Rosję Inguszetią i zabili na miejscu dziesięć osób<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Rosyjski lotnik 22 grudnia 1994 roku zbombardował samochody osobowe, które zgromadziły się na skrzyżowaniu w Groznym, a potem wystrzelił jeszcze dwie rakiety w tych, którzy przybiegli pomagać rannym. W sumie na skrzyżowaniu okupanci zabili do dwudziestu osób<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-35') id="scite-ref-35-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="34" aria-describedby="qtip-34">[35]</a></sup></span>.</p><p>Na początku stycznia 1995 roku żołnierze sił specjalnych z 67. brygady rosyjskiego wywiadu wojskowego zawalili górską drogę, którą czeczeńscy cywile uchodzili z Groznego przed ostrzałem. Zwiadowcy wezwali lotnictwo szturmowe i rosyjscy lotnicy zbombardowali samochody uchodźców, które zgromadziły się przy zawale<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. W Szali, mieście na południowy wschód od Groznego, 3 stycznia 1995 roku rosyjscy lotnicy zrzucili bomby kasetowe na targ samochodowy i drugi raz zbombardowali tych, którzy przybiegli pomagać rannym (więcej: „Ataki bez rozróżnienia”)<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-35') id="scite-ref-35-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="34" aria-describedby="qtip-34">[35]</a></sup></span>. Rosyjscy wojskowi, którzy przeszukiwali podwórza w osiedlu Butienko na obrzeżach Groznego, 29 stycznia i 3 lutego 1995 roku rozstrzelali z automatów cztery osoby, wśród nich trzy z rodziny Gagajewów<span onclick=scrollToRef('scite-35') id="scite-ref-35-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="34" aria-describedby="qtip-34">[35]</a></sup></span><span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Omonowcy, funkcjonariusze SOBR-u (milicyjne oddziały specjalne) i żołnierze wojsk wewnętrznych MSW Rosji (poprzedników dzisiejszej Rosgwardii) 3 lutego przeszukiwali domy w Pietropawłowskiej, stanicy na północny wschód od Groznego, i zabili pięciu Czeczenów<span onclick=scrollToRef('scite-36') id="scite-ref-36-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="35" aria-describedby="qtip-35">[36]</a></sup></span>.</p><p>Na początku marca 1995 roku Siły Zbrojne Iczkerii pod naciskiem mieszkańców wsi były zmuszone odejść z Samaszek, wsi na zachodzie Czeczeńskiej Republiki. 7 kwietnia, po ostrzale, około 250 żołnierzy brygady sofrińskiej wojsk wewnętrznych MSW Rosji, omonowcy i funkcjonariusze SOBR-u z Moskwy, spod Moskwy i z Orenburga szturmowali wieś. Okupanci zagarnęli Samaszki po krótkiej walce z niewielką grupą uzbrojonych Czeczenów ze wsi<span onclick=scrollToRef('scite-37') id="scite-ref-37-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="36" aria-describedby="qtip-36">[37]</a></sup></span><span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Wieczorem rosyjscy żołnierze zapędzili czterech mężczyzn, którzy chowali się w komórce, do kanału do naprawy samochodów w garażu i rozstrzelali ich z automatów. Okupanci zabili 71-letniego Musaita Isajewa i ranili Nasruddina Bazujewa i Saławdiego Umachanowa, a Abdurachman Czindigajew przeżył. Saławdi Umachanow 4 sierpnia 1995 roku opowiedział pracownikowi „Memoriału” Olegowi Orłowowi: „Musa [Musait Isajew] mówi: «Chłopaki, nie strzelajcie. Bydło trzeba nakarmić... Nie strzelajcie»… Momentalnie puścili w niego stamtąd serię z automatu”. Następnego dnia rosyjscy wojskowi zabili rannego Nasruddina Bazujewa i jego córkę Raisę Masajewą<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>.</p><p>8 kwietnia, kiedy we wsi nikt już nie stawiał oporu, żołnierze, omonowcy i funkcjonariusze SOBR-u przeszukiwali domy. Sadułła Jusupow, Czeczen w podeszłym wieku z Samaszek, 13 kwietnia opowiedział pracownikowi „Memoriału” Olegowi Orłowowi: „O dziesiątej rano przybiegli tu żołnierze… Wrzeszczeli nieludzkim głosem, klęli, bluzgali, krzyczeli: «Wychodźcie, suki!» i do każdego domu podchodzili, strzelali”. Rosyjski żołnierz strzelił z automatu do ziemnej piwnicy, w której on się schował, a drugi okupant wrzucił tam granat i go ranił. Wydostawszy się, Sadułła Jusupow zobaczył na ulicy ciała sześciorga sąsiadów, wśród nich dwóch starców i kobiety<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Rosyjscy wojskowi zastrzelili Lecziego Arsajewa z dwudziestu metrów, nie próbując go zatrzymać, kiedy wieszał białą flagę na płocie swojego domu. Na ulicy Szaripowa rosyjscy żołnierze podpalili dom, w którym chowali się Czeczeni. Okupanci od razu zastrzelili Abi Achmetową, która wyszła z ognia z podniesionymi rękami. W raporcie Misji Obserwacyjnej rosyjskich organizacji obrony praw człowieka napisano, że Juki Gajtukajewa, Madu Rasujew i Kesirt Rasujewa nie zdołali wydostać się z płonącego domu i najwyraźniej spłonęli żywcem<span onclick=scrollToRef('scite-37') id="scite-ref-37-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="36" aria-describedby="qtip-36">[37]</a></sup></span>. Misja opublikowała imienną listę 103 osób, które okupanci zabili w Samaszkach 7 i 8 kwietnia<span onclick=scrollToRef('scite-37') id="scite-ref-37-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="36" aria-describedby="qtip-36">[37]</a></sup></span>. Obrońcy praw człowieka z „Memoriału” piszą, że co najmniej połowę z nich rosyjscy wojskowi zabili celowo<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>.</p><p>Pijani rosyjscy wojskowi 23 kwietnia 1995 roku wszczęli strzelaninę przy sklepie w centrum Gudermesu, drugiego co do wielkości miasta Iczkerii, a żołnierze innych rosyjskich oddziałów wzięli ją za atak i trzy i pół godziny strzelali w mieście. Według wyliczeń prokuratury, którą Rosja osadziła w Groznym, okupanci zabili tego dnia dziesięć bezbronnych osób i ranili osiem<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. 7 lipca 1995 roku, podczas rokowań Rosji z Iczkerią, rosyjscy wojskowi zabili w Prigorodnoje, wsi pod Groznym, siedmioro Czeczenów z rodziny Czapanowów, wśród nich dzieci i starców<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Od 15 grudnia 1995 roku załogi rosyjskich śmigłowców rozstrzeliwały Czeczenów, którzy uchodzili przed ostrzałem z Gudermesu. Na drodze na wschód od miasta lotnicy zabili albo ranili około piętnastu osób<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-33') id="scite-ref-33-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/656" target="_blank" data-hasqtip="32" aria-describedby="qtip-32">[33]</a></sup></span>. 19-20 grudnia 1995 roku, ponownie zagarnąwszy Gudermes, który pięć dni wcześniej wyzwoliły Siły Zbrojne Iczkerii, rosyjscy żołnierze obchodzili domy i wrzucali granaty do piwnic, w których chowali się starcy, chorzy i ranni. Dowódca wojsk okupacyjnych Szkirko podał liczbę 267 cywilów zabitych w Gudermesie (więcej: „Kłamstwa o własnych działaniach”)<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>.</p><p>Rosyjscy żołnierze, którzy wdarli się do Siernowodska, wsi na zachodzie Iczkerii, 3 marca 1996 roku rozstrzelali z transportera opancerzonego trzech mężczyzn w samochodzie osobowym i ranili czwartego<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. 17 marca, podczas drugiego szturmu na Samaszki, rosyjscy żołnierze wyprowadzili z piwnicy na podwórzu przy ulicy Kalinina około 40 Czeczenów, wśród nich 10-15 dzieci, i ustawili ich pod ścianą. Wyszedłszy za bramę, okupanci wrzucili na podwórze trzy granaty i ranili 17 osób, z których dwie kobiety zmarły od ran<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-36') id="scite-ref-36-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="35" aria-describedby="qtip-35">[36]</a></sup></span>. 19 marca rosyjscy żołnierze wyprowadzili z piwnic jednego z podwórzy w Samaszkach chowających się tam Czeczenów i ustawili ich pod ścianą. Okupanci zabili serią z automatu Czeczenkę Zachud Żadijewą, która nie zrozumiała wydanego po rosyjsku rozkazu „stanąć pod ścianą”<span onclick=scrollToRef('scite-36') id="scite-ref-36-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="35" aria-describedby="qtip-35">[36]</a></sup></span>. 25 kwietnia 1996 roku żołnierze z rosyjskiego posterunku ostrzelali autobusy, którymi z okrążonego Szali wywożono kobiety i dzieci. Okupanci ranili dziewięć osób, z których jedna kobieta zmarła od ran<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-38') id="scite-ref-38-a" class="scite-citeref-number" title="Amnesty International. CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians under Russian bombardment - continued fear for safety of civilians in Shali (EUR 46/24/96). 1996." data-reference="CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians under Russian bombardment - continued fear for safety of civilians in Shali (EUR 46/24/96) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1395" target="_blank" data-hasqtip="37" aria-describedby="qtip-37">[38]</a></sup></span>. Nocą 15 lipca 1996 roku na północno-zachodnim przedmieściu Groznego żołnierze wojsk wewnętrznych MSW Rosji z dwóch transporterów opancerzonych rozstrzelali bezbronnych ludzi w samochodach osobowych i zabili 12 albo 13 osób. Okupanci podpalili samochody i niektórym ciałom obcięli uszy (więcej: „Bezczeszczenie zwłok”)<span onclick=scrollToRef('scite-39') id="scite-ref-39-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-139). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-139) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1364" target="_blank" data-hasqtip="38" aria-describedby="qtip-38">[39]</a></sup></span><span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. 1 sierpnia omonowcy MSW Rosji napadli na osiedle Dolinskij na północny zachód od Groznego i zastrzelili dwóch młodych mężczyzn, którzy spali w samochodzie przy domach (więcej: „Porwania ludzi”)<span onclick=scrollToRef('scite-40') id="scite-ref-40-a" class="scite-citeref-number" title="Amnesty International. CHECHEN REPUBLIC - RUSSIAN FEDERATION: &quot;Disappearance&quot; / Possible extrajudicial execution (UA 196/96, EUR 46/35/96). 1996." data-reference="CHECHEN REPUBLIC - RUSSIAN FEDERATION: "Disappearance" / Possible extrajudicial execution (UA 196/96, EUR 46/35/96) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1275" target="_blank" data-hasqtip="39" aria-describedby="qtip-39">[40]</a></sup></span>. 10 sierpnia rosyjscy żołnierze, którzy zagarniali rejon ulicy Abakanskiej w Groznym, strzelali z miotaczy ognia do piwnic domów, nie sprawdzając, czy są tam ludzie. W piwnicy domu nr 40 okupanci spalili 12 Czeczenów z dwóch rodzin, wśród nich dwoje dzieci w wieku trzech i czterech lat i 85-letnią kobietę<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. 19 sierpnia 1996 roku dowództwo wojsk okupacyjnych zażądało od wszystkich, którzy pozostawali w Groznym, żeby w ciągu 48 godzin opuścili miasto (więcej: „Kary zbiorowe”). Następnego dnia koło wsi Gojty na południe od Groznego załoga rosyjskiego śmigłowca ostrzelała uchodźców, którzy wyjeżdżali ze stolicy autobusami i samochodami osobowymi, i zabiła od dziesięciu do dwunastu osób<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-41') id="scite-ref-41-a" class="scite-citeref-number" title="Human Rights Watch. Human Rights Watch World Report 1997: The Russian Federation. 1997." data-reference="Human Rights Watch World Report 1997: The Russian Federation 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1253" target="_blank" data-hasqtip="40" aria-describedby="qtip-40">[41]</a></sup></span>.</p><p>Według wniosków „Memoriału” wojska rosyjskie przez całą wojnę celowo atakowały cywilów, a najwięcej z nich zabiły bombardowaniami i ostrzałami<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Tim Guldimann, szef misji Organizacji Bezpieczeństwa i Współpracy w Europie w Groznym, pisał, że w marcu 1996 roku jego współpracownicy nazwali działania Rosji w raporcie dla kierownictwa organizacji wojną przeciw ludności cywilnej bez konieczności wojskowej<span onclick=scrollToRef('scite-42') id="scite-ref-42-a" class="scite-citeref-number" title="Guldimann T. Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya. 1998." data-reference="Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/681" target="_blank" data-hasqtip="41" aria-describedby="qtip-41">[42]</a></sup></span>.</p><p>Obrońcy praw człowieka z „Memoriału” piszą, że Rosja nie liczyła bezbronnych Czeczenów, których zabiła<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Misja Obserwacyjna wypytała 265 rodzin uchodźców z Groznego i na podstawie ich relacji oszacowała, że od grudnia 1994 roku do marca 1995 roku okupanci zabili w mieście 25-29 tysięcy osób<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. W marcu 1996 roku Sekretarz Generalny ONZ w raporcie dla Komisji Praw Człowieka ONZ przytoczył wyliczenie rosyjskich organizacji obrony praw człowieka: od 25 listopada 1994 roku do 15 kwietnia 1995 roku w Iczkerii wskutek wojny Rosji zginęło 26 550 cywilów, wśród nich 2300 dzieci poniżej 15 lat i 5050 kobiet<span onclick=scrollToRef('scite-43') id="scite-ref-43-a" class="scite-citeref-number" title="UN Commission on Human Rights, 52nd session. The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13). 1996." data-reference="The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/658" target="_blank" data-hasqtip="42" aria-describedby="qtip-42">[43]</a></sup></span>. W dorocznym raporcie za 1996 rok Human Rights Watch oszacowała liczbę cywilów zabitych w Iczkerii od grudnia 1994 roku na od 18 500 do 80 000<span onclick=scrollToRef('scite-41') id="scite-ref-41-a" class="scite-citeref-number" title="Human Rights Watch. Human Rights Watch World Report 1997: The Russian Federation. 1997." data-reference="Human Rights Watch World Report 1997: The Russian Federation 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1253" target="_blank" data-hasqtip="40" aria-describedby="qtip-40">[41]</a></sup></span>.</p><p>Przez całą wojnę rosyjskie sądy wojskowe skazały za zabójstwa cywilów siedmiu wojskowych (więcej: „Bezkarność sprawców”)<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>.</p><p>W sierpniu 1996 roku Siły Zbrojne Iczkerii wyzwoliły Grozny od okupantów, zmuszając Rosję, by zasiadła do stołu rokowań<span onclick=scrollToRef('scite-44') id="scite-ref-44-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="43" aria-describedby="qtip-43">[44]</a></sup></span>. 31 sierpnia 1996 roku podpisano porozumienia pokojowe w Chasawjurcie (więcej: „Fikcyjne traktaty”)<span onclick=scrollToRef('scite-45') id="scite-ref-45-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="44" aria-describedby="qtip-44">[45]</a></sup></span>. 31 grudnia 1996 roku ostatnie wojska rosyjskie opuściły republikę<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1193.T0104/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0104</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0019/"><span aria-hidden="true">←</span>Interwencja zbrojna</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0151/"><span aria-hidden="true">→</span>Narzucanie obcych rządów</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/82" target="_blank">
+                        Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/94" target="_blank">
+                        Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/95" target="_blank">
+                        Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/96" target="_blank">
+                        Ермолов А. П. Записки А.П. Ермолова. 1798-1826 гг. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/75" target="_blank">
+                        Потто В. А. Кавказская война. В 5 томах. Том 2. Ермоловское время. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/78" target="_blank">
+                        Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/105" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/122" target="_blank">
+                        Полторацкий В. А. Воспоминания. 1895.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/129" target="_blank">
+                        Покровский Н. И. Кавказские войны и имамат Шамиля. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/107" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/119" target="_blank">
+                        Волконский Н. А. Погром Чечни (1852). 1880.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/195" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/180" target="_blank">
+                        Weinberg R. The Pogrom of 1905 in Odessa. 1992.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/614" target="_blank">
+                        Муравьёв М. А. Приказ М. А. Муравьева о задачах армии по обороне Киева после его освобождения. 1918.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/611" target="_blank">
+                        Антонов-Овсеенко В. А. Записки о гражданской войне. Т. 1. 1924.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/617" target="_blank">
+                        Бош Е. Б. Заседание Совета Р. и С. Д. 28 января. 1918.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/496" target="_blank">
+                        Гриневич В. А., Гриневич Л. В. Слідча справа М.А.Муравйова: Документована історія. 2001.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/618" target="_blank">
+                        Муравьёв М. А. Лист Михайла Артемовича Муравйова В. О. Антонову-Овсієнку з проханням посприяти у звільненні з Таганської в'язниці. 1918.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/250" target="_blank">
+                        Грушевський М. С. Ілюстрована історія України. 1921.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/22" target="_blank">
+                        Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/en/548" target="_blank">
+                        Аренин С. П. Бандитизм на Северном Кавказе в годы Великой Отечественной войны. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/en/369" target="_blank">
+                        Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/en/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/en/260" target="_blank">
+                        Исакиева З. С. Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/en/554" target="_blank">
+                        Новая газета. Ликвидировать ввиду нетранспортабельности. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-28" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-28" href="https://archive.decolonial.ist/en/403" target="_blank">
+                        Президиум Центрального комитета КПСС. Постановление Президиума ЦК КПСС «О политическом и хозяйственном состоянии западных областей Украинской ССР». 1953.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-29" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-29" href="https://archive.decolonial.ist/en/186" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-30" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-30" href="https://archive.decolonial.ist/en/201" target="_blank">
+                        Тарасов А. Норильский завет. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-31" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-31" href="https://archive.decolonial.ist/en/214" target="_blank">
+                        Національний музей Голодомору-геноциду. 70 років жорстокого придушення Кенгірського повстання. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-32" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-32" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-33" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-33" href="https://archive.decolonial.ist/en/656" target="_blank">
+                        Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-34" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-34" href="https://archive.decolonial.ist/en/659" target="_blank">
+                        Amnesty International. Russian Federation: Human rights violations in the Chechen Republic (EUR 46/20/96). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-35" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-35" href="https://archive.decolonial.ist/en/986" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-36" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-36" href="https://archive.decolonial.ist/en/988" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-37" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-37" href="https://archive.decolonial.ist/en/662" target="_blank">
+                        Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-38" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-38" href="https://archive.decolonial.ist/en/1395" target="_blank">
+                        Amnesty International. CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians under Russian bombardment - continued fear for safety of civilians in Shali (EUR 46/24/96). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-39" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-39" href="https://archive.decolonial.ist/en/1364" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-139). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-40" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-40" href="https://archive.decolonial.ist/en/1275" target="_blank">
+                        Amnesty International. CHECHEN REPUBLIC - RUSSIAN FEDERATION: "Disappearance" / Possible extrajudicial execution (UA 196/96, EUR 46/35/96). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-41" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-41" href="https://archive.decolonial.ist/en/1253" target="_blank">
+                        Human Rights Watch. Human Rights Watch World Report 1997: The Russian Federation. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-42" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-42" href="https://archive.decolonial.ist/en/681" target="_blank">
+                        Guldimann T. Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-43" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-43" href="https://archive.decolonial.ist/en/658" target="_blank">
+                        UN Commission on Human Rights, 52nd session. The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-44" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-44" href="https://archive.decolonial.ist/en/1127" target="_blank">
+                        Knezys S., Sedlickas R. The War in Chechnya. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-45" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-45" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 24 września 2026</span> <span>wersja 1.2</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0104" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0104.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

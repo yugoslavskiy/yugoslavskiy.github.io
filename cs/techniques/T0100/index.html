@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0100/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0100/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0100/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0100/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0100/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0100/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0100/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Uchvácení náboženských institucí, technika T0100 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0100/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Uchvácení náboženských institucí, technika T0100 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0100/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0100/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0100/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0100/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0100/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0003/">Uchvácení správy</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Uchvácení náboženských institucí</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0100</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0003/">Uchvácení správy</a>, <a href="/cs/tactics/TA0005/">Upevnění</a></span> <span id="card-platforms">Nochčiové (Čečenci), Ukrajinci</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou nad místními náboženskými institucemi zavádět přímou silovou a administrativní kontrolu, zbavovat je kanonické nezávislosti a podřizovat je svým duchovním centrům. Likvidace nezávislé jurisdikce umožňuje odstranit uznávané národní instituce (uchvácení správy) a využívat náboženský aparát k dlouhodobému vnucování loajality a ideologickému upevnění okupace.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">5</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="uchvácení náboženských institucí likvidace nezávislé jurisdikce, aby se církev stala nástrojem asimilace – připojení ukrajinské církve k moskevské v roce 1686(citation: приєднання церкви української до московської в 1686 році 1948). ekumenický patriarchát později oficiálně konstatoval, že tyto kroky „byly provedeny zcela v nesouladu se zákonnými kanonickými předpisy“(citation: патріарший і синодальний томос 1924)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0011"
+                 data-date="1685-01-01 00:00:00+00:00" data-seen="Leden 1685">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1685–1690</span>
+                <span class="dc-proc-t">
+Anexe Kyjevské metropolie Moskevským patriarchátem                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0008/" data-kind="campaign" data-id="C0008">Anexe Kyjevské metropolie Moskevským patriarchátem (1685–1690)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0011/" data-kind="tool" data-id="S0011">Moskevský patriarchát</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Likvidace nezávislé jurisdikce, aby se církev stala nástrojem asimilace – připojení ukrajinské církve k moskevské v roce 1686<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Огієнко І. (митрополит Іларіон). Приєднання церкви української до московської в 1686 році. 1948." data-reference="Приєднання церкви української до московської в 1686 році 1948"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/168" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Ekumenický patriarchát později oficiálně konstatoval, že tyto kroky „byly provedeny zcela v nesouladu se zákonnými kanonickými předpisy“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Вселенський патріархат. Патріарший і Синодальний Томос. 1924." data-reference="Патріарший і Синодальний Томос 1924"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/164" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0008.T0100/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0008.T0100</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="uchvácení náboženských institucí likvidace nezávislé duchovní struktury na pravobřežní ukrajině v roce 1839: „v souvislosti s likvidací unie carským režimem v tomto regionu (1839) byl klášter zavřen a jeho stavby zničeny“(citation: енциклопедія історії україни: т. 9 2012)."
+                 data-people="Ukrajinci"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1839-01-01 00:00:00+00:00" data-seen="Leden 1839">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1839</span>
+                <span class="dc-proc-t">
+Likvidace řeckokatolické církve                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0059/" data-kind="campaign" data-id="C0059">Likvidace řeckokatolické církve (1839)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Likvidace nezávislé duchovní struktury na Pravobřežní Ukrajině v roce 1839: „v souvislosti s likvidací unie carským režimem v tomto regionu (1839) byl klášter zavřen a jeho stavby zničeny“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0059.T0100/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0059.T0100</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="uchvácení náboženských institucí kolonizátor odebíral čečenským duchovním dary věřících a zavíral jejich chrámy. na podzim 1929 v gojtách kolonizátoři brali mešitu za nesplněný „obilní úkol“ - normu odevzdání obilí impériu; mluvil o tom vůdce povstání v šali šita istamulov: „podívejte se, jakou ohavnost páchají v gojtách; oznámili, že dokud nesplníte obilí, vezmeme vám na tu dobu mešitu. co je tohle za pořádky, když čečenskému národu berou jeho poslední víru…“(citation: политические репрессии в чечне 1920-1930-х годов 2019). historici j. z. achmadov a e. ch. chasmagomadov píší, že v roce 1929 v nadtěrečném okrese „začíná experiment s odstavením mullů od rozdělování dobrovolných darů muslimů ve prospěch chudých a duchovenstva — zakátu“ - impérium předalo rozdělování svým výborům rolnické vzájemné pomoci(citation: история чечни в xix-xx веках 2005). kolonizátor zničil většinu mešit čečenska - počty před a po uvádí historik k. g. dendijev: před ruskou revolucí bylo v čečensku „2675 mešit, 60 tis. muridů [žáků šejchů], členů různých náboženských organizací, 38 šejchů, 850 mullů a 140 duchovních škol“, - a počet z poloviny roku 1937: „401 mešita, když nepočítáme kubové [malé čtvrťové]“, při nichž „pracovalo 406 mullů“(citation: политические репрессии в чечне 1920-1930-х годов 2019). velitel okupačních vojsk severokavkazského vojenského okruhu belov v hlášení velení okruhu krajskému výboru strany („severokavkazský krajkom vks(b)“) o výsledcích vojenské operace z jara 1930 uvedl zavírání mešit na rozkaz kolonizátorů mezi důvody, proč čečenské auly povstaly se zbraní v ruce(citation: вайнахи и имперская власть 2011)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1927-01-01 00:00:00+00:00" data-seen="Leden 1927">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1927–1936</span>
+                <span class="dc-proc-t">
+Kolektivizace Čečenska                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1178/" data-kind="campaign" data-id="C1178">Kolektivizace Čečenska (1927-1936)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Kolonizátor odebíral čečenským duchovním dary věřících a zavíral jejich chrámy. Na podzim 1929 v Gojtách kolonizátoři brali mešitu za nesplněný „obilní úkol“ - normu odevzdání obilí impériu; mluvil o tom vůdce povstání v Šali Šita Istamulov: „Podívejte se, jakou ohavnost páchají v Gojtách; oznámili, že dokud nesplníte obilí, vezmeme vám na tu dobu mešitu. Co je tohle za pořádky, když čečenskému národu berou jeho poslední víru…“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Historici J. Z. Achmadov a E. Ch. Chasmagomadov píší, že v roce 1929 v Nadtěrečném okrese „začíná experiment s odstavením mullů od rozdělování dobrovolných darů muslimů ve prospěch chudých a duchovenstva — zakátu“ - impérium předalo rozdělování svým výborům rolnické vzájemné pomoci<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Kolonizátor zničil většinu mešit Čečenska - počty před a po uvádí historik K. G. Dendijev: před ruskou revolucí bylo v Čečensku „2675 mešit, 60 tis. muridů [žáků šejchů], členů různých náboženských organizací, 38 šejchů, 850 mullů a 140 duchovních škol“, - a počet z poloviny roku 1937: „401 mešita, když nepočítáme kubové [malé čtvrťové]“, při nichž „pracovalo 406 mullů“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/544" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Velitel okupačních vojsk Severokavkazského vojenského okruhu Belov v hlášení velení okruhu krajskému výboru strany („Severokavkazský krajkom VKS(b)“) o výsledcích vojenské operace z jara 1930 uvedl zavírání mešit na rozkaz kolonizátorů mezi důvody, proč čečenské auly povstaly se zbraní v ruce<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1178.T0100/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1178.T0100</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="uchvácení náboženských institucí masové zavírání a ničení kostelů a také represe proti duchovním s cílem úplně rozbít ukrajinskou autokefální pravoslavnou církev (uapc)(citation: відносини держави, суспільства і особи під час створення радянського ладу в україні (1917 – 1938 рр.) 2013)."
+                 data-people="Ukrajinci"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1933-01-01 00:00:00+00:00" data-seen="Leden 1933">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1933–1938</span>
+                <span class="dc-proc-t">
+Kulturní teror a „rozstřílené obrození“                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0079/" data-kind="campaign" data-id="C0079">Kulturní teror a „rozstřílené obrození“ (1933–1938)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0017/" data-kind="tool" data-id="S0017">Tajná policie a tajné služby</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Masové zavírání a ničení kostelů a také represe proti duchovním s cílem úplně rozbít Ukrajinskou autokefální pravoslavnou církev (UAPC)<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/22" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0079.T0100/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0079.T0100</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="uchvácení náboženských institucí po návratu čečenců z vyhnanství kolonizátor nedovolil otevřít ani jednu mešitu a prostřednictvím svých úředníků rozhodoval, kdo a kde se smí modlit. úředník pro dohled nad náboženstvím muzarov psal ve zprávě 25. srpna 1983: „v čečensko-ingušsku v předříjnovém období [před rokem 1917] neomezeně vládla muslimská ideologie. bylo zde 2675 mešit, 60 tis. múridů [členů náboženských bratrstev], 38 šejchů [náboženských učitelů, hlav bratrstev], 2850 mulláhů [islámských duchovních] a 140 duchovních škol. po obnovení autonomie republiky v roce 1957 to dopadlo tak, že na území čečensko-ingušské assr nebyla ani jedna mešita“(citation: отчёт заместителя уполномоченного совета по делам религий по чечено-ингушской асср б. а. музарова о выполнении постановления цк кпсс от 5 апреля 1983 г. о мерах по идеологической изоляции реакционной части мусульманского духовенства 1983). mešity nezmizely samy od sebe. kolonizátor většinu z nich zavřel už před válkou: historici j. z. achmadov a e. ch. chasmagomadov píší, že náboženské školy se „po zavření většiny mešit… přestěhovaly do domů mulláhů a znalců islámu“(citation: история чечни в xix-xx веках 2005). historik dalchan chožajev píše, že v letech vyhnanství „byly vyhazovány do povětří… středověké krypty a předrevoluční mešity, hrobky a svatyně“(citation: так это было: национальные репрессии в ссср 1993); historici achmadov a chasmagomadov dodávají, že v grozném byla „zničena městská mešita“(citation: история чечни в xix-xx веках 2005). budovy, které zůstaly stát, kolonizátor zabral pro kluby a sklady. 21. ledna 1967 podalo 277 věřících z nazraňského okresu žádost o otevření mešity ve vesnici barsuki; úředník pro dohled nad náboženstvím asaulka oznámil do moskvy, že okresní správa rozhodnutím z 10. června 1967 odmítla „žádost projednat s odůvodněním, že, jak zjistila kontrola, ‚mnohé podpisy pod žádostí nepořídily osoby uvedené v žádosti, ale jsou padělané, příjmení některých osob jsou smyšlená‘“(citation: информация уполномоченного совета по делам религий по чечено-ингушской асср а. и. асаулка о религиозном движении 1967). 11. listopadu 1969 vláda regionu, podřízená moskvě, usnesením „o opatřeních k posílení kontroly nad dodržováním zákonů o náboženských kultech“ zapsala, že v okresech „služebníci kultu v řadě případů svévolně stavějí a otevírají modlitebny, pořádají kolektivní obřady na veřejných místech, organizují poutě věřících k takzvaným ‚svatým místům‘“, a „účinná opatření zaměřená na postupné ukončení jejich činnosti se nepřijímají“(citation: постановление совета министров чечено-ингушской асср № 592 о мерах по усилению контроля за соблюдением законодательства о религиозных культах 1969). 18. května 1977 úředník pro dohled nad náboženstvím bobov hlásil šéfovi této vlády kerimovovi: „v republice nejsou žádná muslimská náboženská sdružení ani služebníci kultu registrovaní u orgánů moci, zároveň v rozporu se zákonem neoficiálně působí 263 muslimských náboženských společností a skupin“(citation: справка уполномоченного совета по делам религий по чечено-ингушской асср д. п. бобова председателю совета министров чиасср о состоянии религиозного движения 1977). 19. srpna 1980 bobov oznámil do moskvy: v republice „je 62 budov bývalých mešit… 17 pro kluby a školy, 25 jako skladové prostory, 8 jako tovární dílny, pošty, obchody, 2 jsou předány do užívání věřícím“(citation: сведения уполномоченного совета по делам религий по чечено-ингушской асср д. п. бобова о мечетях и их использовании 1980). historici j. z. achmadov a e. ch. chasmagomadov píší, že okupační úřady regionu „přímo zakazovaly otevírat v čečenských a ingušských vesnicích mešity, ale ani nedovolovaly početným múridským [náboženským] obcím otevřeně konat náboženské obřady“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1965-01-01 00:00:00+00:00" data-seen="Leden 1965">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1965–1989</span>
+                <span class="dc-proc-t">
+„Jen omilostněni“: cizí moc a potlačování národního života Čečenců a Ingušů                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1182/" data-kind="campaign" data-id="C1182">„Jen omilostněni“: cizí moc a potlačování národního života Čečenců a Ingušů (1965-1989)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Po návratu Čečenců z vyhnanství kolonizátor nedovolil otevřít ani jednu mešitu a prostřednictvím svých úředníků rozhodoval, kdo a kde se smí modlit. Úředník pro dohled nad náboženstvím Muzarov psal ve zprávě 25. srpna 1983: „V Čečensko-Ingušsku v předříjnovém období [před rokem 1917] neomezeně vládla muslimská ideologie. Bylo zde 2675 mešit, 60 tis. múridů [členů náboženských bratrstev], 38 šejchů [náboženských učitelů, hlav bratrstev], 2850 mulláhů [islámských duchovních] a 140 duchovních škol. Po obnovení autonomie republiky v roce 1957 to dopadlo tak, že na území Čečensko-ingušské ASSR nebyla ani jedna mešita“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Музаров Б. А., заместитель уполномоченного Совета по делам религий при Совмине СССР по ЧИАССР. Отчёт заместителя уполномоченного Совета по делам религий по Чечено-Ингушской АССР Б. А. Музарова о выполнении постановления ЦК КПСС от 5 апреля 1983 г. О мерах по идеологической изоляции реакционной части мусульманского духовенства. 1983." data-reference="Отчёт заместителя уполномоченного Совета по делам религий по Чечено-Ингушской АССР Б. А. Музарова о выполнении постановления ЦК КПСС от 5 апреля 1983 г. О мерах по идеологической изоляции реакционной части мусульманского духовенства 1983"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/643" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Mešity nezmizely samy od sebe. Kolonizátor většinu z nich zavřel už před válkou: historici J. Z. Achmadov a E. Ch. Chasmagomadov píší, že náboženské školy se „po zavření většiny mešit… přestěhovaly do domů mulláhů a znalců islámu“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Historik Dalchan Chožajev píše, že v letech vyhnanství „byly vyhazovány do povětří… středověké krypty a předrevoluční mešity, hrobky a svatyně“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Алиева С. У. Так это было: национальные репрессии в СССР. 1993." data-reference="Так это было: национальные репрессии в СССР 1993"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/553" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>; historici Achmadov a Chasmagomadov dodávají, že v Grozném byla „zničena městská mešita“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Budovy, které zůstaly stát, kolonizátor zabral pro kluby a sklady. 21. ledna 1967 podalo 277 věřících z Nazraňského okresu žádost o otevření mešity ve vesnici Barsuki; úředník pro dohled nad náboženstvím Asaulka oznámil do Moskvy, že okresní správa rozhodnutím z 10. června 1967 odmítla „žádost projednat s odůvodněním, že, jak zjistila kontrola, ‚mnohé podpisy pod žádostí nepořídily osoby uvedené v žádosti, ale jsou padělané, příjmení některých osob jsou smyšlená‘“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Асаулка А. И., уполномоченный Совета по делам религий при Совмине СССР по ЧИАССР. Информация уполномоченного Совета по делам религий по Чечено-Ингушской АССР А. И. Асаулка о религиозном движении. 1967." data-reference="Информация уполномоченного Совета по делам религий по Чечено-Ингушской АССР А. И. Асаулка о религиозном движении 1967"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/646" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. 11. listopadu 1969 vláda regionu, podřízená Moskvě, usnesením „O opatřeních k posílení kontroly nad dodržováním zákonů o náboženských kultech“ zapsala, že v okresech „služebníci kultu v řadě případů svévolně stavějí a otevírají modlitebny, pořádají kolektivní obřady na veřejných místech, organizují poutě věřících k takzvaným ‚svatým místům‘“, a „účinná opatření zaměřená na postupné ukončení jejich činnosti se nepřijímají“<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Совет Министров ЧИАССР. Постановление Совета Министров Чечено-Ингушской АССР № 592 О мерах по усилению контроля за соблюдением законодательства о религиозных культах. 1969." data-reference="Постановление Совета Министров Чечено-Ингушской АССР № 592 О мерах по усилению контроля за соблюдением законодательства о религиозных культах 1969"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/640" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 18. května 1977 úředník pro dohled nad náboženstvím Bobov hlásil šéfovi této vlády Kerimovovi: „v republice nejsou žádná muslimská náboženská sdružení ani služebníci kultu registrovaní u orgánů moci, zároveň v rozporu se zákonem neoficiálně působí 263 muslimských náboženských společností a skupin“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Бобов Д. П., уполномоченный Совета по делам религий при Совмине СССР по ЧИАССР. Справка уполномоченного Совета по делам религий по Чечено-Ингушской АССР Д. П. Бобова председателю Совета Министров ЧИАССР о состоянии религиозного движения. 1977." data-reference="Справка уполномоченного Совета по делам религий по Чечено-Ингушской АССР Д. П. Бобова председателю Совета Министров ЧИАССР о состоянии религиозного движения 1977"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/644" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. 19. srpna 1980 Bobov oznámil do Moskvy: v republice „je 62 budov bývalých mešit… 17 pro kluby a školy, 25 jako skladové prostory, 8 jako tovární dílny, pošty, obchody, 2 jsou předány do užívání věřícím“<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Бобов Д. П., уполномоченный Совета по делам религий при Совмине СССР по ЧИАССР. Сведения уполномоченного Совета по делам религий по Чечено-Ингушской АССР Д. П. Бобова о мечетях и их использовании. 1980." data-reference="Сведения уполномоченного Совета по делам религий по Чечено-Ингушской АССР Д. П. Бобова о мечетях и их использовании 1980"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/645" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Historici J. Z. Achmadov a E. Ch. Chasmagomadov píší, že okupační úřady regionu „přímo zakazovaly otevírat v čečenských a ingušských vesnicích mešity, ale ani nedovolovaly početným múridským [náboženským] obcím otevřeně konat náboženské obřady“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1182.T0100/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1182.T0100</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0003/">Uchvácení správy</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0133/"><span aria-hidden="true">←</span>Uchvácení moci manipulací s volbami</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0015/"><span aria-hidden="true">→</span>Uplácení elit</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/168" target="_blank">
+                        Огієнко І. (митрополит Іларіон). Приєднання церкви української до московської в 1686 році. 1948.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/164" target="_blank">
+                        Вселенський патріархат. Патріарший і Синодальний Томос. 1924.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/196" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/544" target="_blank">
+                        Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/22" target="_blank">
+                        Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/643" target="_blank">
+                        Музаров Б. А., заместитель уполномоченного Совета по делам религий при Совмине СССР по ЧИАССР. Отчёт заместителя уполномоченного Совета по делам религий по Чечено-Ингушской АССР Б. А. Музарова о выполнении постановления ЦК КПСС от 5 апреля 1983 г. О мерах по идеологической изоляции реакционной части мусульманского духовенства. 1983.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/553" target="_blank">
+                        Алиева С. У. Так это было: национальные репрессии в СССР. 1993.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/646" target="_blank">
+                        Асаулка А. И., уполномоченный Совета по делам религий при Совмине СССР по ЧИАССР. Информация уполномоченного Совета по делам религий по Чечено-Ингушской АССР А. И. Асаулка о религиозном движении. 1967.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/640" target="_blank">
+                        Совет Министров ЧИАССР. Постановление Совета Министров Чечено-Ингушской АССР № 592 О мерах по усилению контроля за соблюдением законодательства о религиозных культах. 1969.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/644" target="_blank">
+                        Бобов Д. П., уполномоченный Совета по делам религий при Совмине СССР по ЧИАССР. Справка уполномоченного Совета по делам религий по Чечено-Ингушской АССР Д. П. Бобова председателю Совета Министров ЧИАССР о состоянии религиозного движения. 1977.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/645" target="_blank">
+                        Бобов Д. П., уполномоченный Совета по делам религий при Совмине СССР по ЧИАССР. Сведения уполномоченного Совета по делам религий по Чечено-Ингушской АССР Д. П. Бобова о мечетях и их использовании. 1980.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 9. srpna 2026</span> <span>verze 1.1</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0100" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0100.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

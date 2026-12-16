@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/tactics/TA0005/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/tactics/TA0005/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/tactics/TA0005/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/tactics/TA0005/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/tactics/TA0005/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/tactics/TA0005/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/tactics/TA0005/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Upevnění, taktika TA0005 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/tactics/TA0005/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Upevnění, taktika TA0005 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/tactics/TA0005/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/tactics/TA0005/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/tactics/TA0005/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/tactics/TA0005/" lang="en" data-lang-switch="en">en</a><a href="&#47;tactics/TA0005/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/" aria-current="page">Taktiky</a><a href="/cs/techniques/">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/" aria-current="page">Taktiky</a><a href="/cs/techniques/">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Upevnění</h1>
+
+
+<p class="dc-meta"><span class="dc-id" id="card-id">TA0005</span></p>
+
+<div class="dc-prose description-body">
+          <p>Přestavba zabraného prostoru pro potřeby dlouhodobé kontroly: osadnický kolonialismus, překrajování správního a územního členění, rusifikace školství a místních názvů, přepisování dějin a kontrola paměti. Cílem je, aby byl návrat k nezávislé existenci pro další generace nemyslitelný.</p>
+
+</div>
+
+<section class="dc-sec" id="techniques">
+  <h2>Techniky<span class="dc-num" id="tacticTechsCount">52</span></h2>
+  <div class="dc-list" data-count="tacticTechsCount">
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v seznamu" aria-label="Hledat v seznamu"></label>
+</div>
+
+    <div class="dc-rows">
+  <a class="dc-row" href="/cs/techniques/T0146/" data-row data-search="administrativní korupce a vydírání t0146"><span class="dc-key">T0146</span><span class="dc-row-t">Administrativní korupce a vydírání</span><span class="dc-row-d">Agresoři mohou využívat svůj vojensko-správní aparát a monopolní postavení na zabraných nebo kolonizovaných územích k vytvoření systému stínových poplatků a soustavného vydírání. Zástupci okupační správy uměle staví byrokratické, logistické a právní překážky a nutí původní obyvatelstvo platit ničím neupravené úplatky za uplatnění základních práv - za možnost obchodovat, svobodně se pohybovat nebo si ponechat majetek. Tato praxe slouží k přímému zisku: aparát metropole se nezákonně obohacuje na úkor zdrojů místního obyvatelstva. Zároveň slouží jako nástroj institucionálního upevnění kontroly, protože dělá ze svévole normu a ukazuje kolonizované společnosti, že je vůči úředníkům agresora naprosto bezprávná.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0017/" data-row data-search="anexe území t0017"><span class="dc-key">T0017</span><span class="dc-row-t">Anexe území</span><span class="dc-row-d">Agresoři mohou násilně a jednostranně připojovat území jiného státu. Takové kroky provází úplné zrušení suverenity zabraného útvaru a konečné začlenění jeho území do právního a hospodářského prostoru okupanta vydáním příslušných manifestů nebo uspořádáním fiktivních volebních procedur.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0168/" data-row data-search="beztrestnost pachatelů t0168"><span class="dc-key">T0168</span><span class="dc-row-t">Beztrestnost pachatelů</span><span class="dc-row-d">Agresoři mohou svým vojákům, policistům a úředníkům zaručovat beztrestnost za zločiny proti původnímu národu: ukrývat viníky, předstírat vyšetřování, odpouštět amnestiemi a odměňovat. Tak kolonizátor žene pachatele k novým zločinům a obětem ukazuje, že je zákon nechrání.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0099/" data-row data-search="braní rukojmí t0099"><span class="dc-key">T0099</span><span class="dc-row-t">Braní rukojmí</span><span class="dc-row-d">Agresoři mohou násilně zajímat a držet civilisty nebo nekombatanty. Tyto činy se používají k operativní neutralizaci obrany (vydírání sil odporu, krytí vojsk). Ve fázi upevnění se tato technika může institucionalizovat v systém zajímání příslušníků elit a vysoce postavených osob (systém „amanátství“), jejichž držení slouží jako státní záruka loajality místního obyvatelstva a prevence protikoloniálních vzpour.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0126/" data-row data-search="bránění rození dětí t0126"><span class="dc-key">T0126</span><span class="dc-row-t">Bránění rození dětí</span><span class="dc-row-d">Agresoři mohou cíleně blokovat biologickou reprodukci kolonizované skupiny, aby postupně snižovali její demografický potenciál. Metoda spočívá v tom, že jsou lidé zbaveni fyzické možnosti počít nebo donosit dítě. Uskutečňuje se přímým lékařským násilím, například nedobrovolnou sterilizací, nebo systematickým vytvářením prostředí nevhodného pro těhotenství a porod. Použití této techniky umožňuje společenství dlouhodobě oslabit a vyhnout se přitom masové fyzické likvidaci současné generace.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0139/" data-row data-search="budování pevností t0139"><span class="dc-key">T0139</span><span class="dc-row-t">Budování pevností</span><span class="dc-row-d">Agresoři mohou na územích původních národů stavět pevnosti, ostrohy a řetězce obranných postavení (vojenské linie). Tato infrastruktura fyzicky odřezává místní obyvatelstvo od životně důležitých zdrojů (například od rovinných pastvin), blokuje komunikace a slouží jako chráněné předmostí pro trvalé rozmístění okupačních vojsk a následné usazování kolonistů z metropole.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0101/" data-row data-search="cenzura t0101"><span class="dc-key">T0101</span><span class="dc-row-t">Cenzura</span><span class="dc-row-d">Agresoři mohou zavádět tvrdou kontrolu nad všemi formami veřejného projevu, tiskem knih a hromadnými sdělovacími prostředky. Zákaz vydávat literaturu bez svolení jmenovaných cenzorů, filtrování informací a represe proti nezávislým autorům umožňují kolonizátorovi monopolizovat informační prostor. Brání to šíření nesouhlasných názorů a zajišťuje, že státní ideologie agresora je kolonizované společnosti vnucována bez jakékoli alternativy.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0117/" data-row data-search="demografická asimilace t0117"><span class="dc-key">T0117</span><span class="dc-row-t">Demografická asimilace</span><span class="dc-row-d">Agresoři mohou cíleně měnit demografické a etnické složení zabraného regionu, aby původní národ rozpustili v mase osadníků. Umělá přeměna struktury obyvatelstva umožňuje kolonizátorovi marginalizovat kolonizovanou společnost na její vlastní zemi, zbavit ji postavení demografické většiny a potlačit potenciál k národnímu obrození v budoucích generacích.</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0117/001/" data-row data-search="migrační nahrazování demografická asimilace t0117.001"><span class="dc-key">.001</span><span class="dc-row-t">Migrační nahrazování</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0117/002/" data-row data-search="pobízení ke smíšeným manželstvím demografická asimilace t0117.002"><span class="dc-key">.002</span><span class="dc-row-t">Pobízení ke smíšeným manželstvím</span></a>
+  <a class="dc-row" href="/cs/techniques/T0127/" data-row data-search="deportace t0127"><span class="dc-key">T0127</span><span class="dc-row-t">Deportace</span><span class="dc-row-d">Agresoři se mohou uchylovat k násilnému masovému vysídlování původních národů z jejich historických území do odlehlých regionů. Tato praxe fyzicky neutralizuje potenciál partyzánského nebo politického boje přímo na místě a také rozbíjí společenskou strukturu národa, čímž uvolňuje půdu pro následné zalidnění osadníky loajálními ke kolonizátorovi.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0140/" data-row data-search="devastace přírodní krajiny t0140"><span class="dc-key">T0140</span><span class="dc-row-t">Devastace přírodní krajiny</span><span class="dc-row-d">Agresoři mohou cíleně měnit nebo ničit přírodní krajinu cílového regionu (například rozsáhlým kácením staletých lesů nebo ničením přírodních bariér). Cílem je zbavit původní národ přirozených úkrytů, znemožnit manévrovou partyzánskou válku, zabrat zdroje potřebné k přežití (palivové dřevo, stavební materiál) a zcela zničit tradiční fyzický prostor.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0130/" data-row data-search="finanční pobídky pro asimilátory t0130"><span class="dc-key">T0130</span><span class="dc-row-t">Finanční pobídky pro asimilátory</span><span class="dc-row-d">Agresoři mohou na státní úrovni zavádět systém zvláštních příplatků, zvýšených platů a prémií pro vojenský a byrokratický aparát za úspěšné provádění politiky odnárodňování v kolonizovaných regionech. Tato technika se používá k upevnění moci. Přímé ekonomické uplácení vlastního úřednictva umožňuje kolonizátorovi motivovat aparát na nižších úrovních k agresivnějšímu a iniciativnějšímu vytlačování jazyka, kultury a institucí původního národa.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0113/" data-row data-search="jazyková asimilace t0113"><span class="dc-key">T0113</span><span class="dc-row-t">Jazyková asimilace</span><span class="dc-row-d">Agresoři mohou cíleně vytlačovat a marginalizovat mateřský jazyk původního národa a nahrazovat jej jazykem metropole. Systematické zužování oblasti užívání místního jazyka ve veřejném, kulturním a každodenním prostoru umožňuje kolonizátorovi přetrhnout pouto mezi generacemi, zbavit kolonizovanou společnost nejdůležitějšího znaku národní identity a urychlit proces jejího kulturního pohlcení.</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0113/001/" data-row data-search="legislativní zákaz mateřského jazyka jazyková asimilace t0113.001"><span class="dc-key">.001</span><span class="dc-row-t">Legislativní zákaz mateřského jazyka</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0113/002/" data-row data-search="vyloučení mateřského jazyka z úředního styku jazyková asimilace t0113.002"><span class="dc-key">.002</span><span class="dc-row-t">Vyloučení mateřského jazyka z úředního styku</span></a>
+  <a class="dc-row" href="/cs/techniques/T0159/" data-row data-search="kolektivní tresty t0159"><span class="dc-key">T0159</span><span class="dc-row-t">Kolektivní tresty</span><span class="dc-row-d">Agresoři mohou uplatňovat kolektivní tresty: za činy jednotlivců dopadá odveta na celou komunitu - vesnicím a okruhům se ukládají peněžité pokuty, vojska se ubytovávají na útraty obyvatel, rodiny a příbuzní se posílají do vyhnanství, obydlí se bourají, berou se rukojmí. Zákaz je zakotven ve všech klíčových kodifikacích válečného práva: článek 50 Haagského řádu zákonů a obyčejů pozemní války (1899, 1907) nepřipouští hromadné tresty uložené obyvatelstvu za činy jednotlivců; článek 33 čtvrté Ženevské úmluvy (1949) výslovně zakazuje „kolektivní tresty, stejně jako veškerá opatření k zastrašování nebo terorizování“; Dodatkový protokol II k Ženevským úmluvám (1977) rozšiřuje zákaz na ozbrojené konflikty, které nemají mezinárodní charakter, a studie Mezinárodního výboru Červeného kříže o obyčejovém mezinárodním humanitárním právu (2005, pravidlo č. 103) jej stanoví pro jakékoli konflikty.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0038/" data-row data-search="kontrola nad ekonomikou t0038"><span class="dc-key">T0038</span><span class="dc-row-t">Kontrola nad ekonomikou</span><span class="dc-row-d">Agresoři mohou na zabraných územích zavádět úplný monopol na finanční toky, daně a obchodní operace. Převedení ekonomiky regionu pod ruční řízení kolonizátora mu umožňuje přesměrovat všechny vybrané prostředky do vlastní pokladny, zbavit původní národ ekonomické samostatnosti a pevně připoutat jeho živobytí k metropoli. Nejvýrazněji se tento jev projevil v SSSR, kde byly všechny stránky ekonomiky podřízeny státu a veškerou legální hospodářskou činnost až do posledních několika let sovětské moci plánoval a reguloval z Moskvy Gosplan SSSR.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0115/" data-row data-search="kulturní asimilace t0115"><span class="dc-key">T0115</span><span class="dc-row-t">Kulturní asimilace</span><span class="dc-row-d">Agresoři mohou uplatňovat komplexní opatření, která vytlačují jedinečné kulturní kódy původního národa a nahrazují je standardy a tradicemi metropole. Umělé rozpuštění místní kultury v dominantní kultuře agresora umožňuje přetrhnout historickou kontinuitu, zbavit kolonizovanou společnost její národní identity a zajistit její nezvratné mentální splynutí s kolonizátorským státem.</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0115/001/" data-row data-search="změna abecedy mateřského jazyka kulturní asimilace t0115.001"><span class="dc-key">.001</span><span class="dc-row-t">Změna abecedy mateřského jazyka</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0115/002/" data-row data-search="folklorizace rodné kultury kulturní asimilace t0115.002"><span class="dc-key">.002</span><span class="dc-row-t">Folklorizace rodné kultury</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0115/003/" data-row data-search="kulturní šovinismus kulturní asimilace t0115.003"><span class="dc-key">.003</span><span class="dc-row-t">Kulturní šovinismus</span></a>
+  <a class="dc-row" href="/cs/techniques/T0128/" data-row data-search="likvidace národních společenských organizací t0128"><span class="dc-key">T0128</span><span class="dc-row-t">Likvidace národních společenských organizací</span><span class="dc-row-d">Agresoři mohou nuceně rozpouštět a zakazovat nezávislé osvětové, kulturní, vědecké a dobročinné spolky původního národa a kriminalizovat jejich činnost. V akutní fázi se tato technika používá k neutralizaci obrany, protože zbavuje společnost legálních struktur pro horizontální samoorganizaci. V dlouhodobém horizontu slouží k upevnění kontroly, protože likvidace národních občanských institucí znemožňuje legální rozvoj národní kultury a utváření nezávislých elit.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0037/" data-row data-search="loutková vláda t0037"><span class="dc-key">T0037</span><span class="dc-row-t">Loutková vláda</span><span class="dc-row-d">Agresoři mohou na okupovaných územích uměle vytvářet a dosazovat orgány moci, které jsou jim plně podřízené. Vytvoření loutkové vlády umožňuje agresorovi nejprve předstírat vnitřní občanský konflikt, aby uchvátil správu, a poté spravovat region cizíma rukama, aby se v něm dlouhodobě institucionálně upevnil.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0151/" data-row data-search="nastolení cizorodé správy t0151"><span class="dc-key">T0151</span><span class="dc-row-t">Nastolení cizorodé správy</span><span class="dc-row-d">Okupační správa uměle zbavuje podrobené společnosti práva na samosprávu a dosazuje nad ně loajální zástupce elit jiných národů. Na rozdíl od vytváření loutkových vlád (T0037) nemá tato technika za cíl předstírat občanský konflikt nebo vytvořit zdání legitimní místní moci. Metropole využívá cizí dozorce k otevřené nadvládě, k ničení tradičních společenských vazeb původního národa a k nepřetržité mobilizaci zdrojů.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0045/" data-row data-search="ničení historické paměti t0045"><span class="dc-key">T0045</span><span class="dc-row-t">Ničení historické paměti</span><span class="dc-row-d">Agresoři mohou cíleně ničit fyzické i intelektuální objekty, které utvářejí národní identitu: muzea, architektonické památky, kulturní instituce, archivy a písemné dědictví, svatyně a nekropole. Vymazávání hmotných svědectví minulosti a nucené odstraňování národních symbolů z veřejného prostoru umožňují kolonizátorovi vytvořit kulturní vakuum, které později bez jakékoli alternativy zaplní umělé narativy metropole.</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0045/001/" data-row data-search="ničení svatyní a nekropolí ničení historické paměti t0045.001"><span class="dc-key">.001</span><span class="dc-row-t">Ničení svatyní a nekropolí</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0045/002/" data-row data-search="pálení knih a archivů ničení historické paměti t0045.002"><span class="dc-key">.002</span><span class="dc-row-t">Pálení knih a archivů</span></a>
+  <a class="dc-row" href="/cs/techniques/T0044/" data-row data-search="ničení místních systémů vědění t0044"><span class="dc-key">T0044</span><span class="dc-row-t">Ničení místních systémů vědění</span><span class="dc-row-d">Agresoři mohou cíleně ničit vzdělávací, vědecké a teologické instituce původního národa. Likvidace místních akademických škol, zákaz vydávání literatury a úřední prohlašování děl místních myslitelů za kacířská nebo extremistická umožňují kolonizátorovi uměle přetrhnout intelektuální kontinuitu. Kolonizovanou společnost to zbavuje její vlastní kulturní základny a vytváří vakuum, které okamžitě zaplňují vzdělávací a ideologické standardy metropole.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0147/" data-row data-search="nucená formalizace poddanství t0147"><span class="dc-key">T0147</span><span class="dc-row-t">Nucená formalizace poddanství</span><span class="dc-row-d">Agresoři nutí vůdce kolonizovaných společností, aby své podřízené postavení oficiálně právně stvrdili. Děje se to pod hospodářským nebo vojenským tlakem a o podmínkách předem sepsaných smluv se nejedná. Aby si zajistil legitimitu v očích místního obyvatelstva, vyžaduje kolonizátor často přísahu věrnosti podle náboženských zvyků samotných podrobovaných národů. Historickým příkladem takové praxe je šerť - přísaha věrnosti, jejíž právní stvrzení nezřídka provázelo vydání rukojmí z řad příbuzných nebo místní šlechty. V některých případech je občanství metropole nutnou podmínkou svobody pohybu, možnosti obrátit se na soud nebo toho, aby člověk nebyl vyhoštěn kvůli nelegálnímu pobytu na území, které kolonizátor anektoval.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0035/" data-row data-search="nucená pasportizace t0035"><span class="dc-key">T0035</span><span class="dc-row-t">Nucená pasportizace</span><span class="dc-row-d">Agresoři mohou obyvatelům okupovaných území hromadně vnucovat své občanství a vydávat jim úřední doklady metropole. Nucení původního národa k převzetí nových pasů pod hrozbou ztráty základních práv, lékařské péče nebo majetku umožňuje kolonizátorovi uměle začlenit obyvatelstvo do svého právního prostoru, převést je do postavení vlastních poddaných a zdůvodnit další držení regionu „ochranou svých občanů“.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0155/" data-row data-search="nucené odzbrojení t0155"><span class="dc-key">T0155</span><span class="dc-row-t">Nucené odzbrojení</span><span class="dc-row-d">Agresoři mohou kolonizovanému obyvatelstvu soustavně odebírat zbraně, aby zlomili jeho schopnost bránit se a povstat. Odebírání se stanoví normami podle počtu domů (například jedna puška z každých deseti domů) a maskuje se jako fiskální opatření („místo daní“) nebo jako „zástava poslušnosti“, ale cílem není příjem ani kořist: odzbrojená společnost zůstává bezbranná před vojsky agresora a kolaboranty, které si vypěstoval, a každý nový požadavek už agresor může vznést bez odporu. Odzbrojení připravuje i hlubší formy podrobení - znevolnění, odvody do armády, přesídlování, které ozbrojené společnosti vnutit nelze. Pro společnosti, kde je zbraň součástí důstojnosti a postavení svobodného člověka, je její odebrání navíc společenským trestem.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0156/" data-row data-search="nucené vydávání uprchlých a povstalců t0156"><span class="dc-key">T0156</span><span class="dc-row-t">Nucené vydávání uprchlých a povstalců</span><span class="dc-row-d">Agresoři mohou společenstvím, která se podrobila, ukládat povinnost odpírat útočiště účastníkům odporu a vydávat všechny, kdo unikli z moci agresora - povstalce, uprchlé vojáky a nevolníky, zajatce. Povinnost se stvrzuje předpisem nebo smlouvou a stojí na kolektivní odpovědnosti: za ukrývání nebo neudání ručí celá osada - pokutami, konfiskacemi, zpustošením. Tak agresor ničí samotnou funkci neovládaného prostoru - hor, lesů, svobodných okrajů - jako útočiště, kam lze před jeho mocí odejít: politolog a antropolog James Scott ukázal, že takové zóny útočiště (výslovně mezi nimi jmenuje Kavkaz) tvoří lidé, kteří záměrně utíkají před povinnostmi vůči státu, a politický teoretik Neil Roberts popsal sám útěk z nesvobody jako praxi svobody - a právě na ni vynucené vydávání uprchlých míří. Rukama samotných podrobených mění agresor každou osadu, která se vzdala, v hráz proti těm, kdo ještě vzdorují.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0116/" data-row data-search="náboženská asimilace t0116"><span class="dc-key">T0116</span><span class="dc-row-t">Náboženská asimilace</span><span class="dc-row-d">Agresoři mohou cíleně ničit, nahrazovat nebo začleňovat duchovní instituce a víru původního národa do vlastního dominantního náboženského systému. Využití náboženství jako nástroje unifikace umožňuje kolonizátorovi nastolit tvrdý ideologický diktát, zničit nezávislé duchovní autority místního obyvatelstva a vnutit mu poslušnost prostřednictvím sakralizace moci agresora.</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0116/001/" data-row data-search="násilné obracení na náboženství metropole náboženská asimilace t0116.001"><span class="dc-key">.001</span><span class="dc-row-t">Násilné obracení na náboženství metropole</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0116/002/" data-row data-search="vnucování kalendáře svátků metropole náboženská asimilace t0116.002"><span class="dc-key">.002</span><span class="dc-row-t">Vnucování kalendáře svátků metropole</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0116/003/" data-row data-search="zákaz bohoslužeb v mateřském jazyce náboženská asimilace t0116.003"><span class="dc-key">.003</span><span class="dc-row-t">Zákaz bohoslužeb v mateřském jazyce</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0116/004/" data-row data-search="zákaz náboženské praxe původního národa náboženská asimilace t0116.004"><span class="dc-key">.004</span><span class="dc-row-t">Zákaz náboženské praxe původního národa</span></a>
+  <a class="dc-row" href="/cs/techniques/T0125/" data-row data-search="násilné odebírání dětí t0125"><span class="dc-key">T0125</span><span class="dc-row-t">Násilné odebírání dětí</span><span class="dc-row-d">Agresoři mohou nuceně odebírat děti okupované skupině a masově je převádět do kulturního prostředí kolonizátora (internáty, adopce). Takové jednání lze klasifikovat jako akt genocidy, jehož jediným cílem je přetrhnout pouto mezi generacemi, násilně asimilovat kolonizovanou skupinu a v dlouhodobém horizontu ji demograficky vymazat.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0149/" data-row data-search="obchod s otroky t0149"><span class="dc-key">T0149</span><span class="dc-row-t">Obchod s otroky</span><span class="dc-row-d">Agresoři nebo místodržící, které jmenovali, mohou příslušníky násilně podrobeného původního národa komerčně prodávat do otroctví. Taková praxe slouží jak k přímému nezákonnému obohacování okupačního aparátu, tak k fyzickému vyčerpávání demografického potenciálu kolonizované společnosti trvalým odebíráním lidí a jejich vyvážením mimo území, kde historicky žili.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0142/" data-row data-search="omezování oblastí osídlení t0142"><span class="dc-key">T0142</span><span class="dc-row-t">Omezování oblastí osídlení</span><span class="dc-row-d">Koloniální úřady často používají právní nebo správní zákaz usazovat se v místech tradičního osídlení nebo se stěhovat. Taková praxe slouží k tomu, aby se původnímu obyvatelstvu zabránilo v přístupu ke zdrojům důležitým pro kolonizátory, např. k řekám; aby bylo původní obyvatelstvo donuceno k emigraci, protože nemá hospodářské ani sociální vyhlídky a bydlení je drahé; aby vznikly podmínky pro migraci skupin, kterým impérium dává přednost, na nová území; a konečně aby se oslabila možnost organizovaného odporu.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0031/" data-row data-search="omezování suverenity t0031"><span class="dc-key">T0031</span><span class="dc-row-t">Omezování suverenity</span><span class="dc-row-d">Agresoři mohou vnucovat podmínky, které radikálně oklešťují politická práva a nezávislost místní vlády. Tím, že kategoricky zakáže samostatnou zahraniční politiku, zbaví původní národ práva svobodně si volit své vůdce a přímo zasahuje do vnitřního zákonodárství, agresor plánovitě mění samosprávný útvar v plně ovládanou, bezprávnou provincii.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0032/" data-row data-search="právní segregace obyvatelstva t0032"><span class="dc-key">T0032</span><span class="dc-row-t">Právní segregace obyvatelstva</span><span class="dc-row-d">Agresoři mohou zákonem zavádět diskriminační normy, které omezují základní práva původního národa ve srovnání s lidmi z metropole. Tato technika se používá k institucionálnímu upevnění kontroly. Vytváření umělých překážek v přístupu ke vzdělání, státním úřadům, vlastnictví majetku nebo svobodě pohybu (včetně vytváření umělých zón osídlení) umožňuje kolonizátorovi marginalizovat místní obyvatelstvo a zafixovat jeho podřízené postavení v budované společenské hierarchii.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0109/" data-row data-search="předstírání projevu vůle lidu t0109"><span class="dc-key">T0109</span><span class="dc-row-t">Předstírání projevu vůle lidu</span><span class="dc-row-d">Agresoři mohou v podmínkách okupace, absence svobody slova a vojenského nátlaku pořádat fiktivní volební procedury (referenda, volby). Imitace demokratických procesů umožňuje kolonizátorovi formálně legalizovat režim nebo proces anexe a zajistit právní a politické upevnění kontroly nad územím v očích vlastního i světového společenství.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0042/" data-row data-search="přepisování školních osnov t0042"><span class="dc-key">T0042</span><span class="dc-row-t">Přepisování školních osnov</span><span class="dc-row-d">Agresoři mohou na okupovaných územích systematicky nahrazovat vzdělávací standardy a nuceně zavádět učební materiály a metodické příručky vytvořené v metropoli. Vnucování nových osnov dějepisu, literatury a jazyka umožňuje kolonizátorovi vychovávat další generace místního obyvatelstva v paradigmatu bezpodmínečné loajality k agresorskému státu a přitom vymazávat jejich národní paměť a utvářet umělou identitu.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0161/" data-row data-search="sexualizované násilí t0161"><span class="dc-key">T0161</span><span class="dc-row-t">Sexualizované násilí</span><span class="dc-row-d">Agresoři mohou používat sexualizované násilí jako zbraň: znásilňování při trestných operacích a „začistkách“, sexuální mučení zadržených, proměňování zajatkyň v kořist. Takové násilí nemíří jen na oběť - terorizuje a ponižuje celou komunitu. Znásilnění, sexuální otroctví a jakékoli jiné formy sexuálního násilí jsou válečným zločinem a zločinem proti lidskosti (články 7(1)(g) a 8(2)(b)(xxii) Římského statutu; článek 27 čtvrté Ženevské úmluvy).</span></a>
+  <a class="dc-row" href="/cs/techniques/T0022/" data-row data-search="teror t0022"><span class="dc-key">T0022</span><span class="dc-row-t">Teror</span><span class="dc-row-d">Agresoři mohou proti místnímu obyvatelstvu používat systematické, demonstrativní a rozsáhlé násilí. Tato forma radikálního nátlaku se používá k neutralizaci obrany v aktivní fázi konfliktu a k následnému upevnění okupačního režimu. Masové mimosoudní popravy, veřejné vraždění a týrání mají úplně psychicky zlomit vůli kolonizované společnosti, fyzicky potlačit odpor a donutit ji k bezpodmínečné poslušnosti.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0100/" data-row data-search="uchvácení náboženských institucí t0100"><span class="dc-key">T0100</span><span class="dc-row-t">Uchvácení náboženských institucí</span><span class="dc-row-d">Agresoři mohou nad místními náboženskými institucemi zavádět přímou silovou a administrativní kontrolu, zbavovat je kanonické nezávislosti a podřizovat je svým duchovním centrům. Likvidace nezávislé jurisdikce umožňuje odstranit uznávané národní instituce (uchvácení správy) a využívat náboženský aparát k dlouhodobému vnucování loajality a ideologickému upevnění okupace.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0121/" data-row data-search="umělý hladomor t0121"><span class="dc-key">T0121</span><span class="dc-row-t">Umělý hladomor</span><span class="dc-row-d">Agresoři mohou uměle vytvářet podmínky masového hladomoru nuceným zabavováním potravin, ničením zemědělské infrastruktury a blokováním cest k záchraně. Tato forma nerozlišujícího teroru fyzicky vyhlazuje obyvatelstvo, čímž potlačuje probíhající vzpoury, a zároveň čistí demografickou krajinu kolonizovaných území.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0015/" data-row data-search="uplácení elit t0015"><span class="dc-key">T0015</span><span class="dc-row-t">Uplácení elit</span><span class="dc-row-d">Agresoři mohou využívat systémovou korupci, rozdávání výsad, titulů a velkých finančních částek, aby na svou stranu přetáhli představitele nejvyššího vedení, inteligence a důstojnického sboru cílového státu. Tato technika prostupuje všemi etapami kolonizace: od přípravy na zabrání (verbování agentů vlivu) přes uchvácení správy (sabotáž při obraně) až po institucionální upevnění (kupování loajality loutkové vlády). Podporou osobních ambicí elity na úkor národních zájmů kolonizátor ničí schopnost místního obyvatelstva klást organizovaný odpor.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0041/" data-row data-search="usazování úředníků a vojáků t0041"><span class="dc-key">T0041</span><span class="dc-row-t">Usazování úředníků a vojáků</span><span class="dc-row-d">Agresoři mohou na kolonizovaná území hromadně přesouvat svůj správní a vojenský aparát. Rozmístění pravidelných vojenských posádek a jmenování loajálních úředníků z metropole umožňuje kolonizátorovi zavést tvrdý fyzický a byrokratický dozor, preventivně potlačit zárodky odporu na místě a začlenit region do svého státního systému, přičemž vytlačuje místní instituce samosprávy.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0120/" data-row data-search="vyhlazení podle identity t0120"><span class="dc-key">T0120</span><span class="dc-row-t">Vyhlazení podle identity</span><span class="dc-row-d">Agresoři mohou cíleně fyzicky likvidovat lidi výlučně na základě jejich národní, kulturní nebo politické příslušnosti. Masové represe, mimosoudní popravy inteligence a systematický teror sledují dvojí cíl: okamžitě potlačit aktivní odpor a preventivně zlikvidovat společenskou základnu, která je schopna uchovávat a předávat národní kód do budoucna.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0043/" data-row data-search="vymazávání a přejmenovávání zeměpisných názvů t0043"><span class="dc-key">T0043</span><span class="dc-row-t">Vymazávání a přejmenovávání zeměpisných názvů</span><span class="dc-row-d">Agresoři mohou cíleně nahrazovat historické zeměpisné názvy, názvy ulic, měst a regionů původního národa toponymy spojenými s kulturou, ideologií a dějinami metropole. Vymazání původních názvů umožňuje kolonizátorovi vizuálně i mentálně začlenit zabraná území do svého státního prostoru a také zbavit kolonizovanou společnost fyzických znaků její národní identity a historické paměti.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0169/" data-row data-search="vytváření dvojníků institucí t0169"><span class="dc-key">T0169</span><span class="dc-row-t">Vytváření dvojníků institucí</span><span class="dc-row-d">Agresoři mohou instituce původního národa nahrazovat svými dvojníky: rušit jeho nezávislá média, zastupitelské orgány a občanské organizace a na jejich místě vytvářet ovládané: s „národní“ vývěskou, v jeho jazyce, pod starým názvem a logem. Tak kolonizátor mluví k národu jeho hlasem a vydává svou propagandu a své lidi za národ sám.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0141/" data-row data-search="vytváření ekonomické bezvýchodnosti t0141"><span class="dc-key">T0141</span><span class="dc-row-t">Vytváření ekonomické bezvýchodnosti</span><span class="dc-row-d">Agresoři mohou na historických územích původního národa cíleně vytvářet a udržovat nesnesitelné sociálně-ekonomické podmínky (akutní nedostatek půdy, neúnosné povinnosti, bídu). Cílem je donutit obyvatelstvo, aby se zachraňovalo před fyzickou a sociální zkázou. V důsledku toho národ „dobrovolně nuceně“ vstupuje do polovojenských struktur kolonizátora (například do kozáctva, pravidelné armády) nebo masově migruje na nebezpečná pomezí impéria, aby je osídlil. Technika umožňuje impériu plnit své vojenské a kolonizační úkoly cizíma rukama a maskovat státní donucení jako „svobodnou ekonomickou volbu“ samotných obětí.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0046/" data-row data-search="vytváření ekonomické závislosti t0046"><span class="dc-key">T0046</span><span class="dc-row-t">Vytváření ekonomické závislosti</span><span class="dc-row-d">Agresoři mohou cíleně ničit nebo izolovat soběstačná odvětví ekonomiky kolonizované společnosti a nahrazovat je dotacemi nebo kriticky důležitými dodávkami z metropole. Umělá přeměna regionu v dotovanou periferii, kriticky závislou na vnějším financování, energetických surovinách nebo odbytových trzích kolonizátora, zbavuje místní obyvatelstvo materiální základny pro politickou nezávislost a organizovaný protest činí ekonomicky nemožným.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0153/" data-row data-search="vytváření loutkových náboženských institucí t0153"><span class="dc-key">T0153</span><span class="dc-row-t">Vytváření loutkových náboženských institucí</span><span class="dc-row-d">Agresoři mohou pro kolonizovanou společnost zřizovat vlastní, plně ovládané náboženské úřady a struktury a dosazovat do nich najaté nebo naverbované duchovní. Místo uchvácení existujících institucí vzniká paralelní náboženská autorita loajální impériu, jejímž prostřednictvím se kolonizátor snaží přebrat vůdcům odporu duchovní legitimitu a zaměřit kázání na podrobení národa. Na rozdíl od uchvácení náboženských institucí (T0100) se existující instituce nepodřizují, ale nahrazují dosazencem; na rozdíl od náboženské asimilace (T0116) se pracuje uvnitř náboženství kolonizovaného národa, a ne jeho převáděním na vyznání metropole.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0114/" data-row data-search="vzdělávací asimilace t0114"><span class="dc-key">T0114</span><span class="dc-row-t">Vzdělávací asimilace</span><span class="dc-row-d">Agresoři mohou vzdělávací systém na zabraných územích používat jako základní nástroj přeformátování identity dětí a mládeže. Cílená výměna vzdělávacího prostředí, učebních standardů a vyučovacího jazyka umožňuje kolonizátorovi vychovávat další generace původního národa v paradigmatu bezpodmínečné loajality k metropoli.</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0114/001/" data-row data-search="vnucování asymetrické dvojjazyčnosti a nepovinnosti vzdělávací asimilace t0114.001"><span class="dc-key">.001</span><span class="dc-row-t">Vnucování asymetrické dvojjazyčnosti a nepovinnosti</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0114/002/" data-row data-search="finanční diskriminace pedagogů vzdělávací asimilace t0114.002"><span class="dc-key">.002</span><span class="dc-row-t">Finanční diskriminace pedagogů</span></a>
+  <a class="dc-row dc-row--sub" href="/cs/techniques/T0114/003/" data-row data-search="převádění škol na jazyk metropole vzdělávací asimilace t0114.003"><span class="dc-key">.003</span><span class="dc-row-t">Převádění škol na jazyk metropole</span></a>
+  <a class="dc-row" href="/cs/techniques/T0154/" data-row data-search="výchova kolaborantské elity t0154"><span class="dc-key">T0154</span><span class="dc-row-t">Výchova kolaborantské elity</span><span class="dc-row-d">Agresoři mohou uvnitř kolonizované společnosti pěstovat vrstvu kolaborantů a dávat jí moc a výsady nad krajany: úřady, plat, půdu, vyznamenání a ochranu agresora. Tato vrstva se vytváří, nekupuje: agresor zřizuje úřady a „tradiční“ autority tam, kde žádné nebyly, sám jmenuje vykonavatele a výsadami je váže k sobě, a ne k jejich vlastnímu národu. Společnost se štěpí na prostředníky agresora a na ty, kterým prostředníci vládnou; každodenní donucování se provádí rukama samotných kolonizovaných a ti se zodpovídají jen agresorovi. Ve studiích kolonialismu je tento mechanismus popsán přesně: historik Ronald Robinson ukázal, že kolonizátor mohl „vyrobit malou moderní elitu kolaborantů a dosadit ji do podřízené mocenské pozice“; badatel v oboru kolonialismu Mahmood Mamdani nazval takovou konstrukci „decentralizovaným despotismem“ - „tradiční“ náčelníci jmenovaní kolonizátorem dostávají neomezenou moc nad vlastními lidmi a zodpovídají se jen kolonizátorovi.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0036/" data-row data-search="zavedení nového systému správy t0036"><span class="dc-key">T0036</span><span class="dc-row-t">Zavedení nového systému správy</span><span class="dc-row-d">Agresoři mohou legitimní orgány nuceně nahrazovat vlastními byrokratickými a správními strukturami. Zavedení správních standardů metropole umožňuje kolonizátorovi plně začlenit zabraný region do svého právního a politického prostoru a zbavit místní obyvatelstvo práva na samosprávu.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0008/" data-row data-search="zbavování subjektivity t0008"><span class="dc-key">T0008</span><span class="dc-row-t">Zbavování subjektivity</span><span class="dc-row-d">Agresoři mohou původnímu národu cíleně upírat právo na samostatnou politickou, právní a historickou existenci. V ideologické rovině se to projevuje šířením narativů o nesamostatnosti kolonizované společnosti, což slouží legitimizaci dominance. V diplomatické a správní rovině se tato technika uskutečňuje jednostranným zrušením suverenity, anulováním nebo přepsáním dříve uzavřených mezinárodních smluv a převedením rovnoprávných vztahů na přímý diktát, což zajišťuje institucionální uchvácení správy a právní zakotvení okupace.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0158/" data-row data-search="značkování území imperiálními symboly t0158"><span class="dc-key">T0158</span><span class="dc-row-t">Značkování území imperiálními symboly</span><span class="dc-row-d">Agresoři mohou zabrání země stvrzovat hmotnými znaky vlastní moci: kříži a základními kameny ve chvíli obsazení území, pomníky dobyvatelům, pamětními deskami a stélami, erby, kultovními stavbami na místech cizích svatyní. Na rozdíl od přejmenování místních názvů, které působí v řeči a na mapě, zabírá znak fyzické místo a odstranit ho lze jen rukama. Prohlašuje zabrání za nezvratné a dějiny místa počítá od příchodu metropole: podstavec pomníku Bohdana Chmelnického v Kyjevě (1888) nesl nápis „Bohdanu Chmelnickému jednotné nedělitelné Rusko“ a desky pomníku Muravjova-Amurského v Chabarovsku (1891) vyjmenovávaly osoby, „které se aktivně podílely na připojení Poamuří k Rusku“.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0129/" data-row data-search="zákaz národních jmen t0129"><span class="dc-key">T0129</span><span class="dc-row-t">Zákaz národních jmen</span><span class="dc-row-d">Agresoři mohou využívat matriční úřady a náboženské instituce k nucené změně, úpravě nebo zákazu tradičních jmen a příjmení místního obyvatelstva. Tato technika slouží k hlubokému upevnění asimilačních procesů. Vnucování antroponymických standardů metropole při narození nebo při vydávání dokladů zbavuje člověka jeho prvotního národního znaku a urychluje rozpouštění původního národa v demografické mase kolonizátora.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0053/" data-row data-search="únosy lidí t0053"><span class="dc-key">T0053</span><span class="dc-row-t">Únosy lidí</span><span class="dc-row-d">Agresoři mohou provádět tajné nebo otevřené násilné únosy politických vůdců, občanských aktivistů, novinářů i řadových příslušníků původního národa. V aktivní fázi konfliktu tato technika slouží k operativní neutralizaci obrany, protože fyzicky odstraňuje možné organizátory odporu. V dlouhodobé perspektivě se nucená zmizení používají k upevnění okupačního režimu, protože vytvářejí atmosféru nepředvídatelného teroru a ochromují vůli společnosti k systematickému protestu.</span></a>
+  <a class="dc-row" href="/cs/techniques/T0030/" data-row data-search="územně správní členění t0030"><span class="dc-key">T0030</span><span class="dc-row-t">Územně správní členění</span><span class="dc-row-d">Agresoři velmi často mění správní hranice uvnitř zabraného regionu. Při uplatňování této techniky se tradiční systémy místní správy nuceně ruší a zabraná území se tříští a začleňují do standardní byrokratické sítě kolonizátora, což nenávratně ničí historicky vzniklé sociální vazby uvnitř společnosti. Například mnohé hranice v Africe jsou výsledkem boje koloniálních mocností mezi sebou. Hranice svazových a autonomních republik SSSR stanovila Moskva kvůli snadnější správě a měnily se podle rozhodnutí moskevského vedení.</span></a>
+</div>
+
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+  </div>
+</section>
+
+<!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/">Taktiky</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/tactics/TA0004/"><span aria-hidden="true">←</span>Oslabení obrany</a><a class="dc-nb dc-nb--next" href="/cs/tactics/TA0006/"><span aria-hidden="true">→</span>Získávání prospěchu</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 12. července 2026</span>   <a href="&#47;en/go/tg/TA0005" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/tactics/TA0005.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

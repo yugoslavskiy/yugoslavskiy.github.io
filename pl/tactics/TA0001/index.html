@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/tactics/TA0001/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/tactics/TA0001/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/tactics/TA0001/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/tactics/TA0001/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/tactics/TA0001/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/tactics/TA0001/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/tactics/TA0001/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Legitymizacja dominacji, taktyka TA0001 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/tactics/TA0001/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Legitymizacja dominacji, taktyka TA0001 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/tactics/TA0001/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/tactics/TA0001/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/tactics/TA0001/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/tactics/TA0001/" lang="en" data-lang-switch="en">en</a><a href="&#47;tactics/TA0001/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/" aria-current="page">Taktyki</a><a href="/pl/techniques/">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/" aria-current="page">Taktyki</a><a href="/pl/techniques/">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Legitymizacja dominacji</h1>
+
+
+<p class="dc-meta"><span class="dc-id" id="card-id">TA0001</span></p>
+
+<div class="dc-prose description-body">
+          <p>Agresor tworzy ideologiczne, historyczne i prawne uzasadnienia swojego „prawa” do rozporządzania losem kolonizowanego narodu. Techniki tej taktyki działają przed zagarnięciem, w jego trakcie i po nim: narzucanie obrazu zacofania, przywłaszczanie historii, religijne i „cywilizatorskie” usprawiedliwienia tworzą obraz świata, w którym panowanie wygląda na coś naturalnego, a nawet na dobro. Skuteczna legitymizacja osłabia opór - zarówno samego narodu, jak i zewnętrznych obserwatorów.</p>
+
+</div>
+
+<section class="dc-sec" id="techniques">
+  <h2>Techniki<span class="dc-num" id="tacticTechsCount">15</span></h2>
+  <div class="dc-list" data-count="tacticTechsCount">
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj na liście" aria-label="Szukaj na liście"></label>
+</div>
+
+    <div class="dc-rows">
+  <a class="dc-row" href="/pl/techniques/T0168/" data-row data-search="bezkarność sprawców t0168"><span class="dc-key">T0168</span><span class="dc-row-t">Bezkarność sprawców</span><span class="dc-row-d">Agresorzy mogą gwarantować swoim żołnierzom, policjantom i urzędnikom bezkarność za zbrodnie przeciwko rdzennemu narodowi: ukrywać winnych, pozorować śledztwa, darować winy amnestiami i nagradzać. W ten sposób kolonizator popycha sprawców do nowych zbrodni, a ofiarom pokazuje, że prawo ich nie chroni.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0006/" data-row data-search="dehumanizacja t0006"><span class="dc-key">T0006</span><span class="dc-row-t">Dehumanizacja</span><span class="dc-row-d">Agresorzy mogą używać praktyk propagandowych, żeby odrzeć przedstawicieli kolonizowanego narodu z ludzkich cech. Ofierze celowo przykleja się poniżające etykiety (na przykład „nieludzie”, „bojówkarze”, „naziści”, „faszyści”, „terroryści”), co ma znieść bariery psychologiczne i moralne u wojsk okupacyjnych i zalegitymizować wszelkie bestialstwa w oczach społeczeństwa agresora, prowadząc do całkowitej utraty empatii.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0137/" data-row data-search="dezinformacja t0137"><span class="dc-key">T0137</span><span class="dc-row-t">Dezinformacja</span><span class="dc-row-d">Agresorzy mogą celowo manipulować przestrzenią informacyjną i prowadzą szkodliwe operacje wpływu (IO - Influence Operations, FIMI - Foreign Information Manipulation and Interference, FMI - Foreign Malign Influence). Tę technikę stosuje się do skoordynowanego wprowadzania do obiegu fałszywych narracji na arenie międzynarodowej, podważania zaufania do instytucji demokratycznych i destabilizowania społeczeństwa państwa-ofiary. Ingerencja informacyjna ma zniekształcić postrzeganie rzeczywistości, ukryć fakty agresji i sparaliżować zdolność społeczeństwa do skoordynowanego oporu. Bardziej szczegółowo techniki te opisuje wyspecjalizowany framework: DISARM Framework.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0166/" data-row data-search="fabrykowanie przestępców t0166"><span class="dc-key">T0166</span><span class="dc-row-t">Fabrykowanie przestępców</span><span class="dc-row-d">Agresorzy mogą fabrykować z niewygodnych ludzi „przestępców”: uchwalać ustawy z przestępstwami opisanymi tak, że można pod nie podciągnąć każdego („działalność kontrrewolucyjna”, „ekstremizm”, „dyskredytacja”), wymyślać spiski i organizacje podziemne, preparować „dowody”, wypełniać sprawy ludźmi aresztowanymi według list, a śledztwa i procesy prowadzić w tajemnicy albo zamieniać w publiczny spektakl. Uwięzienie staje się kwestią decyzji, a nie faktu; każdy wyrok po fakcie „dowodzi” winy kolonizowanych i usprawiedliwia represje jako walkę z „przestępczością”.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0160/" data-row data-search="fikcyjne sądy t0160"><span class="dc-key">T0160</span><span class="dc-row-t">Fikcyjne sądy</span><span class="dc-row-d">Agresorzy mogą nadawać rozprawianiu się z ludźmi formę wymiaru sprawiedliwości - tworzyć i wykorzystywać fikcyjne sądy: wynik procesu jest z góry przesądzony, a obrony nie ma albo jest atrapą. Formy są różne - sądy nadzwyczajne i sądy polowe z dobą na proces, zamknięte organy quasi-sądowe, które wydają wyroki zaocznie i listami, pokazowe procesy-spektakle dla publiczności. Wydawanie wyroków bez „sądu należycie ukonstytuowanego i dającego gwarancje procesowe” to zbrodnia wojenna (wspólny artykuł 3 konwencji genewskich; artykuł 8(2)(c)(iv) Statutu rzymskiego, na podstawie którego Międzynarodowy Trybunał Karny wydał pierwszy wyrok skazujący w 2024 roku).</span></a>
+  <a class="dc-row" href="/pl/techniques/T0003/" data-row data-search="kultywowanie logiki wyższości t0003"><span class="dc-key">T0003</span><span class="dc-row-t">Kultywowanie logiki wyższości</span><span class="dc-row-d">Agresorzy mogą prowadzić systemową indoktrynację ideologiczną własnej ludności, budując kult wyjątkowości i mesjanizmu. W ramach takiego paradygmatu kulturę kolonizatora ogłasza się wysoką i niosącą postęp, natomiast kulturę kolonizowanych narodów celowo się marginalizuje, przedstawia jako zacofaną, wtórną albo w ogóle niemającą prawa do samodzielnego istnienia. Służy to za podstawowe ideologiczne usprawiedliwienie późniejszej dominacji.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0001/" data-row data-search="narzucanie obrazu zacofania t0001"><span class="dc-key">T0001</span><span class="dc-row-t">Narzucanie obrazu zacofania</span><span class="dc-row-d">Agresorzy mogą systemowo rozpowszechniać narrację o tym, że kultura, sposób życia i ustrój społeczny rdzennego narodu są prymitywne i nierozwinięte. Konstruowanie obrazu zacofania służy legitymizacji dominacji, pozwalając usprawiedliwiać okupację i represje zmyśloną koniecznością niesienia postępu i „cywilizacji”.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0007/" data-row data-search="narzucanie własnego obrazu rzeczywistości t0007"><span class="dc-key">T0007</span><span class="dc-row-t">Narzucanie własnego obrazu rzeczywistości</span><span class="dc-row-d">Agresorzy mogą zastępować fakty o kolonizacji własną opowieścią: zaprzeczać własnym działaniom albo je przeinaczać, przedstawiać zagarnięcie jako dobro dla ludzi z zagarniętych ziem. Kolonizator narzuca swoją wersję propagandą, żeby usprawiedliwić swoje panowanie w oczach metropolii, rdzennego narodu i całego świata.</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0007/001/" data-row data-search="kłamstwa o własnych działaniach narzucanie własnego obrazu rzeczywistości t0007.001"><span class="dc-key">.001</span><span class="dc-row-t">Kłamstwa o własnych działaniach</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0007/002/" data-row data-search="okupacja jako wybawienie narzucanie własnego obrazu rzeczywistości t0007.002"><span class="dc-key">.002</span><span class="dc-row-t">Okupacja jako wybawienie</span></a>
+  <a class="dc-row" href="/pl/techniques/T0010/" data-row data-search="nieuznawanie odrębnej tożsamości t0010"><span class="dc-key">T0010</span><span class="dc-row-t">Nieuznawanie odrębnej tożsamości</span><span class="dc-row-d">Agresorzy mogą celowo i systemowo rozpowszechniać narrację o tym, że rdzenny naród nie jest odrębną nacją, lecz jedynie regionalną albo zbłąkaną gałęzią narodu metropolii. Konstruowanie fałszywego mitu o jednym korzeniu pozwala agresorowi ogłosić polityczną niepodległość kolonizowanego społeczeństwa historycznym nieporozumieniem i usprawiedliwić wszelkie akty przemocy jako naturalny proces „ponownego zjednoczenia”.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0008/" data-row data-search="pozbawianie podmiotowości t0008"><span class="dc-key">T0008</span><span class="dc-row-t">Pozbawianie podmiotowości</span><span class="dc-row-d">Agresorzy mogą celowo odmawiać rdzennemu narodowi prawa do samodzielnego istnienia politycznego, prawnego i historycznego. Na poziomie ideologicznym przejawia się to w rozpowszechnianiu narracji o niesamodzielności kolonizowanego społeczeństwa, co służy legitymizacji dominacji. Na poziomie dyplomatycznym i administracyjnym technikę realizuje się przez jednostronne zniesienie suwerenności, unieważnienie lub przepisanie wcześniej zawartych traktatów międzynarodowych i zamianę stosunków równoprawnych na bezpośredni dyktat, co zapewnia instytucjonalne zagarnięcie władzy i prawne utrwalenie okupacji.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0004/" data-row data-search="przepisywanie historii t0004"><span class="dc-key">T0004</span><span class="dc-row-t">Przepisywanie historii</span><span class="dc-row-d">Agresorzy mogą inicjować tworzenie i rozpowszechnianie na szeroką skalę sztucznych koncepcji historycznych, które mają uzasadnić ich prawo do cudzych terytoriów. Konstruowanie nowego kanonu historycznego, w którym fakty się przeinacza, a chronologię wydarzeń dopasowuje do interesów metropolii, pozwala agresorowi zalegalizować okupację z mocą wsteczną, przekonując zarówno własną, jak i miejscową ludność o historycznej nieuchronności i legalności wchłonięcia.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0005/" data-row data-search="przywłaszczanie statusu ofiary przez agresora t0005"><span class="dc-key">T0005</span><span class="dc-row-t">Przywłaszczanie statusu ofiary przez agresora</span><span class="dc-row-d">Agresorzy mogą używać narzędzi propagandy do odwrócenia ról, przedstawiając własne działania ofensywne jako wymuszony środek samoobrony. Ogłaszając fikcyjne zagrożenia ze strony miejscowej ludności lub sił zewnętrznych, agresor konstruuje fałszywą narrację, w której występuje wyłącznie jako obrońca własnych interesów lub bezpieczeństwa. Pozwala to moralnie usprawiedliwić inwazję i przerzucić winę za eskalację przemocy na kolonizowane społeczeństwo.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0024/" data-row data-search="usprawiedliwianie religią t0024"><span class="dc-key">T0024</span><span class="dc-row-t">Usprawiedliwianie religią</span><span class="dc-row-d">Agresorzy mogą używać retoryki i instytucji religijnych do ideologicznego uzasadnienia ekspansji. Zagarnięcie terytoriów przedstawia się nie jako akt zbrojnej agresji, lecz jako świętą misję obrony współwyznawców, przywrócenia sprawiedliwości kanonicznej albo wypełnienia boskiego przeznaczenia. Posługiwanie się takimi narracjami pozwala kolonizatorowi moralnie usprawiedliwić inwazję w oczach własnego społeczeństwa, zmobilizować je do poparcia konfliktu, a także zamaskować polityczne wchłonięcie jako duchowe zjednoczenie.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0157/" data-row data-search="wymuszona publiczna skrucha t0157"><span class="dc-key">T0157</span><span class="dc-row-t">Wymuszona publiczna skrucha</span><span class="dc-row-d">Agresorzy mogą żądać od kolonizowanych publicznej skruchy - rytualnego samoponiżenia z wyrzeczeniem się dawnej lojalności, oporu i jego przywódców, wiary lub przysiąg - jako warunku zaprzestania przemocy, uwolnienia lub samego prawa do życia na własnej ziemi. Skrucha to nie tylko deklaracja: ma ona następstwa. Od wyznania zależy los człowieka - wolność, obóz albo kaźń. Ten, kto publicznie okazał skruchę, jest skompromitowany wobec swoich i przywiązany do agresora samym publicznym aktem. „Dobrowolne” akty skruchy agresor przedstawia jako dowód własnej racji i usprawiedliwienie represyjnego charakteru kolonizacji. Rosyjski kolonializm od stuleci praktykuje zmuszanie do skruchy: imperium żądało od górali Kaukazu wyrzeczenia się „zgubnej nauki” przywódcy oporu wraz z przysięgą na wierność rosyjskiemu carowi; sowieckie publiczne akty skruchy i wyrzekanie się „wrogów ludu” we własnych rodzinach, podobnie jak dzisiejsze wymuszone przeprosiny na wideo w Czeczenii, to bezpośredni ciąg dalszy tej praktyki. Po zagarnięciu Krymu praktykę wymuszonej skruchy, nagrywanej na wideo i rozpowszechnianej w mediach społecznościowych, stosuje się wobec tych, którzy pozostają lojalni wobec Ukrainy lub krytykują władze okupacyjne.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0158/" data-row data-search="znakowanie terytorium symbolami imperialnymi t0158"><span class="dc-key">T0158</span><span class="dc-row-t">Znakowanie terytorium symbolami imperialnymi</span><span class="dc-row-d">Agresorzy mogą utrwalać zagarnięcie ziemi materialnymi znakami własnej władzy: krzyżami i kamieniami węgielnymi w chwili zajęcia terytorium, pomnikami zdobywców, tablicami pamiątkowymi i stelami, herbami, budowlami sakralnymi stawianymi na cudzych miejscach świętych. W odróżnieniu od zmieniania nazw miejscowych, które działa w mowie i na mapie, znak zajmuje fizyczne miejsce i można go usunąć tylko rękami. Ogłasza on, że zagarnięcie jest nieodwracalne, i liczy historię miejsca od przyjścia metropolii: na cokole pomnika Bohdana Chmielnickiego w Kijowie (1888) widniał napis „Bohdanowi Chmielnickiemu jedna niepodzielna Rosja”, a tablice pomnika Murawjowa-Amurskiego w Chabarowsku (1891) wymieniały osoby, „które wzięły czynny udział w przyłączeniu Przyamurza do Rosji”.</span></a>
+</div>
+
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+  </div>
+</section>
+
+<!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/">Taktyki</a></p>
+  <div class="dc-next-row">
+<span class="dc-nb"></span> <a class="dc-nb dc-nb--next" href="/pl/tactics/TA0002/"><span aria-hidden="true">→</span>Przygotowanie do zagarnięcia</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 12 lipca 2026</span>   <a href="&#47;en/go/tg/TA0001" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/tactics/TA0001.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

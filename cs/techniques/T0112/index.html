@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0112/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0112/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0112/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0112/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0112/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0112/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0112/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Krádež kulturních statků, technika T0112 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0112/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Krádež kulturních statků, technika T0112 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0112/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0112/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0112/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0112/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0112/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0006/">Získávání prospěchu</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Krádež kulturních statků</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0112</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0006/">Získávání prospěchu</a></span> <span id="card-platforms">Nochčiové (Čečenci), Ukrajinci</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou systematicky loupit, nezákonně zabavovat a odvážet ze zabraných území historické artefakty, umělecká díla, archivy a relikvie. Tato technika se používá k přímému získávání prospěchu obohacováním sbírek metropole a zároveň zbavuje kolonizovanou společnost její hmotné historické základny.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">2</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="krádež kulturních statků cílený odvoz intelektuálního a historického dědictví. imperiální vojska nejen plenila, ale zabavovala unikátní dokumenty: „menšikov stihl odvézt... hetmanský archiv, mazepovu knihovnu“(citation: мазепа 2007)(citation: иван мазепа и российская империя. история «предательства» 2011)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0010"
+                 data-date="1708-10-01 00:00:00+00:00" data-seen="Říjen 1708">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1708</span>
+                <span class="dc-proc-t">
+Přechod Mazepy na stranu Švédska a baturynský masakr                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0012/" data-kind="campaign" data-id="C0012">Přechod Mazepy na stranu Švédska a baturynský masakr (1708)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Cílený odvoz intelektuálního a historického dědictví. Imperiální vojska nejen plenila, ale zabavovala unikátní dokumenty: „Menšikov stihl odvézt... hetmanský archiv, Mazepovu knihovnu“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0012.T0112/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0012.T0112</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="krádež kulturních statků na podzim 1994 rusko napadlo čečenskou republiku ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. ruští vojáci rabovali muzea a domy čečenců v grozném a odborníci ruského ministerstva kultury odvezli z ruin do moskvy nejcennější z obrazů, které se zachovaly.
+
+od 1. do 4. ledna 1995 okupanti ostřelovali budovu, kde sídlilo čečenské národní muzeum a muzeum výtvarných umění, a obě muzea skoro úplně spálili (více: „ničení historické paměti“)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+až do jara 1995 ruští vojáci nepouštěli do ruin muzeí nikoho z čečenců a vyrabovali to, co se zachovalo. okupanti si brali exponáty jako trofeje, podle hodnosti a funkce(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+ruští vojáci nakládali exponáty národního muzea na obrněné transportéry(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). velitelé okupačních vojsk s pomocí vojáků odvezli z oddělení rukopisů muzea nejedno nákladní auto starobylých knih směrem na mozdok, město v severní osetii, a na ingušsko, obojí ovládané ruskem(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+v únoru 1995 příslušníci fsk (předchůdkyně dnešní fsb) naskládali obrazy a další umělecká díla z ruin do 20tunového železničního kontejneru(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). na konci března přivezlo ruské ministerstvo pro mimořádné situace do grozného pět odborníků ruského ministerstva kultury a moskevských muzeí. skupina díla z kontejneru sepsala(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). zástupce ředitele muzejního centra ministerstva kultury chotin, jeden z těch pěti, v únoru 1996 řekl veřejnému tribunálu ruské nadace glasnosť v moskvě: „pokusili jsme se vynést z trosek všechno, co bylo možné. zachovalost děl přitom byla prakticky nulová. … zakonzervovali jsme, předběžně dali do slušného stavu a odvezli řádově 60 děl výtvarného umění“(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). ředitel národního muzea isa adajev v květnu 1996 řekl tomuto tribunálu v praze: „odborníci na umění, kteří přijeli z moskvy, pomáhali krást věci a vybírali ty potřebné podle stupně jejich významu. tito odborníci nechávali na místě to, čemu sami říkali ‚nepotřebné harampádí‘“(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+v roce 1995, při zabírání grozného, ruští vojáci dvakrát vykradli domácí knihovnu čečenského novináře aslana dukajeva ve městě a jeho sestra zachránila jen několik knih(citation: chechnya&#39;s literary pyre 2004). v roce 1995, po zabrání grozného, vojáci útvaru 3111 dzeržinského divize vnitřních vojsk ruského ministerstva vnitra (předchůdci dnešní rosgvardie) prohledali dům čečence na okraji města a odvezli sbírku starobylých rukopisů, knih a ikon, kterou tam uchovával bývalý zástupce ředitele grozněnské filharmonie michail patalov. jeho oznámení prošlo jedenácti instancemi prokuratury, prokuratura zahájila řízení, ale případ se nepohnul z místa(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+v červenci 1995 delegace ičkerie na jednáních s ruskem v grozném požadovala vrácení exponátů národního muzea. ruská delegace ústně slíbila, že se tím bude zabývat(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). o sedm měsíců později, v únoru 1996, ležely odvezené obrazy v depozitářích ruského ministerstva kultury a čekaly na restaurování(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). v červenci 2002 viselo 43 děl grozněnského muzea výtvarných umění v moskvě na výstavě treťjakovské galerie(citation: grozny&#39;s war-torn treasures 2002)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0011"
+                 data-tools="S0010"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Září 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1994–1996</span>
+                <span class="dc-proc-t">
+První rusko-čečenská válka                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1193/" data-kind="campaign" data-id="C1193">První rusko-čečenská válka (1994–1996)</a></span> <span><a href="/cs/groups/G0011/" data-kind="group" data-id="G0011">Ruská federace</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na podzim 1994 Rusko napadlo Čečenskou republiku Ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. Ruští vojáci rabovali muzea a domy Čečenců v Grozném a odborníci ruského ministerstva kultury odvezli z ruin do Moskvy nejcennější z obrazů, které se zachovaly.</p><p>Od 1. do 4. ledna 1995 okupanti ostřelovali budovu, kde sídlilo Čečenské národní muzeum a Muzeum výtvarných umění, a obě muzea skoro úplně spálili (více: „Ničení historické paměti“)<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p><p>Až do jara 1995 ruští vojáci nepouštěli do ruin muzeí nikoho z Čečenců a vyrabovali to, co se zachovalo. Okupanti si brali exponáty jako trofeje, podle hodnosti a funkce<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p><p>Ruští vojáci nakládali exponáty Národního muzea na obrněné transportéry<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Velitelé okupačních vojsk s pomocí vojáků odvezli z oddělení rukopisů muzea nejedno nákladní auto starobylých knih směrem na Mozdok, město v Severní Osetii, a na Ingušsko, obojí ovládané Ruskem<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p><p>V únoru 1995 příslušníci FSK (předchůdkyně dnešní FSB) naskládali obrazy a další umělecká díla z ruin do 20tunového železničního kontejneru<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Na konci března přivezlo ruské ministerstvo pro mimořádné situace do Grozného pět odborníků ruského ministerstva kultury a moskevských muzeí. Skupina díla z kontejneru sepsala<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Zástupce ředitele muzejního centra ministerstva kultury Chotin, jeden z těch pěti, v únoru 1996 řekl veřejnému tribunálu ruské nadace Glasnosť v Moskvě: „Pokusili jsme se vynést z trosek všechno, co bylo možné. Zachovalost děl přitom byla prakticky nulová. … Zakonzervovali jsme, předběžně dali do slušného stavu a odvezli řádově 60 děl výtvarného umění“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Ředitel Národního muzea Isa Adajev v květnu 1996 řekl tomuto tribunálu v Praze: „Odborníci na umění, kteří přijeli z Moskvy, pomáhali krást věci a vybírali ty potřebné podle stupně jejich významu. Tito odborníci nechávali na místě to, čemu sami říkali ‚nepotřebné harampádí‘“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p><p>V roce 1995, při zabírání Grozného, ruští vojáci dvakrát vykradli domácí knihovnu čečenského novináře Aslana Dukajeva ve městě a jeho sestra zachránila jen několik knih<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Doukaev A. Chechnya&#x27;s Literary Pyre. 2004." data-reference="Chechnya's Literary Pyre 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1613" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. V roce 1995, po zabrání Grozného, vojáci útvaru 3111 Dzeržinského divize vnitřních vojsk ruského ministerstva vnitra (předchůdci dnešní Rosgvardie) prohledali dům Čečence na okraji města a odvezli sbírku starobylých rukopisů, knih a ikon, kterou tam uchovával bývalý zástupce ředitele Grozněnské filharmonie Michail Patalov. Jeho oznámení prošlo jedenácti instancemi prokuratury, prokuratura zahájila řízení, ale případ se nepohnul z místa<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p><p>V červenci 1995 delegace Ičkerie na jednáních s Ruskem v Grozném požadovala vrácení exponátů Národního muzea. Ruská delegace ústně slíbila, že se tím bude zabývat<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. O sedm měsíců později, v únoru 1996, ležely odvezené obrazy v depozitářích ruského ministerstva kultury a čekaly na restaurování<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. V červenci 2002 viselo 43 děl grozněnského Muzea výtvarných umění v Moskvě na výstavě Treťjakovské galerie<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="The Globe and Mail. Grozny&#x27;s war-torn treasures. 2002." data-reference="Grozny's war-torn treasures 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1611" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1193.T0112/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0112</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0006/">Získávání prospěchu</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0038/"><span aria-hidden="true">←</span>Kontrola nad ekonomikou</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0148/"><span aria-hidden="true">→</span>Loupeživé nájezdy</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/4" target="_blank">
+                        Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/988" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/986" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/1613" target="_blank">
+                        Doukaev A. Chechnya's Literary Pyre. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/1611" target="_blank">
+                        The Globe and Mail. Grozny's war-torn treasures. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 9. srpna 2026</span> <span>verze 1.1</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0112" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0112.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

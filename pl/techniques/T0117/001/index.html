@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0117/001/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0117/001/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0117/001/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0117/001/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0117/001/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0117/001/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0117/001/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Asymilacja demograficzna: Migracyjne zastępowanie ludności, podtechnika T0117.001 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0117/001/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Asymilacja demograficzna: Migracyjne zastępowanie ludności, podtechnika T0117.001 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0117/001/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0117/001/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0117/001/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0117/001/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0117/001/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0005/">Utrwalenie</a><span aria-hidden="true">›</span><a href="/pl/techniques/T0117/">Asymilacja demograficzna</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1 data-title="Asymilacja demograficzna: Migracyjne zastępowanie ludności">Migracyjne zastępowanie ludności</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0117.001</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0005/">Utrwalenie</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>W ramach asymilacji demograficznej agresorzy mogą prowadzić na wielką skalę finansowane przez państwo przesiedlanie lojalnych obywateli z metropolii na terytoria kolonizowanego społeczeństwa, jednocześnie zachęcając miejscową ludność do emigracji lub ją do niej zmuszając. Sztuczne zasiedlanie regionu kolonistami zmienia równowagę wyborczą, kulturową i językową, zapewniając reżimowi okupacyjnemu solidną bazę poparcia społecznego.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">11</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności kolonizacja stepów przylegających do krymu przez osadników w celu stworzenia lojalnego zaplecza: już w 1752 roku z serbów utworzono nową serbię - „oficjalnie — do ochrony południowych granic przed napadami tatarskimi i tureckimi, a faktycznie — do poskromienia zaporożców”(citation: енциклопедія історії україни: т. 9 2012), a potiomkin w 1776 roku wprost rozkazał „zbiegów nie zwracać”(citation: енциклопедія історії україни: т. 8 2011), przyspieszając zasiedlanie południa."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1783-04-08 00:00:00+00:00" data-seen="Kwiecień 1783">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1783</span>
+                <span class="dc-proc-t">
+Zbrojna aneksja Chanatu Krymskiego                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0035/" data-kind="campaign" data-id="C0035">Zbrojna aneksja Chanatu Krymskiego (1783)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Kolonizacja stepów przylegających do Krymu przez osadników w celu stworzenia lojalnego zaplecza: już w 1752 roku z Serbów utworzono Nową Serbię - „oficjalnie — do ochrony południowych granic przed napadami tatarskimi i tureckimi, a faktycznie — do poskromienia Zaporożców”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>, a Potiomkin w 1776 roku wprost rozkazał „zbiegów nie zwracać”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/195" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>, przyspieszając zasiedlanie południa.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0035.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0035.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności na miejscu wypędzonych czeczenów i karabułaków (wajnachskiej wspólnoty między czeczenią a inguszetią) imperium osiedlało kozaków - stanicami na miejscu aułów. historycy j. z. achmadow i e. ch. chasmagomadow wyliczają: „w 1845 r. na miejscu czeczeńskiego (karabułackiego) aułu obarg-jurt założono stanicę troickaja, w tym samym roku na miejscu czeczeńskiego aułu dibir-jurt pojawia się stanica sunżenskaja (slepcowskaja)”; „na miejscu aułu enachiszka (wspólnota karabułak)... założono stanicę michajłowskaja (dzisiejsza siernowodskaja)”(citation: история чечни в xix-xx веках 2005). oni też odnotowują: „w latach 1845-46 utworzono sunżeńską linię wojskową, a w stanicach zbudowanych na ziemiach karabułaków osiedlono kozaków 1 pułku sunżeńskiego”(citation: история чечни в xix-xx веках 2005). mechanikę zastępowania po latach sformułował pułkownik de-saże (1854), którego cytują ci sami historycy: „każdy krok natarcia bezpowrotnie odcinał góralom kawałek ich ojczystej ziemi. tak ujarzmiono małą czeczenię i gałaszki. we wszystkich tych miejscach osiedlono kozaków, urządzono umocnienia z kwaterami sztabów pułków...”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Czerwiec 1840">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1840–1846</span>
+                <span class="dc-proc-t">
+„Ścieśnienie Czeczenii ze wszystkich stron”: blokada, tajna wojna, ekspedycje karne i Linia Sunżeńska                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1165/" data-kind="campaign" data-id="C1165">„Ścieśnienie Czeczenii ze wszystkich stron”: blokada, tajna wojna, ekspedycje karne i Linia Sunżeńska (1840-1846)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na miejscu wypędzonych Czeczenów i Karabułaków (wajnachskiej wspólnoty między Czeczenią a Inguszetią) imperium osiedlało Kozaków - stanicami na miejscu aułów. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow wyliczają: „w 1845 r. na miejscu czeczeńskiego (karabułackiego) aułu Obarg-Jurt założono stanicę Troickaja, w tym samym roku na miejscu czeczeńskiego aułu Dibir-Jurt pojawia się stanica Sunżenskaja (Slepcowskaja)”; „Na miejscu aułu Enachiszka (wspólnota Karabułak)... założono stanicę Michajłowskaja (dzisiejsza Siernowodskaja)”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Oni też odnotowują: „W latach 1845-46 utworzono Sunżeńską linię wojskową, a w stanicach zbudowanych na ziemiach Karabułaków osiedlono Kozaków 1 Pułku Sunżeńskiego”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Mechanikę zastępowania po latach sformułował pułkownik De-Saże (1854), którego cytują ci sami historycy: „Każdy krok natarcia bezpowrotnie odcinał góralom kawałek ich ojczystej ziemi. Tak ujarzmiono Małą Czeczenię i Gałaszki. We wszystkich tych miejscach osiedlono Kozaków, urządzono umocnienia z kwaterami sztabów pułków...”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1165.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności w latach 1847-1851 stanice kozackie stawały, nazwa po nazwie, na miejscach aułów czeczenów i karabułaków (wajnachskiej wspólnoty między czeczenią a inguszetią). historycy j. z. achmadow i e. ch. chasmagomadow podają szereg: „w 1847 r. na miejscu aułu gażarijn-jurt zbudowano stanicę niestierowskaja. w 1847 r. na miejscu aułu echa-borze - wzniesiono stanicę assinowskaja... wieś mochmad-jurt - stanica magomied-jurtowskaja (1847 r.), dzisiejsza wozniesienowskaja; wieś ełdarchan-jurt - stanica karabułakskaja (1851 r.); wieś siemaszki - stanica samaszkinskaja (1851 r.); wieś zaki-jurt - stanica zakan-jurtowskaja, później romanowskaja (1851 r.); wieś ałchan-kała - stanica ałchan-jurtowskaja, później jermołowskaja (1851 r.)”(citation: история чечни в xix-xx веках 2005); o spalonym ach-borze piszą oni wprost: „spaloną wieś karabułaków ach-borze w 1847 r. zastępuje stanica assinowskaja”(citation: история чечни в xix-xx веках 2005). dalszą kolonizację imperium planowało na piśmie: woroncow, namiestnik na kaukazie, w oficjalnym piśmie służbowym (otnoszenije) do ministra wojny czernyszowa z 25 października 1847 roku liczył, że po wyrębie lasów i „usunięciu stamtąd wrogich czeczeńskich aułów” „w 1849 roku będzie można zapoczątkować osiedlanie 2 pułku sunżeńskiego”(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). kim zastępowano, widać z akt osiedleńczych imperium. w 1847 roku nad sunżę wysłano rodziny z wojska dońskiego - według list z akt osiedleńczych pierwsza partia wyruszyła 23 maja 1847 roku i zasiedlała dopiero co zbudowane stanice magomiet-jurtowskaja i assinskaja; suma z list - 219 dusz płci męskiej i 221 żeńskiej(citation: база переселенцев сунженского полка 1830-1860 (выписки из дел ргвиа) 2020). w 1850 roku w stanicach pułku, w tym w stanicach assinskaja i magomiet-jurtowskaja, imperium osadziło rodziny żonatych żołnierzy pułków regularnych, w tym „należących do dóbr ziemiańskich” - byłych chłopów pańszczyźnianych(citation: база переселенцев сунженского полка 1830-1860 (выписки из дел ргвиа) 2020). pierwsze rodziny osadników mieszkały, według imperialnego szkicu, „w szałasach krytych słomą albo w ziemiankach”(citation: генерал-майор н. п. слепцов (биографический очерк, терский сборник) 1903)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1847-01-05 00:00:00+00:00" data-seen="Styczeń 1847">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1847–1851</span>
+                <span class="dc-proc-t">
+„Wyrok śmierci” na Małą Czeczenię: rzeź w chutorze Duby, przesieki, twierdze, eksterminacja ludności i stanice na miejscu spalonych aułów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1166/" data-kind="campaign" data-id="C1166">„Wyrok śmierci” na Małą Czeczenię: rzeź w chutorze Duby, przesieki, twierdze, eksterminacja ludności i stanice na miejscu spalonych aułów (1847-1851)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W latach 1847-1851 stanice kozackie stawały, nazwa po nazwie, na miejscach aułów Czeczenów i Karabułaków (wajnachskiej wspólnoty między Czeczenią a Inguszetią). Historycy J. Z. Achmadow i E. Ch. Chasmagomadow podają szereg: „W 1847 r. na miejscu aułu Gażarijn-Jurt zbudowano stanicę Niestierowskaja. W 1847 r. na miejscu aułu Echa-Borze - wzniesiono stanicę Assinowskaja... wieś Mochmad-Jurt - stanica Magomied-Jurtowskaja (1847 r.), dzisiejsza Wozniesienowskaja; wieś Ełdarchan-Jurt - stanica Karabułakskaja (1851 r.); wieś Siemaszki - stanica Samaszkinskaja (1851 r.); wieś Zaki-Jurt - stanica Zakan-Jurtowskaja, później Romanowskaja (1851 r.); wieś Ałchan-Kała - stanica Ałchan-Jurtowskaja, później Jermołowskaja (1851 r.)”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>; o spalonym Ach-Borze piszą oni wprost: „spaloną wieś Karabułaków Ach-Borze w 1847 r. zastępuje stanica Assinowskaja”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Dalszą kolonizację imperium planowało na piśmie: Woroncow, namiestnik na Kaukazie, w oficjalnym piśmie służbowym (otnoszenije) do ministra wojny Czernyszowa z 25 października 1847 roku liczył, że po wyrębie lasów i „usunięciu stamtąd wrogich czeczeńskich aułów” „w 1849 roku będzie można zapoczątkować osiedlanie 2 Pułku Sunżeńskiego”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Kim zastępowano, widać z akt osiedleńczych imperium. W 1847 roku nad Sunżę wysłano rodziny z Wojska Dońskiego - według list z akt osiedleńczych pierwsza partia wyruszyła 23 maja 1847 roku i zasiedlała dopiero co zbudowane stanice Magomiet-Jurtowskaja i Assinskaja; suma z list - 219 dusz płci męskiej i 221 żeńskiej<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Zolin. База переселенцев Сунженского полка 1830-1860 (выписки из дел РГВИА). 2020." data-reference="База переселенцев Сунженского полка 1830-1860 (выписки из дел РГВИА) 2020"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/313" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. W 1850 roku w stanicach pułku, w tym w stanicach Assinskaja i Magomiet-Jurtowskaja, imperium osadziło rodziny żonatych żołnierzy pułków regularnych, w tym „należących do dóbr ziemiańskich” - byłych chłopów pańszczyźnianych<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Zolin. База переселенцев Сунженского полка 1830-1860 (выписки из дел РГВИА). 2020." data-reference="База переселенцев Сунженского полка 1830-1860 (выписки из дел РГВИА) 2020"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/313" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Pierwsze rodziny osadników mieszkały, według imperialnego szkicu, „w szałasach krytych słomą albo w ziemiankach”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Терский сборник. Генерал-майор Н. П. Слепцов (биографический очерк, Терский сборник). 1903." data-reference="Генерал-майор Н. П. Слепцов (биографический очерк, Терский сборник) 1903"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/314" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1166.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1166.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności kozackie stanice dalej powstawały w miejscach czeczeńskich aułów: w latach 1856-1857 na miejscu wsi czurt-togi postawiono stanicę pietropawłowskaja - historycy j. z. achmadow i e. ch. chasmagomadow podają tę parę we wspólnym szeregu: „wieś czurt-togi - stanica pietropawłowskaja (1856 r.)”(citation: история чечни в xix-xx веках 2005). metodę w tym samym roku potwierdził na piśmie generał murawjow, głównodowodzący na kaukazie: „utrwalać nasze panowanie stanicami przesuwanymi naprzód - to sposób już z pożytkiem wypróbowany i nie należy go zmieniać”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1852-01-04 00:00:00+00:00" data-seen="Styczeń 1852">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1852–1857</span>
+                <span class="dc-proc-t">
+„Ani orać, ani siać”: pogrom Czeczenii, zorganizowany głód, przekupywanie elit i instytucje podporządkowania                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1167/" data-kind="campaign" data-id="C1167">„Ani orać, ani siać”: pogrom Czeczenii, zorganizowany głód, przekupywanie elit i instytucje podporządkowania (1852-1857)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Kozackie stanice dalej powstawały w miejscach czeczeńskich aułów: w latach 1856-1857 na miejscu wsi Czurt-Togi postawiono stanicę Pietropawłowskaja - historycy J. Z. Achmadow i E. Ch. Chasmagomadow podają tę parę we wspólnym szeregu: „wieś Czurt-Togi - stanica Pietropawłowskaja (1856 r.)”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Metodę w tym samym roku potwierdził na piśmie generał Murawjow, głównodowodzący na Kaukazie: „utrwalać nasze panowanie stanicami przesuwanymi naprzód - to sposób już z pożytkiem wypróbowany i nie należy go zmieniać”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1167.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1167.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności naczelnik obwodu terskiego generał loris-mielikow przedstawił plan: „...ludność czeczeńską trzeba było spędzić w jedno miejsce... ludność ta, z jednej strony odcięta od gór nowymi stanicami... nie śmiałaby już grozić nam powstaniem i nie wymykałaby się najczujniejszemu nadzorowi”(citation: история чечни в xix-xx веках 2005). ziemię tych, którzy odeszli, zabierał skarb: „wiele aułów zupełnie opustoszało, zaniedbane ziemie zarosły chwastami. ziemie te konfiskowano na rzecz skarbu”(citation: мир чеченцев. xix век 2007), a przydzielano je „rosyjskim oficerom, miejscowej arystokracji i, głównie, wojskom kozackim”(citation: мир чеченцев. xix век 2007). zastępowanie ludności szło stanicami: tylko w latach 1861-1865 na opróżnionych ziemiach kaukazu północnego założono 81 stanic kozackich(citation: политика царизма по переселению горцев северо-восточного кавказа в турцию 2010). w czeczenii widać to krok po kroku: w 1868 roku rozmieszczenie czeczenów wprost podporządkowano rozlokowaniu sunżeńskich pułków kozackich - był wariant, żeby zostawić mieszkańców na prawym brzegu sunży, „ale do tych ziem rościło sobie prawo wojsko kozackie, dlatego czeczenów przesiedlono na lewy brzeg tereku i sunży, a ich ziemie zajęły 1 i 2 pułk sunżeński”(citation: мир чеченцев. xix век 2007). od 1863 do 1885 roku w obwodzie terskim założono 112 wsi, głównie zasiedlonych przez rosyjskich osadników, a terskie wojsko kozackie zajmowało jedną trzecią powierzchni obwodu, stanowiąc jedną piątą jego mieszkańców(citation: мир чеченцев. xix век 2007). różnicę widać po nadziałach: rodzina kozacka dostawała średnio od 57 do 90 dziesięcin (dziesięcina - nieco ponad hektar)(citation: царское прошлое чеченцев. власть и общество 2009), podczas gdy w czeczeńskich aułach na rodzinę przypadało „0,5 – 10 dziesięcin... czyli nie więcej niż 2 dziesięciny na głowę”(citation: политика царизма по переселению горцев северо-восточного кавказа в турцию 2010)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1858-01-01 00:00:00+00:00" data-seen="Styczeń 1858">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1858–1872</span>
+                <span class="dc-proc-t">
+Muhadżyrstwo: wysiedlenie Czeczenów do Imperium Osmańskiego, zakaz powrotu i zastąpienie ludności                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1022/" data-kind="campaign" data-id="C1022">Muhadżyrstwo: wysiedlenie Czeczenów do Imperium Osmańskiego, zakaz powrotu i zastąpienie ludności (1858-1872)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Naczelnik obwodu terskiego generał Loris-Mielikow przedstawił plan: „...ludność czeczeńską trzeba było spędzić w jedno miejsce... Ludność ta, z jednej strony odcięta od gór nowymi stanicami... nie śmiałaby już grozić nam powstaniem i nie wymykałaby się najczujniejszemu nadzorowi”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Ziemię tych, którzy odeszli, zabierał skarb: „wiele aułów zupełnie opustoszało, zaniedbane ziemie zarosły chwastami. Ziemie te konfiskowano na rzecz skarbu”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>, a przydzielano je „rosyjskim oficerom, miejscowej arystokracji i, głównie, wojskom kozackim”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Zastępowanie ludności szło stanicami: tylko w latach 1861-1865 na opróżnionych ziemiach Kaukazu Północnego założono 81 stanic kozackich<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Болохина Н. И. Политика царизма по переселению горцев Северо-Восточного Кавказа в Турцию. 2010." data-reference="Политика царизма по переселению горцев Северо-Восточного Кавказа в Турцию 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/255" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. W Czeczenii widać to krok po kroku: w 1868 roku rozmieszczenie Czeczenów wprost podporządkowano rozlokowaniu sunżeńskich pułków kozackich - był wariant, żeby zostawić mieszkańców na prawym brzegu Sunży, „ale do tych ziem rościło sobie prawo wojsko kozackie, dlatego Czeczenów przesiedlono na lewy brzeg Tereku i Sunży, a ich ziemie zajęły 1 i 2 pułk sunżeński”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Od 1863 do 1885 roku w obwodzie terskim założono 112 wsi, głównie zasiedlonych przez rosyjskich osadników, a Terskie Wojsko Kozackie zajmowało jedną trzecią powierzchni obwodu, stanowiąc jedną piątą jego mieszkańców<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Różnicę widać po nadziałach: rodzina kozacka dostawała średnio od 57 do 90 dziesięcin (dziesięcina - nieco ponad hektar)<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>, podczas gdy w czeczeńskich aułach na rodzinę przypadało „0,5 – 10 dziesięcin... czyli nie więcej niż 2 dziesięciny na głowę”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Болохина Н. И. Политика царизма по переселению горцев Северо-Восточного Кавказа в Турцию. 2010." data-reference="Политика царизма по переселению горцев Северо-Восточного Кавказа в Турцию 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/255" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1022.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1022.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności stanica kachanowska „została założona w 1860 r. na miejscu wsi umachan-jurt w zakolu dolnej sunży” i znalazła się niemal w otoczeniu 14 czeczeńskich wsi, które przyjęły do siebie wysiedlonych umachanjurtowców(citation: мир чеченцев. xix век 2007). sześć stanic otdiełu kizlarskiego „leżało na ziemiach wypędzonej ludności czeczeńskiej”, a stanica bariatinska, postawiona tuż przy dużej wsi stary jurt, odebrała starojurtowcom część ich ziem(citation: мир чеченцев. xix век 2007). w sumie na linii sunżeńskiej, według wyliczenia historyczki z. ch. ibragimowej, „górale stracili 262946 dzies. równinnej ziemi”(citation: мир чеченцев. xix век 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1860-01-01 00:00:00+00:00" data-seen="Styczeń 1860">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1860–1917</span>
+                <span class="dc-proc-t">
+Grabież ziemi: kolonialny podział gruntów, głód ziemi i kozacka kolonizacja obwodu terskiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1171/" data-kind="campaign" data-id="C1171">Grabież ziemi: kolonialny podział gruntów, głód ziemi i kozacka kolonizacja obwodu terskiego (1860-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Stanica Kachanowska „została założona w 1860 r. na miejscu wsi Umachan-Jurt w zakolu dolnej Sunży” i znalazła się niemal w otoczeniu 14 czeczeńskich wsi, które przyjęły do siebie wysiedlonych umachanjurtowców<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Sześć stanic otdiełu kizlarskiego „leżało na ziemiach wypędzonej ludności czeczeńskiej”, a stanica Bariatinska, postawiona tuż przy dużej wsi Stary Jurt, odebrała starojurtowcom część ich ziem<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. W sumie na Linii Sunżeńskiej, według wyliczenia historyczki Z. Ch. Ibragimowej, „górale stracili 262946 dzies. równinnej ziemi”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1171.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1171.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności masowe sprowadzanie siły roboczej z rosyjskich guberni, które zmieniało równowagę demograficzną: „w 1892 r. 80 procent siły roboczej w kopalniach i fabrykach juzowki, jednego z przemysłowych miast ukrainy, przybyło z regionu moskiewskiego”(citation: соціальні зміни і національна свідомість в україні хх століття 1997). „wśród robotników i górników donbasu przeważali etniczni rosjanie z rosji centralnej… ludność wiejska donbasu była w większości etnicznie ukraińska”(citation: енциклопедія історії україни: додатковий том 2021)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1890-01-01 00:00:00+00:00" data-seen="Styczeń 1890">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1890</span>
+                <span class="dc-proc-t">
+Kolonizacja przemysłowa i eksploatacja zasobów Południa                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0066/" data-kind="campaign" data-id="C0066">Kolonizacja przemysłowa i eksploatacja zasobów Południa (1890)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Masowe sprowadzanie siły roboczej z rosyjskich guberni, które zmieniało równowagę demograficzną: „w 1892 r. 80 procent siły roboczej w kopalniach i fabrykach Juzowki, jednego z przemysłowych miast Ukrainy, przybyło z regionu moskiewskiego”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Кравченко Б. О. Соціальні зміни і національна свідомість в Україні ХХ століття. 1997." data-reference="Соціальні зміни і національна свідомість в Україні ХХ століття 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/183" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. „Wśród robotników i górników Donbasu przeważali etniczni Rosjanie z Rosji Centralnej… Ludność wiejska Donbasu była w większości etnicznie ukraińska”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Додатковий том. 2021." data-reference="Енциклопедія історії України: Додатковий том 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/213" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0066.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0066.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności 23 lutego 1944 roku kolonizator zmobilizował w groznym studentów i gospodynie domowe, którzy nie pracowali w fabrykach, i od szóstej rano rozwiózł ich po czeczeńskich aułach, z których pół godziny po ich przyjeździe wojska wywiozły aresztowanych czeczenów. czeczeński historyk a. g. awtorchanow przytacza świadectwo jednego ze zmobilizowanych - rosyjskiego studenta groznieńskiego instytutu naftowego: „w ten sposób według starannie opracowanego planu rozdzielono nas po aułach, 20 – 30 osób na auł”(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952). student pisze o pracy, którą dano im w aułach: „zadanie studentów polegało na tym, żeby do przybycia osadników z obwodów kurskiego i orłowskiego utrzymać gospodarstwa w porządku. mieliśmy zbierać bydło, karmić je, przyjąć zboże, sprzęt itd.”(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952). do połowy maja 1944 roku do obwodu groznieńskiego przybyli osadnicy w liczbie równej 40% wysiedlonych czeczenów, w tym 6800 rodzin z kraju stawropolskiego(citation: история чечни в xix-xx веках 2005). do rejonów przekazanych dagestanowi kolonizator przesiedlił 65 tysięcy ludzi z 224 górskich wsi dagestańskich(citation: история чечни в xix-xx веках 2005). ginęli też przesiedleńcy: w rejonie auchowskim w latach 1944-1947 z powodu chorób zmarło około 2 tysięcy - prawie jedna trzecia - przesiedlonych laków, jednego z górskich narodów dagestanu(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1943-02-11 00:00:00+00:00" data-seen="Luty 1943">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1943–1949</span>
+                <span class="dc-proc-t">
+Operacja „Czeczewica”: totalna deportacja narodu czeczeńskiego i reżim specjalnego osiedlenia                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1180/" data-kind="campaign" data-id="C1180">Operacja „Czeczewica”: totalna deportacja narodu czeczeńskiego i reżim specjalnego osiedlenia (1943-1949)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>23 lutego 1944 roku kolonizator zmobilizował w Groznym studentów i gospodynie domowe, którzy nie pracowali w fabrykach, i od szóstej rano rozwiózł ich po czeczeńskich aułach, z których pół godziny po ich przyjeździe wojska wywiozły aresztowanych Czeczenów. Czeczeński historyk A. G. Awtorchanow przytacza świadectwo jednego ze zmobilizowanych - rosyjskiego studenta Groznieńskiego Instytutu Naftowego: „W ten sposób według starannie opracowanego planu rozdzielono nas po aułach, 20 – 30 osób na auł”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Student pisze o pracy, którą dano im w aułach: „Zadanie studentów polegało na tym, żeby do przybycia osadników z obwodów kurskiego i orłowskiego utrzymać gospodarstwa w porządku. Mieliśmy zbierać bydło, karmić je, przyjąć zboże, sprzęt itd.”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Do połowy maja 1944 roku do obwodu groznieńskiego przybyli osadnicy w liczbie równej 40% wysiedlonych Czeczenów, w tym 6800 rodzin z Kraju Stawropolskiego<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Do rejonów przekazanych Dagestanowi kolonizator przesiedlił 65 tysięcy ludzi z 224 górskich wsi dagestańskich<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Ginęli też przesiedleńcy: w rejonie auchowskim w latach 1944-1947 z powodu chorób zmarło około 2 tysięcy - prawie jedna trzecia - przesiedlonych Laków, jednego z górskich narodów Dagestanu<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1180.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1180.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności kolonizator zasiedlił ziemie wysiedlonych czeczenów i inguszów przybyszami i trzymał ich tam przez wszystkie lata zesłania. w 1956 roku komisja kierownictwa partii bolszewickiej („kc kpzr”) przygotowywała przywrócenie republiki i zameldowała o przybyszach: do rejonów, które przypadły obwodowi groznieńskiemu, „przesiedlono z rfsrr, ukrainy i mołdawii 78 tys. osób”, na ziemie oddane dagestanowi „przesiedliło się z wysokogórskich rejonów republiki 46 tys. górali”, do rejonów oddanych osetii północnej - „55 tys. osób”(citation: по решению правительства союза сср 2003). historycy j. z. achmadow i e. ch. chasmagomadow piszą, że już do połowy maja 1944 roku przybyszów w obwodzie groznieńskim było 40% liczby wysiedlonych stamtąd czeczenów, a „chętnych do wyjazdu na nowe miejsca było mało” - i kolonizator płacił osadnikom po 2500 rubli na rodzinę i zwalniał ich z podatków na rok(citation: история чечни в xix-xx веках 2005). czeczeński historyk a. g. awtorchanow, który pisał na emigracji, widział w wymianie ludności rachubę imperium i nazwał ją: „stworzyć na kaukazie nowy kolonialno-kolonizatorski i wojskowo-policyjny korpus cudzoziemców, podporządkowanych, sumiennych i posłusznych w dziele obrony sowieckich interesów imperialnych”. podsumował to tak: „osiedlając tu ponadmilionową ludność sowieckich kolonizatorów, bolszewicy wbili już pierwszy klin między bratnie narody kaukazu”(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952). jako drugi motyw wymienia ropę - „wyraźnie zaznaczony kurs rządu sowieckiego, by ostatecznie wziąć w imperialne ręce kaukaską gospodarkę naftową, wiodącą i podstawową dla całego związku sowieckiego”(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952). historycy j. z. achmadow i e. ch. chasmagomadow podsumowują: „w wyniku sztucznych przesunięć granic terytoriów, «poprawek» w rozmieszczeniu represjonowanych narodów, do 1961 r. czeczeni i ingusze stanowili 41% ludności republiki, podczas gdy w 1939 r. ich udział sięgał 58,4%”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1949-03-01 00:00:00+00:00" data-seen="Marzec 1949">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1949–1965</span>
+                <span class="dc-proc-t">
+„Zesłani na zawsze”: życie na specjalnym osiedleniu i powrót do zajętej ojczyzny                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1181/" data-kind="campaign" data-id="C1181">„Zesłani na zawsze”: życie na specjalnym osiedleniu i powrót do zajętej ojczyzny (1949-1965)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Kolonizator zasiedlił ziemie wysiedlonych Czeczenów i Inguszów przybyszami i trzymał ich tam przez wszystkie lata zesłania. W 1956 roku komisja kierownictwa partii bolszewickiej („KC KPZR”) przygotowywała przywrócenie republiki i zameldowała o przybyszach: do rejonów, które przypadły obwodowi groznieńskiemu, „przesiedlono z RFSRR, Ukrainy i Mołdawii 78 tys. osób”, na ziemie oddane Dagestanowi „przesiedliło się z wysokogórskich rejonów republiki 46 tys. górali”, do rejonów oddanych Osetii Północnej - „55 tys. osób”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003." data-reference="По решению Правительства Союза ССР 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/620" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą, że już do połowy maja 1944 roku przybyszów w obwodzie groznieńskim było 40% liczby wysiedlonych stamtąd Czeczenów, a „chętnych do wyjazdu na nowe miejsca było mało” - i kolonizator płacił osadnikom po 2500 rubli na rodzinę i zwalniał ich z podatków na rok<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Czeczeński historyk A. G. Awtorchanow, który pisał na emigracji, widział w wymianie ludności rachubę imperium i nazwał ją: „stworzyć na Kaukazie nowy kolonialno-kolonizatorski i wojskowo-policyjny korpus cudzoziemców, podporządkowanych, sumiennych i posłusznych w dziele obrony sowieckich interesów imperialnych”. Podsumował to tak: „osiedlając tu ponadmilionową ludność sowieckich kolonizatorów, bolszewicy wbili już pierwszy klin między bratnie narody Kaukazu”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Jako drugi motyw wymienia ropę - „wyraźnie zaznaczony kurs rządu sowieckiego, by ostatecznie wziąć w imperialne ręce kaukaską gospodarkę naftową, wiodącą i podstawową dla całego Związku Sowieckiego”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow podsumowują: „W wyniku sztucznych przesunięć granic terytoriów, «poprawek» w rozmieszczeniu represjonowanych narodów, do 1961 r. Czeczeni i Ingusze stanowili 41% ludności republiki, podczas gdy w 1939 r. ich udział sięgał 58,4%”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1181.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1181.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności w latach 1965-1989 kolonizator zwoził do fabryk groznego robotników z rosji i dawał im mieszkania, a czeczenów wypychał z republiki na zarobek i na stałe zamieszkanie do innych obwodów. historycy j. z. achmadow i e. ch. chasmagomadow piszą: „przez 30 lat, które minęły od powrotu czeczenów i inguszów do ojczyzny, tylko 16% pracowników zakładów rafineryjnych i petrochemicznych czeczeno-inguszetii było czeczenami lub inguszami”, w przemyśle radiotechnicznym - 14 %, w produkcji przyrządów - 6 %, a brakujących robotników i inżynierów „zwożono z rosyjskich regionów w drodze zorganizowanego naboru. przy czym niektórzy specjaliści dostawali klucze do mieszkań prosto na dworcu”(citation: история чечни в xix-xx веках 2005). historycy piszą: „co roku ponad 100 tysięcy ludzi, zorganizowanych w brygady budowlane, wyjeżdżało poza czeczeno-inguszetię do prac budowlanych”(citation: история чечни в xix-xx веках 2005); historycy d. b. abdurachmanow i j. z. achmadow piszą, że rodzinie złożonej z pięciu-sześciu osób przy pensji pracownika sowchozu wynoszącej 60-80 rubli pozostawała „albo «szabaszka» – ciężka 14 – 16-godzinna praca na budowach w wiejskich rejonach kraju, albo wyjazd na stałe do kałmucji, obwodów rostowskiego, astrachańskiego, wołgogradzkiego na fermy hodowlane”(citation: битва за чечню. «война историографий», или информационная война 2015). od drugiej połowy lat 80. okupacyjna administracja regionu na mocy umów z obwodami kalinińskim, nowogrodzkim i omskim wysyłała mieszkańców wsi na osiedlenie do nieczarnoziemia(citation: история чечни в xix-xx веках 2005). spis z 1989 roku wykazał w zsrr 956 879 czeczenów, z czego w czeczeno-inguszetii - 734 501: prawie co czwarty mieszkał poza republiką(citation: всесоюзная перепись населения 1989 года. национальный состав населения по республикам ссср 1989); historycy piszą: „główną przyczyną migracji było bezrobocie”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1965-01-01 00:00:00+00:00" data-seen="Styczeń 1965">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1965–1989</span>
+                <span class="dc-proc-t">
+„Tylko ułaskawieni”: obca władza i tłumienie życia narodowego Czeczenów i Inguszów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1182/" data-kind="campaign" data-id="C1182">„Tylko ułaskawieni”: obca władza i tłumienie życia narodowego Czeczenów i Inguszów (1965-1989)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W latach 1965-1989 kolonizator zwoził do fabryk Groznego robotników z Rosji i dawał im mieszkania, a Czeczenów wypychał z republiki na zarobek i na stałe zamieszkanie do innych obwodów. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „przez 30 lat, które minęły od powrotu Czeczenów i Inguszów do Ojczyzny, tylko 16% pracowników zakładów rafineryjnych i petrochemicznych Czeczeno-Inguszetii było Czeczenami lub Inguszami”, w przemyśle radiotechnicznym - 14 %, w produkcji przyrządów - 6 %, a brakujących robotników i inżynierów „zwożono z rosyjskich regionów w drodze zorganizowanego naboru. Przy czym niektórzy specjaliści dostawali klucze do mieszkań prosto na dworcu”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Historycy piszą: „Co roku ponad 100 tysięcy ludzi, zorganizowanych w brygady budowlane, wyjeżdżało poza Czeczeno-Inguszetię do prac budowlanych”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>; historycy D. B. Abdurachmanow i J. Z. Achmadow piszą, że rodzinie złożonej z pięciu-sześciu osób przy pensji pracownika sowchozu wynoszącej 60-80 rubli pozostawała „albo «szabaszka» – ciężka 14 – 16-godzinna praca na budowach w wiejskich rejonach kraju, albo wyjazd na stałe do Kałmucji, obwodów rostowskiego, astrachańskiego, wołgogradzkiego na fermy hodowlane”<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Абдурахманов Д. Б., Ахмадов Я. З. Битва за Чечню. «Война историографий», или информационная война. 2015." data-reference="Битва за Чечню. «Война историографий», или информационная война 2015"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/631" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. Od drugiej połowy lat 80. okupacyjna administracja regionu na mocy umów z obwodami kalinińskim, nowogrodzkim i omskim wysyłała mieszkańców wsi na osiedlenie do Nieczarnoziemia<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Spis z 1989 roku wykazał w ZSRR 956 879 Czeczenów, z czego w Czeczeno-Inguszetii - 734 501: prawie co czwarty mieszkał poza republiką<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Госкомстат СССР. Всесоюзная перепись населения 1989 года. Национальный состав населения по республикам СССР. 1989." data-reference="Всесоюзная перепись населения 1989 года. Национальный состав населения по республикам СССР 1989"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/636" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>; historycy piszą: „główną przyczyną migracji było bezrobocie”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1182.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1182.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migracyjne zastępowanie ludności sztuczna zmiana składu demograficznego ludności na okupowanych terytoriach (na przykład w zburzonym mariupolu) przez zachęcanie obywateli federacji rosyjskiej do przeprowadzki i masowe wykupywanie przez nich mieszkań przy jednoczesnym wypieraniu rdzennych mieszkańców."
+                 data-people="Ukraińcy"
+                 data-groups="G0011"
+                 data-tools="S0012"
+                 data-date="2022-02-24 00:00:00+00:00" data-seen="Luty 2022">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">2022</span>
+                <span class="dc-proc-t">
+Pełnoskalowa inwazja                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0103/" data-kind="campaign" data-id="C0103">Pełnoskalowa inwazja (od 24 lutego 2022)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Sztuczna zmiana składu demograficznego ludności na okupowanych terytoriach (na przykład w zburzonym Mariupolu) przez zachęcanie obywateli Federacji Rosyjskiej do przeprowadzki i masowe wykupywanie przez nich mieszkań przy jednoczesnym wypieraniu rdzennych mieszkańców.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0103.T0117.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0103.T0117.001</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/techniques/T0117/">Asymilacja demograficzna</a></p>
+  <div class="dc-next-row">
+<span class="dc-nb"></span> <a class="dc-nb dc-nb--next" href="/pl/techniques/T0117/002/"><span aria-hidden="true">→</span>Zachęcanie do małżeństw mieszanych</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/196" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/195" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/313" target="_blank">
+                        Zolin. База переселенцев Сунженского полка 1830-1860 (выписки из дел РГВИА). 2020.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/314" target="_blank">
+                        Терский сборник. Генерал-майор Н. П. Слепцов (биографический очерк, Терский сборник). 1903.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/251" target="_blank">
+                        Ибрагимова З. Х. Мир чеченцев. XIX век. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/255" target="_blank">
+                        Болохина Н. И. Политика царизма по переселению горцев Северо-Восточного Кавказа в Турцию. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/252" target="_blank">
+                        Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/183" target="_blank">
+                        Кравченко Б. О. Соціальні зміни і національна свідомість в Україні ХХ століття. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/213" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Додатковий том. 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/369" target="_blank">
+                        Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/620" target="_blank">
+                        Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/631" target="_blank">
+                        Абдурахманов Д. Б., Ахмадов Я. З. Битва за Чечню. «Война историографий», или информационная война. 2015.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/636" target="_blank">
+                        Госкомстат СССР. Всесоюзная перепись населения 1989 года. Национальный состав населения по республикам СССР. 1989.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 9 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0117.001" data-test-ignore="true">Dyskutuj na Telegramie</a>
+</p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

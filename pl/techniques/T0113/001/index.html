@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0113/001/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0113/001/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0113/001/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0113/001/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0113/001/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0113/001/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0113/001/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Asymilacja językowa: Ustawowy zakaz języka ojczystego, podtechnika T0113.001 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0113/001/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Asymilacja językowa: Ustawowy zakaz języka ojczystego, podtechnika T0113.001 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0113/001/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0113/001/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0113/001/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0113/001/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0113/001/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0005/">Utrwalenie</a><span aria-hidden="true">›</span><a href="/pl/techniques/T0113/">Asymilacja językowa</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1 data-title="Asymilacja językowa: Ustawowy zakaz języka ojczystego">Ustawowy zakaz języka ojczystego</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0113.001</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0005/">Utrwalenie</a></span> <span id="card-platforms">Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>W ramach asymilacji językowej agresorzy mogą na szczeblu państwowym zakazywać publicznego używania języka rdzennego narodu. Wydawanie oficjalnych dekretów, uznawanie druku książek za przestępstwo, zakaz przedstawień teatralnych i wystąpień publicznych w języku ojczystym pozbawiają miejscową ludność legalnych mechanizmów zachowywania, przekazywania i rozwijania własnej kultury.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">6</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="ustawowy zakaz języka ojczystego bezpośredni ukaz władcy przeciw samemu językowi miejscowej ludności w druku: tym samym ukazem piotra i nakazano porównywać książki z moskiewskimi, „aby nie było w nich żadnej różnicy ani odrębnego narzecza”(citation: указ петра i о книгопечатании 1720)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0008"
+                 data-date="1720-01-01 00:00:00+00:00" data-seen="Styczeń 1720">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1720</span>
+                <span class="dc-proc-t">
+Zakaz druku ukraińskich książek                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0043/" data-kind="campaign" data-id="C0043">Zakaz druku ukraińskich książek (1720)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Bezpośredni ukaz władcy przeciw samemu językowi miejscowej ludności w druku: tym samym ukazem Piotra I nakazano porównywać książki z moskiewskimi, „aby nie było w nich żadnej różnicy ani odrębnego narzecza”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Пётр I. Указ Петра I о книгопечатании. 1720." data-reference="Указ Петра I о книгопечатании 1720"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/143" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0043.T0113.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0043.T0113.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="ustawowy zakaz języka ojczystego masowa konfiskata narodowej literatury szkolnej i religijnej: „w 1769 r. św. synod nie tylko nie pozwolił drukować południoworuskich elementarzy, ale nakazał odebrać te, które ludzie już mieli w rękach, ponieważ ówczesne elementarze uważano za księgi cerkiewne”(citation: об отмене стеснений малорусского печатного слова 1905)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0011"
+                 data-date="1769-01-01 00:00:00+00:00" data-seen="Styczeń 1769">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1769–1786</span>
+                <span class="dc-proc-t">
+Rusyfikacja oświaty i religii                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0044/" data-kind="campaign" data-id="C0044">Rusyfikacja oświaty i religii (1769–1786)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0011/" data-kind="tool" data-id="S0011">Patriarchat Moskiewski</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Masowa konfiskata narodowej literatury szkolnej i religijnej: „w 1769 r. Św. Synod nie tylko nie pozwolił drukować południoworuskich elementarzy, ale nakazał odebrać te, które ludzie już mieli w rękach, ponieważ ówczesne elementarze uważano za księgi cerkiewne”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Императорская Академия наук. Об отмене стеснений малорусского печатного слова. 1905." data-reference="Об отмене стеснений малорусского печатного слова 1905"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/159" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0044.T0113.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0044.T0113.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="ustawowy zakaz języka ojczystego tajny cyrkularz wałujewa do komitetów cenzury (18 lipca 1863), który zatrzymał druk w języku ojczystym: „dopuszczanie zaś do druku książek w języku małorosyjskim, zarówno o treści religijnej, jak i podręczników oraz w ogóle przeznaczonych do początkowego czytania ludu, wstrzymać”(citation: валуевский циркуляр 1863)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1862-01-01 00:00:00+00:00" data-seen="Styczeń 1862">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1862–1869</span>
+                <span class="dc-proc-t">
+Cyrkularz wałujewski: zakaz języka i szkół                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0046/" data-kind="campaign" data-id="C0046">Cyrkularz wałujewski: zakaz języka i szkół (1862–1869)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Tajny cyrkularz Wałujewa do komitetów cenzury (18 lipca 1863), który zatrzymał druk w języku ojczystym: „dopuszczanie zaś do druku książek w języku małorosyjskim, zarówno o treści religijnej, jak i podręczników oraz w ogóle przeznaczonych do początkowego czytania ludu, wstrzymać”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Валуев П. А. Валуевский циркуляр. 1863." data-reference="Валуевский циркуляр 1863"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/151" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0046.T0113.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0046.T0113.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="ustawowy zakaz języka ojczystego totalny ustawowy zakaz języka: „nie dopuszczać do wwozu w granice imperium… jakichkolwiek książek wydawanych za granicą w narzeczu małoruskim”; „zakazać również wszelkich przedstawień scenicznych, tekstów do nut i publicznych odczytów w tym narzeczu”(citation: эмский указ 1876)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1876-01-01 00:00:00+00:00" data-seen="Styczeń 1876">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1876–1887</span>
+                <span class="dc-proc-t">
+Ukaz emski i totalna cenzura                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0047/" data-kind="campaign" data-id="C0047">Ukaz emski i totalna cenzura (1876–1887)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Totalny ustawowy zakaz języka: „Nie dopuszczać do wwozu w granice imperium… jakichkolwiek książek wydawanych za granicą w narzeczu małoruskim”; „Zakazać również wszelkich przedstawień scenicznych, tekstów do nut i publicznych odczytów w tym narzeczu”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Александр II. Эмский указ. 1876." data-reference="Эмский указ 1876"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/153" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0047.T0113.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0047.T0113.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="ustawowy zakaz języka ojczystego zakaz języka w wystąpieniach publicznych: na zjeździe archeologicznym w kijowie w 1899 roku władze zakazały uczonym z austriackiej ukrainy wygłaszać referaty po ukraińsku - ci demonstracyjnie odmówili udziału w posiedzeniach(citation: українська мова в першій половині двадцятого століття (1900-1941). стан і статус 1987). na odsłonięciu pomnika kotlarewskiego w połtawie 30–31 sierpnia 1903 roku galicjanom pozwolono przemawiać po ukraińsku, ale kiedy miejscowi ukraińcy zaczęli czytać adres powitalny, burmistrz przerwał czytanie, powołując się na rozkaz ministerstwa spraw wewnętrznych; dopiero w 1906 roku senat uchylił zakaz i „wytknął” ministrowi „nieprawidłowość jego działań”(citation: українська мова в першій половині двадцятого століття (1900-1941). стан і статус 1987). w latach 1904–1905 komisje uniwersytetów kijowskiego i charkowskiego oraz akademia nauk, o których opinię poprosił komitet ministrów, opowiedziały się za zniesieniem zakazów ukraińskiego słowa, jednak ukazów z 1876 i 1881 roku formalnie nigdy nie uchylono(citation: українська мова в першій половині двадцятого століття (1900-1941). стан і статус 1987)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1892-01-01 00:00:00+00:00" data-seen="Styczeń 1892">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1892–1905</span>
+                <span class="dc-proc-t">
+Zakaz języka w książkach i wystąpieniach publicznych                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0049/" data-kind="campaign" data-id="C0049">Zakaz języka w książkach i wystąpieniach publicznych (1892–1905)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Zakaz języka w wystąpieniach publicznych: na zjeździe archeologicznym w Kijowie w 1899 roku władze zakazały uczonym z austriackiej Ukrainy wygłaszać referaty po ukraińsku - ci demonstracyjnie odmówili udziału w posiedzeniach<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Шевельов Ю. В. Українська мова в першій половині двадцятого століття (1900-1941). Стан і статус. 1987." data-reference="Українська мова в першій половині двадцятого століття (1900-1941). Стан і статус 1987"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/431" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Na odsłonięciu pomnika Kotlarewskiego w Połtawie 30–31 sierpnia 1903 roku Galicjanom pozwolono przemawiać po ukraińsku, ale kiedy miejscowi Ukraińcy zaczęli czytać adres powitalny, burmistrz przerwał czytanie, powołując się na rozkaz ministerstwa spraw wewnętrznych; dopiero w 1906 roku Senat uchylił zakaz i „wytknął” ministrowi „nieprawidłowość jego działań”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Шевельов Ю. В. Українська мова в першій половині двадцятого століття (1900-1941). Стан і статус. 1987." data-reference="Українська мова в першій половині двадцятого століття (1900-1941). Стан і статус 1987"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/431" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. W latach 1904–1905 komisje uniwersytetów kijowskiego i charkowskiego oraz Akademia Nauk, o których opinię poprosił Komitet Ministrów, opowiedziały się za zniesieniem zakazów ukraińskiego słowa, jednak ukazów z 1876 i 1881 roku formalnie nigdy nie uchylono<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Шевельов Ю. В. Українська мова в першій половині двадцятого століття (1900-1941). Стан і статус. 1987." data-reference="Українська мова в першій половині двадцятого століття (1900-1941). Стан і статус 1987"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/431" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0049.T0113.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0049.T0113.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="ustawowy zakaz języka ojczystego głównodowodzący białą armią denikin w odezwie „do ludności małorosji” ręczył: „nie będzie żadnych ograniczeń wobec języka małoruskiego w druku”(citation: к населению малороссии 1919). zakaz przyszedł trzy tygodnie po zagarnięciu kijowa i był urządzony jako system zezwoleń: na rozkaz szefa administracji białych generała maj-majewskiego „wszystkie kijowskie gazety i pozostałe wydawnictwa periodyczne wychodzą nie inaczej, jak za zezwoleniem na to kijowskiego gubernatora”, każde wydawnictwo prosto z drukarni przedstawia się prokuratorowi i gubernatorowi, obowiązuje „surowa prewencyjna cenzura wojskowa”, a za odstępstwo - grzywna 20 000 rubli i pół roku więzienia(citation: сообщение о введении деникинцами военной и губернаторской цензуры на печатные издания 1919)(citation: сообщение о положении в киеве при деникинской власти 1919).
+
+prasie ukraińskiej system ten zezwoleń nie dawał. biuro informacji przy radzie obrony usrr donosiło z zagarniętego kijowa: gazety białych - „kijewlanin” pod redakcją szulgina, „echo”, „wieczerniaja gazieta” „i szereg innych ulotek” - wychodzą codziennie, ale „w kijowie nie wychodzi ani jedna ukraińska gazeta”, a „na ulicach kijowa zupełnie nie słychać ukraińskiej mowy”(citation: сообщение бюро информации при совете рабоче-крестьянской обороны усср о положении в киеве после захвата его деникинцами 1919). historycy instytutu historii ukrainy potwierdzają wynik: za białych zamykano ukraińskie gazety, a ukraińskie książki zabierano ze sklepów(citation: енциклопедія історії україни: т. 2 2004). obietnica nietykania ukraińskiego słowa trzymała się dokładnie do wejścia białych do kijowa."
+                 data-people="Ukraińcy"
+                 data-groups="G0014"
+                 data-tools="S0012"
+                 data-date="1919-01-01 00:00:00+00:00" data-seen="Styczeń 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1919</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0074/" data-kind="campaign" data-id="C0074">Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów (1919)</a></span> <span><a href="/pl/groups/G0014/" data-kind="group" data-id="G0014">Ruch białych (Siły Zbrojne Południa Rosji)</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Głównodowodzący białą armią Denikin w odezwie „Do ludności Małorosji” ręczył: „nie będzie żadnych ograniczeń wobec języka małoruskiego w druku”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Деникин А. И. К населению Малороссии. 1919." data-reference="К населению Малороссии 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/248" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Zakaz przyszedł trzy tygodnie po zagarnięciu Kijowa i był urządzony jako system zezwoleń: na rozkaz szefa administracji białych generała Maj-Majewskiego „wszystkie kijowskie gazety i pozostałe wydawnictwa periodyczne wychodzą nie inaczej, jak za zezwoleniem na to kijowskiego gubernatora”, każde wydawnictwo prosto z drukarni przedstawia się prokuratorowi i gubernatorowi, obowiązuje „surowa prewencyjna cenzura wojskowa”, a za odstępstwo - grzywna 20 000 rubli i pół roku więzienia<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Бюро информации при Совете рабоче-крестьянской обороны УССР. Сообщение о введении деникинцами военной и губернаторской цензуры на печатные издания. 1919." data-reference="Сообщение о введении деникинцами военной и губернаторской цензуры на печатные издания 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/588" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Начальник разведывательного отдела группы войск Левобережного района Украины. Сообщение о положении в Киеве при деникинской власти. 1919." data-reference="Сообщение о положении в Киеве при деникинской власти 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/589" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p><p>Prasie ukraińskiej system ten zezwoleń nie dawał. Biuro Informacji przy Radzie Obrony USRR donosiło z zagarniętego Kijowa: gazety białych - „Kijewlanin” pod redakcją Szulgina, „Echo”, „Wieczerniaja Gazieta” „i szereg innych ulotek” - wychodzą codziennie, ale „w Kijowie nie wychodzi ani jedna ukraińska gazeta”, a „na ulicach Kijowa zupełnie nie słychać ukraińskiej mowy”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Бюро информации при Совете рабоче-крестьянской обороны УССР. Сообщение Бюро информации при Совете рабоче-крестьянской обороны УССР о положении в Киеве после захвата его деникинцами. 1919." data-reference="Сообщение Бюро информации при Совете рабоче-крестьянской обороны УССР о положении в Киеве после захвата его деникинцами 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/566" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Historycy Instytutu Historii Ukrainy potwierdzają wynik: za białych zamykano ukraińskie gazety, a ukraińskie książki zabierano ze sklepów<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/186" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Obietnica nietykania ukraińskiego słowa trzymała się dokładnie do wejścia białych do Kijowa.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0074.T0113.001/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0074.T0113.001</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/techniques/T0113/">Asymilacja językowa</a></p>
+  <div class="dc-next-row">
+<span class="dc-nb"></span> <a class="dc-nb dc-nb--next" href="/pl/techniques/T0113/002/"><span aria-hidden="true">→</span>Wykluczenie języka ojczystego z obiegu urzędowego</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/143" target="_blank">
+                        Пётр I. Указ Петра I о книгопечатании. 1720.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/159" target="_blank">
+                        Императорская Академия наук. Об отмене стеснений малорусского печатного слова. 1905.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/151" target="_blank">
+                        Валуев П. А. Валуевский циркуляр. 1863.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/153" target="_blank">
+                        Александр II. Эмский указ. 1876.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/431" target="_blank">
+                        Шевельов Ю. В. Українська мова в першій половині двадцятого століття (1900-1941). Стан і статус. 1987.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/248" target="_blank">
+                        Деникин А. И. К населению Малороссии. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/588" target="_blank">
+                        Бюро информации при Совете рабоче-крестьянской обороны УССР. Сообщение о введении деникинцами военной и губернаторской цензуры на печатные издания. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/589" target="_blank">
+                        Начальник разведывательного отдела группы войск Левобережного района Украины. Сообщение о положении в Киеве при деникинской власти. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/566" target="_blank">
+                        Бюро информации при Совете рабоче-крестьянской обороны УССР. Сообщение Бюро информации при Совете рабоче-крестьянской обороны УССР о положении в Киеве после захвата его деникинцами. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/186" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 9 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0113.001" data-test-ignore="true">Dyskutuj na Telegramie</a>
+</p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

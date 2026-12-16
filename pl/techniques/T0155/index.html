@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0155/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0155/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0155/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0155/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0155/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0155/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0155/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Przymusowe rozbrajanie, technika T0155 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0155/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Przymusowe rozbrajanie, technika T0155 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0155/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0155/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0155/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0155/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0155/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0004/">Osłabianie obrony</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Przymusowe rozbrajanie</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0155</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0004/">Osłabianie obrony</a>, <a href="/pl/tactics/TA0005/">Utrwalenie</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą systematycznie odbierać broń kolonizowanej ludności, żeby złamać jej zdolność do samoobrony i powstania. Odbieranie broni ujmuje się w normy liczone od gospodarstw (na przykład jedna strzelba z każdych dziesięciu domów) i maskuje jako środek fiskalny („zamiast danin”) albo jako „zastaw uległości”, ale celem nie jest dochód ani łup: rozbrojone społeczeństwo zostaje bezbronne wobec wojsk agresora i wyhodowanych przez niego kolaborantów, a każde nowe żądanie agresor może stawiać już bez oporu. Rozbrojenie przygotowuje też głębsze formy podporządkowania - wprowadzenie poddaństwa chłopów, branie w rekruty, przesiedlenia, których uzbrojonemu społeczeństwu narzucić się nie da. Dla społeczeństw, w których broń jest częścią godności i statusu wolnego człowieka, jej odebranie jest też karą społeczną.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">6</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="przymusowe rozbrajanie system amanatów i danin pułły, dowódcy lewego skrzydła linii kaukaskiej (łańcucha imperialnych umocnień na ziemi nochczi), obejmował systematyczne odbieranie broni mieszkańcom zagarniętych aułów czeczenii. pułło w memoriale z 1840 roku nazwał to własnym programem: „władza prystawów została umocniona i wtedy też zapoczątkowano system rozbrajania górali, przez pobieranie od wszystkich aułów po jednej strzelbie od 10 sakli. razem zebrano z górą 1900 strzelb, okoliczność ważna zarówno ze względu na ilość zebranej broni, jak i zwłaszcza dlatego, że góralom po raz pierwszy wpojono myśl, iż rząd ma prawo pozbawiać broni tych, którzy użyli jej w złym celu” (sakla - dom górala; prystaw - wyznaczony przez imperium nadzorca aułów; liczba 1900 - to własne sprawozdanie pułły; historycy j. z. achmadow i e. ch. chasmagomadow doliczają się na podstawie archiwów około półtora tysiąca)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). historyk d. a. chożajew pisze: „ekspedycje generała pułły w grudniu 1839 roku i styczniu 1840 dla podtrzymania rosyjskich rządów oraz rozpoczęte rozbrajanie czeczeńskich aułów równinnych, kiedy pułło zażądał wydania po jednej strzelbie od każdych dziesięciu domów, wywołały oburzenie w szerokich warstwach narodu czeczeńskiego”(citation: чеченцы в русско-кавказской войне 1998). historycy j. z. achmadow i e. ch. chasmagomadow nazywają rozbrajanie zapalnikiem powstania: „strach, że w ślad za rozbrojeniem władze wprowadzą w czeczenii ogólnorosyjskie porządki pańszczyźniane, haniebne dla ludzi stanu szlacheckiego, za jakich uważali się praktycznie wszyscy czeczeni, zmusił górali do chwycenia za broń”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1836-09-01 00:00:00+00:00" data-seen="Wrzesień 1836">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1836–1840</span>
+                <span class="dc-proc-t">
+System amanatów i danin pułkownika Pułły w zagarniętych aułach Czeczenii                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1163/" data-kind="campaign" data-id="C1163">System amanatów i danin pułkownika Pułły w zagarniętych aułach Czeczenii (1836-1840)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>System amanatów i danin Pułły, dowódcy lewego skrzydła Linii Kaukaskiej (łańcucha imperialnych umocnień na ziemi Nochczi), obejmował systematyczne odbieranie broni mieszkańcom zagarniętych aułów Czeczenii. Pułło w memoriale z 1840 roku nazwał to własnym programem: „władza prystawów została umocniona i wtedy też zapoczątkowano system rozbrajania górali, przez pobieranie od wszystkich aułów po jednej strzelbie od 10 sakli. Razem zebrano z górą 1900 strzelb, okoliczność ważna zarówno ze względu na ilość zebranej broni, jak i zwłaszcza dlatego, że góralom po raz pierwszy wpojono myśl, iż rząd ma prawo pozbawiać broni tych, którzy użyli jej w złym celu” (sakla - dom górala; prystaw - wyznaczony przez imperium nadzorca aułów; liczba 1900 - to własne sprawozdanie Pułły; historycy J. Z. Achmadow i E. Ch. Chasmagomadow doliczają się na podstawie archiwów około półtora tysiąca)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Historyk D. A. Chożajew pisze: „Ekspedycje generała Pułły w grudniu 1839 roku i styczniu 1840 dla podtrzymania rosyjskich rządów oraz rozpoczęte rozbrajanie czeczeńskich aułów równinnych, kiedy Pułło zażądał wydania po jednej strzelbie od każdych dziesięciu domów, wywołały oburzenie w szerokich warstwach narodu czeczeńskiego”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow nazywają rozbrajanie zapalnikiem powstania: „Strach, że w ślad za rozbrojeniem władze wprowadzą w Czeczenii ogólnorosyjskie porządki pańszczyźniane, haniebne dla ludzi stanu szlacheckiego, za jakich uważali się praktycznie wszyscy Czeczeni, zmusił górali do chwycenia za broń”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1163.T0155/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1163.T0155</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przymusowe rozbrajanie zimowe ekspedycje generała pułły, który dowodził lewym skrzydłem linii kaukaskiej (łańcucha imperialnych umocnień na ziemi nochczi), w grudniu 1839 - lutym 1840 roku fizycznie odebrały broń mieszkańcom aułów czeczenii. system obmyślił sam pułło: w notatce służbowej z 1840 roku pisał, że wtedy „dano początek systemowi rozbrajania górali przez pobieranie ze wszystkich aułów po jednej strzelbie od 10 sakli”(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). imperialny historyk jurow zapisał o grudniowej wyprawie 1839 roku: mieszkańcy „bez sprzeciwu płacili podatki albo zamiast pieniędzy dostarczali broń”(citation: 1840, 1841 и 1842-й годы на кавказе 1886). historyk sz. a. gapurow podaje rachunek według archiwów: 455 strzelb za grudniową wyprawę przez małą czeczenię i 545 - za styczniową nad miczikiem(citation: ташу-хаджи саясанский и его деятельность в чечне в 30-е годы xix века 2019); sam pułło w notatce służbowej z 1840 roku zdał sprawę z odebrania „z górą 1900 strzelb”(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). w czerwcu 1840 roku odbieranie broni utrwalono przepisem: punkt 9 „warunków nakazanych poddającym się góralom”, wydanych przez generała grabbego, dowódcę wojsk linii kaukaskiej, 15 czerwca 1840 roku, nakazywał „wydawać po jednej dobrej strzelbie od każdych 10 sakli, jako zastaw ich uległości” (sakla - dom górala)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1838-11-17 00:00:00+00:00" data-seen="Listopad 1838">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1838–1840</span>
+                <span class="dc-proc-t">
+Zmuszanie Czeczenii do podporządkowania się po zniszczeniu Achulgo i stłumienie powszechnego powstania 1840 roku                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1164/" data-kind="campaign" data-id="C1164">Zmuszanie Czeczenii do podporządkowania się po zniszczeniu Achulgo i stłumienie powszechnego powstania 1840 roku (1838-1840)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Zimowe ekspedycje generała Pułły, który dowodził lewym skrzydłem Linii Kaukaskiej (łańcucha imperialnych umocnień na ziemi Nochczi), w grudniu 1839 - lutym 1840 roku fizycznie odebrały broń mieszkańcom aułów Czeczenii. System obmyślił sam Pułło: w notatce służbowej z 1840 roku pisał, że wtedy „dano początek systemowi rozbrajania górali przez pobieranie ze wszystkich aułów po jednej strzelbie od 10 sakli”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Imperialny historyk Jurow zapisał o grudniowej wyprawie 1839 roku: mieszkańcy „bez sprzeciwu płacili podatki albo zamiast pieniędzy dostarczali broń”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886." data-reference="1840, 1841 и 1842-й годы на Кавказе 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/134" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Historyk Sz. A. Gapurow podaje rachunek według archiwów: 455 strzelb za grudniową wyprawę przez Małą Czeczenię i 545 - za styczniową nad Miczikiem<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Гапуров Ш. А. Ташу-Хаджи Саясанский и его деятельность в Чечне в 30-е годы XIX века. 2019." data-reference="Ташу-Хаджи Саясанский и его деятельность в Чечне в 30-е годы XIX века 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/132" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>; sam Pułło w notatce służbowej z 1840 roku zdał sprawę z odebrania „z górą 1900 strzelb”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. W czerwcu 1840 roku odbieranie broni utrwalono przepisem: punkt 9 „Warunków nakazanych poddającym się góralom”, wydanych przez generała Grabbego, dowódcę wojsk Linii Kaukaskiej, 15 czerwca 1840 roku, nakazywał „Wydawać po jednej dobrej strzelbie od każdych 10 sakli, jako zastaw ich uległości” (sakla - dom górala)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1164.T0155/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1164.T0155</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przymusowe rozbrajanie 17 sierpnia 1884 roku zatwierdzono „obowiązujące rozporządzenie o sprzedaży, przechowywaniu i noszeniu bojowej broni palnej w kraju kaukaskim”: karabiny bojowe - tylko za pozwoleniem policji, sprzedaż i kupno broni wzoru wojskowego zakazane(citation: царское прошлое чеченцев. власть и общество 2009). 1 lipca 1899 roku rozporządzenie zaostrzono: dawne pozwolenia unieważniono, wymagano corocznego odnawiania, broń bez pozwolenia odbierano i sprzedawano na rzecz skarbu państwa(citation: царское прошлое чеченцев. власть и общество 2009). w 1892 roku na polecenie naczelnika obwodu terskiego konfiskowano wszelką broń, z którą górale pojawiali się w rosyjskich miejscowościach, także przywiezioną na sprzedaż; od 1893 roku władzom zezwolono na rewizje w domach w poszukiwaniu broni(citation: царское прошлое чеченцев. власть и общество 2009). historycy j. z. achmadow i e. ch. chasmagomadow odnotowują kontrast: górale-milicjanci w służbie imperium nosili broń stale, „w odróżnieniu od zwykłych górali, którzy nie mogli pojawiać się uzbrojeni poza swoimi wsiami”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1858-04-01 00:00:00+00:00" data-seen="Kwiecień 1858">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1858–1917</span>
+                <span class="dc-proc-t">
+„Zarząd wojskowo-ludowy”: kolonialny reżim obwodu terskiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1170/" data-kind="campaign" data-id="C1170">„Zarząd wojskowo-ludowy”: kolonialny reżim obwodu terskiego (1858-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>17 sierpnia 1884 roku zatwierdzono „Obowiązujące rozporządzenie o sprzedaży, przechowywaniu i noszeniu bojowej broni palnej w Kraju Kaukaskim”: karabiny bojowe - tylko za pozwoleniem policji, sprzedaż i kupno broni wzoru wojskowego zakazane<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. 1 lipca 1899 roku rozporządzenie zaostrzono: dawne pozwolenia unieważniono, wymagano corocznego odnawiania, broń bez pozwolenia odbierano i sprzedawano na rzecz skarbu państwa<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. W 1892 roku na polecenie naczelnika obwodu terskiego konfiskowano wszelką broń, z którą górale pojawiali się w rosyjskich miejscowościach, także przywiezioną na sprzedaż; od 1893 roku władzom zezwolono na rewizje w domach w poszukiwaniu broni<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow odnotowują kontrast: górale-milicjanci w służbie imperium nosili broń stale, „w odróżnieniu od zwykłych górali, którzy nie mogli pojawiać się uzbrojeni poza swoimi wsiami”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1170.T0155/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1170.T0155</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przymusowe rozbrajanie 26 maja 1919 roku, w szczytowym momencie powstania ukraińskich chłopów pod wodzą hryhorjewa przeciw władzy sowieckiej, szef rządu rfsrr lenin telegrafował do kijowa do szefa administracji kolonialnej ukrainy (usrr) rakowskiego i do charkowa do jej zastępcy ministra wojny mieżłauka: „zadekretujcie i wprowadźcie w życie całkowite rozbrojenie ludności, rozstrzeliwujcie na miejscu bezlitośnie za każdy ukryty karabin. całe sedno chwili: szybkie zwycięstwo w donbasie, zebranie wszystkich karabinów ze wsi, stworzenie mocnej armii”; telegram kazał przeczytać „wszystkim czołowym bolszewikom”(citation: телеграмма в. и. ленина х. г. раковскому и в. и. межлауку 1919). dzień wcześniej dowódca frontu ukraińskiego rfsrr antonow-owsiejenko rozkazał armiom „rozbrajać miejscową ludność” w miejscach działań(citation: приказ армиям украинского фронта № 68 о ликвидации авантюры григорьева 1919).
+
+w tajnym rozkazie nr 579 z 11 grudnia 1919 roku minister wojny rfsrr trocki wskazał cel w jednym punkcie - za „podstawowy warunek sukcesu” ogłaszano „bezwarunkowe i powszechne rozbrojenie ludności wiejskiej” ukrainy(citation: приказ реввоенсовета республики № 579 о мерах по борьбе с партизанщиной в красной армии 1919).
+
+26 lipca 1919 roku pełnomocnik rady obrony tej samej administracji skrypnyk telegrafował o przebiegu rozbrajania z rejonu trypolskiego: „rozbrojenie ludności przeprowadza się rewizjami, wszyscy winni zatajenia broni i materiałów wojskowych oddawani są polowemu rewtrybunałowi [sądowi wojskowemu bolszewików]”(citation: телеграмма н. а. скрыпника о ликвидации банд зеленого 1919).
+
+we wsi tiutkowicze w powiecie rówieńskim 6 lipca 1919 roku zebranie przedstawicieli wsi w obecności sowieckiego komisarza wojskowego sieniczkina postanowiło oddać „karabiny, karabiny maszynowe, naboje” i prosiło, by „zostawić ludności po 15 karabinów i nabojów do obrony ludności przed bandytami”; w tym samym protokole zebranie skarżyło się, że sowieccy żołnierze zabierają mienie samowolnie, bez nakazu(citation: протокол заседания представителей уездных органов советской власти в д. тютьковичи 1919)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0010"
+                 data-date="1919-01-01 00:00:00+00:00" data-seen="Styczeń 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1919</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0074/" data-kind="campaign" data-id="C0074">Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów (1919)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>26 maja 1919 roku, w szczytowym momencie powstania ukraińskich chłopów pod wodzą Hryhorjewa przeciw władzy sowieckiej, szef rządu RFSRR Lenin telegrafował do Kijowa do szefa administracji kolonialnej Ukrainy (USRR) Rakowskiego i do Charkowa do jej zastępcy ministra wojny Mieżłauka: „Zadekretujcie i wprowadźcie w życie całkowite rozbrojenie ludności, rozstrzeliwujcie na miejscu bezlitośnie za każdy ukryty karabin. Całe sedno chwili: szybkie zwycięstwo w Donbasie, zebranie wszystkich karabinów ze wsi, stworzenie mocnej armii”; telegram kazał przeczytać „wszystkim czołowym bolszewikom”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ленин В. И. Телеграмма В. И. Ленина Х. Г. Раковскому и В. И. Межлауку. 1919." data-reference="Телеграмма В. И. Ленина Х. Г. Раковскому и В. И. Межлауку 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/591" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Dzień wcześniej dowódca Frontu Ukraińskiego RFSRR Antonow-Owsiejenko rozkazał armiom „rozbrajać miejscową ludność” w miejscach działań<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Командование Украинского фронта. Приказ армиям Украинского фронта № 68 о ликвидации авантюры Григорьева. 1919." data-reference="Приказ армиям Украинского фронта № 68 о ликвидации авантюры Григорьева 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/580" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p><p>W tajnym rozkazie nr 579 z 11 grudnia 1919 roku minister wojny RFSRR Trocki wskazał cel w jednym punkcie - za „podstawowy warunek sukcesu” ogłaszano „bezwarunkowe i powszechne rozbrojenie ludności wiejskiej” Ukrainy<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Реввоенсовет Республики. Приказ Реввоенсовета Республики № 579 о мерах по борьбе с партизанщиной в Красной Армии. 1919." data-reference="Приказ Реввоенсовета Республики № 579 о мерах по борьбе с партизанщиной в Красной Армии 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/579" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p><p>26 lipca 1919 roku pełnomocnik Rady Obrony tej samej administracji Skrypnyk telegrafował o przebiegu rozbrajania z rejonu trypolskiego: „Rozbrojenie ludności przeprowadza się rewizjami, wszyscy winni zatajenia broni i materiałów wojskowych oddawani są polowemu rewtrybunałowi [sądowi wojskowemu bolszewików]”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Скрыпник Н. А. Телеграмма Н. А. Скрыпника о ликвидации банд Зеленого. 1919." data-reference="Телеграмма Н. А. Скрыпника о ликвидации банд Зеленого 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/593" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>We wsi Tiutkowicze w powiecie rówieńskim 6 lipca 1919 roku zebranie przedstawicieli wsi w obecności sowieckiego komisarza wojskowego Sieniczkina postanowiło oddać „karabiny, karabiny maszynowe, naboje” i prosiło, by „zostawić ludności po 15 karabinów i nabojów do obrony ludności przed bandytami”; w tym samym protokole zebranie skarżyło się, że sowieccy żołnierze zabierają mienie samowolnie, bez nakazu<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Совещание представителей уездных органов советской власти. Протокол заседания представителей уездных органов Советской власти в д. Тютьковичи. 1919." data-reference="Протокол заседания представителей уездных органов Советской власти в д. Тютьковичи 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/583" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0074.T0155/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0074.T0155</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przymusowe rozbrajanie rosja sowiecka rozbrajała czeczeńskie wsie operacjami wojskowymi przez wszystkie pięć lat kampanii. historyczka j. f. żupikowa pisze: operacje rozbrajania kaukaska armia pracy „prowadziła... w 1920 r.; w marcu-sierpniu 1921 r. rozbrojono uczestniczące w buncie n. gocinskiego czeczeńskie auły gordali, centoroj, biełgatoj, dargo, benoj, wiedieno, groznienski, szali”(citation: повстанческое движение на северном кавказе в 1920-1925 годах 2013). w maju 1922 roku na czele wojsk skierowanych do czeczenii stanął gikało - sekretarz górskiego komitetu obwodowego partii(citation: гикало 1971), który w wojnie z denikinem dowodził oddziałami powstańczymi w górach czeczenii(citation: повстанческое движение на северном кавказе в 1920-1925 годах 2013): „rozbrojono wsie machkety, gojty i katyr-jurt, przy czym przeciw tym ostatnim użyto lotnictwa bojowego. oprócz odebrania znacznej ilości broni schwytano i rozstrzelano do 30 «bandytów», których mienie władze skonfiskowały”(citation: история чечни в xix-xx веках 2005). rok 1924 „zakończył się w czeczeńskim obwodzie autonomicznym wielką operacją wojskową odbierania broni, podczas której udało się zebrać prawie 3 tysiące karabinów i około 400 rewolwerów i pistoletów”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0013"
+                 data-tools="S0010"
+                 data-date="1920-04-03 00:00:00+00:00" data-seen="Kwiecień 1920">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1920–1924</span>
+                <span class="dc-proc-t">
+Sowietyzacja Czeczenii: rewkomy zamiast rad, operacje karne i egzekucje Czeka                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1176/" data-kind="campaign" data-id="C1176">Sowietyzacja Czeczenii: rewkomy zamiast rad, operacje karne i egzekucje Czeka (1920-1924)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rosja Sowiecka rozbrajała czeczeńskie wsie operacjami wojskowymi przez wszystkie pięć lat kampanii. Historyczka J. F. Żupikowa pisze: operacje rozbrajania Kaukaska Armia Pracy „prowadziła... w 1920 r.; w marcu-sierpniu 1921 r. rozbrojono uczestniczące w buncie N. Gocinskiego czeczeńskie auły Gordali, Centoroj, Biełgatoj, Dargo, Benoj, Wiedieno, Groznienski, Szali”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Жупикова Е. Ф. Повстанческое движение на Северном Кавказе в 1920-1925 годах. 2013." data-reference="Повстанческое движение на Северном Кавказе в 1920-1925 годах 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/256" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. W maju 1922 roku na czele wojsk skierowanych do Czeczenii stanął Gikało - sekretarz Górskiego Komitetu Obwodowego partii<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Большая советская энциклопедия. Гикало. 1971." data-reference="Гикало 1971"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/475" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>, który w wojnie z Denikinem dowodził oddziałami powstańczymi w górach Czeczenii<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Жупикова Е. Ф. Повстанческое движение на Северном Кавказе в 1920-1925 годах. 2013." data-reference="Повстанческое движение на Северном Кавказе в 1920-1925 годах 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/256" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>: „Rozbrojono wsie Machkety, Gojty i Katyr-Jurt, przy czym przeciw tym ostatnim użyto lotnictwa bojowego. Oprócz odebrania znacznej ilości broni schwytano i rozstrzelano do 30 «bandytów», których mienie władze skonfiskowały”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Rok 1924 „zakończył się w Czeczeńskim Obwodzie Autonomicznym wielką operacją wojskową odbierania broni, podczas której udało się zebrać prawie 3 tysiące karabinów i około 400 rewolwerów i pistoletów”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1176.T0155/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1176.T0155</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przymusowe rozbrajanie w ciągu trzech tygodni operacji, od 25 sierpnia do 12 września 1925 roku, wojska zsrr zabrały mieszkańcom czeczenii 25299 karabinów, 4319 rewolwerów i pistoletów, karabin maszynowy i około 80 tysięcy nabojów(citation: история чечни в xix-xx веках 2005); ogpu (policja polityczna, poprzedniczka dzisiejszej fsb) zameldowało stalinowi w zaokrągleniu: „w czeczenii podczas operacji zabrano 24000 karabinów, 4000 rewolwerów, około 70000 nabojów, 2 karabiny maszynowe”(citation: совершенно секретно: лубянка - сталину о положении в стране. том 3, 1925 год 2002), a sekretarz północnokaukaskiego komitetu krajowego partii mikojan, jeden z organizatorów operacji, we wspomnieniach doliczył się „ponad 30 tys. karabinów, ponad 10 karabinów maszynowych”(citation: так было: размышления о минувшем 1999). według oceny historyczki j. f. żupikowej zabrana broń stanowiła „około 75% tego, co ludność miała przed rozpoczęciem operacji, i około połowy broni zabranej we wszystkich obwodach górskich”(citation: к вопросу о разоружении чечни в 1920-1925 годах 1998). według instrukcji o rozbrojeniu z 4 sierpnia 1925 roku mieszkańcom ogłaszano „dokładną liczbę podlegającej zabraniu broni palnej i zapasów do niej”, wziętą z ankiet ogpu, i dawano na jej zdanie nie więcej niż dwie godziny(citation: о подготовке к операции по разоружению и борьбе с бандитизмом в чечне 2022); mikojan opisuje te same odgórne normy słowami „przedstawią każdej wsi żądanie zdania całej broni w takiej ilości, jaka była znana z danych agenturalnych”(citation: так было: размышления о минувшем 1999). broń zaczęto odbierać jeszcze przed wprowadzeniem wojsk, dzieląc mieszkańców za pomocą list: wpisanym na listy „elementu występnego” i ich krewnym „miejscowe rewkomy broń odbierały, a u pozostałych mieszkańców ją rejestrowały”(citation: к вопросу о разоружении чечни в 1920-1925 годах 1998). o to, by oddać broń bez ostrzału, prosili sami mieszkańcy: na początku września 1925 roku delegaci wspólnoty gojtyńskiej jeski karłagow, chatu dobrijew i dżabi otgajew zwrócili się do rewolucyjnej rady wojennej okręgu z prośbą: „teraz przy rozbrojeniu, które uważamy za słuszne, prosimy wziąć to pod uwagę i wnosimy o zrobienie wyjątku przez dopuszczenie dobrowolnego zdania broni bez stosowania środków represyjnych”; odpowiedź przyszła telegramem „bardzo pilnym” z podpisami dowódcy północnokaukaskiego okręgu wojskowego uborewicza, członka rewolucyjnej rady wojennej okręgu wołodina i pełnomocnego przedstawiciela ogpu w kraju północnokaukaskim jewdokimowa: „rewolucyjne zasługi wsi gojty armia czerwona dobrze zna. zdanie broni ma się odbyć dobrowolnie 9 września z dostarczeniem broni do groznego. broń niezbędna do samoobrony zostanie aułowi gojty pozostawiona”(citation: чечня. политическая и общественная обстановка. 1920-30 гг. 2021)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0010"
+                 data-date="1925-07-31 00:00:00+00:00" data-seen="Lipiec 1925">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1925</span>
+                <span class="dc-proc-t">
+Rozbrojenie Czeczenii: operacja wojskowa z ostrzałem artyleryjskim i bombardowaniem aułów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1177/" data-kind="campaign" data-id="C1177">Rozbrojenie Czeczenii: operacja wojskowa z ostrzałem artyleryjskim i bombardowaniem aułów (1925)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W ciągu trzech tygodni operacji, od 25 sierpnia do 12 września 1925 roku, wojska ZSRR zabrały mieszkańcom Czeczenii 25299 karabinów, 4319 rewolwerów i pistoletów, karabin maszynowy i około 80 tysięcy nabojów<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>; OGPU (policja polityczna, poprzedniczka dzisiejszej FSB) zameldowało Stalinowi w zaokrągleniu: „W Czeczenii podczas operacji zabrano 24000 karabinów, 4000 rewolwerów, około 70000 nabojów, 2 karabiny maszynowe”<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Информационный отдел ОГПУ. Совершенно секретно: Лубянка - Сталину о положении в стране. Том 3, 1925 год. 2002." data-reference="Совершенно секретно: Лубянка - Сталину о положении в стране. Том 3, 1925 год 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/476" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>, a sekretarz Północnokaukaskiego Komitetu Krajowego partii Mikojan, jeden z organizatorów operacji, we wspomnieniach doliczył się „ponad 30 tys. karabinów, ponad 10 karabinów maszynowych”<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Микоян А. И. Так было: Размышления о минувшем. 1999." data-reference="Так было: Размышления о минувшем 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/483" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Według oceny historyczki J. F. Żupikowej zabrana broń stanowiła „około 75% tego, co ludność miała przed rozpoczęciem operacji, i około połowy broni zabranej we wszystkich obwodach górskich”<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998." data-reference="К вопросу о разоружении Чечни в 1920-1925 годах 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/257" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. Według instrukcji o rozbrojeniu z 4 sierpnia 1925 roku mieszkańcom ogłaszano „dokładną liczbę podlegającej zabraniu broni palnej i zapasów do niej”, wziętą z ankiet OGPU, i dawano na jej zdanie nie więcej niż dwie godziny<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орсаханов А. Р., Садаев С. В. О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне. 2022." data-reference="О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/479" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>; Mikojan opisuje te same odgórne normy słowami „przedstawią każdej wsi żądanie zdania całej broni w takiej ilości, jaka była znana z danych agenturalnych”<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Микоян А. И. Так было: Размышления о минувшем. 1999." data-reference="Так было: Размышления о минувшем 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/483" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Broń zaczęto odbierać jeszcze przed wprowadzeniem wojsk, dzieląc mieszkańców za pomocą list: wpisanym na listy „elementu występnego” i ich krewnym „miejscowe rewkomy broń odbierały, a u pozostałych mieszkańców ją rejestrowały”<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998." data-reference="К вопросу о разоружении Чечни в 1920-1925 годах 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/257" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. O to, by oddać broń bez ostrzału, prosili sami mieszkańcy: na początku września 1925 roku delegaci wspólnoty gojtyńskiej Jeski Karłagow, Chatu Dobrijew i Dżabi Otgajew zwrócili się do Rewolucyjnej Rady Wojennej okręgu z prośbą: „Teraz przy rozbrojeniu, które uważamy za słuszne, prosimy wziąć to pod uwagę i wnosimy o zrobienie wyjątku przez dopuszczenie dobrowolnego zdania broni bez stosowania środków represyjnych”; odpowiedź przyszła telegramem „bardzo pilnym” z podpisami dowódcy Północnokaukaskiego Okręgu Wojskowego Uborewicza, członka Rewolucyjnej Rady Wojennej okręgu Wołodina i pełnomocnego przedstawiciela OGPU w Kraju Północnokaukaskim Jewdokimowa: „Rewolucyjne zasługi wsi Gojty Armia Czerwona dobrze zna. Zdanie broni ma się odbyć dobrowolnie 9 września z dostarczeniem broni do Groznego. Broń niezbędna do samoobrony zostanie aułowi Gojty pozostawiona”<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Мурдалов М. М., Алаудинов А. А. Чечня. Политическая и общественная обстановка. 1920-30 гг. 2021." data-reference="Чечня. Политическая и общественная обстановка. 1920-30 гг. 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/480" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1177.T0155/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1177.T0155</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0004/">Osłabianie obrony</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0049/"><span aria-hidden="true">←</span>Przymusowa mobilizacja</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0135/"><span aria-hidden="true">→</span>Psychiatria represyjna</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/95" target="_blank">
+                        Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/134" target="_blank">
+                        Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/132" target="_blank">
+                        Гапуров Ш. А. Ташу-Хаджи Саясанский и его деятельность в Чечне в 30-е годы XIX века. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/252" target="_blank">
+                        Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/591" target="_blank">
+                        Ленин В. И. Телеграмма В. И. Ленина Х. Г. Раковскому и В. И. Межлауку. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/580" target="_blank">
+                        Командование Украинского фронта. Приказ армиям Украинского фронта № 68 о ликвидации авантюры Григорьева. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/579" target="_blank">
+                        Реввоенсовет Республики. Приказ Реввоенсовета Республики № 579 о мерах по борьбе с партизанщиной в Красной Армии. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/593" target="_blank">
+                        Скрыпник Н. А. Телеграмма Н. А. Скрыпника о ликвидации банд Зеленого. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/583" target="_blank">
+                        Совещание представителей уездных органов советской власти. Протокол заседания представителей уездных органов Советской власти в д. Тютьковичи. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/256" target="_blank">
+                        Жупикова Е. Ф. Повстанческое движение на Северном Кавказе в 1920-1925 годах. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/475" target="_blank">
+                        Большая советская энциклопедия. Гикало. 1971.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/476" target="_blank">
+                        Информационный отдел ОГПУ. Совершенно секретно: Лубянка - Сталину о положении в стране. Том 3, 1925 год. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/483" target="_blank">
+                        Микоян А. И. Так было: Размышления о минувшем. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/257" target="_blank">
+                        Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/479" target="_blank">
+                        Орсаханов А. Р., Садаев С. В. О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/480" target="_blank">
+                        Мурдалов М. М., Алаудинов А. А. Чечня. Политическая и общественная обстановка. 1920-30 гг. 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 23 lipca 2026</span> <span>wersja 1.0</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0155" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0155.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

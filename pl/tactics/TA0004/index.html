@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/tactics/TA0004/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/tactics/TA0004/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/tactics/TA0004/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/tactics/TA0004/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/tactics/TA0004/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/tactics/TA0004/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/tactics/TA0004/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Osłabianie obrony, taktyka TA0004 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/tactics/TA0004/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Osłabianie obrony, taktyka TA0004 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/tactics/TA0004/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/tactics/TA0004/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/tactics/TA0004/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/tactics/TA0004/" lang="en" data-lang-switch="en">en</a><a href="&#47;tactics/TA0004/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/" aria-current="page">Taktyki</a><a href="/pl/techniques/">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/" aria-current="page">Taktyki</a><a href="/pl/techniques/">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Osłabianie obrony</h1>
+
+
+<p class="dc-meta"><span class="dc-id" id="card-id">TA0004</span></p>
+
+<div class="dc-prose description-body">
+          <p>Podważanie zbiorowej zdolności do stawiania oporu: fizyczne niszczenie i deportacja elit, rozbrajanie, represje wobec opozycji, niszczenie autonomicznych instytucji - armii, Kościołów, samorządu, oświaty. Tak osłabia się narzędzia zbiorowej obrony i samoorganizacji.</p>
+
+</div>
+
+<section class="dc-sec" id="techniques">
+  <h2>Techniki<span class="dc-num" id="tacticTechsCount">47</span></h2>
+  <div class="dc-list" data-count="tacticTechsCount">
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj na liście" aria-label="Szukaj na liście"></label>
+</div>
+
+    <div class="dc-rows">
+  <a class="dc-row" href="/pl/techniques/T0165/" data-row data-search="ataki bez rozróżnienia t0165"><span class="dc-key">T0165</span><span class="dc-row-t">Ataki bez rozróżnienia</span><span class="dc-row-d">Agresorzy mogą prowadzić ataki bez rozróżnienia na miejsca, w których mieszkają ludzie: uderzać w miasto lub wieś jak w jeden cel, razić dzielnice mieszkalne uderzeniami, które nie są skierowane przeciwko określonemu celowi wojskowemu, używać broni, której nie da się wycelować albo której skutków nie da się ograniczyć - od bombardowań obszarowych po amunicję kasetową i termobaryczną. Ta technika opisuje samo uderzenie - jego cel, broń i liczbę ludzi, których zabiło; rozprawianie się z ludźmi jako takimi i ogólny bilans eksterminacji ludności opisuje technika „Masowe zabójstwa cywilów”. Protokół dodatkowy I zabrania ataków, „które nie są skierowane przeciwko określonemu celowi wojskowemu”, metod lub środków, „jakie nie mogą być ograniczone do określonego celu wojskowego” albo „których skutki nie mogą być ograniczone” (artykuł 51; zasady zwyczajowe 11-13 studium MKCK); już Regulamin haski zabraniał „atakowania lub bombardowania w jaki bądź sposób bezbronnych wsi, domów mieszkalnych” (artykuł 25), a Statut rzymski uznaje za zbrodnię ataki na bezbronne miejscowości i świadomie nieproporcjonalne uderzenie (artykuły 8(2)(b)(v) i 8(2)(b)(iv)). Europejski Trybunał Praw Człowieka uznał użycie ciężkich bomb niekierowanych w zamieszkanej miejscowości za niemożliwe do pogodzenia z należytą ostrożnością i za naruszenie prawa do życia (Isayeva przeciwko Rosji, 2005, § 191).</span></a>
+  <a class="dc-row" href="/pl/techniques/T0163/" data-row data-search="bezczeszczenie zwłok t0163"><span class="dc-key">T0163</span><span class="dc-row-t">Bezczeszczenie zwłok</span><span class="dc-row-d">Agresorzy mogą pastwić się nad ciałami zabitych - wystawiać je na pokaz, wozić jako trofea, odmawiać rodzinom wydania szczątków i miejsca pochówku. To akt przeznaczony dla żywych: ciało zamienia się w przesłanie dla wspólnoty, zastraszające i upokarzające. Bezczeszczenie ciał jest zakazane jako zamach na godność osobistą (Statut rzymski, artykuł 8(2)(b)(xxi); zasada zwyczajowa 113 studium MKCK), a obowiązek zwracania szczątków rodzinom zapisano w zasadzie 114.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0108/" data-row data-search="blokada gospodarcza t0108"><span class="dc-key">T0108</span><span class="dc-row-t">Blokada gospodarcza</span><span class="dc-row-d">Agresorzy mogą wprowadzać ograniczenia finansowe i handlowe, blokować przelewy bankowe i wstrzymywać pracę przedsiębiorstw rdzennego narodu. Ta technika służy przygotowaniu do zagarnięcia i neutralizacji obrony. Sztuczne dławienie gospodarki pozbawia kolonizowane społeczeństwo zasobów niezbędnych do samowystarczalności i obrony, wywołując kryzys wewnętrzny i osłabiając instytucje przed rozpoczęciem otwartej interwencji lub w trakcie aktywnego konfliktu.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0122/" data-row data-search="blokada medyczna i humanitarna t0122"><span class="dc-key">T0122</span><span class="dc-row-t">Blokada medyczna i humanitarna</span><span class="dc-row-d">Agresorzy mogą celowo blokować ludności cywilnej dostęp do opieki medycznej, leków i pomocy humanitarnej oraz utrudniać pracę misji medycznych i humanitarnych. Maksymalizuje to straty wśród cywilów i rannych, wyczerpując zasoby kolonizowanego społeczeństwa i tłumiąc jego zdolność do oporu.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0107/" data-row data-search="blokada transportowa t0107"><span class="dc-key">T0107</span><span class="dc-row-t">Blokada transportowa</span><span class="dc-row-d">Agresorzy mogą celowo odcinać połączenia lotnicze, kolejowe, morskie i drogowe z regionem, który jest ich celem. Fizyczna izolacja terytorium od świata zewnętrznego pozwala kolonizatorowi sparaliżować logistykę rdzennego narodu, przerwać dostawy ładunków niezbędnych do życia i pozbawić społeczeństwo możliwości otrzymywania pomocy z zewnątrz lub koordynowania działań z sojusznikami.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0099/" data-row data-search="branie zakładników t0099"><span class="dc-key">T0099</span><span class="dc-row-t">Branie zakładników</span><span class="dc-row-d">Agresorzy mogą przemocą chwytać i przetrzymywać osoby cywilne lub niekombatantów. Działania te stosuje się do doraźnej neutralizacji obrony (szantażowanie sił oporu, osłanianie wojsk). Na etapie utrwalenia ta technika może się zinstytucjonalizować jako system zabierania przedstawicieli elit i osób wysoko postawionych (system „amanatów”), których przetrzymywanie służy jako państwowa gwarancja lojalności miejscowej ludności i zapobiegania antykolonialnym buntom.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0139/" data-row data-search="budowa twierdz t0139"><span class="dc-key">T0139</span><span class="dc-row-t">Budowa twierdz</span><span class="dc-row-d">Agresorzy mogą budować twierdze, ostrogi i łańcuchy linii obronnych (linie wojskowe) na terytoriach rdzennych narodów. Ta infrastruktura fizycznie odcina miejscową ludność od zasobów niezbędnych do życia (na przykład równinnych pastwisk), blokuje szlaki komunikacyjne i służy jako zabezpieczony przyczółek do stałego rozmieszczenia wojsk okupacyjnych i późniejszego przesiedlania kolonistów z metropolii.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0101/" data-row data-search="cenzura t0101"><span class="dc-key">T0101</span><span class="dc-row-t">Cenzura</span><span class="dc-row-d">Agresorzy mogą wprowadzać ścisłą kontrolę nad wszystkimi formami publicznej wypowiedzi, drukiem książek i środkami masowego przekazu. Zakaz wydawania literatury bez zgody wyznaczonych cenzorów, filtrowanie informacji i represje wobec niezależnych autorów pozwalają kolonizatorowi zmonopolizować przestrzeń informacyjną. Zapobiega to szerzeniu się odmiennych poglądów i zapewnia, że państwowa ideologia agresora jest narzucana kolonizowanemu społeczeństwu bez żadnej alternatywy.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0127/" data-row data-search="deportacja t0127"><span class="dc-key">T0127</span><span class="dc-row-t">Deportacja</span><span class="dc-row-d">Agresorzy mogą uciekać się do przymusowego masowego wysiedlania rdzennych narodów z ich historycznych terytoriów do odległych regionów. Ta praktyka fizycznie neutralizuje potencjał walki partyzanckiej lub politycznej na miejscu, a także niszczy strukturę społeczną narodu, zwalniając ziemie pod późniejsze zasiedlenie przez osadników lojalnych wobec kolonizatora.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0137/" data-row data-search="dezinformacja t0137"><span class="dc-key">T0137</span><span class="dc-row-t">Dezinformacja</span><span class="dc-row-d">Agresorzy mogą celowo manipulować przestrzenią informacyjną i prowadzą szkodliwe operacje wpływu (IO - Influence Operations, FIMI - Foreign Information Manipulation and Interference, FMI - Foreign Malign Influence). Tę technikę stosuje się do skoordynowanego wprowadzania do obiegu fałszywych narracji na arenie międzynarodowej, podważania zaufania do instytucji demokratycznych i destabilizowania społeczeństwa państwa-ofiary. Ingerencja informacyjna ma zniekształcić postrzeganie rzeczywistości, ukryć fakty agresji i sparaliżować zdolność społeczeństwa do skoordynowanego oporu. Bardziej szczegółowo techniki te opisuje wyspecjalizowany framework: DISARM Framework.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0077/" data-row data-search="ekspedycje karne t0077"><span class="dc-key">T0077</span><span class="dc-row-t">Ekspedycje karne</span><span class="dc-row-d">Agresorzy mogą celowo prowadzić zbrojne rajdy przeciwko miejscowej ludności w miejscowościach, które stawiają opór. W trakcie ekspedycji karnych dokonuje się masowych aresztowań, niszczy się infrastrukturę mieszkalną i stosuje pokazowy terror, co służy natychmiastowej neutralizacji obrony, fizycznie tłumiąc ogniska oporu i zastraszając społeczeństwo.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0118/" data-row data-search="eksterminacja według kryterium terytorialnego t0118"><span class="dc-key">T0118</span><span class="dc-row-t">Eksterminacja według kryterium terytorialnego</span><span class="dc-row-d">Agresorzy mogą fizycznie unicestwiać ludność nie według poglądów politycznych czy przynależności etnicznej ofiar, lecz bez wyjątku - wyłącznie dlatego, że znajdują się one na określonym terytorium. Aby zetrzeć ogniska oporu z powierzchni ziemi, mogą być stosowane bombardowania dywanowe dzielnic mieszkalnych, umyślne masowe rozstrzeliwania mieszkańców i in.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0120/" data-row data-search="eksterminacja według kryterium tożsamości t0120"><span class="dc-key">T0120</span><span class="dc-row-t">Eksterminacja według kryterium tożsamości</span><span class="dc-row-d">Agresorzy mogą celowo fizycznie unicestwiać ludzi wyłącznie z powodu ich przynależności narodowej, kulturowej lub politycznej. Masowe represje, pozasądowe egzekucje inteligencji i systemowy terror mają podwójny cel: natychmiast stłumić czynny opór i zawczasu zlikwidować bazę społeczną zdolną zachowywać i przekazywać kod narodowy w przyszłości.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0166/" data-row data-search="fabrykowanie przestępców t0166"><span class="dc-key">T0166</span><span class="dc-row-t">Fabrykowanie przestępców</span><span class="dc-row-d">Agresorzy mogą fabrykować z niewygodnych ludzi „przestępców”: uchwalać ustawy z przestępstwami opisanymi tak, że można pod nie podciągnąć każdego („działalność kontrrewolucyjna”, „ekstremizm”, „dyskredytacja”), wymyślać spiski i organizacje podziemne, preparować „dowody”, wypełniać sprawy ludźmi aresztowanymi według list, a śledztwa i procesy prowadzić w tajemnicy albo zamieniać w publiczny spektakl. Uwięzienie staje się kwestią decyzji, a nie faktu; każdy wyrok po fakcie „dowodzi” winy kolonizowanych i usprawiedliwia represje jako walkę z „przestępczością”.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0160/" data-row data-search="fikcyjne sądy t0160"><span class="dc-key">T0160</span><span class="dc-row-t">Fikcyjne sądy</span><span class="dc-row-d">Agresorzy mogą nadawać rozprawianiu się z ludźmi formę wymiaru sprawiedliwości - tworzyć i wykorzystywać fikcyjne sądy: wynik procesu jest z góry przesądzony, a obrony nie ma albo jest atrapą. Formy są różne - sądy nadzwyczajne i sądy polowe z dobą na proces, zamknięte organy quasi-sądowe, które wydają wyroki zaocznie i listami, pokazowe procesy-spektakle dla publiczności. Wydawanie wyroków bez „sądu należycie ukonstytuowanego i dającego gwarancje procesowe” to zbrodnia wojenna (wspólny artykuł 3 konwencji genewskich; artykuł 8(2)(c)(iv) Statutu rzymskiego, na podstawie którego Międzynarodowy Trybunał Karny wydał pierwszy wyrok skazujący w 2024 roku).</span></a>
+  <a class="dc-row" href="/pl/techniques/T0164/" data-row data-search="grabież t0164"><span class="dc-key">T0164</span><span class="dc-row-t">Grabież</span><span class="dc-row-d">Agresorzy mogą grabić: przywłaszczać sobie mienie mieszkańców podczas szturmów, obław („zaczystek”) i rewizji, dzielić „łup” między żołnierzy i dowódców, wywozić bydło, sprzęty domowe i kosztowności. Grabież nie ogranicza się do walki: na okupowanym terytorium jest nią każde przywłaszczenie mienia mieszkańców - przez żołnierzy lub przedstawicieli administracji agresora - na korzyść własną lub swojej instytucji, bez zgody właściciela. Regulamin haski zabrania wydawania na łup miast lub miejsc „nawet zdobytych szturmem” (artykuł 28) i stanowi, że rabunek na okupowanym terytorium jest „formalnie zakazany” (artykuł 47); wydawanie na łup miast lub miejsc to zbrodnia wojenna (Statut rzymski, artykuł 8(2)(b)(xvi)), przy czym za grabież uznaje się zarówno zorganizowane zagarnianie mienia, jak i czyny pojedynczych osób dla osobistej korzyści (MTKJ, sprawa Čelebići, 1998).</span></a>
+  <a class="dc-row" href="/pl/techniques/T0025/" data-row data-search="izolacja informacyjna t0025"><span class="dc-key">T0025</span><span class="dc-row-t">Izolacja informacyjna</span><span class="dc-row-d">Agresorzy mogą blokować kanały łączności, niezależne media i dostęp do zewnętrznych źródeł informacji. Stworzenie próżni informacyjnej zapewnia neutralizację obrony, bo pozbawia społeczeństwo możliwości koordynowania oporu, a także pozwala agresorowi ukryć skalę popełnianych zbrodni wojennych.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0159/" data-row data-search="kary zbiorowe t0159"><span class="dc-key">T0159</span><span class="dc-row-t">Kary zbiorowe</span><span class="dc-row-d">Agresorzy mogą stosować kary zbiorowe: za czyny pojedynczych osób odwet spada na całą wspólnotę - na wsie i okręgi nakłada się kary pieniężne, wojska kwateruje się na koszt mieszkańców, rodziny i krewnych się zsyła, domy się burzy, bierze się zakładników. Zakaz zapisano we wszystkich kluczowych kodyfikacjach prawa wojennego: artykuł 50 Regulaminu haskiego dotyczącego praw i zwyczajów wojny lądowej (1899, 1907) nie dopuszcza kar zbiorowych nakładanych na ludność za czyny pojedynczych osób; artykuł 33 IV konwencji genewskiej (1949) wprost zakazuje „kar zbiorowych jak również wszelkich środków zastraszenia lub terroryzowania”; Protokół dodatkowy II do konwencji genewskich (1977) rozciąga zakaz na niemiędzynarodowe konflikty zbrojne, a studium zwyczajowego międzynarodowego prawa humanitarnego MKCK (2005, zasada 103) potwierdza go dla wszelkich konfliktów.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0128/" data-row data-search="likwidacja narodowych organizacji społecznych t0128"><span class="dc-key">T0128</span><span class="dc-row-t">Likwidacja narodowych organizacji społecznych</span><span class="dc-row-d">Agresorzy mogą przymusowo rozwiązywać niezależne towarzystwa oświatowe, kulturalne, naukowe i dobroczynne rdzennego narodu, zakazywać ich działalności i ją kryminalizować. W ostrej fazie ta technika służy neutralizacji obrony, bo pozbawia społeczeństwo legalnych struktur poziomej samoorganizacji. W długiej perspektywie służy ona utrwaleniu kontroli, ponieważ likwidacja narodowych instytucji obywatelskich uniemożliwia legalny rozwój kultury narodowej i kształtowanie się niezależnych elit.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0104/" data-row data-search="masowe zabójstwa cywilów t0104"><span class="dc-key">T0104</span><span class="dc-row-t">Masowe zabójstwa cywilów</span><span class="dc-row-d">Agresorzy mogą masowo zabijać cywilów. Bezpośrednio: rozstrzeliwać ludzi, o których widzą, że są nieuzbrojeni - kolumny uchodźców, mieszkańców w domach i piwnicach, tych, którzy zbiegli się na pomoc rannym - albo zwabiać ich w pułapkę i uderzać w skupisko ludzi. Przez uderzenia w miejscowości: kiedy powtarzają bombardowania i ostrzały tego samego miejsca, dobierają broń przeciw skupiskom ludzi, nie oszczędzają cywilów, a suma uderzeń staje się eksterminacją ludności. Ta forma terroru jest stosowana do fizycznej likwidacji oporu (osłabiania obrony) i zagarnięcia władzy przez strach i paraliż woli obrony. IV Konwencja genewska (artykuł 147) i wspólny artykuł 3 zakazują umyślnego zabójstwa; Protokoły dodatkowe I (artykuł 51(2)) i II (artykuł 13(2)) zakazują czynić ludność cywilną celem ataków i ją terroryzować; Statut rzymski kryminalizuje zabójstwo i eksterminację jako zbrodnie przeciwko ludzkości (artykuł 7(1)(a)-(b); Elementy Definicji Zbrodni Międzynarodowego Trybunału Karnego: zabójstwo „jako część masowego zabójstwa osób należących do ludności cywilnej”) oraz zamierzone kierowanie ataków przeciwko ludności cywilnej jako takiej (artykuły 8(2)(b)(i) i 8(2)(e)(i)); Międzynarodowy Trybunał Karny dla byłej Jugosławii wnioskuje o ataku na cywilów z tego, że broń razi bez rozróżnienia, i z powtarzania uderzeń (sprawy Galić, apelacja 2006, § 132; Martić, 2007, § 472; Kupreškić, 2000, § 526).</span></a>
+  <a class="dc-row" href="/pl/techniques/T0021/" data-row data-search="neutralizacja opozycji t0021"><span class="dc-key">T0021</span><span class="dc-row-t">Neutralizacja opozycji</span><span class="dc-row-d">Agresorzy mogą prowadzić systemową fizyczną lub polityczną eliminację przywódców, inteligencji i przedstawicieli miejscowych elit, którzy sprzeciwiają się kolonizacji. Przez masowe aresztowania, egzekucje pozasądowe, zsyłki i fabrykowanie spraw karnych kolonizator likwiduje polityczne przywództwo rdzennego narodu, paraliżując jego zdolność do koordynacji, zorganizowanej walki i systemowego oporu.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0140/" data-row data-search="niszczenie krajobrazu naturalnego t0140"><span class="dc-key">T0140</span><span class="dc-row-t">Niszczenie krajobrazu naturalnego</span><span class="dc-row-d">Agresorzy mogą celowo zmieniać lub niszczyć krajobraz naturalny regionu obranego za cel (na przykład wycinając na wielką skalę wielowiekowe lasy lub niszcząc naturalne bariery). Robi się to po to, by pozbawić rdzenny naród naturalnych kryjówek, uniemożliwić manewrową wojnę partyzancką, a także dokonać zaboru zasobów potrzebnych do przetrwania (drewno opałowe, materiały budowlane) i całkowicie zniszczyć tradycyjną przestrzeń fizyczną.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0026/" data-row data-search="niszczenie lokalnych mediów t0026"><span class="dc-key">T0026</span><span class="dc-row-t">Niszczenie lokalnych mediów</span><span class="dc-row-d">Agresorzy mogą fizycznie niszczyć redakcje, zagarniać albo burzyć ośrodki nadawcze telewizji i radia, a także celowo represjonować niezależnych dziennikarzy na okupowanych terytoriach. Blokowanie kanałów szybkiego powiadamiania i likwidacja obiektywnych źródeł informacji nie pozwala kolonizowanemu społeczeństwu koordynować działań obronnych i czyni je podatnym na zmasowane operacje informacyjno-psychologiczne kolonizatora.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0142/" data-row data-search="ograniczanie obszarów osiedlania się t0142"><span class="dc-key">T0142</span><span class="dc-row-t">Ograniczanie obszarów osiedlania się</span><span class="dc-row-d">Władze kolonialne nierzadko stosują prawny lub administracyjny zakaz osiedlania się w miejscach tradycyjnego zamieszkania albo zakaz przesiedlania się. Taką praktykę stosuje się po to, by nie dopuścić ludności rdzennej do zasobów ważnych dla kolonizatorów, np. rzek; by zmusić ludność rdzenną do emigracji z powodu braku perspektyw gospodarczych i społecznych oraz drożyzny mieszkań; by stworzyć warunki do migracji grup preferowanych przez imperium na nowe terytoria; wreszcie, by zmniejszyć możliwość zorganizowanego oporu.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0053/" data-row data-search="porwania ludzi t0053"><span class="dc-key">T0053</span><span class="dc-row-t">Porwania ludzi</span><span class="dc-row-d">Agresorzy mogą potajemnie lub jawnie porywać przemocą przywódców politycznych, działaczy obywatelskich, dziennikarzy i zwykłych przedstawicieli rdzennego narodu. W aktywnej fazie konfliktu ta technika służy doraźnej neutralizacji obrony, fizycznie eliminując potencjalnych organizatorów oporu. W dłuższej perspektywie wymuszone zaginięcia stosuje się do utrwalenia reżimu okupacyjnego, ponieważ tworzą atmosferę nieprzewidywalnego terroru i paraliżują w społeczeństwie wolę systemowego protestu.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0141/" data-row data-search="pozbawianie perspektyw gospodarczych t0141"><span class="dc-key">T0141</span><span class="dc-row-t">Pozbawianie perspektyw gospodarczych</span><span class="dc-row-d">Agresorzy mogą celowo tworzyć i utrzymywać nieznośne warunki społeczno-gospodarcze (ostry głód ziemi, powinności ponad siły, nędzę) na historycznych terytoriach rdzennego narodu. Robi się to po to, by zmusić ludność do ratowania się przed fizyczną i społeczną ruiną. W rezultacie naród „dobrowolnie-przymusowo” wstępuje do zmilitaryzowanych struktur kolonizatora (na przykład do kozactwa, armii regularnej) albo masowo migruje na niebezpieczne imperialne pogranicza, by je zagospodarować. Technika pozwala imperium realizować swoje zadania wojskowe i kolonizacyjne cudzymi rękami, ukrywając przymus państwowy pod pozorem „wolnego wyboru ekonomicznego” samych ofiar.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0124/" data-row data-search="pozbawianie prądu i ogrzewania t0124"><span class="dc-key">T0124</span><span class="dc-row-t">Pozbawianie prądu i ogrzewania</span><span class="dc-row-d">Agresorzy mogą systematycznie niszczyć obiekty infrastruktury energetycznej, elektrociepłownie i linie energetyczne, aby stworzyć warunki uniemożliwiające normalne życie. Masowe pozbawianie podstawowych dóbr jest formą kary zbiorowej, która ma fizycznie i psychicznie złamać wolę oporu społeczeństwa.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0123/" data-row data-search="pozbawianie wody pitnej t0123"><span class="dc-key">T0123</span><span class="dc-row-t">Pozbawianie wody pitnej</span><span class="dc-row-d">Agresorzy mogą umyślnie niszczyć infrastrukturę zaopatrzenia w wodę (zakłady wodociągowe, stacje pomp, zapory) albo fizycznie blokować dostęp do naturalnych źródeł. Unieruchomienie krytycznego systemu niezbędnego do życia stosuje się po to, by stworzyć katastrofalne warunki sanitarno-epidemiologiczne i złamać zdolność ludności do obrony.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0161/" data-row data-search="przemoc seksualizowana t0161"><span class="dc-key">T0161</span><span class="dc-row-t">Przemoc seksualizowana</span><span class="dc-row-d">Agresorzy mogą stosować przemoc seksualizowaną jako broń: gwałty podczas operacji karnych i obław („zaczystek”), tortury seksualne wobec zatrzymanych, zamienianie kobiet wziętych do niewoli w łup. Taka przemoc jest wymierzona nie tylko w ofiarę - terroryzuje i upokarza całą wspólnotę. Zgwałcenie, niewolnictwo seksualne i wszelkie inne formy przemocy seksualnej to zbrodnia wojenna i zbrodnia przeciwko ludzkości (artykuły 7(1)(g) i 8(2)(b)(xxii) Statutu rzymskiego; artykuł 27 IV konwencji genewskiej).</span></a>
+  <a class="dc-row" href="/pl/techniques/T0049/" data-row data-search="przymusowa mobilizacja t0049"><span class="dc-key">T0049</span><span class="dc-row-t">Przymusowa mobilizacja</span><span class="dc-row-d">Agresorzy mogą przymusowo wcielać przedstawicieli rdzennego narodu w szeregi własnych sił zbrojnych do udziału w działaniach bojowych (w tym przeciwko ich własnym rodakom). Ta technika służy czerpaniu korzyści przez wykorzystywanie miejscowej ludności jako darmowego zasobu ludzkiego. Jednocześnie służy ona neutralizacji obrony: wysyłając mężczyzn na dalekie fronty, kolonizator celowo wyczerpuje demograficzny i wojskowy potencjał regionu, pozbawiając społeczeństwo zdolności do samoobrony.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0155/" data-row data-search="przymusowe rozbrajanie t0155"><span class="dc-key">T0155</span><span class="dc-row-t">Przymusowe rozbrajanie</span><span class="dc-row-d">Agresorzy mogą systematycznie odbierać broń kolonizowanej ludności, żeby złamać jej zdolność do samoobrony i powstania. Odbieranie broni ujmuje się w normy liczone od gospodarstw (na przykład jedna strzelba z każdych dziesięciu domów) i maskuje jako środek fiskalny („zamiast danin”) albo jako „zastaw uległości”, ale celem nie jest dochód ani łup: rozbrojone społeczeństwo zostaje bezbronne wobec wojsk agresora i wyhodowanych przez niego kolaborantów, a każde nowe żądanie agresor może stawiać już bez oporu. Rozbrojenie przygotowuje też głębsze formy podporządkowania - wprowadzenie poddaństwa chłopów, branie w rekruty, przesiedlenia, których uzbrojonemu społeczeństwu narzucić się nie da. Dla społeczeństw, w których broń jest częścią godności i statusu wolnego człowieka, jej odebranie jest też karą społeczną.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0135/" data-row data-search="psychiatria represyjna t0135"><span class="dc-key">T0135</span><span class="dc-row-t">Psychiatria represyjna</span><span class="dc-row-d">Agresorzy mogą używać państwowego systemu opieki psychiatrycznej w celach politycznych do prześladowania, bezterminowej izolacji i torturowania inaczej myślących. Tym, którzy nie zgadzają się z reżimem (dysydentom, obrońcom praw człowieka, aktywistom obywatelskim), fabrykuje się fałszywe diagnozy (na przykład nieistniejącą „schizofrenię bezobjawową”), po czym przymusowo umieszcza się ich w zamkniętych szpitalach. Ta technika pozwala kolonizatorowi lub systemowi totalitarnemu neutralizować opór bez formalnych procesów sądowych, poddając ofiary wyniszczającemu działaniu leków i piętnując działalność opozycyjną jako przejaw szaleństwa.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0162/" data-row data-search="rozprawianie się z jeńcami i zatrzymanymi t0162"><span class="dc-key">T0162</span><span class="dc-row-t">Rozprawianie się z jeńcami i zatrzymanymi</span><span class="dc-row-d">Agresorzy mogą rozprawiać się z ludźmi, którzy znaleźli się w ich władzy i nie biorą czynnego udziału w działaniach wojennych - z poddającymi się, jeńcami i zatrzymanymi, wojskowymi i cywilami: wydawać rozkazy, by nie dawać pardonu, zabijać przy poddawaniu się, wykonywać egzekucje i znęcać się w niewoli. Prawo międzynarodowe chroni tę kategorię bezwarunkowo: wspólny artykuł 3 konwencji genewskich obejmuje wszystkie osoby „nie biorące bezpośrednio udziału w działaniach wojennych”, w tym tych, którzy złożyli broń, i zatrzymanych; umyślne zabójstwo jeńca wojennego to „ciężkie naruszenie” III konwencji (artykuł 130), osoby cywilnej w rękach strony - IV konwencji (artykuł 147); Statut rzymski uznaje te czyny za zbrodnie wojenne (artykuły 8(2)(a)(i), 8(2)(b)(vi), 8(2)(b)(xii) i 8(2)(c)(i)), a ataku na osoby wyłączone z walki zabrania także zasada zwyczajowa 47 studium Międzynarodowego Komitetu Czerwonego Krzyża (MKCK).</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0162/001/" data-row data-search="niedawanie pardonu rozprawianie się z jeńcami i zatrzymanymi t0162.001"><span class="dc-key">.001</span><span class="dc-row-t">Niedawanie pardonu</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0162/002/" data-row data-search="zabijanie poddających się rozprawianie się z jeńcami i zatrzymanymi t0162.002"><span class="dc-key">.002</span><span class="dc-row-t">Zabijanie poddających się</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0162/003/" data-row data-search="zabijanie jeńców i zatrzymanych rozprawianie się z jeńcami i zatrzymanymi t0162.003"><span class="dc-key">.003</span><span class="dc-row-t">Zabijanie jeńców i zatrzymanych</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0162/004/" data-row data-search="tortury i znęcanie się rozprawianie się z jeńcami i zatrzymanymi t0162.004"><span class="dc-key">.004</span><span class="dc-row-t">Tortury i znęcanie się</span></a>
+  <a class="dc-row" href="/pl/techniques/T0152/" data-row data-search="skłócanie sąsiednich narodów t0152"><span class="dc-key">T0152</span><span class="dc-row-t">Skłócanie sąsiednich narodów</span><span class="dc-row-d">Metropolia celowo sieje i podtrzymuje wrogość między sąsiednimi rdzennymi narodami, żeby osłabiały się nawzajem i nie zjednoczyły się przeciw niej. Zamiast mierzyć się ze zjednoczonym oporem, kolonizator go dzieli: szczuje jeden naród na drugi, zbroi i nagradza lojalnych przeciw niepokornym, zamienia wspólną wrogość wobec imperium we wzajemne waśnie podbijanych. Mechanizm opiera się na istniejących już lub sztucznie rozdmuchiwanych różnicach - rodowych, terytorialnych, wyznaniowych - i utrwala je jako stałą linię podziału, odbierając rdzennym narodom możliwość wspólnego wystąpienia. Metropolia oszczędza przy tym własne wojska, przerzucając część tłumienia na stronę, którą poszczuła, i przedstawiając siebie jako arbitra.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0023/" data-row data-search="system obozów filtracyjnych t0023"><span class="dc-key">T0023</span><span class="dc-row-t">System obozów filtracyjnych</span><span class="dc-row-d">Agresorzy mogą tworzyć sieć oficjalnych albo nieoficjalnych punktów tymczasowego przetrzymywania do masowego sprawdzania, przesłuchiwania i sortowania cywilów. Izolowanie znacznej części miejscowej ludności w zamkniętych strefach, których nie reguluje prawo, pozwala kolonizatorowi wykrywać i fizycznie eliminować potencjalnych uczestników oporu, a także stosować totalny terror psychiczny wobec kolonizowanego społeczeństwa.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0138/" data-row data-search="szantaż nuklearny t0138"><span class="dc-key">T0138</span><span class="dc-row-t">Szantaż nuklearny</span><span class="dc-row-d">Agresorzy posługują się groźbą użycia broni jądrowej albo stwarzają ryzyko katastrofy radiacyjnej (przez zbrojne zagarnięcie elektrowni atomowych). Robi się to po to, by zastraszyć społeczność międzynarodową, powstrzymać pomoc z zewnątrz i zmusić państwo-ofiarę do kapitulacji.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0121/" data-row data-search="sztuczny głód t0121"><span class="dc-key">T0121</span><span class="dc-row-t">Sztuczny głód</span><span class="dc-row-d">Agresorzy mogą sztucznie tworzyć warunki masowego głodu przez przymusowy zabór żywności, niszczenie infrastruktury rolnej i blokowanie dróg ratunku. Ta forma terroru wymierzonego we wszystkich bez rozróżnienia fizycznie eksterminuje ludność, tłumiąc trwające bunty, a jednocześnie oczyszcza krajobraz demograficzny kolonizowanych terytoriów.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0022/" data-row data-search="terror t0022"><span class="dc-key">T0022</span><span class="dc-row-t">Terror</span><span class="dc-row-d">Agresorzy mogą używać wobec miejscowej ludności systemowej, demonstracyjnej przemocy na wielką skalę. Tę formę radykalnego nacisku stosuje się do neutralizacji obrony w aktywnej fazie konfliktu i do późniejszego utrwalenia reżimu okupacyjnego. Masowe egzekucje pozasądowe, publiczne kaźnie i katowanie mają całkowicie złamać psychicznie wolę kolonizowanego społeczeństwa, fizycznie stłumić opór i zmusić do bezwarunkowej uległości.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0105/" data-row data-search="totalne niszczenie infrastruktury t0105"><span class="dc-key">T0105</span><span class="dc-row-t">Totalne niszczenie infrastruktury</span><span class="dc-row-d">Agresorzy mogą rozmyślnie i na masową skalę burzyć miejscowości rdzennego narodu - domy mieszkalne, szpitale, szkoły, budynki sakralne, systemy niezbędne do życia - aż do całkowitego zniszczenia. Naród zostaje pozbawiony mieszkań, gospodarstw i fizycznego środowiska życia na swojej ziemi.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0111/" data-row data-search="używanie ludzi jako „żywych tarcz” t0111"><span class="dc-key">T0111</span><span class="dc-row-t">Używanie ludzi jako „żywych tarcz”</span><span class="dc-row-d">Agresorzy mogą używać cywilów, w tym kobiet, dzieci i personelu medycznego, do fizycznego osłaniania swojego sprzętu wojskowego i żołnierzy. Ustawianie nieuzbrojonych przedstawicieli miejscowej ludności przed nacierającymi lub wycofującymi się wojskami odbiera broniącej się stronie możliwość odpowiadania ogniem z powodu groźby masowej śmierci własnych współobywateli, tym samym paraliżując opór kolonizowanego społeczeństwa.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0167/" data-row data-search="wiarołomstwo t0167"><span class="dc-key">T0167</span><span class="dc-row-t">Wiarołomstwo</span><span class="dc-row-d">Agresorzy mogą nadużywać zaufania rdzennego narodu: obiecywać pokój, bezpieczeństwo, przebaczenie lub swobodę rozwijania własnej kultury, zasłaniać się czerwonym krzyżem, białą flagą, znakami misji międzynarodowych, cudzym mundurem lub cywilnym ubraniem. Ludzie składają broń, wychodzą z ukrycia, dopuszczają napastników blisko, wracają z emigracji lub otwarcie się ujawniają, a kolonizator aresztuje, zsyła lub zabija tych, którzy uwierzyli. W ten sposób kolonizator odbiera ludziom ochronę prawa wojennego: wiara w białą flagę i czerwony krzyż staje się groźna dla życia. Na wojnie prawo międzynarodowe zabrania takiego oszustwa jako wiarołomstwa (artykuł 37 Protokołu dodatkowego I do konwencji genewskich), a nadużywania czerwonego krzyża, białej flagi i znaków ONZ - osobno (artykuł 38).</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0167/001/" data-row data-search="fałszywe gwarancje bezpieczeństwa wiarołomstwo t0167.001"><span class="dc-key">.001</span><span class="dc-row-t">Fałszywe gwarancje bezpieczeństwa</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0167/002/" data-row data-search="fałszywy rozejm wiarołomstwo t0167.002"><span class="dc-key">.002</span><span class="dc-row-t">Fałszywy rozejm</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0167/003/" data-row data-search="fałszywy korytarz wiarołomstwo t0167.003"><span class="dc-key">.003</span><span class="dc-row-t">Fałszywy korytarz</span></a>
+  <a class="dc-row dc-row--sub" href="/pl/techniques/T0167/004/" data-row data-search="negocjacje jako przykrywka ataku wiarołomstwo t0167.004"><span class="dc-key">.004</span><span class="dc-row-t">Negocjacje jako przykrywka ataku</span></a>
+  <a class="dc-row" href="/pl/techniques/T0027/" data-row data-search="wydalanie i niedopuszczanie misji międzynarodowych t0027"><span class="dc-key">T0027</span><span class="dc-row-t">Wydalanie i niedopuszczanie misji międzynarodowych</span><span class="dc-row-d">Agresorzy mogą wydalać z zagarniętej ziemi niezależnych obserwatorów międzynarodowych, obrońców praw człowieka, dyplomatów obcych państw i dziennikarzy albo nie dopuszczać ich tam i do ludzi, których mają w swojej władzy: zamykać misje, odmawiać wjazdu, nie odpowiadać na zapytania. W ten sposób kolonizator tworzy blokadę informacyjną, ukrywa skalę zbrodni i pozbawia rdzenny naród międzynarodowej ochrony.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0134/" data-row data-search="wykorzystywanie jako mięsa armatniego t0134"><span class="dc-key">T0134</span><span class="dc-row-t">Wykorzystywanie jako mięsa armatniego</span><span class="dc-row-d">Agresorzy mogą używać nieuzbrojonych, nieprzeszkolonych lub celowo źle wyposażonych członków kolonizowanego narodu (cywilów lub przymusowo zmobilizowanych) do ataków czołowych. Tę technikę stosuje się, by bezpośrednio fizycznie wyczerpać zapas amunicji przeciwnika, wykryć jego ukryte punkty ogniowe i rozminować pola minowe ciałami ludzi. W odróżnieniu od używania „żywej tarczy” (T0111), gdzie ludzie służą jako bierna osłona chroniąca wojska agresora, tutaj kolonizowana ludność jest czynnie wykorzystywana jako darmowy, jednorazowy materiał zużywalny („mięso armatnie”), aby oszczędzić żołnierzy regularnych wojsk metropolii.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0156/" data-row data-search="wymuszanie wydawania zbiegów i powstańców t0156"><span class="dc-key">T0156</span><span class="dc-row-t">Wymuszanie wydawania zbiegów i powstańców</span><span class="dc-row-d">Agresorzy mogą nakładać na społeczności, które się podporządkowały, obowiązek odmawiania schronienia uczestnikom oporu i wydawania wszystkich, którzy uszli spod władzy agresora - powstańców, zbiegłych żołnierzy i ludzi niewolnych, jeńców. Obowiązek ten ujmuje się w przepis lub umowę, a opiera się on na odpowiedzialności zbiorowej: za ukrywanie lub niedoniesienie odpowiada cała osada - grzywnami, konfiskatami, spustoszeniem. W ten sposób agresor niszczy samą funkcję przestrzeni, której nie kontroluje - gór, lasów, wolnych pograniczy - jako schronienia, dokąd można ujść przed jego władzą: politolog i antropolog James Scott pokazał, że takie strefy schronienia (wśród nich wprost wymienia Kaukaz) tworzą ludzie, którzy celowo uciekają przed powinnościami wobec państwa, a teoretyk polityki Neil Roberts opisał samą ucieczkę z niewoli jako praktykę wolności - przymusowe wydawanie zbiegów uderza właśnie w nią. Rękami samych podporządkowanych agresor zamienia każdą osadę, która się poddała, w zaporę przeciw tym, którzy jeszcze stawiają opór.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0157/" data-row data-search="wymuszona publiczna skrucha t0157"><span class="dc-key">T0157</span><span class="dc-row-t">Wymuszona publiczna skrucha</span><span class="dc-row-d">Agresorzy mogą żądać od kolonizowanych publicznej skruchy - rytualnego samoponiżenia z wyrzeczeniem się dawnej lojalności, oporu i jego przywódców, wiary lub przysiąg - jako warunku zaprzestania przemocy, uwolnienia lub samego prawa do życia na własnej ziemi. Skrucha to nie tylko deklaracja: ma ona następstwa. Od wyznania zależy los człowieka - wolność, obóz albo kaźń. Ten, kto publicznie okazał skruchę, jest skompromitowany wobec swoich i przywiązany do agresora samym publicznym aktem. „Dobrowolne” akty skruchy agresor przedstawia jako dowód własnej racji i usprawiedliwienie represyjnego charakteru kolonizacji. Rosyjski kolonializm od stuleci praktykuje zmuszanie do skruchy: imperium żądało od górali Kaukazu wyrzeczenia się „zgubnej nauki” przywódcy oporu wraz z przysięgą na wierność rosyjskiemu carowi; sowieckie publiczne akty skruchy i wyrzekanie się „wrogów ludu” we własnych rodzinach, podobnie jak dzisiejsze wymuszone przeprosiny na wideo w Czeczenii, to bezpośredni ciąg dalszy tej praktyki. Po zagarnięciu Krymu praktykę wymuszonej skruchy, nagrywanej na wideo i rozpowszechnianej w mediach społecznościowych, stosuje się wobec tych, którzy pozostają lojalni wobec Ukrainy lub krytykują władze okupacyjne.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0057/" data-row data-search="wyzysk pracy t0057"><span class="dc-key">T0057</span><span class="dc-row-t">Wyzysk pracy</span><span class="dc-row-d">Agresorzy mogą przymusowo kierować miejscową ludność do ciężkich, niebezpiecznych lub nieopłacanych prac w interesie metropolii. Ta technika służy bezpośredniemu czerpaniu korzyści przez wykorzystywanie darmowej lub skrajnie taniej siły roboczej do realizacji państwowych megaprojektów, wojskowych lub przemysłowych potrzeb kolonizatora. Jednocześnie tę praktykę stosuje się do neutralizacji obrony: odebranie gospodarce regionu ludności zdolnej do pracy i praca w warunkach związanych z wysoką śmiertelnością fizycznie wyczerpują społeczeństwo i obniżają jego potencjał demograficzny.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0148/" data-row data-search="łupieżcze najazdy t0148"><span class="dc-key">T0148</span><span class="dc-row-t">Łupieżcze najazdy</span><span class="dc-row-d">Agresorzy mogą organizować zbrojne napady na miejscowości rdzennego narodu, by grabić, zabierać dobra materialne, uprowadzać bydło i brać cywilów do niewoli. Taka praktyka wyczerpuje demograficzny i gospodarczy potencjał kolonizowanego społeczeństwa, pozbawia ludzi zasobów potrzebnych do przetrwania i tworzy strefę stałego fizycznego zagrożenia wokół obiektów metropolii.</span></a>
+</div>
+
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+  </div>
+</section>
+
+<!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/">Taktyki</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/tactics/TA0003/"><span aria-hidden="true">←</span>Zagarnięcie władzy</a><a class="dc-nb dc-nb--next" href="/pl/tactics/TA0005/"><span aria-hidden="true">→</span>Utrwalenie</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 12 lipca 2026</span>   <a href="&#47;en/go/tg/TA0004" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/tactics/TA0004.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

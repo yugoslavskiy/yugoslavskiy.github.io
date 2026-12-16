@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0032/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0032/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0032/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0032/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0032/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0032/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0032/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Segregacja prawna ludności, technika T0032 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0032/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Segregacja prawna ludności, technika T0032 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0032/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0032/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0032/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0032/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0032/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0005/">Utrwalenie</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Segregacja prawna ludności</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0032</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0005/">Utrwalenie</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą ustawowo wprowadzać dyskryminujące normy, które ograniczają podstawowe prawa rdzennego narodu w porównaniu z przedstawicielami metropolii. Tę technikę stosuje się do instytucjonalnego utrwalenia kontroli. Tworzenie sztucznych barier w dostępie do edukacji, stanowisk państwowych, posiadania majątku albo swobody przemieszczania się (w tym tworzenie stref sztucznego osiedlenia) pozwala kolonizatorowi marginalizować miejscową ludność i ugruntować jej podporządkowany status w budowanej hierarchii społecznej.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">12</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności prawne wprowadzenie poddaństwa ukraińskich chłopów ukazem katarzyny ii z 3 maja 1783 roku, które odebrało im prawo swobodnego przemieszczania się: „dla pewnego i niezawodnego uzyskiwania dochodów skarbowych w namiestnictwach kijowskim, czernihowskim i nowogrodzko-siewierskim oraz dla zapobieżenia wszelkim ucieczkom… każdy z wieśniaków ma pozostać w swoim miejscu i stanie, gdzie jest zapisany według obecnej, ostatniej rewizji”(citation: указ екатерины ii о податях 1783)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0024"
+                 data-date="1781-01-01 00:00:00+00:00" data-seen="Styczeń 1781">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1781–1786</span>
+                <span class="dc-proc-t">
+Demontaż administracyjny Lewobrzeża i wprowadzenie poddaństwa chłopów                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0034/" data-kind="campaign" data-id="C0034">Demontaż administracyjny Lewobrzeża i wprowadzenie poddaństwa chłopów (1781–1786)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0024/" data-kind="tool" data-id="S0024">Aparat policyjny</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Prawne wprowadzenie poddaństwa ukraińskich chłopów ukazem Katarzyny II z 3 maja 1783 roku, które odebrało im prawo swobodnego przemieszczania się: „Dla pewnego i niezawodnego uzyskiwania dochodów skarbowych w namiestnictwach kijowskim, czernihowskim i nowogrodzko-siewierskim oraz dla zapobieżenia wszelkim ucieczkom… każdy z wieśniaków ma pozostać w swoim miejscu i stanie, gdzie jest zapisany według obecnej, ostatniej rewizji”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Екатерина II. Указ Екатерины II о податях. 1783." data-reference="Указ Екатерины II о податях 1783"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/149" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0034.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0034.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności wprowadzenie dyskryminacji terytorialnej: ukazem z 1791 roku prawo ludności żydowskiej do stanu mieszczańskiego i kupieckiego ograniczono do określonych namiestnictw - jekaterynosławskiego i taurydzkiego(citation: указ о правах гражданства евреев 1791) - podstawa prawna przyszłej strefy osiedlenia, która ograniczyła obszar zamieszkania i działalności gospodarczej do skolonizowanych guberni."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0024"
+                 data-date="1791-01-01 00:00:00+00:00" data-seen="Styczeń 1791">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1791</span>
+                <span class="dc-proc-t">
+Ustanowienie „strefy osiedlenia”                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0036/" data-kind="campaign" data-id="C0036">Ustanowienie „strefy osiedlenia” (1791)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0024/" data-kind="tool" data-id="S0024">Aparat policyjny</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Wprowadzenie dyskryminacji terytorialnej: ukazem z 1791 roku prawo ludności żydowskiej do stanu mieszczańskiego i kupieckiego ograniczono do określonych namiestnictw - jekaterynosławskiego i taurydzkiego<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Екатерина II. Указ о правах гражданства евреев. 1791." data-reference="Указ о правах гражданства евреев 1791"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/150" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span> - podstawa prawna przyszłej strefy osiedlenia, która ograniczyła obszar zamieszkania i działalności gospodarczej do skolonizowanych guberni.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0036.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0036.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności imperium rosyjskie rozkazami dla obwodu terskiego z 15 sierpnia 1890 roku i z marca 1897 roku zakazało czeczeńskim wspólnotom wiejskim „wchodzić w jakiekolwiek umowy z przedsiębiorcami górniczymi” bez zgody rządu - „winnych, w osobach wiejskich urzędników, pociągano do odpowiedzialności, a w sądach wytaczano powództwa o unieważnienie zawartych umów”(citation: мир чеченцев. xix век 2007). podstawę zakazu formułuje historyczka z. ch. ibragimowa: „wspólnoty aułów pozbawiono prawa wydzierżawiania działek roponośnych - ziemię dawano im nie na prawach własności, lecz tylko w użytkowanie z prawem eksploatacji powierzchni, a jej złoża uważano za własność skarbu”(citation: мир чеченцев. xix век 2007). gdy ministerstwo rolnictwa zatwierdziło przepisy, które pozwalały wspólnotom chłopskim samodzielnie wydzierżawiać ziemię pod eksploatację złóż, naczelnik obwodu terskiego generał kachanow w 1894 roku „kategorycznie sprzeciwiał się rozciągnięciu na czeczeńskie ziemie” tych przepisów - i żądał, by nawet przy uznaniu praw wspólnot uchwałę o wydzierżawieniu ziemi zatwierdzał naczelnik uczastka, a jedna trzecia dochodów szła „na zapłatę podatku podymnego odpowiednich wspólnot”(citation: история чечни в xix-xx веках 2005). dla kozaków obowiązywała odwrotna zasada: od 1891 roku, gdy złoża przechodziły na skarb, stanicom należała się ziemia zastępcza albo wynagrodzenie - „dla czeczeńskich wspólnot państwo nie przewidziało zapasowych nadziałów ziemi. tym bardziej nie było mowy o nagrodzie materialnej”(citation: мир чеченцев. xix век 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1845-02-16 00:00:00+00:00" data-seen="Luty 1845">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1845–1917</span>
+                <span class="dc-proc-t">
+Kolonialna ropa: zabór grozneńskich złóż i renta wojska kozackiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1173/" data-kind="campaign" data-id="C1173">Kolonialna ropa: zabór grozneńskich złóż i renta wojska kozackiego (1845-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium Rosyjskie rozkazami dla obwodu terskiego z 15 sierpnia 1890 roku i z marca 1897 roku zakazało czeczeńskim wspólnotom wiejskim „wchodzić w jakiekolwiek umowy z przedsiębiorcami górniczymi” bez zgody rządu - „Winnych, w osobach wiejskich urzędników, pociągano do odpowiedzialności, a w sądach wytaczano powództwa o unieważnienie zawartych umów”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Podstawę zakazu formułuje historyczka Z. Ch. Ibragimowa: „Wspólnoty aułów pozbawiono prawa wydzierżawiania działek roponośnych - ziemię dawano im nie na prawach własności, lecz tylko w użytkowanie z prawem eksploatacji powierzchni, a jej złoża uważano za własność skarbu”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Gdy ministerstwo rolnictwa zatwierdziło przepisy, które pozwalały wspólnotom chłopskim samodzielnie wydzierżawiać ziemię pod eksploatację złóż, naczelnik obwodu terskiego generał Kachanow w 1894 roku „kategorycznie sprzeciwiał się rozciągnięciu na czeczeńskie ziemie” tych przepisów - i żądał, by nawet przy uznaniu praw wspólnot uchwałę o wydzierżawieniu ziemi zatwierdzał naczelnik uczastka, a jedna trzecia dochodów szła „na zapłatę podatku podymnego odpowiednich wspólnot”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Dla Kozaków obowiązywała odwrotna zasada: od 1891 roku, gdy złoża przechodziły na skarb, stanicom należała się ziemia zastępcza albo wynagrodzenie - „Dla czeczeńskich wspólnot państwo nie przewidziało zapasowych nadziałów ziemi. Tym bardziej nie było mowy o nagrodzie materialnej”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1173.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1173.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności od 1882 roku „szczególnie ważne” sprawy, w których oskarżonymi byli górale, przekazywano sądowi polowemu; w 1893 roku za zgodą cesarza znaczną część spraw karnych górali odebrano sądom powszechnym - komu przypadły te sprawy, źródło nie podaje(citation: царское прошлое чеченцев. власть и общество 2009). karać można było i bez sądu: naczelnik obwodu aresztował górali na czas do jednego miesiąca według własnego uznania, na wspólnoty aułów nakładał kary za ukrywanie(citation: царское прошлое чеченцев. власть и общество 2009); 19 listopada 1893 roku na obwód terski rozciągnięto przepisy o administracyjnym zesłaniu na syberię wschodnią na podstawie oskarżenia lub podejrzenia o kradzież koni i bydła(citation: царское прошлое чеченцев. власть и общество 2009), a według historyków j. z. achmadowa i e. ch. chasmagomadowa decyzję o administracyjnym zesłaniu na okres do pięciu lat podejmował dowódca armii kaukaskiej, a miejscem zesłania była wyspa czeczeń na morzu kaspijskim(citation: история чечни в xix-xx веках 2005). „tymczasowe przepisy o środkach powstrzymywania tubylczej ludności obwodu terskiego od rozbojów” z 1894 roku - ich projekt przedstawił do zatwierdzenia naczelnik obwodu terskiego generał kachanow - według historyczki z. ch. ibragimowej zalegalizowały odpowiedzialność zbiorową wspólnoty wiejskiej za popełnione przestępstwa(citation: царское прошлое чеченцев. власть и общество 2009); historycy j. z. achmadow i e. ch. chasmagomadow opisują, jak to działało: górskie wsie płaciły za uprowadzone bydło, „jeśli ślady uprowadzonego bydła gubiły się w pobliżu danej wsi”, przy czym „całkowicie pomijano możliwość, że złodzieje mogli wcale nie być góralami”(citation: история чечни в xix-xx веках 2005). rdzennym mieszkańcom zakazano zajmować stanowiska prystawa i naczelnika okręgu oraz być sędziami pokoju(citation: царское прошлое чеченцев. власть и общество 2009); przepisy z 1888 roku o zarządzie obwodów terskiego i kubańskiego ustanowiły, słowami historyczki z. ch. ibragimowej, „wąsko kastowy zarząd wojskowo-kozacki, bez udziału nie tylko przedstawicieli ludów górskich, ale i elementu niekozackiego... górali stawiano poza działaniem ogólnych praw”(citation: царское прошлое чеченцев. власть и общество 2009). w latach dziewięćdziesiątych xix wieku administracja osobnym zarządzeniem zakazała kozakom kunactwa z góralami (kunactwo - pobratymstwo, zwyczaj przyjaźni między domami)(citation: царское прошлое чеченцев. власть и общество 2009). dzielono także w służbie: „polityczna nieprawomyślność” kaukaskich muzułmanów zmusiła władzę do rezygnacji z tworzenia z nich jednostek liniowych i od 1886 roku na polecenie ministra wojny rekrutów z obwodu terskiego przydzielano tylko do wojsk stacjonujących na kaukazie(citation: царское прошлое чеченцев. власть и общество 2009). ziemstw w obwodzie nie wprowadzono wcale; wniosku o instytucjach ziemskich w obwodzie terskim, wniesionego w 1914 roku do dumy państwowej, do rewolucji nie przyjęto(citation: царское прошлое чеченцев. власть и общество 2009)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1858-04-01 00:00:00+00:00" data-seen="Kwiecień 1858">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1858–1917</span>
+                <span class="dc-proc-t">
+„Zarząd wojskowo-ludowy”: kolonialny reżim obwodu terskiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1170/" data-kind="campaign" data-id="C1170">„Zarząd wojskowo-ludowy”: kolonialny reżim obwodu terskiego (1858-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Od 1882 roku „szczególnie ważne” sprawy, w których oskarżonymi byli górale, przekazywano sądowi polowemu; w 1893 roku za zgodą cesarza znaczną część spraw karnych górali odebrano sądom powszechnym - komu przypadły te sprawy, źródło nie podaje<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Karać można było i bez sądu: naczelnik obwodu aresztował górali na czas do jednego miesiąca według własnego uznania, na wspólnoty aułów nakładał kary za ukrywanie<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>; 19 listopada 1893 roku na obwód terski rozciągnięto przepisy o administracyjnym zesłaniu na Syberię Wschodnią na podstawie oskarżenia lub podejrzenia o kradzież koni i bydła<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>, a według historyków J. Z. Achmadowa i E. Ch. Chasmagomadowa decyzję o administracyjnym zesłaniu na okres do pięciu lat podejmował dowódca Armii Kaukaskiej, a miejscem zesłania była wyspa Czeczeń na Morzu Kaspijskim<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. „Tymczasowe przepisy o środkach powstrzymywania tubylczej ludności obwodu terskiego od rozbojów” z 1894 roku - ich projekt przedstawił do zatwierdzenia naczelnik obwodu terskiego generał Kachanow - według historyczki Z. Ch. Ibragimowej zalegalizowały odpowiedzialność zbiorową wspólnoty wiejskiej za popełnione przestępstwa<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>; historycy J. Z. Achmadow i E. Ch. Chasmagomadow opisują, jak to działało: górskie wsie płaciły za uprowadzone bydło, „jeśli ślady uprowadzonego bydła gubiły się w pobliżu danej wsi”, przy czym „całkowicie pomijano możliwość, że złodzieje mogli wcale nie być góralami”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Rdzennym mieszkańcom zakazano zajmować stanowiska prystawa i naczelnika okręgu oraz być sędziami pokoju<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>; przepisy z 1888 roku o zarządzie obwodów terskiego i kubańskiego ustanowiły, słowami historyczki Z. Ch. Ibragimowej, „wąsko kastowy zarząd wojskowo-kozacki, bez udziału nie tylko przedstawicieli ludów górskich, ale i elementu niekozackiego... górali stawiano poza działaniem ogólnych praw”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. W latach dziewięćdziesiątych XIX wieku administracja osobnym zarządzeniem zakazała Kozakom kunactwa z góralami (kunactwo - pobratymstwo, zwyczaj przyjaźni między domami)<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Dzielono także w służbie: „polityczna nieprawomyślność” kaukaskich muzułmanów zmusiła władzę do rezygnacji z tworzenia z nich jednostek liniowych i od 1886 roku na polecenie ministra wojny rekrutów z obwodu terskiego przydzielano tylko do wojsk stacjonujących na Kaukazie<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Ziemstw w obwodzie nie wprowadzono wcale; wniosku o instytucjach ziemskich w obwodzie terskim, wniesionego w 1914 roku do Dumy Państwowej, do rewolucji nie przyjęto<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1170.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1170.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności norma nadziału była rozpisana według stanu i pochodzenia: „kozakom przydziela się po 30 dziesięcin (dziesięcina - nieco ponad hektar) na duszę, a tubylcom nie więcej niż 2-5 dziesięcin”(citation: мир чеченцев. xix век 2007); różnicę utrwalały też ogólne zasady nadziału: według wyliczenia gazety „kazaczij wiestnik” z 1884 roku, na którym opiera się historyczka z. ch. ibragimowa, rosyjscy mieszkańcy kraju kaukaskiego dostawali „po 24–30 dziesięcin nadziału ziemi na duszę, podczas gdy tubylcy po 12–18 dziesięcin na dym, liczący średnio 5 mężczyzn” (dym - zagroda, gospodarstwo domowe)(citation: мир чеченцев. xix век 2007). w 1886 roku w okręgu grozneńskim „na wielodzietną czeczeńską rodzinę... przypadało średnio 11 dziesięcin ziemi, podczas gdy przeciętna rodzina kozacka miała ponad 92 dziesięciny”(citation: история чечни в xix-xx веках 2005). rozkazem namiestnika nr 418 z 1863 roku „prawo kupowania działek ziemi od miejscowej ludności dostali rosyjscy oficerowie i urzędnicy administracji obwodu”(citation: мир чеченцев. xix век 2007) - zwykły czeczen nabywcą ziemi tej samej kategorii być nie mógł; przepisy z 1 marca 1902 roku wprowadziły skup ziem prywatnych „na potrzeby kaukaskich wojsk kozackich, ze środków ich kapitałów”(citation: мир чеченцев. xix век 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1860-01-01 00:00:00+00:00" data-seen="Styczeń 1860">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1860–1917</span>
+                <span class="dc-proc-t">
+Grabież ziemi: kolonialny podział gruntów, głód ziemi i kozacka kolonizacja obwodu terskiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1171/" data-kind="campaign" data-id="C1171">Grabież ziemi: kolonialny podział gruntów, głód ziemi i kozacka kolonizacja obwodu terskiego (1860-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Norma nadziału była rozpisana według stanu i pochodzenia: „Kozakom przydziela się po 30 dziesięcin (dziesięcina - nieco ponad hektar) na duszę, a tubylcom nie więcej niż 2-5 dziesięcin”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>; różnicę utrwalały też ogólne zasady nadziału: według wyliczenia gazety „Kazaczij wiestnik” z 1884 roku, na którym opiera się historyczka Z. Ch. Ibragimowa, rosyjscy mieszkańcy Kraju Kaukaskiego dostawali „po 24–30 dziesięcin nadziału ziemi na duszę, podczas gdy tubylcy po 12–18 dziesięcin na dym, liczący średnio 5 mężczyzn” (dym - zagroda, gospodarstwo domowe)<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. W 1886 roku w okręgu grozneńskim „na wielodzietną czeczeńską rodzinę... przypadało średnio 11 dziesięcin ziemi, podczas gdy przeciętna rodzina kozacka miała ponad 92 dziesięciny”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Rozkazem namiestnika nr 418 z 1863 roku „prawo kupowania działek ziemi od miejscowej ludności dostali rosyjscy oficerowie i urzędnicy administracji obwodu”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span> - zwykły Czeczen nabywcą ziemi tej samej kategorii być nie mógł; przepisy z 1 marca 1902 roku wprowadziły skup ziem prywatnych „na potrzeby kaukaskich wojsk kozackich, ze środków ich kapitałów”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1171.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1171.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności imperium rosyjskie 24 października 1905 roku wprowadziło stan wojenny „w okręgach grozneńskim, wiedieńskim i chasawjurtowskim obwodu terskiego, tj. w całej czeczenii”, a 23 grudnia rozciągnęło go na cały obwód(citation: история чечни в xix-xx веках 2005). zakaz posiadania broni „dotyczył wyłącznie górali i ludności napływowej i nie obejmował kozaków. co więcej... namiestnik kaukazu polecił rozdać kozakom obwodu terskiego za darmo 10 tysięcy jednostrzałowych karabinów berdana i milion nabojów”(citation: история чечни в xix-xx веках 2005). 22 czerwca 1909 roku stan wojenny zniesiono - ale „w obwodzie terskim jednocześnie wprowadzano «stan wzmocnionej ochrony»”, którego rozporządzenia „faktycznie sprowadziły «do zera» demokratyczne prawa i wolności «nadane» ukazem cesarskim z 17 października 1905 r.”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1905-10-10 00:00:00+00:00" data-seen="Październik 1905">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1905–1913</span>
+                <span class="dc-proc-t">
+Kary zbiorowe epoki abreków: grzywny, kwaterunek wojsk i zsyłki za Zelimchana                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1175/" data-kind="campaign" data-id="C1175">Kary zbiorowe epoki abreków: grzywny, kwaterunek wojsk i zsyłki za Zelimchana (1905-1913)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium Rosyjskie 24 października 1905 roku wprowadziło stan wojenny „w okręgach grozneńskim, wiedieńskim i chasawjurtowskim obwodu terskiego, tj. w całej Czeczenii”, a 23 grudnia rozciągnęło go na cały obwód<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Zakaz posiadania broni „dotyczył wyłącznie górali i ludności napływowej i nie obejmował Kozaków. Co więcej... namiestnik Kaukazu polecił rozdać Kozakom obwodu terskiego za darmo 10 tysięcy jednostrzałowych karabinów Berdana i milion nabojów”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. 22 czerwca 1909 roku stan wojenny zniesiono - ale „w obwodzie terskim jednocześnie wprowadzano «stan wzmocnionej ochrony»”, którego rozporządzenia „faktycznie sprowadziły «do zera» demokratyczne prawa i wolności «nadane» ukazem cesarskim z 17 października 1905 r.”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1175.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1175.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności oficjalne zaliczenie rdzennej ludności do obcych: stołypin nakazał gubernatorom odmawiać rejestracji „jakichkolwiek towarzystw obcoplemiennych, w tym ukraińskich i żydowskich, niezależnie od celów, do których dążą”(citation: столыпинский циркуляр 1910)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1906-01-01 00:00:00+00:00" data-seen="Styczeń 1906">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1906–1910</span>
+                <span class="dc-proc-t">
+Niszczenie ukraińskich towarzystw i segregacja                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0050/" data-kind="campaign" data-id="C0050">Niszczenie ukraińskich towarzystw i segregacja (1906–1910)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Oficjalne zaliczenie rdzennej ludności do obcych: Stołypin nakazał gubernatorom odmawiać rejestracji „jakichkolwiek towarzystw obcoplemiennych, w tym ukraińskich i żydowskich, niezależnie od celów, do których dążą”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Столыпин П. А. Столыпинский циркуляр. 1910." data-reference="Столыпинский циркуляр 1910"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/160" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0050.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0050.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności 13 sierpnia 1914 roku imperium rosyjskie wprowadziło w obwodzie terskim stan „ochrony nadzwyczajnej” - imperialny reżim, który oddawał mieszkańców pod pozasądowe uprawnienia administracji, - a następnie administracja obwodu wydała rozkaz „o ochronie spokoju w przedsiębiorstwach”, na mocy którego o losie „zakłócających spokój” decydowały sądy wojskowe(citation: история чечни в xix-xx веках 2005). jak to działało, widać po strajku z maja 1916 roku na grozneńskich polach naftowych: administracja wprowadziła na pola uzbrojonych kozaków, ci aresztowali 13 robotników i, jak zauważają historycy j. z. achmadow i e. ch. chasmagomadow, „wszyscy aresztowani okazali się muzułmanami”(citation: история чечни в xix-xx веках 2005). jeszcze dziewięciu robotników policja aresztowała pierwszego dnia strajku - za to, że włączyli alarmowe syreny fabryczne(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1914-08-13 00:00:00+00:00" data-seen="Sierpień 1914">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1914–1917</span>
+                <span class="dc-proc-t">
+I wojna światowa w Czeczenii: wywóz „niepewnego elementu” do „Dzikiej Dywizji”, stan ochrony nadzwyczajnej i mobilizacja strajkujących                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1189/" data-kind="campaign" data-id="C1189">I wojna światowa w Czeczenii: wywóz „niepewnego elementu” do „Dzikiej Dywizji”, stan ochrony nadzwyczajnej i mobilizacja strajkujących (1914-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>13 sierpnia 1914 roku Imperium Rosyjskie wprowadziło w obwodzie terskim stan „ochrony nadzwyczajnej” - imperialny reżim, który oddawał mieszkańców pod pozasądowe uprawnienia administracji, - a następnie administracja obwodu wydała rozkaz „o ochronie spokoju w przedsiębiorstwach”, na mocy którego o losie „zakłócających spokój” decydowały sądy wojskowe<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Jak to działało, widać po strajku z maja 1916 roku na grozneńskich polach naftowych: administracja wprowadziła na pola uzbrojonych Kozaków, ci aresztowali 13 robotników i, jak zauważają historycy J. Z. Achmadow i E. Ch. Chasmagomadow, „wszyscy aresztowani okazali się muzułmanami”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Jeszcze dziewięciu robotników policja aresztowała pierwszego dnia strajku - za to, że włączyli alarmowe syreny fabryczne<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1189.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1189.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności „kułakiem” kolonizatorzy nazywali chłopa, którego uznali za „zamożnego”. w czeczenii urzędnicy zapisywali człowieka do „kułaków” bez sądu, a zaraz potem kolonizator odbierał mu prawa. historycy j. z. achmadow i e. ch. chasmagomadow piszą: „żeby ograniczyć wpływ polityczny kułactwa, stosowano taki środek jak pozbawienie (czasowe lub stałe) praw wyborczych. w 1926 r. od udziału w wyborach odsunięto w ten sposób 1,3% wyborców, a w 1927 r. — już 4,5%”(citation: история чечни в xix-xx веках 2005). w raporcie z inspekcji organizacji partyjnej czeczeńskiego obwodu autonomicznego, wysłanym 7-9 marca 1931 roku do wszechrosyjskiego centralnego komitetu wykonawczego - najwyższego organu władzy okupacyjnej rfsrr, napisano: „liszeńców [pozbawionych prawa wyborczego] w kampanii ponownych wyborów 1928/29 r. było 11 279 os., średnio 6,8 % w obwodzie, w niektórych miejscowościach okręgów odsetek dochodził do 30, a w okręgu gałanczoskim do 40 %”(citation: вайнахи и имперская власть 2011). kierownictwo komitetu krajowego partii („północnokaukaski krajkom wkp(b)”) w styczniu 1930 roku przygotowywało uchwałę o wysiedleniu rodzin chłopskich i zapisało w projekcie: „wysiedleniu podlegają wyłącznie pozbawieni praw wyborczych, a także kułacy, którzy przypadkiem nie zostali pozbawieni praw wyborczych”(citation: трагедия советской деревни. коллективизация и раскулачивание. том 2. ноябрь 1929 - декабрь 1930 2000). urzędnicy sporządzali listy „kułaków” na chybił trafił, a partyjny nadzór to przyznawał. przewodniczący północnokaukaskiej krajowej komisji kontroli łarin raportował w lutym 1930 roku: w awturach i szali „z 18 gospodarstw figurujących na liście opodatkowania indywidualnego [podwyższonego podatku] 4 gospodarstwa okazały się zupełnie niekułackie: jedno biedniackie i trzy średniackie”; w kurczałoju na „listę kułacką” wpisano 12 gospodarstw biedniackich i 7 średniackich, a 89 gospodarstw, które kolonizator sam uznawał za zamożne w swoich spisach podatkowych, na „listę kułacką” nie trafiło(citation: об искажениях классовой политики в чечне 1930). łarin podał też cel „zadań zbożowych” - norm zboża, które kolonizator kazał aułom mu oddać: „cel był szczytny: wnieść tymi zadaniami rozwarstwienie do górskich aułów, a wyszło akurat odwrotnie”(citation: об искажениях классовой политики в чечне 1930). chłopów zapisanych do „kułaków” i średniaków kolonizator sądził za nieoddanie zboża i niepłacenie podatków - i nawet imperialne sądy nie znajdowały w tych sprawach winy: według obliczeń łarina 40% zakończyło się w istocie uniewinnieniem. do listopada 1929 roku „rozpatrzono spraw przeciw kułakom 265, a przeciw średniakom 132”; z 265 spraw przeciw „kułakom” „uniewinniono 30 i skazano warunkowo 26”, jeszcze 58 osób dostało roboty przymusowe, a takie wyroki łarin też zaliczył do uniewinnień: „uniewinniono 40%”(citation: об искажениях классовой политики в чечне 1930). imperium sprawdzało nawet swoje rady wiejskie - organy, które narzuciło aułom zamiast czeczeńskiego samorządu - i wykluczało z nich czeczenów z „niewłaściwą” przeszłością. łarin raportował: „w 5 okręgach górskich stwierdzono w składzie rad wiejskich 215 osób z wyraźnie obcego elementu. są tam i kułacy, i handlarze, i była starszyzna, i byli policjanci, i byli bandyci, i duchowieństwo”; rezolucję obwodowej konferencji partii, która ogłosiła „pełne oczyszczenie składu rad wiejskich z elementów obcych i kułackich”, poprawiał: „delikatnie mówiąc, powiedziano to nieostrożnie”(citation: об искажениях классовой политики в чечне 1930). historycy j. z. achmadow i e. ch. chasmagomadow piszą: „jeśli w 1928 r. w całej czeczenii represjonowano 62 kułaków, to rok później liczba represjonowanych sięgnęła 356 osób... w wyniku tych represji na koniec 1931 r. liczba gospodarstw kułackich w czeczenii zmniejszyła się w porównaniu z 1929 r. trzykrotnie”(citation: история чечни в xix-xx веках 2005). dowódca wojsk okupacyjnych północnokaukaskiego okręgu wojskowego biełow, który walczył przeciw czeczeńskim powstańcom, w raporcie dla komitetu krajowego partii wymieniał wśród przyczyn powstania „nieprawidłowe pozbawianie praw wyborczych średniaków, a w szeregu przypadków także biedniaków”, które w okręgu itum-kalińskim stało się masowe(citation: вайнахи и имперская власть 2011)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1927-01-01 00:00:00+00:00" data-seen="Styczeń 1927">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1927–1936</span>
+                <span class="dc-proc-t">
+Kolektywizacja Czeczenii                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1178/" data-kind="campaign" data-id="C1178">Kolektywizacja Czeczenii (1927-1936)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>„Kułakiem” kolonizatorzy nazywali chłopa, którego uznali za „zamożnego”. W Czeczenii urzędnicy zapisywali człowieka do „kułaków” bez sądu, a zaraz potem kolonizator odbierał mu prawa. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „Żeby ograniczyć wpływ polityczny kułactwa, stosowano taki środek jak pozbawienie (czasowe lub stałe) praw wyborczych. W 1926 r. od udziału w wyborach odsunięto w ten sposób 1,3% wyborców, a w 1927 r. — już 4,5%”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. W raporcie z inspekcji organizacji partyjnej Czeczeńskiego Obwodu Autonomicznego, wysłanym 7-9 marca 1931 roku do Wszechrosyjskiego Centralnego Komitetu Wykonawczego - najwyższego organu władzy okupacyjnej RFSRR, napisano: „Liszeńców [pozbawionych prawa wyborczego] w kampanii ponownych wyborów 1928/29 r. było 11 279 os., średnio 6,8 % w obwodzie, w niektórych miejscowościach okręgów odsetek dochodził do 30, a w okręgu gałanczoskim do 40 %”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Kierownictwo komitetu krajowego partii („Północnokaukaski krajkom WKP(b)”) w styczniu 1930 roku przygotowywało uchwałę o wysiedleniu rodzin chłopskich i zapisało w projekcie: „wysiedleniu podlegają wyłącznie pozbawieni praw wyborczych, a także kułacy, którzy przypadkiem nie zostali pozbawieni praw wyborczych”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Данилов В. П. и др. Трагедия советской деревни. Коллективизация и раскулачивание. Том 2. Ноябрь 1929 - декабрь 1930. 2000." data-reference="Трагедия советской деревни. Коллективизация и раскулачивание. Том 2. Ноябрь 1929 - декабрь 1930 2000"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/543" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Urzędnicy sporządzali listy „kułaków” na chybił trafił, a partyjny nadzór to przyznawał. Przewodniczący Północnokaukaskiej Krajowej Komisji Kontroli Łarin raportował w lutym 1930 roku: w Awturach i Szali „z 18 gospodarstw figurujących na liście opodatkowania indywidualnego [podwyższonego podatku] 4 gospodarstwa okazały się zupełnie niekułackie: jedno biedniackie i trzy średniackie”; w Kurczałoju na „listę kułacką” wpisano 12 gospodarstw biedniackich i 7 średniackich, a 89 gospodarstw, które kolonizator sam uznawał za zamożne w swoich spisach podatkowych, na „listę kułacką” nie trafiło<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ларин Ф. Об искажениях классовой политики в Чечне. 1930." data-reference="Об искажениях классовой политики в Чечне 1930"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/537" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Łarin podał też cel „zadań zbożowych” - norm zboża, które kolonizator kazał aułom mu oddać: „Cel był szczytny: wnieść tymi zadaniami rozwarstwienie do górskich aułów, a wyszło akurat odwrotnie”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ларин Ф. Об искажениях классовой политики в Чечне. 1930." data-reference="Об искажениях классовой политики в Чечне 1930"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/537" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Chłopów zapisanych do „kułaków” i średniaków kolonizator sądził za nieoddanie zboża i niepłacenie podatków - i nawet imperialne sądy nie znajdowały w tych sprawach winy: według obliczeń Łarina 40% zakończyło się w istocie uniewinnieniem. Do listopada 1929 roku „rozpatrzono spraw przeciw kułakom 265, a przeciw średniakom 132”; z 265 spraw przeciw „kułakom” „uniewinniono 30 i skazano warunkowo 26”, jeszcze 58 osób dostało roboty przymusowe, a takie wyroki Łarin też zaliczył do uniewinnień: „uniewinniono 40%”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ларин Ф. Об искажениях классовой политики в Чечне. 1930." data-reference="Об искажениях классовой политики в Чечне 1930"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/537" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Imperium sprawdzało nawet swoje rady wiejskie - organy, które narzuciło aułom zamiast czeczeńskiego samorządu - i wykluczało z nich Czeczenów z „niewłaściwą” przeszłością. Łarin raportował: „W 5 okręgach górskich stwierdzono w składzie rad wiejskich 215 osób z wyraźnie obcego elementu. Są tam i kułacy, i handlarze, i była starszyzna, i byli policjanci, i byli bandyci, i duchowieństwo”; rezolucję obwodowej konferencji partii, która ogłosiła „pełne oczyszczenie składu rad wiejskich z elementów obcych i kułackich”, poprawiał: „Delikatnie mówiąc, powiedziano to nieostrożnie”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ларин Ф. Об искажениях классовой политики в Чечне. 1930." data-reference="Об искажениях классовой политики в Чечне 1930"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/537" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „Jeśli w 1928 r. w całej Czeczenii represjonowano 62 kułaków, to rok później liczba represjonowanych sięgnęła 356 osób... W wyniku tych represji na koniec 1931 r. liczba gospodarstw kułackich w Czeczenii zmniejszyła się w porównaniu z 1929 r. trzykrotnie”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Dowódca wojsk okupacyjnych Północnokaukaskiego Okręgu Wojskowego Biełow, który walczył przeciw czeczeńskim powstańcom, w raporcie dla komitetu krajowego partii wymieniał wśród przyczyn powstania „nieprawidłowe pozbawianie praw wyborczych średniaków, a w szeregu przypadków także biedniaków”, które w okręgu itum-kalińskim stało się masowe<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1178.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1178.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności sowieckie nkwd (poprzednik dzisiejszej fsb) zobowiązało zesłanych czeczenów i inguszów („specjalnych przesiedleńców” w języku kolonizatora) w wieku powyżej 12 lat, by co miesiąc meldowali się w komendanturze specjalnej - biurze nadzoru tego resortu w miejscu zesłania; osobom od 16 roku życia komendantura zakładała teczki osobowe; kolonizator zakazał im wstępować do partii bolszewickiej, jej związku młodzieży („komsomołu”) i związków zawodowych i nie brał ich do wojska(citation: из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации 2024). od stycznia 1945 roku komendant mógł bez sądu aresztować „winnych” na okres do 5 dób albo ukarać grzywną do 100 rubli(citation: история чечни в xix-xx веках 2005). dekretem prezydium rady najwyższej zsrr z 26 listopada 1948 roku wysiedlenie ogłoszono wiecznym: czeczeni i ingusze są „zesłani na wieczność”, za ucieczkę - do 20 lat katorgi, za pomoc uciekinierom - do 5 lat więzienia(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1943-02-11 00:00:00+00:00" data-seen="Luty 1943">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1943–1949</span>
+                <span class="dc-proc-t">
+Operacja „Czeczewica”: totalna deportacja narodu czeczeńskiego i reżim specjalnego osiedlenia                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1180/" data-kind="campaign" data-id="C1180">Operacja „Czeczewica”: totalna deportacja narodu czeczeńskiego i reżim specjalnego osiedlenia (1943-1949)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Sowieckie NKWD (poprzednik dzisiejszej FSB) zobowiązało zesłanych Czeczenów i Inguszów („specjalnych przesiedleńców” w języku kolonizatora) w wieku powyżej 12 lat, by co miesiąc meldowali się w komendanturze specjalnej - biurze nadzoru tego resortu w miejscu zesłania; osobom od 16 roku życia komendantura zakładała teczki osobowe; kolonizator zakazał im wstępować do partii bolszewickiej, jej związku młodzieży („komsomołu”) i związków zawodowych i nie brał ich do wojska<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Исакиева З. С. Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации. 2024." data-reference="Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/260" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Od stycznia 1945 roku komendant mógł bez sądu aresztować „winnych” na okres do 5 dób albo ukarać grzywną do 100 rubli<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Dekretem Prezydium Rady Najwyższej ZSRR z 26 listopada 1948 roku wysiedlenie ogłoszono wiecznym: Czeczeni i Ingusze są „zesłani na wieczność”, za ucieczkę - do 20 lat katorgi, za pomoc uciekinierom - do 5 lat więzienia<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1180.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1180.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności prezydium rady najwyższej zsrr dekretem z 11 marca 1952 roku kazało nie wypuszczać na wolność nawet tych, którzy odsiedzieli wyrok: „tych, którzy odbyli karę za różne przestępstwa w poprawczych obozach pracy, koloniach i więzieniach”, czeczenów, inguszów i ludzi z innych wysiedlonych narodów - „po upływie terminu kary kierować etapem na specjalne osiedlenie, pod nadzór organów ministerstwa bezpieczeństwa państwowego zsrr, w miejscu zamieszkania ich rodzin”(citation: по решению правительства союза сср 2003). ogólnopaństwowa amnestia z 27 marca 1953 roku obejmowała sprawy karne i zesłańców nie dotyczyła wcale. historycy j. z. achmadow i e. ch. chasmagomadow piszą: „sprawy przywrócenia czeczeńsko-inguskiej asrr nie stawiano nawet pod dyskusję. na wszystkie liczne listy i apele górali do moskwy przychodziła okrutna, jednoznaczna odpowiedź, że czeczeni i ingusze mają pozostać w miejscach swojego zamieszkania na zawsze”(citation: история чечни в xix-xx веках 2005). imperium odcięło zesłańców także od edukacji. dzieci formalnie podlegały powszechnemu obowiązkowi nauki, ale w 1945 roku w niektórych obwodach kazachstanu do 70% dzieci specjalnych przesiedleńców nie chodziło do szkoły: rodziny, ograbione przy wysiedleniu, nie miały w co ubrać dzieci - w dokumentach zapisano to „z powodu braku ciepłej odzieży i obuwia”(citation: история чечни в xix-xx веках 2005), a w 1946 roku z 89 tysięcy dzieci specjalnych przesiedleńców z kaukazu północnego, zobowiązanych do nauki ustawą o powszechnym nauczaniu, naprawdę uczyły się tylko 22 tysiące(citation: история чечни в xix-xx веках 2005). do 1949 roku co najmniej 60% północnokaukaskich specjalnych przesiedleńców było zupełnymi analfabetami, pełne wykształcenie średnie miało 2,1%, wyższe - 0,2%(citation: история чечни в xix-xx веках 2005). imperium zamknęło też drogę na wyższą uczelnię: absolwent szkoły potrzebował specjalnego zezwolenia republikańskich organów spraw wewnętrznych, uczyć się pozwalano tylko w kazachstanie, kirgizji i uzbekistanie, a po dyplomie czeczeni i ingusze i tak nie mogli opuścić miejsc zesłania - i, według danych organów spraw wewnętrznych, znaczna część specjalnych przesiedleńców z wyższym wykształceniem, prawnicy, literaci i pedagodzy, nie mogła znaleźć pracy w zawodzie(citation: история чечни в xix-xx веках 2005). wykształconych ubywało nawet w liczbach bezwzględnych: w 1946 roku w kazachstanie wśród wysiedlonych z kaukazu północnego było 1248 osób z wykształceniem wyższym i średnim zawodowym, do początku 1948 roku zostało ich 1127(citation: история чечни в xix-xx веках 2005). prezydium rady najwyższej zsrr dekretem z 16 lipca 1956 roku zniosło ewidencję specjalnego osiedlenia - i drugim artykułem tego samego dekretu pozbawiło ludzi mienia i prawa do ojczyzny(citation: о снятии ограничений по спецпоселению с чеченцев, ингушей, карачаевцев и членов их семей 1956). segregacji nie usprawiedliwiały nawet własne rachunki imperium. w lutym 1953 roku inspektorzy komitetu centralnego partii bolszewickiej ganienko i ałatorcew objechali miejsca specjalnego osiedlenia w kazachstanie i uzbekistanie, a komisja, która rozpatrywała ich notatkę, streściła ją tak: „wiele miejscowych organów partyjnych i sowieckich dopuszcza lekceważący stosunek do pracy wśród specjalnych osiedleńców, przechodzi obok licznych faktów samowoli wobec tej części ludności, naruszania ustawowych praw specjalnych osiedleńców, hurtowej nieufności politycznej wobec nich, co sztucznie rodzi nastroje niezadowolenia wśród specjalnych osiedleńców”(citation: вайнахи и имперская власть 2011). ministerstwo spraw wewnętrznych w 1954 roku uznało za niezgodne z prawdą skargi na czeczenów i inguszów, którzy rzekomo terroryzowali miejscową ludność: w ewidencji specjalnego osiedlenia w 1954 roku było 506 043 ludzi wysiedlonych z kaukazu północnego, a skazanych i odsiadujących wyrok było wśród nich tylko 5418 - około jednego procenta(citation: вайнахи и имперская власть 2011). to samo ministerstwo naliczyło do 10 listopada 1955 roku wśród zesłanych „za zdradę” czeczenów 2280 uczestników wojny, 4455 odznaczonych orderami i medalami oraz 2553 rodziny poległych na froncie, wśród inguszów - jeszcze 1085, 1869 i 871(citation: по решению правительства союза сср 2003). imperium objęło amnestią nawet prawdziwych pomocników niemieckich okupantów: dekret z 17 września 1955 roku tak właśnie się nazywał - „o amnestii obywateli sowieckich, którzy współpracowali z okupantami w okresie wielkiej wojny ojczyźnianej 1941-1945”. ale historycy j. z. achmadow i e. ch. chasmagomadow piszą, że narodów górskich, represjonowanych „rzekomo za «współpracę z niemcami»”, „dekret ten nie objął”(citation: история чечни в xix-xx веках 2005). w sierpniu 1956 roku inspekcja, która objechała kazachstan i kirgizję, meldowała prezydium rady najwyższej po fakcie: „od 1948 do 1953 r. warunki życia specjalnych osiedleńców były obciążone różnego rodzaju ograniczeniami, których nie uzasadniały poważne przyczyny z punktu widzenia zachowania samych specjalnych osiedleńców. wielu czeczenów zwolniono z pracy, wykluczono z partii, aresztowano, a potem skazywano na długie kary więzienia”(citation: вайнахи и имперская власть 2011). prezydium rady najwyższej zsrr dekretem z 9 stycznia 1957 roku uznało „za konieczne przywrócić autonomię narodową narodów czeczeńskiego i inguskiego”, samo przywrócenie zaleciło prezydium rady najwyższej rfsrr i uchyliło jedynie zakaz powrotu: „artykuł 2 dekretu z 16 lipca 1956 roku w części zakazującej czeczenom i inguszom powrotu do dawnego miejsca zamieszkania”(citation: о восстановлении чечено-ингушской асср в составе рсфср 1957). dekret prezydium rady najwyższej rfsrr tego samego dnia przywrócił republikę(citation: вайнахи и имперская власть 2011), ale żaden z tych aktów nie kazał zwracać skonfiskowanego mienia."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1949-03-01 00:00:00+00:00" data-seen="Marzec 1949">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1949–1965</span>
+                <span class="dc-proc-t">
+„Zesłani na zawsze”: życie na specjalnym osiedleniu i powrót do zajętej ojczyzny                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1181/" data-kind="campaign" data-id="C1181">„Zesłani na zawsze”: życie na specjalnym osiedleniu i powrót do zajętej ojczyzny (1949-1965)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Prezydium Rady Najwyższej ZSRR dekretem z 11 marca 1952 roku kazało nie wypuszczać na wolność nawet tych, którzy odsiedzieli wyrok: „Tych, którzy odbyli karę za różne przestępstwa w poprawczych obozach pracy, koloniach i więzieniach”, Czeczenów, Inguszów i ludzi z innych wysiedlonych narodów - „po upływie terminu kary kierować etapem na specjalne osiedlenie, pod nadzór organów Ministerstwa Bezpieczeństwa Państwowego ZSRR, w miejscu zamieszkania ich rodzin”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003." data-reference="По решению Правительства Союза ССР 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/620" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Ogólnopaństwowa amnestia z 27 marca 1953 roku obejmowała sprawy karne i zesłańców nie dotyczyła wcale. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „sprawy przywrócenia Czeczeńsko-Inguskiej ASRR nie stawiano nawet pod dyskusję. Na wszystkie liczne listy i apele górali do Moskwy przychodziła okrutna, jednoznaczna odpowiedź, że Czeczeni i Ingusze mają pozostać w miejscach swojego zamieszkania na zawsze”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Imperium odcięło zesłańców także od edukacji. Dzieci formalnie podlegały powszechnemu obowiązkowi nauki, ale w 1945 roku w niektórych obwodach Kazachstanu do 70% dzieci specjalnych przesiedleńców nie chodziło do szkoły: rodziny, ograbione przy wysiedleniu, nie miały w co ubrać dzieci - w dokumentach zapisano to „z powodu braku ciepłej odzieży i obuwia”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>, a w 1946 roku z 89 tysięcy dzieci specjalnych przesiedleńców z Kaukazu Północnego, zobowiązanych do nauki ustawą o powszechnym nauczaniu, naprawdę uczyły się tylko 22 tysiące<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Do 1949 roku co najmniej 60% północnokaukaskich specjalnych przesiedleńców było zupełnymi analfabetami, pełne wykształcenie średnie miało 2,1%, wyższe - 0,2%<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Imperium zamknęło też drogę na wyższą uczelnię: absolwent szkoły potrzebował specjalnego zezwolenia republikańskich organów spraw wewnętrznych, uczyć się pozwalano tylko w Kazachstanie, Kirgizji i Uzbekistanie, a po dyplomie Czeczeni i Ingusze i tak nie mogli opuścić miejsc zesłania - i, według danych organów spraw wewnętrznych, znaczna część specjalnych przesiedleńców z wyższym wykształceniem, prawnicy, literaci i pedagodzy, nie mogła znaleźć pracy w zawodzie<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Wykształconych ubywało nawet w liczbach bezwzględnych: w 1946 roku w Kazachstanie wśród wysiedlonych z Kaukazu Północnego było 1248 osób z wykształceniem wyższym i średnim zawodowym, do początku 1948 roku zostało ich 1127<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Prezydium Rady Najwyższej ZSRR dekretem z 16 lipca 1956 roku zniosło ewidencję specjalnego osiedlenia - i drugim artykułem tego samego dekretu pozbawiło ludzi mienia i prawa do ojczyzny<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Президиум Верховного Совета СССР. О снятии ограничений по спецпоселению с чеченцев, ингушей, карачаевцев и членов их семей. 1956." data-reference="О снятии ограничений по спецпоселению с чеченцев, ингушей, карачаевцев и членов их семей 1956"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/262" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Segregacji nie usprawiedliwiały nawet własne rachunki imperium. W lutym 1953 roku inspektorzy komitetu centralnego partii bolszewickiej Ganienko i Ałatorcew objechali miejsca specjalnego osiedlenia w Kazachstanie i Uzbekistanie, a komisja, która rozpatrywała ich notatkę, streściła ją tak: „Wiele miejscowych organów partyjnych i sowieckich dopuszcza lekceważący stosunek do pracy wśród specjalnych osiedleńców, przechodzi obok licznych faktów samowoli wobec tej części ludności, naruszania ustawowych praw specjalnych osiedleńców, hurtowej nieufności politycznej wobec nich, co sztucznie rodzi nastroje niezadowolenia wśród specjalnych osiedleńców”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Ministerstwo Spraw Wewnętrznych w 1954 roku uznało za niezgodne z prawdą skargi na Czeczenów i Inguszów, którzy rzekomo terroryzowali miejscową ludność: w ewidencji specjalnego osiedlenia w 1954 roku było 506 043 ludzi wysiedlonych z Kaukazu Północnego, a skazanych i odsiadujących wyrok było wśród nich tylko 5418 - około jednego procenta<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. To samo ministerstwo naliczyło do 10 listopada 1955 roku wśród zesłanych „za zdradę” Czeczenów 2280 uczestników wojny, 4455 odznaczonych orderami i medalami oraz 2553 rodziny poległych na froncie, wśród Inguszów - jeszcze 1085, 1869 i 871<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003." data-reference="По решению Правительства Союза ССР 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/620" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Imperium objęło amnestią nawet prawdziwych pomocników niemieckich okupantów: dekret z 17 września 1955 roku tak właśnie się nazywał - „O amnestii obywateli sowieckich, którzy współpracowali z okupantami w okresie Wielkiej Wojny Ojczyźnianej 1941-1945”. Ale historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą, że narodów górskich, represjonowanych „rzekomo za «współpracę z Niemcami»”, „dekret ten nie objął”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. W sierpniu 1956 roku inspekcja, która objechała Kazachstan i Kirgizję, meldowała Prezydium Rady Najwyższej po fakcie: „Od 1948 do 1953 r. warunki życia specjalnych osiedleńców były obciążone różnego rodzaju ograniczeniami, których nie uzasadniały poważne przyczyny z punktu widzenia zachowania samych specjalnych osiedleńców. Wielu Czeczenów zwolniono z pracy, wykluczono z partii, aresztowano, a potem skazywano na długie kary więzienia”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Prezydium Rady Najwyższej ZSRR dekretem z 9 stycznia 1957 roku uznało „za konieczne przywrócić autonomię narodową narodów czeczeńskiego i inguskiego”, samo przywrócenie zaleciło Prezydium Rady Najwyższej RFSRR i uchyliło jedynie zakaz powrotu: „artykuł 2 Dekretu z 16 lipca 1956 roku w części zakazującej Czeczenom i Inguszom powrotu do dawnego miejsca zamieszkania”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Президиум Верховного Совета СССР. О восстановлении Чечено-Ингушской АССР в составе РСФСР. 1957." data-reference="О восстановлении Чечено-Ингушской АССР в составе РСФСР 1957"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/263" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Dekret Prezydium Rady Najwyższej RFSRR tego samego dnia przywrócił republikę<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>, ale żaden z tych aktów nie kazał zwracać skonfiskowanego mienia.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1181.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1181.T0032</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="segregacja prawna ludności w latach 1965-1989 kolonizator prawem i decyzjami administracji trzymał czeczenów z dala od miast i fabryk ich własnej republiki. kolonizator ograniczył meldowanie czeczenów w groznym już w 1958 roku; historycy j. z. achmadow i e. ch. chasmagomadow piszą: „ograniczenia te faktycznie przestały obowiązywać dopiero w latach 80. xx w.”(citation: история чечни в xix-xx веках 2005). historyczka a. b. kuzniecowa pisze, że na początku lat siedemdziesiątych „kierownictwo cziasrr [republiki czeczeńsko-inguskiej] (w uzgodnieniu z centrum związkowym [moskwą]), ogłosiło, że zasoby pracy republiki (czytaj – bezrobotnych) – należy wykorzystywać na miejscu”(citation: этнополитические процессы в чечено-ингушской асср в 1957-1990 гг. 2005). historycy j. z. achmadow i e. ch. chasmagomadow piszą: „już w 1979 r. do 28% wszystkich zdolnych do pracy mieszkańców czeczeńsko-inguskiej asrr, według oficjalnych statystyk, czerpało główny dochód z pracy w przydomowym gospodarstwie, tj. faktycznie było bezrobotnymi. po dziesięciu latach poziom ukrytego bezrobocia, według niektórych szacunków, wzrósł do 40%”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0012"
+                 data-date="1965-01-01 00:00:00+00:00" data-seen="Styczeń 1965">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1965–1989</span>
+                <span class="dc-proc-t">
+„Tylko ułaskawieni”: obca władza i tłumienie życia narodowego Czeczenów i Inguszów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1182/" data-kind="campaign" data-id="C1182">„Tylko ułaskawieni”: obca władza i tłumienie życia narodowego Czeczenów i Inguszów (1965-1989)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W latach 1965-1989 kolonizator prawem i decyzjami administracji trzymał Czeczenów z dala od miast i fabryk ich własnej republiki. Kolonizator ograniczył meldowanie Czeczenów w Groznym już w 1958 roku; historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „ograniczenia te faktycznie przestały obowiązywać dopiero w latach 80. XX w.”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Historyczka A. B. Kuzniecowa pisze, że na początku lat siedemdziesiątych „kierownictwo CzIASRR [republiki czeczeńsko-inguskiej] (w uzgodnieniu z centrum związkowym [Moskwą]), ogłosiło, że zasoby pracy republiki (czytaj – bezrobotnych) – należy wykorzystywać na miejscu”<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Кузнецова А. Б. Этнополитические процессы в Чечено-Ингушской АССР в 1957-1990 гг. 2005." data-reference="Этнополитические процессы в Чечено-Ингушской АССР в 1957-1990 гг. 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/265" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „Już w 1979 r. do 28% wszystkich zdolnych do pracy mieszkańców Czeczeńsko-Inguskiej ASRR, według oficjalnych statystyk, czerpało główny dochód z pracy w przydomowym gospodarstwie, tj. faktycznie było bezrobotnymi. Po dziesięciu latach poziom ukrytego bezrobocia, według niektórych szacunków, wzrósł do 40%”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1182.T0032/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1182.T0032</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0005/">Utrwalenie</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0037/"><span aria-hidden="true">←</span>Rząd marionetkowy</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0121/"><span aria-hidden="true">→</span>Sztuczny głód</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/149" target="_blank">
+                        Екатерина II. Указ Екатерины II о податях. 1783.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/150" target="_blank">
+                        Екатерина II. Указ о правах гражданства евреев. 1791.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/251" target="_blank">
+                        Ибрагимова З. Х. Мир чеченцев. XIX век. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/252" target="_blank">
+                        Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/160" target="_blank">
+                        Столыпин П. А. Столыпинский циркуляр. 1910.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/543" target="_blank">
+                        Данилов В. П. и др. Трагедия советской деревни. Коллективизация и раскулачивание. Том 2. Ноябрь 1929 - декабрь 1930. 2000.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/537" target="_blank">
+                        Ларин Ф. Об искажениях классовой политики в Чечне. 1930.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/260" target="_blank">
+                        Исакиева З. С. Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/620" target="_blank">
+                        Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/262" target="_blank">
+                        Президиум Верховного Совета СССР. О снятии ограничений по спецпоселению с чеченцев, ингушей, карачаевцев и членов их семей. 1956.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/263" target="_blank">
+                        Президиум Верховного Совета СССР. О восстановлении Чечено-Ингушской АССР в составе РСФСР. 1957.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/265" target="_blank">
+                        Кузнецова А. Б. Этнополитические процессы в Чечено-Ингушской АССР в 1957-1990 гг. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 9 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0032" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0032.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

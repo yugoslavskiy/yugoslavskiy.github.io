@@ -1,0 +1,1024 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0164/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0164/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0164/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0164/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0164/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0164/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0164/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Plenění, technika T0164 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0164/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Plenění, technika T0164 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0164/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0164/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0164/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0164/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0164/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0006/">Získávání prospěchu</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Plenění</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0164</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0006/">Získávání prospěchu</a>, <a href="/cs/tactics/TA0004/">Oslabení obrany</a></span> <span id="card-platforms">Nochčiové (Čečenci)</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou plenit: přivlastňovat si majetek obyvatel při útocích, „začistkách“ a prohlídkách, dělit „kořist“ mezi vojáky a velitele, odvážet dobytek, domácí náčiní a cennosti. Plenění se neomezuje na boj: na obsazeném území je jím jakékoli přivlastnění majetku obyvatel - vojáky nebo zástupci správy agresora - k osobnímu prospěchu nebo ve prospěch vlastního úřadu bez souhlasu vlastníka. Haagský řád zakazuje vydat sídlo k plenění, „i když bylo vzato útokem“ (článek 28), a plenění na obsazeném území „výslovně zakazuje“ (článek 47); vyplenění města nebo místa je válečný zločin (Římský statut, článek 8(2)(b)(xvi)), přičemž za plenění se považuje jak organizované zabírání majetku, tak činy jednotlivců pro osobní zisk (Mezinárodní trestní tribunál pro bývalou Jugoslávii, případ Čelebići, 1998).</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">19</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v procedurách" aria-label="Hledat v procedurách"></label>
+  <button type="button" class="dc-sort" data-oldest="od nejstarších" data-newest="od nejnovějších"><span class="dc-sort-l">Řazení:</span> <span class="dc-sort-v">od nejstarších</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Všechny národy"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění představitelé moci metropole otevřeně odebírali nochčiům majetek a využívali k tomu své úřední postavení: okočané sloužící v těrském městě ve svém prosebném listu caru michailu fjodorovičovi podávali zprávu, že kabardský kníže sunčalej janglyčevič čerkasskij „nám násilím vybral ze stáda 8 dobrých koní a odeslal je do kabardy do svých vesnic“(citation: кабардино-русские отношения в xvi-xviii вв. документы и материалы. том i 1957)(citation: русско-чеченские отношения. вторая пол. xvi-xvii в. 1997)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0008"
+                 data-tools="S0012"
+                 data-date="1614-01-01 00:00:00+00:00" data-seen="Leden 1614">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1614–1616</span>
+                <span class="dc-proc-t">
+Zbavení Nochčiů subjektivity a zavedení cizí správy                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1114/" data-kind="campaign" data-id="C1114">Zbavení Nochčiů subjektivity a zavedení cizí správy (1614–1616)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0012/" data-kind="tool" data-id="S0012">Okupační a podřízené správy</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Představitelé moci metropole otevřeně odebírali Nochčiům majetek a využívali k tomu své úřední postavení: Okočané sloužící v Těrském městě ve svém prosebném listu caru Michailu Fjodorovičovi podávali zprávu, že kabardský kníže Sunčalej Janglyčevič Čerkasskij „nám násilím vybral ze stáda 8 dobrých koní a odeslal je do Kabardy do svých vesnic“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Кушева Е. Н. Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I. 1957." data-reference="Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I 1957"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/92" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/82" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1114.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1114.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění trestné oddíly loupily a zotročovaly obyvatelstvo: v prosebném listu caru michailu fjodorovičovi kabardský kníže sunčalej janglyčevič čerkasskij podával zprávu, že auly „úplně zpustošily a pochytaly mnoho zajatců“(citation: русско-чеченские отношения. вторая пол. xvi-xvii в. 1997)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0008"
+                 data-tools="S0012"
+                 data-date="1617-01-01 00:00:00+00:00" data-seen="Leden 1617">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1617–1618</span>
+                <span class="dc-proc-t">
+Trestná výprava a zpustošení horských společenství Nochčiů                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1120/" data-kind="campaign" data-id="C1120">Trestná výprava a zpustošení horských společenství Nochčiů (1617–1618)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0012/" data-kind="tool" data-id="S0012">Okupační a podřízené správy</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Trestné oddíly loupily a zotročovaly obyvatelstvo: v prosebném listu caru Michailu Fjodorovičovi kabardský kníže Sunčalej Janglyčevič Čerkasskij podával zprávu, že auly „úplně zpustošily a pochytaly mnoho zajatců“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/82" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1120.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1120.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění vesnici solža (sunženskaja), jednu z nejbohatších, si ruské impérium drželo jako zdroj zásobování pevnosti groznaja, a když se jí zmocnilo silou, několik dní z ní vyváželo zásoby. historik d. a. chožajev zaznamenává zpustošení vesnice solža (sunženskaja), v jehož důsledku „větší část pokojných okolních aulů uprchla do hor a kvetoucí břehy se od té doby nadlouho vylidnily“(citation: чеченцы в русско-кавказской войне 1998). imperiální generál jermolov ve svých „zápiscích“ dosvědčuje, že dříve od vojsk žádal, aby vesnici šetřila, aby pevnost „z ní mohla dostávat vše potřebné“, a když se vojska vesnice zmocnila, „obilí, píce a dřevo vhodné na stavbu se vyvážely několik dní“(citation: записки а.п. ермолова. 1798-1826 гг. 1991)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1818-09-01 00:00:00+00:00" data-seen="Září 1818">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1818</span>
+                <span class="dc-proc-t">
+Vykořisťování vesnice Solža (Sunženskaja) jako základny zdrojů a její trestné zpustošení za ozbrojený odpor Nochčiů                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1136/" data-kind="campaign" data-id="C1136">Vykořisťování vesnice Solža (Sunženskaja) jako základny zdrojů a její trestné zpustošení za ozbrojený odpor Nochčiů (1818)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Vesnici Solža (Sunženskaja), jednu z nejbohatších, si Ruské impérium drželo jako zdroj zásobování pevnosti Groznaja, a když se jí zmocnilo silou, několik dní z ní vyváželo zásoby. Historik D. A. Chožajev zaznamenává zpustošení vesnice Solža (Sunženskaja), v jehož důsledku „větší část pokojných okolních aulů uprchla do hor a kvetoucí břehy se od té doby nadlouho vylidnily“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Imperiální generál Jermolov ve svých „Zápiscích“ dosvědčuje, že dříve od vojsk žádal, aby vesnici šetřila, aby pevnost „z ní mohla dostávat vše potřebné“, a když se vojska vesnice zmocnila, „obilí, píce a dřevo vhodné na stavbu se vyvážely několik dní“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ермолов А. П. Записки А.П. Ермолова. 1798-1826 гг. 1991." data-reference="Записки А.П. Ермолова. 1798-1826 гг. 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/96" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1136.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1136.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění ruské impérium při pustošení aulu nochčiů dávalo jeho majetek vojákům jako kořist. historik d. a. chožajev píše, že trestné nájezdy za jermolova probíhaly „s ničením obyvatelstva, domů, osevů, sadů a lesů, s odháněním dobytka a pleněním majetku“ a že ruští velitelé vpadali do pokojných zemí, „aby se vyznamenali nebo pobrali kořist“(citation: чеченцы в русско-кавказской войне 1998). sám generál jermolov to ve svých „zápiscích“ přiznává: po zničení dadi-jurtu „vojákům připadla dosti bohatá kořist“(citation: записки а.п. ермолова. 1798-1826 гг. 1991)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1819-07-18 00:00:00+00:00" data-seen="Červenec 1819">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1819</span>
+                <span class="dc-proc-t">
+Exemplární zničení aulu Dadi-Jurt a stavba pevnosti Vnězapnaja k vytlačení Nochčiů z Kumycké roviny                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1143/" data-kind="campaign" data-id="C1143">Exemplární zničení aulu Dadi-Jurt a stavba pevnosti Vnězapnaja k vytlačení Nochčiů z Kumycké roviny (1819)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ruské impérium při pustošení aulu Nochčiů dávalo jeho majetek vojákům jako kořist. Historik D. A. Chožajev píše, že trestné nájezdy za Jermolova probíhaly „s ničením obyvatelstva, domů, osevů, sadů a lesů, s odháněním dobytka a pleněním majetku“ a že ruští velitelé vpadali do pokojných zemí, „aby se vyznamenali nebo pobrali kořist“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Sám generál Jermolov to ve svých „Zápiscích“ přiznává: po zničení Dadi-Jurtu „vojákům připadla dosti bohatá kořist“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ермолов А. П. Записки А.П. Ермолова. 1798-1826 гг. 1991." data-reference="Записки А.П. Ермолова. 1798-1826 гг. 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/96" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1143.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1143.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění ruské impérium odhánělo dobytek a obíralo zpustošené vesnice nochčiů. historik d. a. chožajev píše, že do 18. května 1826 byl „odehnán dobytek“ a po návratu vojsk jermolov „poslal oddíl 500 kozáků na daut-martan“ a „osada byla zpustošena a vyloupena“(citation: чеченцы в русско-кавказской войне 1998)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1826-01-26 00:00:00+00:00" data-seen="Leden 1826">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1826</span>
+                <span class="dc-proc-t">
+Zpustošení rovinných vesnic Nochčiů při trestné výpravě Jermolova                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1148/" data-kind="campaign" data-id="C1148">Zpustošení rovinných vesnic Nochčiů při trestné výpravě Jermolova (1826)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ruské impérium odhánělo dobytek a obíralo zpustošené vesnice Nochčiů. Historik D. A. Chožajev píše, že do 18. května 1826 byl „odehnán dobytek“ a po návratu vojsk Jermolov „poslal oddíl 500 kozáků na Daut-Martan“ a „osada byla zpustošena a vyloupena“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1148.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1148.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění v prosinci 1830 si vojska generála veljaminova při obklíčení vesnice daut-martan přivlastnila majetek uprchlých obyvatel: imperiální historik potto zaznamenává, že „obyvatelé stačili uprchnout, ale všechen jejich majetek zůstal kořistí oddílu“(citation: кавказская война. в 5 томах. том 5. время паскевича, или бунт чечни 2006)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1830-09-01 00:00:00+00:00" data-seen="Září 1830">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1830–1831</span>
+                <span class="dc-proc-t">
+Vypalování rovinného Čečenska výpravou Veljaminova: bourání vesnic od Sunže po Mairtup, zajetí rodiny Astemira, kolektivní postihy čečenských vesnic, posekání prchajících obyvatel Dzulgaj-Jurtu a zničení zimních zásob                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1152/" data-kind="campaign" data-id="C1152">Vypalování rovinného Čečenska výpravou Veljaminova: bourání vesnic od Sunže po Mairtup, zajetí rodiny Astemira, kolektivní postihy čečenských vesnic, posekání prchajících obyvatel Dzulgaj-Jurtu a zničení zimních zásob (1830-1831)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>V prosinci 1830 si vojska generála Veljaminova při obklíčení vesnice Daut-Martan přivlastnila majetek uprchlých obyvatel: imperiální historik Potto zaznamenává, že „obyvatelé stačili uprchnout, ale všechen jejich majetek zůstal kořistí oddílu“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006." data-reference="Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/78" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1152.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1152.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění 23. prosince 1831 oddíl podplukovníka zasse, velitele mozdockého kozáckého pluku, vyslaný generálem veljaminovem, odehnal dobytek obyvatel zpustošených chutorů u vesnice čertugaj. imperiální historik volkonskij napsal: zass „dopravil do tábora... až 250 kusů dobytka“(citation: война на восточном кавказе с 1824 по 1834 г. в связи с мюридизмом 1886). odehnání 250 kusů dobytka uprostřed zimy připravovalo obyvatele zpustošených chutorů o základ obživy."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1831-12-23 00:00:00+00:00" data-seen="Prosinec 1831">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1831–1832</span>
+                <span class="dc-proc-t">
+Zimní nájezdy Veljaminova na čečenské chutory a vesnice podél Sunže: zajetí žen a zpustošení usedlostí                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1154/" data-kind="campaign" data-id="C1154">Zimní nájezdy Veljaminova na čečenské chutory a vesnice podél Sunže: zajetí žen a zpustošení usedlostí (1831-1832)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>23. prosince 1831 oddíl podplukovníka Zasse, velitele Mozdockého kozáckého pluku, vyslaný generálem Veljaminovem, odehnal dobytek obyvatel zpustošených chutorů u vesnice Čertugaj. Imperiální historik Volkonskij napsal: Zass „dopravil do tábora... až 250 kusů dobytka“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Волконский Н. А. Война на Восточном Кавказе с 1824 по 1834 г. в связи с мюридизмом. 1886." data-reference="Война на Восточном Кавказе с 1824 по 1834 г. в связи с мюридизмом 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/116" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Odehnání 250 kusů dobytka uprostřed zimy připravovalo obyvatele zpustošených chutorů o základ obživy.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1154.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1154.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění při výpravě ze srpna - září 1832 si vojska velitele sboru rozena přivlastňovala majetek a dobytek obyvatel pustošených vesnic. imperiální historik volkonskij napsal: majetek 50 rodin, které se ukryly v lese poblíž mairtupu, „připadl jako kořist oddílu“ a u centoroje „bylo ukořistěno 6 koní a 50 kusů hovězího dobytka“(citation: война на восточном кавказе с 1824 по 1834 г. в связи с мюридизмом 1886). rozen hlásil ministru války černyšovovi, že 15. září u vesnice dungen-jurt jízda „ukořistila 140 ovcí a 9 kusů hovězího dobytka“(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1832-08-22 00:00:00+00:00" data-seen="Srpen 1832">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1832</span>
+                <span class="dc-proc-t">
+Vyhlazení 61 vesnic rovinného Čečenska a horské Ičkerie Rozenovými vojsky, upálení obránců Germenčuku zaživa a vymáhání rukojmí od 80 vesnic                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1155/" data-kind="campaign" data-id="C1155">Vyhlazení 61 vesnic rovinného Čečenska a horské Ičkerie Rozenovými vojsky, upálení obránců Germenčuku zaživa a vymáhání rukojmí od 80 vesnic (1832)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Při výpravě ze srpna - září 1832 si vojska velitele sboru Rozena přivlastňovala majetek a dobytek obyvatel pustošených vesnic. Imperiální historik Volkonskij napsal: majetek 50 rodin, které se ukryly v lese poblíž Mairtupu, „připadl jako kořist oddílu“ a u Centoroje „bylo ukořistěno 6 koní a 50 kusů hovězího dobytka“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Волконский Н. А. Война на Восточном Кавказе с 1824 по 1834 г. в связи с мюридизмом. 1886." data-reference="Война на Восточном Кавказе с 1824 по 1834 г. в связи с мюридизмом 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/116" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Rozen hlásil ministru války Černyšovovi, že 15. září u vesnice Dungen-jurt jízda „ukořistila 140 ovcí a 9 kusů hovězího dobytka“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1155.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1155.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění 23. srpna 1836 si při pustošení aulu zandak oddíl plukovníka pulla, velitele sunženské opevněné linie, přivlastnil majetek a dobytek obyvatel. velitel sboru rozen hlásil ministru války: „kořistí našich vojsk se stal majetek obyvatel a 384 kusů hovězího dobytka“(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1835-01-01 00:00:00+00:00" data-seen="Leden 1835">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1835–1836</span>
+                <span class="dc-proc-t">
+Tajný průzkum Čečenska Rozenovými topografy a zpustošení Zandaku Pullovým oddílem: zajetí 31 obyvatel a odehnání dobytka                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1156/" data-kind="campaign" data-id="C1156">Tajný průzkum Čečenska Rozenovými topografy a zpustošení Zandaku Pullovým oddílem: zajetí 31 obyvatel a odehnání dobytka (1835-1836)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>23. srpna 1836 si při pustošení aulu Zandak oddíl plukovníka Pulla, velitele Sunženské opevněné linie, přivlastnil majetek a dobytek obyvatel. Velitel sboru Rozen hlásil ministru války: „kořistí našich vojsk se stal majetek obyvatel a 384 kusů hovězího dobytka“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1156.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1156.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění při vyhlazování kiškeroj-jurtu ve dnech 28.-31. prosince 1836 si pullův oddíl přivlastnil majetek obyvatel včetně zbraní sňatých z těl zabitých: „všechen majetek obyvatel a zbraně zabitých připadly našim vojskům“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1836-12-27 00:00:00+00:00" data-seen="Prosinec 1836">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1836</span>
+                <span class="dc-proc-t">
+Vyvraždění obyvatel Kiškeroj-Jurtu Pullovým oddílem: 76 zabitých, 40 zajatých, vypálení vesnice i se zásobami                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1158/" data-kind="campaign" data-id="C1158">Vyvraždění obyvatel Kiškeroj-Jurtu Pullovým oddílem: 76 zabitých, 40 zajatých, vypálení vesnice i se zásobami (prosinec 1836)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Při vyhlazování Kiškeroj-Jurtu ve dnech 28.-31. prosince 1836 si Pullův oddíl přivlastnil majetek obyvatel včetně zbraní sňatých z těl zabitých: „všechen majetek obyvatel a zbraně zabitých připadly našim vojskům“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1158.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1158.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění po celou dobu fezeho jarního tažení (únor-duben 1837) vojska brala čečencům dobytek a majetek. podle rozenových hlášení ministru války černyšovovi: 5. února byl oddílu mully udiho odebrán dobytek - „148 kusů dobytka různého druhu“; 11. února „bylo zabráno 213 kusů dobytka různého druhu, který patřil nepokorným čečencům“; proti těm, kdo se ukryli v lesích, „bylo různými směry podniknuto pátrání... a mnohým z nich byl zabrán dobytek různého druhu a majetek“(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881). dubnový nájezd na gertlinskou vesnici podle hlášení z 30. května ukořistil „465 kusů drobného dobytka“(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1837-02-04 00:00:00+00:00" data-seen="Únor 1837">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1837</span>
+                <span class="dc-proc-t">
+Nucení Čečenska k přísaze při jarní objížďce Fezeho: amanáti od společenství donucených k přísaze, zničení aulů podél Džalky, pokuta v dobytku                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1161/" data-kind="campaign" data-id="C1161">Nucení Čečenska k přísaze při jarní objížďce Fezeho: amanáti od společenství donucených k přísaze, zničení aulů podél Džalky, pokuta v dobytku (únor-duben 1837)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Po celou dobu Fezeho jarního tažení (únor-duben 1837) vojska brala Čečencům dobytek a majetek. Podle Rozenových hlášení ministru války Černyšovovi: 5. února byl oddílu mully Udiho odebrán dobytek - „148 kusů dobytka různého druhu“; 11. února „bylo zabráno 213 kusů dobytka různého druhu, který patřil nepokorným Čečencům“; proti těm, kdo se ukryli v lesích, „bylo různými směry podniknuto pátrání... a mnohým z nich byl zabrán dobytek různého druhu a majetek“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Dubnový nájezd na gertlinskou vesnici podle hlášení z 30. května ukořistil „465 kusů drobného dobytka“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1161.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1161.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění při taženích v letech 1839-1840 se vojska živila dobytkem odebraným čečencům a brala majetek pustošených aulů. o tažení, které v prosinci 1839 podnikl oddíl generála pulla, který velel levému křídlu kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), imperiální historik jurov psal: „na tažení se mužstvo živilo přídělovým dobytkem vzatým domorodcům jako pokuta“(citation: 1840, 1841 и 1842-й годы на кавказе 1886) - armáda se zásobovala majetkem obyvatelstva a odebírání úředně označovala jako pokutu. v létě 1840 vojska generála galafejeva drancovala pustošené auly malého čečenska: historik d. a. chožajev - „na mýtinu oddíl vyjel s majetkem naloupeným ve zpustošených aulech“(citation: чеченцы в русско-кавказской войне 1998). v listopadu, při zničení aulu mirti-irzau, zapsal imperiální historik jurov: „ukořistěno 150 kusů skotu“(citation: 1840, 1841 и 1842-й годы на кавказе 1886)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1838-11-17 00:00:00+00:00" data-seen="Listopad 1838">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1838–1840</span>
+                <span class="dc-proc-t">
+Nucení Čečenska k podřízení po rozdrcení Achulga a potlačení všeobecného povstání roku 1840                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1164/" data-kind="campaign" data-id="C1164">Nucení Čečenska k podřízení po rozdrcení Achulga a potlačení všeobecného povstání roku 1840 (1838-1840)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Při taženích v letech 1839-1840 se vojska živila dobytkem odebraným Čečencům a brala majetek pustošených aulů. O tažení, které v prosinci 1839 podnikl oddíl generála Pulla, který velel levému křídlu Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), imperiální historik Jurov psal: „na tažení se mužstvo živilo přídělovým dobytkem vzatým domorodcům jako pokuta“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886." data-reference="1840, 1841 и 1842-й годы на Кавказе 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/134" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span> - armáda se zásobovala majetkem obyvatelstva a odebírání úředně označovala jako pokutu. V létě 1840 vojska generála Galafejeva drancovala pustošené auly Malého Čečenska: historik D. A. Chožajev - „Na mýtinu oddíl vyjel s majetkem naloupeným ve zpustošených aulech“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. V listopadu, při zničení aulu Mirti-Irzau, zapsal imperiální historik Jurov: „ukořistěno 150 kusů skotu“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886." data-reference="1840, 1841 и 1842-й годы на Кавказе 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/134" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1164.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1164.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění z vykácených průseků a nových opevnění imperiální oddíly přepadaly čečenské auly, plenily je a vypalovaly. historik n. i. pokrovskij popisuje praxi roku 1846: „ruská vojska systematicky kácejí lesy, aby vedla široké strategické cesty... a carské oddíly čas od času přepadají auly, plení je a pálí“(citation: кавказские войны и имамат шамиля 2009). plenění tu není exces, ale pravidelný režim působení vojsk z linie."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1840–1846</span>
+                <span class="dc-proc-t">
+„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1165/" data-kind="campaign" data-id="C1165">„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie (1840-1846)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Z vykácených průseků a nových opevnění imperiální oddíly přepadaly čečenské auly, plenily je a vypalovaly. Historik N. I. Pokrovskij popisuje praxi roku 1846: „ruská vojska systematicky kácejí lesy, aby vedla široké strategické cesty... a carské oddíly čas od času přepadají auly, plení je a pálí“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Plenění tu není exces, ale pravidelný režim působení vojsk z linie.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění při ničení aulu chan-kala, jinak též sjurin-kort, si vojska z výpravy barjatinského, který velel na levém křídle kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), zapsala obyvatele a jejich dobytek jako svou kořist. imperiální historik volkonskij udělal součet: „tři sta padesát lidí ze sjurin-kortu a více než tři tisíce kusů skotu se staly naším jměním, naším, abych tak řekl, vlastnictvím“(citation: погром чечни (1852) 1880)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1852-01-04 00:00:00+00:00" data-seen="Leden 1852">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1852–1857</span>
+                <span class="dc-proc-t">
+„Ani orat, ani sít“: pogrom Čečenska, organizovaný hlad, kupování elit a instituce podřízení                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1167/" data-kind="campaign" data-id="C1167">„Ani orat, ani sít“: pogrom Čečenska, organizovaný hlad, kupování elit a instituce podřízení (1852-1857)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Při ničení aulu Chan-Kala, jinak též Sjurin-Kort, si vojska z výpravy Barjatinského, který velel na levém křídle Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), zapsala obyvatele a jejich dobytek jako svou kořist. Imperiální historik Volkonskij udělal součet: „tři sta padesát lidí ze Sjurin-Kortu a více než tři tisíce kusů skotu se staly naším jměním, naším, abych tak řekl, vlastnictvím“<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Волконский Н. А. Погром Чечни (1852). 1880." data-reference="Погром Чечни (1852) 1880"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/119" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1167.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1167.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění vojenské oddíly a kozácké jednotky, nasazené na začátku 20. století k plošným prohlídkám v horalských aulech, olupovaly obyvatele s podporou úřadů: historici j. z. achmadov a e. ch. chasmagomadov píší, že prohlídky „byly zpravidla provázeny loupežemi a dalším nezákonným jednáním vojáků a kozáků, což všemožně podporovalo těrské vedení“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1858-04-01 00:00:00+00:00" data-seen="Duben 1858">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1858–1917</span>
+                <span class="dc-proc-t">
+„Vojensko-lidová správa“: koloniální režim Těrské oblasti                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1170/" data-kind="campaign" data-id="C1170">„Vojensko-lidová správa“: koloniální režim Těrské oblasti (1858-1917)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Vojenské oddíly a kozácké jednotky, nasazené na začátku 20. století k plošným prohlídkám v horalských aulech, olupovaly obyvatele s podporou úřadů: historici J. Z. Achmadov a E. Ch. Chasmagomadov píší, že prohlídky „byly zpravidla provázeny loupežemi a dalším nezákonným jednáním vojáků a kozáků, což všemožně podporovalo těrské vedení“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1170.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1170.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění vojska, která při potlačování povstání z roku 1877 obsadila čečenská území, olupovala obyvatelstvo. při ničení pěti vesnic čeberloje oddíl nakašidzeho „zatkl až tisíc lidí a zabral velké množství dobytka“(citation: история чечни в xix-xx веках 2005) a historička z. ch. ibragimova zaznamenává praxi nad rámec rozkazů: „vojáci na obsazených územích beztrestně plenili a také spásali osení, brali obyvatelstvu koně, poráželi dobytek, i když to vůbec nebylo nutné“(citation: мир чеченцев. xix век 2007)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1877-04-13 00:00:00+00:00" data-seen="Duben 1877">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1877–1878</span>
+                <span class="dc-proc-t">
+„Koste všechno, bijte a věšte bez milosti“: potlačení povstání roku 1877 a popravy v Grozném                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1172/" data-kind="campaign" data-id="C1172">„Koste všechno, bijte a věšte bez milosti“: potlačení povstání roku 1877 a popravy v Grozném (1877-1878)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Vojska, která při potlačování povstání z roku 1877 obsadila čečenská území, olupovala obyvatelstvo. Při ničení pěti vesnic Čeberloje oddíl Nakašidzeho „zatkl až tisíc lidí a zabral velké množství dobytka“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span> a historička Z. Ch. Ibragimova zaznamenává praxi nad rámec rozkazů: „vojáci na obsazených územích beztrestně plenili a také spásali osení, brali obyvatelstvu koně, poráželi dobytek, i když to vůbec nebylo nutné“<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1172.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1172.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění rudá armáda v roce 1920 plenila čečenské vesnice, ve kterých stála: jednotky rozmístěné v čečensku, píší historici j. z. achmadov a e. ch. chasmagomadov, „nedostávaly téměř žádné materiální ani potravinové zásobování“, což je nutilo k „samozásobování“ - „...rudá armáda nejen tropila výtržnosti, ale i zabavovala obilí, dobytek a další věci a terorizovala obyvatelstvo bezúčelným zabíjením“(citation: история чечни в xix-xx веках 2005). v létě 1920 v centoroji čečenci rozdrtili jednotku kavkazské pracovní armády, „která se zabývala přímým loupením“(citation: история чечни в xix-xx веках 2005). brali i majetek zabitých: při odzbrojování v květnu 1922 „bylo zajato a zastřeleno až 30 ‚banditů‘, jejichž majetek úřady zkonfiskovaly“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0013"
+                 data-tools="S0010"
+                 data-date="1920-04-03 00:00:00+00:00" data-seen="Duben 1920">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1920–1924</span>
+                <span class="dc-proc-t">
+Sovětizace Čečenska: revoluční výbory místo sovětů, trestné operace a popravy Čeky                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1176/" data-kind="campaign" data-id="C1176">Sovětizace Čečenska: revoluční výbory místo sovětů, trestné operace a popravy Čeky (1920-1924)</a></span> <span><a href="/cs/groups/G0013/" data-kind="group" data-id="G0013">Sovětské Rusko (RSFSR)</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rudá armáda v roce 1920 plenila čečenské vesnice, ve kterých stála: jednotky rozmístěné v Čečensku, píší historici J. Z. Achmadov a E. Ch. Chasmagomadov, „nedostávaly téměř žádné materiální ani potravinové zásobování“, což je nutilo k „samozásobování“ - „...Rudá armáda nejen tropila výtržnosti, ale i zabavovala obilí, dobytek a další věci a terorizovala obyvatelstvo bezúčelným zabíjením“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. V létě 1920 v Centoroji Čečenci rozdrtili jednotku Kavkazské pracovní armády, „která se zabývala přímým loupením“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Brali i majetek zabitých: při odzbrojování v květnu 1922 „bylo zajato a zastřeleno až 30 ‚banditů‘, jejichž majetek úřady zkonfiskovaly“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1176.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1176.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění když kolonizátor v únoru 1944 vysídloval čečenský národ, drancoval jeho vyprázdněné domy. čečenský historik dalchan chožajev píše: „ve dnech přesídlení se souběžně s proudem lidí valily ke groznému nepřetržitým proudem kolony vojenských aut s cennostmi naloupenými ve vyprázdněných domech čečenců a ingušů. věci podle stráže nejcennější - koberce, burky, kavkazské opasky s kováním, zbraně zdobené zlatem a stříbrem (dýky, šašky, křesadlové pušky od čečenských mistrů minulého století), šperky vezli v nákladních autech krytých plachtou“(citation: так это было: национальные репрессии в ссср 1993). vedoucí brigády lidového komisariátu (ministerstva) státní kontroly rsfsr drozdov, který z pověření vlády rsfsr prověřoval v srpnu 1944 okresy předané dagestánu, hlásil „bezuzdné rozkrádání a rozhazování majetku zvláštních přesídlenců“, které začalo „brzy po vysídlení“: úřadující předseda okresního sovětu jusupov se „úplně vybavil na účet majetku zvláštních přesídlenců“ - má manko čtyř ručních a čtyř šlapacích šicích strojů, 26 kelimů, 30 koberců a 6 jízdních kol; prokurátor dagestánu chašajev dostal dům, sad, zahradu a krávu „bez majitele“; lidový soudce sulejmanov si kořist potvrdil stvrzenkou: „věci jsem převzal, peníze jsem nezaplatil, což stvrzuji podpisem“(citation: так это было: национальные репрессии в ссср 1993). historici j. z. achmadov a e. ch. chasmagomadov shrnují: „do bezuzdného rozkrádání cizího majetku byly zapleteny celé stranicko-hospodářské a milicejní špičky grozněnské oblasti, dagestánu, stavropolska, severní osetie a gruzie“; ty, kdo byli přistiženi, odvolávali a soudili, ale „nakonec bylo nutné od zatýkání upustit, protože na svobodě nezůstával nikdo, kdo by řídil“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0010"
+                 data-date="1943-02-11 00:00:00+00:00" data-seen="Únor 1943">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1943–1949</span>
+                <span class="dc-proc-t">
+Operace „Čečevica“: totální deportace čečenského národa a režim zvláštního osídlení                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1180/" data-kind="campaign" data-id="C1180">Operace „Čečevica“: totální deportace čečenského národa a režim zvláštního osídlení (1943-1949)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Když kolonizátor v únoru 1944 vysídloval čečenský národ, drancoval jeho vyprázdněné domy. Čečenský historik Dalchan Chožajev píše: „Ve dnech přesídlení se souběžně s proudem lidí valily ke Groznému nepřetržitým proudem kolony vojenských aut s cennostmi naloupenými ve vyprázdněných domech Čečenců a Ingušů. Věci podle stráže nejcennější - koberce, burky, kavkazské opasky s kováním, zbraně zdobené zlatem a stříbrem (dýky, šašky, křesadlové pušky od čečenských mistrů minulého století), šperky vezli v nákladních autech krytých plachtou“<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Алиева С. У. Так это было: национальные репрессии в СССР. 1993." data-reference="Так это было: национальные репрессии в СССР 1993"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/553" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. Vedoucí brigády Lidového komisariátu (ministerstva) státní kontroly RSFSR Drozdov, který z pověření vlády RSFSR prověřoval v srpnu 1944 okresy předané Dagestánu, hlásil „bezuzdné rozkrádání a rozhazování majetku zvláštních přesídlenců“, které začalo „brzy po vysídlení“: úřadující předseda okresního sovětu Jusupov se „úplně vybavil na účet majetku zvláštních přesídlenců“ - má manko čtyř ručních a čtyř šlapacích šicích strojů, 26 kelimů, 30 koberců a 6 jízdních kol; prokurátor Dagestánu Chašajev dostal dům, sad, zahradu a krávu „bez majitele“; lidový soudce Sulejmanov si kořist potvrdil stvrzenkou: „Věci jsem převzal, peníze jsem nezaplatil, což stvrzuji podpisem“<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Алиева С. У. Так это было: национальные репрессии в СССР. 1993." data-reference="Так это было: национальные репрессии в СССР 1993"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/553" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. Historici J. Z. Achmadov a E. Ch. Chasmagomadov shrnují: „Do bezuzdného rozkrádání cizího majetku byly zapleteny celé stranicko-hospodářské a milicejní špičky Grozněnské oblasti, Dagestánu, Stavropolska, Severní Osetie a Gruzie“; ty, kdo byli přistiženi, odvolávali a soudili, ale „nakonec bylo nutné od zatýkání upustit, protože na svobodě nezůstával nikdo, kdo by řídil“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1180.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1180.T0164</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění na podzim 1994 rusko napadlo čečenskou republiku ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. okupanti plenili čečenské domy a věci odváželi vojenskými auty(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+příslušníci ruského ministerstva vnitra a vojáci ruských vnitřních vojsk (předchůdci dnešní rosgvardie) během „začistek“ (tak rusové nazývali domovní prohlídky a zadržování čečenců) v grozném obcházeli domy se zbraněmi. okupanti brali majitelům peníze, zlato a cennosti. na ně podaly čečenské rodiny nejvíc stížností kvůli plenění(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+od prosince 1994 ruští milicionáři a příslušníci ruského ministerstva vnitra olupovali čečenské rodiny ve stanici assinovskaja na západě ičkerie(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). v polovině ledna 1995 stařešinové vpustili do stanice ruská vojska, která slíbila, že nikomu neublíží (více: „falešné záruky bezpečnosti“), a okupanti plenili domy čečenců(citation: russia: three months of war in chechnya 1995). 28. a 29. ledna ruští vojáci obklíčili obrněnými transportéry blok domů v osadě butěnko na okraji grozného, obcházeli dvory se zbraněmi, vzali lejle bapajevové tisíc dolarů a její sousedce, matce jedenácti dětí, medaili „matka-hrdinka“(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). na konci ledna okupanti nakládali do obrněných transportérů spotřebiče z opuštěných domů v grozném a ruský kapitán řídil městem krytý nákladní vůz plný nábytku(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). v únoru kvůli plenění v assinovské hlava ačchoj-martanovského okresu na západě ičkerie a zástupce ozbrojených sil ičkerie odmítli vpustit vnitřní vojska ruského ministerstva vnitra do vesnic okresu(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995).
+
+v zimě 1995, po zabrání grozného, ruští vojáci vozili věci čečenců armádními vozidly přes ingušsko do severní osetie, republik ovládaných ruskem na západ od ičkerie. ruští dopravní milicionáři zaznamenali na svých stanovištích v ingušsku množství takových případů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+v únoru 1995 ministr spravedlnosti ruska kovaljov a generál babičev, který velel jednomu z uskupení okupantů, ve vysílání prohlásili, že vojáci, kteří berou potraviny z opuštěných domů nebo to, co se kde povaluje, nepáchají zločin(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+1. března 1995 náměstek ředitele fsk (předchůdkyně dnešní fsb) sobolev přiznal v pořadu „vremja“ televizního kanálu ort, že ruští vojáci v ičkerii plenili. ruští vojáci, kteří se 30. března 1995 zmocnili gudermesu, druhého největšího města ičkerie, si na trhu brali všechno, co chtěli, a neplatili(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: caught in the crossfire: civilians in gudermes and pervomayskoye 1996). do prosince 1995 se ruští vojáci, kteří sloužili v gudermesu na smlouvu ve směnách po 45 dnech, před odjezdem domů opíjeli, chodili do domů čečenců a brali slepice, husy, koberce a nádobí(citation: caught in the crossfire: civilians in gudermes and pervomayskoye 1996).
+
+7.-8. dubna 1995 vnitřní vojska a milicejní speciální jednotky ruského ministerstva vnitra zaútočily na samašky, vesnici na západě ičkerie, a zabily 103 čečenských civilistů (více: „masové vraždění civilistů“). spolu s obrněnou technikou přijeli okupanti do vesnice i s vojenskými nákladními auty. vojáci do nich a do obrněných transportérů nakládali videotechniku, magnetofony, televizory, koberce a nábytek a ženám hledali zlato na krku(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995)(citation: трагедия села самашки. чечня. апрель 1995. дневник правозащитника 1995). 13. dubna sadulla jusupov ze samašek vyprávěl olegu orlovovi, pracovníkovi memorialu, jak se dostal ze sklepa, kde ho ruský voják zranil granátem, a uviděl na dvoře tři okupanty: „vytáhli tenhle malý sejf, takovýhle. měli jsme v něm penízky, nějaké papíry. dva ho něčím otevírají, snaží se ho otevřít, a třetí je hlídá a střílí slepice, do domu“. vojáci sejf otevřeli a odešli. ochránci lidských práv z pozorovatelské mise našli dům sadully jusupova vyhořelý, ale stopy boje na jeho zdech nebyly(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+albast madajev ze samašek v dubnu 1995 napsal govoruchinovi, předsedovi komise ruského parlamentu pro vyšetření příčin války v ičkerii: „můj dům spálili výstřelem z plamenometu, zabili 3 krávy, 12 beranů. z domácích věcí odvezli, co mohli, a zbytek zapálili“(citation: трагедия села самашки. чечня. апрель 1995. дневник правозащитника 1995). komise dostala od čečenců z této vesnice 221 podání. v 60 z nich se píše, že ruští vojáci brali z domů cennosti, potraviny a zastřelený dobytek a zbytek často pálili (více: „totální ničení infrastruktury“). 6. června předseda komise govoruchin řekl listu ruského ministerstva obrany „krasnaja zvezda“, že v plenění v samaškách nevěří. žádný z pisatelů odpověď nedostal(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995).
+
+v dubnu 1995 důstojník ruské fsb v ičkerii potvrdil poslancům ruského parlamentu viktoru kuročkinovi a viktoru šejnisovi, že vojáci okupačních vojsk masově plení zabrané vesnice. důstojník o tom podal hlášení nadřízeným a odpověď nedostal(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). v noci na 7. července 1995 přišli ruští vojáci korovin, šulin a petrov ze svého útvaru do osady rodina vymáhat od čečenců peníze a zlato, dva z nich zabili, tři zranili. o rok později dal vojenský soud korovinovi 14 let, šulinovi a petrovovi - šest let a tři roky(citation: daily report: central eurasia (fbis-sov-96-158) 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). od 30. září 1995 do března 1996 milicionáři a vojáci ruského ministerstva vnitra, kteří drželi v obklíčení sernovodsk, vesnici na západě ičkerie, olupovali čečenské rodiny a odháněli jim dobytek (více: „dopravní blokáda“)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 14. prosince 1995 ozbrojené síly ičkerie osvobodily gudermes a 19.-20. prosince se ruská vojska města znovu zmocnila. ruští vojáci bydleli na chatách za městem, každý den chodili do domů čečenců a brali koberce, nádobí, jídlo a léky červeného kříže(citation: caught in the crossfire: civilians in gudermes and pervomayskoye 1996).
+
+v únoru 1996 ruští vojáci plenili domy, které přečkaly útoky, v osadě novogrozněnskij na východě ičkerie(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 9. a 10. března ruští vojáci odváželi ze sernovodsku matrace, ledničky a další věci čečenských rodin na třech desítkách nákladních aut, která spočítali lékaři mezinárodní organizace lékaři bez hranic. v lázních severně od vesnice ruští vojáci plenili a zapalovali byty, ve kterých žili uprchlíci(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). v březnu 1996 ruští vojáci plenili v samaškách domy, které zůstaly stát(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). ruští strážní ve věznici v pjatigorsku, městě na jihu ruska, vzali kožešinové čepice, kožené bundy, boty, peníze a zlato 91 čečencům, které okupanti nezákonně zadrželi 15. března 1996 u samašek (více: „systém filtračních táborů“). 19. dubna je ministerstvo vnitra propustilo bez obvinění(citation: russia/chechnya: a legacy of abuse 1997)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). v srpnu 1996, když ozbrojené síly ičkerie osvobozovaly groznyj, průzkumný prapor 205. brigády ruské armády vyhnal obyvatele města z 16podlažních domů v altajské ulici u starého letiště, kde se nebojovalo, a nakládal jejich věci do aut. když boje skončily a vojáci odešli, našli obyvatelé města téměř všechny byty vypleněné(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 17. srpna 1996 vojáci 101. brigády vnitřních vojsk ruského ministerstva vnitra prohledávali domy kolem „15. městečka“, své základny v grozném, brali, co chtěli, a zbytek rozstřelovali ze samopalů(citation: за спинами мирных жителей. захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками россии в ходе вооруженного конфликта в чечне 1996).
+
+20.-22. srpna 1996 chodil alexej karmajev, 67letý invalida z grozného, do štábu 276. pluku ruské armády žádat, aby ruští vojáci přestali plenit a vrátili mu jeho věci. 24. srpna ho osm vojáků pluku odvedlo ze dvora domu v komunistické ulici a poté zůstal invalida nezvěstný (více: „únosy lidí“)(citation: russia/chechnya: a legacy of abuse 1997)(citation: russia/chechnya: report to the 1996 osce review conference 1996).
+
+ochránci lidských práv z memorialu píšou, že brzy po začátku války začali okupanti masově plenit a ničit majetek čečenců a že ruští velitelé a vojenští prokurátoři proti plenění vážně nezasahovali. podle závěru memorialu vojáci plenili i poté, co v únoru 1995 vedení vnitřních vojsk ruského ministerstva vnitra ve výzvě k vojskům přiznalo plenění, vydírání a násilí na čečenských civilistech(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+v srpnu 1996 ozbrojené síly ičkerie osvobodily groznyj od okupantů a donutily rusko zasednout k jednacímu stolu(citation: the war in chechnya 1999). 31. srpna 1996 byly v chasavjurtu podepsány mírové dohody (více: „fiktivní smlouvy“)(citation: хасавюртовские соглашения 1996). 31. prosince 1996 odešla z republiky poslední ruská vojska(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0011"
+                 data-tools="S0010"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Září 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1994–1996</span>
+                <span class="dc-proc-t">
+První rusko-čečenská válka                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1193/" data-kind="campaign" data-id="C1193">První rusko-čečenská válka (1994–1996)</a></span> <span><a href="/cs/groups/G0011/" data-kind="group" data-id="G0011">Ruská federace</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na podzim 1994 Rusko napadlo Čečenskou republiku Ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. Okupanti plenili čečenské domy a věci odváželi vojenskými auty<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p><p>Příslušníci ruského ministerstva vnitra a vojáci ruských vnitřních vojsk (předchůdci dnešní Rosgvardie) během „začistek“ (tak Rusové nazývali domovní prohlídky a zadržování Čečenců) v Grozném obcházeli domy se zbraněmi. Okupanti brali majitelům peníze, zlato a cennosti. Na ně podaly čečenské rodiny nejvíc stížností kvůli plenění<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p><p>Od prosince 1994 ruští milicionáři a příslušníci ruského ministerstva vnitra olupovali čečenské rodiny ve stanici Assinovskaja na západě Ičkerie<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. V polovině ledna 1995 stařešinové vpustili do stanice ruská vojska, která slíbila, že nikomu neublíží (více: „Falešné záruky bezpečnosti“), a okupanti plenili domy Čečenců<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia: Three Months of War in Chechnya. 1995." data-reference="Russia: Three Months of War in Chechnya 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/654" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 28. a 29. ledna ruští vojáci obklíčili obrněnými transportéry blok domů v osadě Butěnko na okraji Grozného, obcházeli dvory se zbraněmi, vzali Lejle Bapajevové tisíc dolarů a její sousedce, matce jedenácti dětí, medaili „Matka-hrdinka“<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Na konci ledna okupanti nakládali do obrněných transportérů spotřebiče z opuštěných domů v Grozném a ruský kapitán řídil městem krytý nákladní vůz plný nábytku<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span><span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. V únoru kvůli plenění v Assinovské hlava Ačchoj-Martanovského okresu na západě Ičkerie a zástupce Ozbrojených sil Ičkerie odmítli vpustit vnitřní vojska ruského ministerstva vnitra do vesnic okresu<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>.</p><p>V zimě 1995, po zabrání Grozného, ruští vojáci vozili věci Čečenců armádními vozidly přes Ingušsko do Severní Osetie, republik ovládaných Ruskem na západ od Ičkerie. Ruští dopravní milicionáři zaznamenali na svých stanovištích v Ingušsku množství takových případů<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p><p>V únoru 1995 ministr spravedlnosti Ruska Kovaljov a generál Babičev, který velel jednomu z uskupení okupantů, ve vysílání prohlásili, že vojáci, kteří berou potraviny z opuštěných domů nebo to, co se kde povaluje, nepáchají zločin<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p><p>1. března 1995 náměstek ředitele FSK (předchůdkyně dnešní FSB) Sobolev přiznal v pořadu „Vremja“ televizního kanálu ORT, že ruští vojáci v Ičkerii plenili. Ruští vojáci, kteří se 30. března 1995 zmocnili Gudermesu, druhého největšího města Ičkerie, si na trhu brali všechno, co chtěli, a neplatili<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span><span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/656" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Do prosince 1995 se ruští vojáci, kteří sloužili v Gudermesu na smlouvu ve směnách po 45 dnech, před odjezdem domů opíjeli, chodili do domů Čečenců a brali slepice, husy, koberce a nádobí<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/656" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>.</p><p>7.-8. dubna 1995 vnitřní vojska a milicejní speciální jednotky ruského ministerstva vnitra zaútočily na Samašky, vesnici na západě Ičkerie, a zabily 103 čečenských civilistů (více: „Masové vraždění civilistů“). Spolu s obrněnou technikou přijeli okupanti do vesnice i s vojenskými nákladními auty. Vojáci do nich a do obrněných transportérů nakládali videotechniku, magnetofony, televizory, koberce a nábytek a ženám hledali zlato na krku<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Блинушов А. Трагедия села Самашки. Чечня. Апрель 1995. Дневник правозащитника. 1995." data-reference="Трагедия села Самашки. Чечня. Апрель 1995. Дневник правозащитника 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1136" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. 13. dubna Sadulla Jusupov ze Samašek vyprávěl Olegu Orlovovi, pracovníkovi Memorialu, jak se dostal ze sklepa, kde ho ruský voják zranil granátem, a uviděl na dvoře tři okupanty: „Vytáhli tenhle malý sejf, takovýhle. Měli jsme v něm penízky, nějaké papíry. Dva ho něčím otevírají, snaží se ho otevřít, a třetí je hlídá a střílí slepice, do domu“. Vojáci sejf otevřeli a odešli. Ochránci lidských práv z Pozorovatelské mise našli dům Sadully Jusupova vyhořelý, ale stopy boje na jeho zdech nebyly<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p><p>Albast Madajev ze Samašek v dubnu 1995 napsal Govoruchinovi, předsedovi komise ruského parlamentu pro vyšetření příčin války v Ičkerii: „Můj dům spálili výstřelem z plamenometu, zabili 3 krávy, 12 beranů. Z domácích věcí odvezli, co mohli, a zbytek zapálili“<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Блинушов А. Трагедия села Самашки. Чечня. Апрель 1995. Дневник правозащитника. 1995." data-reference="Трагедия села Самашки. Чечня. Апрель 1995. Дневник правозащитника 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1136" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. Komise dostala od Čečenců z této vesnice 221 podání. V 60 z nich se píše, že ruští vojáci brali z domů cennosti, potraviny a zastřelený dobytek a zbytek často pálili (více: „Totální ničení infrastruktury“). 6. června předseda komise Govoruchin řekl listu ruského ministerstva obrany „Krasnaja zvezda“, že v plenění v Samaškách nevěří. Žádný z pisatelů odpověď nedostal<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>.</p><p>V dubnu 1995 důstojník ruské FSB v Ičkerii potvrdil poslancům ruského parlamentu Viktoru Kuročkinovi a Viktoru Šejnisovi, že vojáci okupačních vojsk masově plení zabrané vesnice. Důstojník o tom podal hlášení nadřízeným a odpověď nedostal<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. V noci na 7. července 1995 přišli ruští vojáci Korovin, Šulin a Petrov ze svého útvaru do osady Rodina vymáhat od Čečenců peníze a zlato, dva z nich zabili, tři zranili. O rok později dal vojenský soud Korovinovi 14 let, Šulinovi a Petrovovi - šest let a tři roky<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-158). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-158) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1367" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Od 30. září 1995 do března 1996 milicionáři a vojáci ruského ministerstva vnitra, kteří drželi v obklíčení Sernovodsk, vesnici na západě Ičkerie, olupovali čečenské rodiny a odháněli jim dobytek (více: „Dopravní blokáda“)<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. 14. prosince 1995 Ozbrojené síly Ičkerie osvobodily Gudermes a 19.-20. prosince se ruská vojska města znovu zmocnila. Ruští vojáci bydleli na chatách za městem, každý den chodili do domů Čečenců a brali koberce, nádobí, jídlo a léky Červeného kříže<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/656" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>.</p><p>V únoru 1996 ruští vojáci plenili domy, které přečkaly útoky, v osadě Novogrozněnskij na východě Ičkerie<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. 9. a 10. března ruští vojáci odváželi ze Sernovodsku matrace, ledničky a další věci čečenských rodin na třech desítkách nákladních aut, která spočítali lékaři mezinárodní organizace Lékaři bez hranic. V lázních severně od vesnice ruští vojáci plenili a zapalovali byty, ve kterých žili uprchlíci<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. V březnu 1996 ruští vojáci plenili v Samaškách domy, které zůstaly stát<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Ruští strážní ve věznici v Pjatigorsku, městě na jihu Ruska, vzali kožešinové čepice, kožené bundy, boty, peníze a zlato 91 Čečencům, které okupanti nezákonně zadrželi 15. března 1996 u Samašek (více: „Systém filtračních táborů“). 19. dubna je ministerstvo vnitra propustilo bez obvinění<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Human Rights Watch. Russia/Chechnya: A Legacy of Abuse. 1997." data-reference="Russia/Chechnya: A Legacy of Abuse 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/657" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. V srpnu 1996, když Ozbrojené síly Ičkerie osvobozovaly Groznyj, průzkumný prapor 205. brigády ruské armády vyhnal obyvatele města z 16podlažních domů v Altajské ulici u starého letiště, kde se nebojovalo, a nakládal jejich věci do aut. Když boje skončily a vojáci odešli, našli obyvatelé města téměř všechny byty vypleněné<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. 17. srpna 1996 vojáci 101. brigády vnitřních vojsk ruského ministerstva vnitra prohledávali domy kolem „15. městečka“, své základny v Grozném, brali, co chtěli, a zbytek rozstřelovali ze samopalů<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Правозащитный центр «Мемориал». За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне. 1996." data-reference="За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/921" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span>.</p><p>20.-22. srpna 1996 chodil Alexej Karmajev, 67letý invalida z Grozného, do štábu 276. pluku ruské armády žádat, aby ruští vojáci přestali plenit a vrátili mu jeho věci. 24. srpna ho osm vojáků pluku odvedlo ze dvora domu v Komunistické ulici a poté zůstal invalida nezvěstný (více: „Únosy lidí“)<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Human Rights Watch. Russia/Chechnya: A Legacy of Abuse. 1997." data-reference="Russia/Chechnya: A Legacy of Abuse 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/657" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia/Chechnya: Report to the 1996 OSCE Review Conference. 1996." data-reference="Russia/Chechnya: Report to the 1996 OSCE Review Conference 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1152" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>.</p><p>Ochránci lidských práv z Memorialu píšou, že brzy po začátku války začali okupanti masově plenit a ničit majetek Čečenců a že ruští velitelé a vojenští prokurátoři proti plenění vážně nezasahovali. Podle závěru Memorialu vojáci plenili i poté, co v únoru 1995 vedení vnitřních vojsk ruského ministerstva vnitra ve výzvě k vojskům přiznalo plenění, vydírání a násilí na čečenských civilistech<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p><p>V srpnu 1996 Ozbrojené síly Ičkerie osvobodily Groznyj od okupantů a donutily Rusko zasednout k jednacímu stolu<span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>. 31. srpna 1996 byly v Chasavjurtu podepsány mírové dohody (více: „Fiktivní smlouvy“)<span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span>. 31. prosince 1996 odešla z republiky poslední ruská vojska<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1193.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0164</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0006/">Získávání prospěchu</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0142/"><span aria-hidden="true">←</span>Omezování oblastí osídlení</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0066/"><span aria-hidden="true">→</span>Prodej území</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/92" target="_blank">
+                        Кушева Е. Н. Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I. 1957.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/82" target="_blank">
+                        Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/95" target="_blank">
+                        Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/96" target="_blank">
+                        Ермолов А. П. Записки А.П. Ермолова. 1798-1826 гг. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/78" target="_blank">
+                        Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/116" target="_blank">
+                        Волконский Н. А. Война на Восточном Кавказе с 1824 по 1834 г. в связи с мюридизмом. 1886.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/105" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/134" target="_blank">
+                        Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/129" target="_blank">
+                        Покровский Н. И. Кавказские войны и имамат Шамиля. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/119" target="_blank">
+                        Волконский Н. А. Погром Чечни (1852). 1880.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/251" target="_blank">
+                        Ибрагимова З. Х. Мир чеченцев. XIX век. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/553" target="_blank">
+                        Алиева С. У. Так это было: национальные репрессии в СССР. 1993.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/662" target="_blank">
+                        Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/654" target="_blank">
+                        Human Rights Watch/Helsinki. Russia: Three Months of War in Chechnya. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/986" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/656" target="_blank">
+                        Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/1136" target="_blank">
+                        Блинушов А. Трагедия села Самашки. Чечня. Апрель 1995. Дневник правозащитника. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/1367" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-158). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/988" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/en/657" target="_blank">
+                        Human Rights Watch. Russia/Chechnya: A Legacy of Abuse. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/en/921" target="_blank">
+                        Правозащитный центр «Мемориал». За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/en/1152" target="_blank">
+                        Human Rights Watch/Helsinki. Russia/Chechnya: Report to the 1996 OSCE Review Conference. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/en/1127" target="_blank">
+                        Knezys S., Sedlickas R. The War in Chechnya. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 10. srpna 2026</span> <span>verze 1.2</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0164" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0164.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

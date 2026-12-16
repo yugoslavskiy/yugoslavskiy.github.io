@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0008/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0008/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0008/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0008/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0008/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0008/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0008/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Pozbawianie podmiotowości, technika T0008 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0008/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Pozbawianie podmiotowości, technika T0008 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0008/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0008/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0008/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0008/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0008/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0001/">Legitymizacja dominacji</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Pozbawianie podmiotowości</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0008</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0001/">Legitymizacja dominacji</a>, <a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a>, <a href="/pl/tactics/TA0005/">Utrwalenie</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą celowo odmawiać rdzennemu narodowi prawa do samodzielnego istnienia politycznego, prawnego i historycznego. Na poziomie ideologicznym przejawia się to w rozpowszechnianiu narracji o niesamodzielności kolonizowanego społeczeństwa, co służy legitymizacji dominacji. Na poziomie dyplomatycznym i administracyjnym technikę realizuje się przez jednostronne zniesienie suwerenności, unieważnienie lub przepisanie wcześniej zawartych traktatów międzynarodowych i zamianę stosunków równoprawnych na bezpośredni dyktat, co zapewnia instytucjonalne zagarnięcie władzy i prawne utrwalenie okupacji.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">15</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości metropolia celowo ignorowała oficjalne skargi ludności rdzennej na samowolę mianowanych władców, pozbawiając ją prawa do ochrony: redaktorzy akademickich zbiorów dokumentów stwierdzają, że złożona carowi michałowi fiodorowiczowi „petycja «okoczan» nie została uwzględniona”(citation: кабардино-русские отношения в xvi-xviii вв. документы и материалы. том i 1957)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0008"
+                 data-tools="S0012"
+                 data-date="1614-01-01 00:00:00+00:00" data-seen="Styczeń 1614">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1614–1616</span>
+                <span class="dc-proc-t">
+Pozbawienie Nochczi podmiotowości i narzucenie obcych rządów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1114/" data-kind="campaign" data-id="C1114">Pozbawienie Nochczi podmiotowości i narzucenie obcych rządów (1614–1616)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Metropolia celowo ignorowała oficjalne skargi ludności rdzennej na samowolę mianowanych władców, pozbawiając ją prawa do ochrony: redaktorzy akademickich zbiorów dokumentów stwierdzają, że złożona carowi Michałowi Fiodorowiczowi „Petycja «Okoczan» nie została uwzględniona”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Кушева Е. Н. Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I. 1957." data-reference="Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I 1957"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/92" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1114.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1114.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości carstwo moskiewskie fizycznie i prawnie odcięło autonomię od udziału w polityce międzynarodowej, rozstrzygając los ziem kozackich bez względu na ich interesy narodowe: „pełnomocni przedstawiciele ukraińskiego państwa kozackiego z r. haponenką na czele nie zostali dopuszczeni do stołu rokowań”(citation: енциклопедія історії україни: т. 1 2003). prośbę hetmana, by dać posłom mandaty pełnoprawnych uczestników, rząd carski „puścił mimo uszu”: delegaci „siedzieli bezczynnie obok komisarzy, niedopuszczeni do oficjalnych rokowań”(citation: історія україни-руси: т. ix 1931)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1656-10-01 00:00:00+00:00" data-seen="Październik 1656">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1656</span>
+                <span class="dc-proc-t">
+Rozejm wileński                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0002/" data-kind="campaign" data-id="C0002">Rozejm wileński (1656)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Carstwo Moskiewskie fizycznie i prawnie odcięło autonomię od udziału w polityce międzynarodowej, rozstrzygając los ziem kozackich bez względu na ich interesy narodowe: „Pełnomocni przedstawiciele Ukraińskiego Państwa Kozackiego z R. Haponenką na czele nie zostali dopuszczeni do stołu rokowań”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Prośbę hetmana, by dać posłom mandaty pełnoprawnych uczestników, rząd carski „puścił mimo uszu”: delegaci „siedzieli bezczynnie obok komisarzy, niedopuszczeni do oficjalnych rokowań”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Грушевський М. С. Історія України-Руси: Т. IX. 1931." data-reference="Історія України-Руси: Т. IX 1931"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/249" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0002.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0002.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości przy prawnym podziale ziem ukraińskich zdanie samego narodu czy jego przywódców ostentacyjnie zignorowano. hetmańszczyznę traktowano wyłącznie jako przedmiot: „interesów hetmanów i ukrainy oczywiście przy tym nie uwzględniano”(citation: мазепа 2007)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1667-01-01 00:00:00+00:00" data-seen="Styczeń 1667">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1667</span>
+                <span class="dc-proc-t">
+Rozejm andruszowski                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0005/" data-kind="campaign" data-id="C0005">Rozejm andruszowski (1667)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Przy prawnym podziale ziem ukraińskich zdanie samego narodu czy jego przywódców ostentacyjnie zignorowano. Hetmańszczyznę traktowano wyłącznie jako przedmiot: „Interesów hetmanów i Ukrainy oczywiście przy tym nie uwzględniano”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0005.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0005.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości całkowite odsunięcie autonomii od udziału w międzynarodowych rokowaniach o statusie jej własnych terytoriów. przy prawnym podziale ziem ukraińskich zdanie samego narodu zignorowano – współczesna historiografia ukraińska ocenia pokój wieczysty „jako tragedię narodową ukrainy”(citation: мазепа 2007)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1686-01-01 00:00:00+00:00" data-seen="Styczeń 1686">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1686</span>
+                <span class="dc-proc-t">
+„Pokój wieczysty” z Polską                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0009/" data-kind="campaign" data-id="C0009">„Pokój wieczysty” z Polską (1686)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Całkowite odsunięcie autonomii od udziału w międzynarodowych rokowaniach o statusie jej własnych terytoriów. Przy prawnym podziale ziem ukraińskich zdanie samego narodu zignorowano – współczesna historiografia ukraińska ocenia Pokój wieczysty „jako tragedię narodową Ukrainy”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0009.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0009.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości „w tym postanowieniu artykułów po raz pierwszy jawnie ogłaszano dążenie rządu carskiego do zamiany ukrainy w prowincję, która na zwykłych prawach wchodzi w skład państwa rosyjskiego”(citation: мазепа 2007)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1687-01-01 00:00:00+00:00" data-seen="Styczeń 1687">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1687</span>
+                <span class="dc-proc-t">
+Artykuły kołomackie                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0007/" data-kind="campaign" data-id="C0007">Artykuły kołomackie (1687)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>„W tym postanowieniu artykułów po raz pierwszy jawnie ogłaszano dążenie rządu carskiego do zamiany Ukrainy w prowincję, która na zwykłych prawach wchodzi w skład państwa rosyjskiego”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0007.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0007.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości kurs na całkowite wchłonięcie i zniszczenie imienia państwa kozackiego. orłyk w konstytucji benderskiej z 1710 roku odnotował zamiar moskwy, by „wojsko zaporoskie niżowe wykorzenić i jego imię na wieki zgładzić”(citation: иван мазепа и российская империя. история «предательства» 2011). hruszewski potwierdza, że kurs był systemowy: sojusz mazepy z królem szwedzkim tylko „dał rządowi moskiewskiemu powód… by mocniej zabrać się do znoszenia ukraińskiej autonomii. taką linię rząd moskiewski prowadził od samego początku”(citation: ілюстрована історія україни 1921). chodziło o zniewolenie całego narodu: państwo moskiewskie, według preambuły konstytucji orłyka, zdołało prawa i wolności „naruszyć i doszczętnie zburzyć, a na wolny naród kozacki, nigdy przez nie niepodbity, narzucić niewolnicze jarzmo”(citation: договори і постанови прав і свобод військових (конституція пилипа орлика) 1710)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0008"
+                 data-date="1700-01-01 00:00:00+00:00" data-seen="Styczeń 1700">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1700–1708</span>
+                <span class="dc-proc-t">
+Reformy integracyjne Piotra I i wielka wojna północna                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0011/" data-kind="campaign" data-id="C0011">Reformy integracyjne Piotra I i wielka wojna północna (1700–1708)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Kurs na całkowite wchłonięcie i zniszczenie imienia państwa kozackiego. Orłyk w konstytucji benderskiej z 1710 roku odnotował zamiar Moskwy, by „Wojsko Zaporoskie Niżowe wykorzenić i jego imię na wieki zgładzić”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Hruszewski potwierdza, że kurs był systemowy: sojusz Mazepy z królem szwedzkim tylko „dał rządowi moskiewskiemu powód… by mocniej zabrać się do znoszenia ukraińskiej autonomii. Taką linię rząd moskiewski prowadził od samego początku”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Грушевський М. С. Ілюстрована історія України. 1921." data-reference="Ілюстрована історія України 1921"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/250" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Chodziło o zniewolenie całego narodu: państwo moskiewskie, według preambuły konstytucji Orłyka, zdołało prawa i wolności „naruszyć i doszczętnie zburzyć, a na wolny naród kozacki, nigdy przez nie niepodbity, narzucić niewolnicze jarzmo”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлик П. С. Договори і постанови прав і свобод військових (Конституція Пилипа Орлика). 1710." data-reference="Договори і постанови прав і свобод військових (Конституція Пилипа Орлика) 1710"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/332" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0011.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0011.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości likwidacja państwowości i międzynarodowej podmiotowości autonomii w wyniku klęski sił szwedzko-ukraińskich. pogrom pod połtawą uruchomił nieodwracalny proces demontażu: „w ciągu stu lat po znamiennej radzie perejasławskiej ukraina przeszła drogę od «artykułów bohdana chmielnickiego»… do faktycznej likwidacji autonomii i hetmaństwa, do zamiany kraju w zwyczajną gubernię imperium rosyjskiego”(citation: иван мазепа и российская империя. история «предательства» 2011)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0008"
+                 data-date="1709-06-01 00:00:00+00:00" data-seen="Czerwiec 1709">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1709</span>
+                <span class="dc-proc-t">
+Bitwa pod Połtawą i ostateczne rozbicie Hetmańszczyzny                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0015/" data-kind="campaign" data-id="C0015">Bitwa pod Połtawą i ostateczne rozbicie Hetmańszczyzny (1709)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Likwidacja państwowości i międzynarodowej podmiotowości autonomii w wyniku klęski sił szwedzko-ukraińskich. Pogrom pod Połtawą uruchomił nieodwracalny proces demontażu: „W ciągu stu lat po znamiennej Radzie perejasławskiej Ukraina przeszła drogę od «Artykułów Bohdana Chmielnickiego»… do faktycznej likwidacji autonomii i hetmaństwa, do zamiany kraju w zwyczajną gubernię Imperium Rosyjskiego”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0015.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0015.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości odmowa podpisania traktatu: zastąpienie równoprawnego porozumienia jednostronnymi „rezolucjami” cara. „wspólny dokument, sporządzony jako ukaz, podpisał kanclerz państwa hrabia g. gołowkin”(citation: енциклопедія історії україни: т. 9 2012)(citation: источники малороссийской истории, собранные д.н.бантышем-каменским и изданные о.бодянским. часть 2 (1691-1722) 1859) – autonomia przestała być stroną traktatu."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0008"
+                 data-date="1709-07-01 00:00:00+00:00" data-seen="Lipiec 1709">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1709</span>
+                <span class="dc-proc-t">
+Artykuły reszetyłowskie                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0016/" data-kind="campaign" data-id="C0016">Artykuły reszetyłowskie (1709)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Odmowa podpisania traktatu: zastąpienie równoprawnego porozumienia jednostronnymi „rezolucjami” cara. „Wspólny dokument, sporządzony jako ukaz, podpisał kanclerz państwa hrabia G. Gołowkin”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Бантыш-Каменский Д. Н. Источники Малороссийской истории, собранные Д.Н.Бантышем-Каменским и изданные О.Бодянским. Часть 2 (1691-1722). 1859." data-reference="Источники Малороссийской истории, собранные Д.Н.Бантышем-Каменским и изданные О.Бодянским. Часть 2 (1691-1722) 1859"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/393" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span> – autonomia przestała być stroną traktatu.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0016.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0016.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości odrzucenie formuły umowy: zamiast dwustronnego porozumienia - carskie „decydujące” rezolucje na prośby hetmana, wydane w formie ukazu. autonomia przestała być stroną umowy i dostawała reguły istnienia z góry."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1728-01-01 00:00:00+00:00" data-seen="Styczeń 1728">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1728</span>
+                <span class="dc-proc-t">
+„Punkty decydujące”                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0028/" data-kind="campaign" data-id="C0028">„Punkty decydujące” (1728)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Odrzucenie formuły umowy: zamiast dwustronnego porozumienia - carskie „decydujące” rezolucje na prośby hetmana, wydane w formie ukazu. Autonomia przestała być stroną umowy i dostawała reguły istnienia z góry.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0028.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0028.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości ostateczne zniszczenie urzędu przywódcy autonomii: po wymuszonej rezygnacji razumowskiego ukaz katarzyny ii z 10 listopada 1764 roku przekazał władzę kolegium małorosyjskiemu, a jego prezydentowi nakazano działać „z władzą gubernatorską, to znaczy jako nasz szczególny pełnomocnik”(citation: указ об учреждении малороссийской коллегии 1764). pouczenie katarzyny ii dla prokuratora generalnego wiaziemskiego (1764) formułowało cel otwarcie: „kiedy zaś w małorosji hetmana nie będzie, trzeba się starać, żeby czasy i imię hetmanów zniknęły”(citation: наставление екатерины ii князю вяземскому 1764)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1764-11-10 00:00:00+00:00" data-seen="Listopad 1764">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1764</span>
+                <span class="dc-proc-t">
+Likwidacja urzędu hetmańskiego i Drugie Kolegium Małorosyjskie                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0030/" data-kind="campaign" data-id="C0030">Likwidacja urzędu hetmańskiego i Drugie Kolegium Małorosyjskie (1764)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ostateczne zniszczenie urzędu przywódcy autonomii: po wymuszonej rezygnacji Razumowskiego ukaz Katarzyny II z 10 listopada 1764 roku przekazał władzę Kolegium Małorosyjskiemu, a jego prezydentowi nakazano działać „z władzą gubernatorską, to znaczy jako nasz szczególny pełnomocnik”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Екатерина II. Указ об учреждении Малороссийской коллегии. 1764." data-reference="Указ об учреждении Малороссийской коллегии 1764"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/145" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Pouczenie Katarzyny II dla prokuratora generalnego Wiaziemskiego (1764) formułowało cel otwarcie: „kiedy zaś w Małorosji hetmana nie będzie, trzeba się starać, żeby czasy i imię hetmanów zniknęły”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Екатерина II. Наставление Екатерины II князю Вяземскому. 1764." data-reference="Наставление Екатерины II князю Вяземскому 1764"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/144" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0030.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0030.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości odmowa uznania ukraińskiej państwowości przez białogwardyjskie dowództwo. generał denikin jako głównodowodzący siłami zbrojnymi południa rosji podpisał programową odezwę „do ludności małorosji” (sierpień 1919), która ogłosiła walkę o ukraińskie państwo zdradą. symon petlura (przewodniczący dyrektoriatu ukraińskiej republiki ludowej i główny ataman jej armii) oraz jego współpracownicy, głosiła odezwa, „którzy zapoczątkowali rozczłonkowanie rosji, także teraz nadal czynią swoje złe dzieło tworzenia samodzielnego «państwa ukraińskiego» i walki przeciw odrodzeniu jednej rosji”(citation: к населению малороссии 1919). denikin pisał w pierwszej osobie: „ogłaszając językiem państwowym na całym obszarze rosji język rosyjski, uważam za całkowicie niedopuszczalne prześladowanie małoruskiego języka ludowego i zakazuję go”(citation: к населению малороссии 1919). obiecany „zakaz prześladowania” nie uznawał języka, tylko wyznaczał mu miejsce gwary. ukraińskiemu zostawały w odezwie życie codzienne, szkoły prywatne, pierwsze lata szkoły początkowej - denikin wyjaśniał: „aby ułatwić uczniom przyswojenie pierwszych początków wiedzy”; „zdradziecki ruch” na rzecz państwa kazał „całkowicie odróżniać” od dozwolonej „miłości do ojczystego kraju… i jego miejscowego języka ludowego”(citation: к населению малороссии 1919). istnienie narodu denikin dopuszczał, podmiotowości politycznej odmawiał: dążenie do samodzielnego państwa ukraińskiego ogłoszono zdradą, język pozostawiono gwarą. w nocy na 1 września 1919 roku po czterogodzinnych rokowaniach halicki generał kraus i generał denikina bredow (według dziennika naczelnej komendy ukraińskiej armii halickiej - dowódca korpusu gwardii) uzgodnili: oddziały halickie tego samego dnia zostają wyprowadzone z miasta „co najmniej za linię kijowskich stacji kolejowych”, dalej na linię ihnatówka - wasylków - hermanówka, a armia halicka gwarantuje: „nie podejmie żadnych wystąpień przeciw armii ochotników [armii ochotniczej denikina]”(citation: денник начальної команди української галицької армії 1974). w punkcie czwartym halickie dowództwo zrzekało się podmiotowości politycznej: „dowódca kijowskiej grupy armii halickiej oświadcza, że armia halicka operuje niezależnie od armii petlury pod osobnym halickim dowództwem, bez jakichkolwiek celów politycznych, a jedynie w celu walki przeciw bolszewikom”(citation: денник начальної команди української галицької армії 1974). dzień wcześniej, 30 sierpnia, na rokowaniach z dowództwem 2 brygady denikina jej przedstawiciele żądali, by za „pas operacyjny wojsk denikina” uznać terytorium na południowy wschód i wschód od linii kolejowej koziatyn - fastów - kijów, a pas między linią fastów - wołodarka - saskiw - buki a linią biała cerkiew - taraszcza - łysiwka - zwinogródka ogłosić neutralnym; w dzienniku zapisano: „na to żądanie się nie zgodziliśmy”(citation: денник начальної команди української галицької армії 1974)."
+                 data-people="Ukraińcy"
+                 data-groups="G0014"
+                 data-tools="S0009"
+                 data-date="1919-01-01 00:00:00+00:00" data-seen="Styczeń 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1919</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0074/" data-kind="campaign" data-id="C0074">Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów (1919)</a></span> <span><a href="/pl/groups/G0014/" data-kind="group" data-id="G0014">Ruch białych (Siły Zbrojne Południa Rosji)</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Odmowa uznania ukraińskiej państwowości przez białogwardyjskie dowództwo. Generał Denikin jako głównodowodzący Siłami Zbrojnymi Południa Rosji podpisał programową odezwę „Do ludności Małorosji” (sierpień 1919), która ogłosiła walkę o ukraińskie państwo zdradą. Symon Petlura (przewodniczący Dyrektoriatu Ukraińskiej Republiki Ludowej i główny ataman jej armii) oraz jego współpracownicy, głosiła odezwa, „którzy zapoczątkowali rozczłonkowanie Rosji, także teraz nadal czynią swoje złe dzieło tworzenia samodzielnego «Państwa Ukraińskiego» i walki przeciw odrodzeniu Jednej Rosji”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Деникин А. И. К населению Малороссии. 1919." data-reference="К населению Малороссии 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/248" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Denikin pisał w pierwszej osobie: „ogłaszając językiem państwowym na całym obszarze Rosji język rosyjski, uważam za całkowicie niedopuszczalne prześladowanie małoruskiego języka ludowego i zakazuję go”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Деникин А. И. К населению Малороссии. 1919." data-reference="К населению Малороссии 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/248" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Obiecany „zakaz prześladowania” nie uznawał języka, tylko wyznaczał mu miejsce gwary. Ukraińskiemu zostawały w odezwie życie codzienne, szkoły prywatne, pierwsze lata szkoły początkowej - Denikin wyjaśniał: „aby ułatwić uczniom przyswojenie pierwszych początków wiedzy”; „zdradziecki ruch” na rzecz państwa kazał „całkowicie odróżniać” od dozwolonej „miłości do ojczystego kraju… i jego miejscowego języka ludowego”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Деникин А. И. К населению Малороссии. 1919." data-reference="К населению Малороссии 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/248" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Istnienie narodu Denikin dopuszczał, podmiotowości politycznej odmawiał: dążenie do samodzielnego państwa ukraińskiego ogłoszono zdradą, język pozostawiono gwarą. W nocy na 1 września 1919 roku po czterogodzinnych rokowaniach halicki generał Kraus i generał Denikina Bredow (według dziennika Naczelnej Komendy Ukraińskiej Armii Halickiej - dowódca korpusu gwardii) uzgodnili: oddziały halickie tego samego dnia zostają wyprowadzone z miasta „co najmniej za linię kijowskich stacji kolejowych”, dalej na linię Ihnatówka - Wasylków - Hermanówka, a armia halicka gwarantuje: „nie podejmie żadnych wystąpień przeciw armii ochotników [Armii Ochotniczej Denikina]”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Начальна Команда Української Галицької Армії. Денник Начальної Команди Української Галицької Армії. 1974." data-reference="Денник Начальної Команди Української Галицької Армії 1974"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/495" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. W punkcie czwartym halickie dowództwo zrzekało się podmiotowości politycznej: „Dowódca kijowskiej grupy armii halickiej oświadcza, że armia halicka operuje niezależnie od armii Petlury pod osobnym halickim dowództwem, bez jakichkolwiek celów politycznych, a jedynie w celu walki przeciw bolszewikom”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Начальна Команда Української Галицької Армії. Денник Начальної Команди Української Галицької Армії. 1974." data-reference="Денник Начальної Команди Української Галицької Армії 1974"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/495" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Dzień wcześniej, 30 sierpnia, na rokowaniach z dowództwem 2 brygady Denikina jej przedstawiciele żądali, by za „pas operacyjny wojsk Denikina” uznać terytorium na południowy wschód i wschód od linii kolejowej Koziatyn - Fastów - Kijów, a pas między linią Fastów - Wołodarka - Saskiw - Buki a linią Biała Cerkiew - Taraszcza - Łysiwka - Zwinogródka ogłosić neutralnym; w dzienniku zapisano: „Na to żądanie się nie zgodziliśmy”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Начальна Команда Української Галицької Армії. Денник Начальної Команди Української Галицької Армії. 1974." data-reference="Денник Начальної Команди Української Галицької Армії 1974"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/495" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0074.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0074.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości faktyczna likwidacja ukraińskiej armii (rozformowanie frontu ukraińskiego) i przekształcenie rządu usrr w nominalną przybudówkę rosyjskiej machiny administracyjnej(citation: відносини держави, суспільства і особи під час створення радянського ладу в україні (1917 – 1938 рр.) 2013)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0009"
+                 data-date="1919-06-01 00:00:00+00:00" data-seen="Czerwiec 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1919–1921</span>
+                <span class="dc-proc-t">
+Wchłonięcie instytucjonalne poprzez „sojusz wojskowo-polityczny”                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0075/" data-kind="campaign" data-id="C0075">Wchłonięcie instytucjonalne poprzez „sojusz wojskowo-polityczny” (1919–1921)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Faktyczna likwidacja ukraińskiej armii (rozformowanie Frontu Ukraińskiego) i przekształcenie rządu USRR w nominalną przybudówkę rosyjskiej machiny administracyjnej<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/22" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0075.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0075.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości centrum związkowe wykorzystało międzynarodową trybunę przeciw ukraińskiej suwerenności: bush publicznie napiętnował dążenie do niepodległości jako „samobójczy nacjonalizm oparty na nienawiści etnicznej”(citation: remarks to the supreme soviet of the republic of the ukraine in kiev 1991) – przemówienie przeszło do historii jako „chicken kiev speech”."
+                 data-people="Ukraińcy"
+                 data-groups="G0010"
+                 data-tools="S0009"
+                 data-date="1991-08-01 00:00:00+00:00" data-seen="Sierpień 1991">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1991</span>
+                <span class="dc-proc-t">
+Szantaż dyplomatyczny                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0094/" data-kind="campaign" data-id="C0094">Szantaż dyplomatyczny (przemówienie „Chicken Kiev”, sierpień 1991)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Centrum związkowe wykorzystało międzynarodową trybunę przeciw ukraińskiej suwerenności: Bush publicznie napiętnował dążenie do niepodległości jako „samobójczy nacjonalizm oparty na nienawiści etnicznej”<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Bush G. H. W. Remarks to the Supreme Soviet of the Republic of the Ukraine in Kiev. 1991." data-reference="Remarks to the Supreme Soviet of the Republic of the Ukraine in Kiev 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/174" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span> – przemówienie przeszło do historii jako „Chicken Kiev speech”.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0094.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0094.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości jesienią 1994 roku rosja napadła na czeczeńską republikę iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. rosja nie uznawała iczkerii za niepodległe państwo, a jej wybranych prezydenta i rządu - za stronę wojny i rokowań.
+
+9 grudnia 1994 roku, dwa dni przed otwartą inwazją, premier rosji czernomyrdin rozporządzeniem nr 1360 rozkazał msw i ministerstwu obrony rozbroić „nielegalne formacje zbrojne” (tak rosja nazywała siły zbrojne iczkerii)(citation: постановление правительства российской федерации № 1360 об обеспечении государственной безопасности и территориальной целостности российской федерации, законности, прав и свобод граждан, разоружения незаконных вооруженных формирований на территории чеченской республики 1994). 17 grudnia prezydent rosji jelcyn dekretem nr 2200 utworzył dla iczkerii rosyjską administrację. 20 grudnia rząd rosji rozporządzeniem nr 1411 zobowiązał wszystkie przedsiębiorstwa, organizacje i instytucje republiki do wykonywania decyzji tej administracji (więcej: „wprowadzanie nowego systemu rządów”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+prezydent, ministrowie i generałowie rosji przez całą wojnę odmawiali rokowań z kierownictwem iczkerii albo żądali, by najpierw złożyć broń i rozwiązać jej armię(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+1 lutego 1995 roku pełniący obowiązki prokuratora generalnego rosji iljuszenko oskarżył dżochara dudajewa, wybranego prezydenta iczkerii, o zdradę stanu, nawoływanie do terroryzmu, naruszenie równości narodowej i rasowej oraz ustawy o referendach(citation: omri daily digest, 2 february 1995 1995). prokuratura generalna rosji wydała nakaz aresztowania czeczeńskiego prezydenta i rozesłała za nim ogólnorosyjski list gończy(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+30 lipca 1995 roku rosja podpisała z iczkerią porozumienie o zaprzestaniu działań wojennych. rosyjska delegacja dopisała do jego pierwszej linijki, że ustawodawstwo rosji nie uznaje iczkerii(citation: чечня (нохчичьо) - взгляд изнутри 1995)(citation: agreement on the peaceful regulation of the situation in the chechen republic (on a set of military issues) 1995).
+
+12 grudnia 1994 roku, nazajutrz po otwartej inwazji, rosyjska delegacja na rokowaniach we władykaukazie, stolicy osetii północnej, zażądała od przedstawicieli iczkerii, by uznali republikę za część rosji(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+17 grudnia 1994 roku prezydent iczkerii dżochar dudajew powiadomił jelcyna telegramem, że rozkazał przerwać ogień do wojsk rosyjskich, i zaproponował, by bez warunków wstępnych rozpocząć rokowania, które sam poprowadzi(citation: daily report: central eurasia (fbis-sov-94-243) 1994). 18 grudnia jelcyn telegramem kazał prezydentowi iczkerii jeszcze tego samego dnia stawić się w mozdoku, mieście w kontrolowanej przez rosję osetii północnej, w sztabie wojsk okupacyjnych i podpisać dokument o złożeniu broni i przerwaniu ognia(citation: daily report: central eurasia (fbis-sov-94-243) 1994)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). służba prasowa prezydenta rosji przekazała rosyjskiej agencji itar-tass, że na kolejne telegramy czeczeńskiego prezydenta odpowiedzi nie będzie(citation: daily report: central eurasia (fbis-sov-94-244) 1994). 23 grudnia dżochar dudajew przekazał przez rosyjskiego rzecznika praw człowieka siergieja kowalowa ministrowi spraw zagranicznych rosji kozyriewowi, że jest gotów natychmiast przerwać ogień i prowadzić rokowania o wszystkim, w tym o rozbrojeniu armii iczkerii, ale odpowiedzi z moskwy nie dostał(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 27 grudnia jelcyn w telewizyjnym orędziu do obywateli rosji ogłosił: „reżim w groznym [tak prezydent rosji nazywał rząd iczkerii] jest nielegalny”, a o rokowaniach powiedział: „przedmiot rokowań - przerwanie ognia i złożenie broni”(citation: обращение президента рф б. н. ельцина к гражданам в связи с ситуацией в чечне (телеэфир 27 декабря 1994 года) 1994)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 31 grudnia armia rosyjska rozpoczęła szturm groznego, stolicy iczkerii (więcej: „interwencja zbrojna”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+18 stycznia 1995 roku prezydent rosji jelcyn powiedział w rosyjskiej telewizji, że z dżocharem dudajewem rozmawiać nie będzie(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). od lutego do czerwca 1995 roku minister obrony rosji graczow i dowódca wojsk okupacyjnych kulikow odpowiadali na propozycje rozejmu, które składał asłan maschadow, szef sztabu głównego sił zbrojnych iczkerii, że będą rozmawiać tylko o złożeniu broni i rozwiązaniu armii iczkerii(citation: russia: three months of war in chechnya 1995)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: omri daily digest, 19 may 1995 1995). 19 maja 1995 roku jelcyn odrzucił ustawę, którą 12 kwietnia rosyjscy deputowani polecili rządowi rosji natychmiast rozpocząć bezpośrednie rokowania z kierownictwem iczkerii bez warunków wstępnych(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: omri daily digest, 22 may 1995 1995). 5 lipca 1995 roku, dwa tygodnie po rozpoczęciu rokowań z iczkerią w groznym, premier rosji czernomyrdin i rosyjscy negocjatorzy ogłosili, że nie będą rozmawiać o jej statusie(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+10 stycznia 1996 roku premier rosji czernomyrdin powiedział: „czeczenia — to rosja”(citation: у нас там не оказалось подводной лодки: кизляр - первомайское, январь 1996 1996). 11 stycznia rząd rosji w liście do sekretarza generalnego onz nazwał przyczyną wojny władze iczkerii, ogłaszając je nielegalnymi, a samą iczkerię - częścią rosji(citation: the situation of human rights in the republic of chechnya of the russian federation. report of the secretary-general (e/cn.4/1996/13) 1996). 7 kwietnia rosyjski minister do spraw narodowości michajłow powiedział, że stronami rokowań powinni zostać dowódcy sił zbrojnych iczkerii. 17 kwietnia minister sprawiedliwości rosji kowalow oświadczył, że z dżocharem dudajewem, „podmiotem postępowania karnego”, bezpośrednie rokowania są niemożliwe, i zaproponował mu, by przyszedł do rosyjskiego sądu. 21 kwietnia rosyjscy wojskowi zabili prezydenta iczkerii (więcej: „neutralizacja opozycji”). 25 kwietnia minister sprawiedliwości kowalow ogłosił, że rokowania z dowódcami sił zbrojnych iczkerii poprowadzi marionetkowy rząd w groznym(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+27 maja 1996 roku prezydent rosji jelcyn przyjmował na kremlu na rokowaniach o przerwaniu ognia delegację iczkerii na czele z zelimchanem jandarbijewem, pełniącym obowiązki prezydenta iczkerii. rosyjscy organizatorzy spotkania wyznaczyli przedstawicielom iczkerii miejsca z boku stołu, a jelcyn usiadł u jego szczytu. zelimchan jandarbijew zażądał miejsca naprzeciw prezydenta rosji, jak na rokowaniach dwóch państw, a na „niech pan siada” jelcyna odpowiedział mu przy stole rokowań: „przy takim tonie nie usiądę”. prezydent rosji przesiadł się na miejsce pośrodku stołu(citation: итоги: переговоры ельцина и яндарбиева в кремле 1996). rosyjska delegacja nie wpisała do porozumienia o przerwaniu ognia nazw stron i premier rosji czernomyrdin z zelimchanem jandarbijewem podpisali się pod nim nazwiskami bez stanowisk. rosyjski minister do spraw narodowości michajłow wyjaśnił to dziennikarzom na konferencji prasowej w rosyjskiej agencji „interfax”: „gdyby napisać «iczkeria», to praktycznie uznać istnienie republiki, która nie istnieje...”(citation: итоги: переговоры ельцина и яндарбиева в кремле 1996). 28 maja rosyjscy organizatorzy spotkania nie pozwolili delegacji iczkerii spotkać się z moskiewskimi dziennikarzami i wieczorem delegacja odleciała do kontrolowanej przez rosję inguszetii(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+25 lipca 1996 roku generał pulikowski, pełniący obowiązki dowódcy wojsk okupacyjnych, powiedział dziennikarzom, że z dowódcami sił zbrojnych iczkerii omówi tylko miejsce i czas złożenia broni(citation: daily report: central eurasia (fbis-sov-96-145) 1996). 28 lipca pulikowski odpowiedział na antenie rosyjskiego kanału telewizyjnego rtr na propozycję asłana maschadowa, by omówić zakończenie wojny, że nie wie, gdzie szukać kierownictwa iczkerii(citation: daily report: central eurasia (fbis-sov-96-146) 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+obrońcy praw człowieka z „memoriału” piszą, że prezydent i rząd rosji nazywali wojnę swoją sprawą wewnętrzną(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+31 sierpnia 1996 roku generał lebiedź, sekretarz rady bezpieczeństwa rosji, i asłan maschadow, szef sztabu głównego sił zbrojnych iczkerii, podpisali w chasawjurcie, mieście w kontrolowanym przez rosję dagestanie, porozumienia o wycofaniu wojsk okupacyjnych (więcej: „fikcyjne traktaty”). rosja i iczkeria odłożyły decyzję o niepodległości iczkerii na pięć lat, do 31 grudnia 2001 roku(citation: хасавюртовские соглашения 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). słowa „iczkeria” w porozumieniach nie ma: republikę nazwano republiką czeczeńską(citation: хасавюртовские соглашения 1996). we wrześniu 1999 roku armia rosyjska wtargnęła do iczkerii po raz drugi od 1994 roku(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0011"
+                 data-tools="S0008"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Wrzesień 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1994–1996</span>
+                <span class="dc-proc-t">
+Pierwsza wojna rosyjsko-czeczeńska                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1193/" data-kind="campaign" data-id="C1193">Pierwsza wojna rosyjsko-czeczeńska (1994–1996)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Jesienią 1994 roku Rosja napadła na Czeczeńską Republikę Iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. Rosja nie uznawała Iczkerii za niepodległe państwo, a jej wybranych prezydenta i rządu - za stronę wojny i rokowań.</p><p>9 grudnia 1994 roku, dwa dni przed otwartą inwazją, premier Rosji Czernomyrdin rozporządzeniem nr 1360 rozkazał MSW i ministerstwu obrony rozbroić „nielegalne formacje zbrojne” (tak Rosja nazywała Siły Zbrojne Iczkerii)<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Правительство Российской Федерации. Постановление Правительства Российской Федерации № 1360 Об обеспечении государственной безопасности и территориальной целостности Российской Федерации, законности, прав и свобод граждан, разоружения незаконных вооруженных формирований на территории Чеченской Республики. 1994." data-reference="Постановление Правительства Российской Федерации № 1360 Об обеспечении государственной безопасности и территориальной целостности Российской Федерации, законности, прав и свобод граждан, разоружения незаконных вооруженных формирований на территории Чеченской Республики 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/651" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. 17 grudnia prezydent Rosji Jelcyn dekretem nr 2200 utworzył dla Iczkerii rosyjską administrację. 20 grudnia rząd Rosji rozporządzeniem nr 1411 zobowiązał wszystkie przedsiębiorstwa, organizacje i instytucje republiki do wykonywania decyzji tej administracji (więcej: „Wprowadzanie nowego systemu rządów”)<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>Prezydent, ministrowie i generałowie Rosji przez całą wojnę odmawiali rokowań z kierownictwem Iczkerii albo żądali, by najpierw złożyć broń i rozwiązać jej armię<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>1 lutego 1995 roku pełniący obowiązki prokuratora generalnego Rosji Iljuszenko oskarżył Dżochara Dudajewa, wybranego prezydenta Iczkerii, o zdradę stanu, nawoływanie do terroryzmu, naruszenie równości narodowej i rasowej oraz ustawy o referendach<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Open Media Research Institute. OMRI Daily Digest, 2 February 1995. 1995." data-reference="OMRI Daily Digest, 2 February 1995 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1369" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. Prokuratura Generalna Rosji wydała nakaz aresztowania czeczeńskiego prezydenta i rozesłała za nim ogólnorosyjski list gończy<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>30 lipca 1995 roku Rosja podpisała z Iczkerią porozumienie o zaprzestaniu działań wojennych. Rosyjska delegacja dopisała do jego pierwszej linijki, że ustawodawstwo Rosji nie uznaje Iczkerii<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Сосламбеков Ю. Чечня (Нохчичьо) - взгляд изнутри. 1995." data-reference="Чечня (Нохчичьо) - взгляд изнутри 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1580" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Delegations of the Russian Federation and the Chechen Republic of Ichkeria. Agreement on the peaceful regulation of the situation in the Chechen Republic (on a set of military issues). 1995." data-reference="Agreement on the peaceful regulation of the situation in the Chechen Republic (on a set of military issues) 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1131" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>.</p><p>12 grudnia 1994 roku, nazajutrz po otwartej inwazji, rosyjska delegacja na rokowaniach we Władykaukazie, stolicy Osetii Północnej, zażądała od przedstawicieli Iczkerii, by uznali republikę za część Rosji<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>17 grudnia 1994 roku prezydent Iczkerii Dżochar Dudajew powiadomił Jelcyna telegramem, że rozkazał przerwać ogień do wojsk rosyjskich, i zaproponował, by bez warunków wstępnych rozpocząć rokowania, które sam poprowadzi<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-243). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-243) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1342" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span>. 18 grudnia Jelcyn telegramem kazał prezydentowi Iczkerii jeszcze tego samego dnia stawić się w Mozdoku, mieście w kontrolowanej przez Rosję Osetii Północnej, w sztabie wojsk okupacyjnych i podpisać dokument o złożeniu broni i przerwaniu ognia<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-243). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-243) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1342" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span><span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Służba prasowa prezydenta Rosji przekazała rosyjskiej agencji ITAR-TASS, że na kolejne telegramy czeczeńskiego prezydenta odpowiedzi nie będzie<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-244). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-244) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1343" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. 23 grudnia Dżochar Dudajew przekazał przez rosyjskiego rzecznika praw człowieka Siergieja Kowalowa ministrowi spraw zagranicznych Rosji Kozyriewowi, że jest gotów natychmiast przerwać ogień i prowadzić rokowania o wszystkim, w tym o rozbrojeniu armii Iczkerii, ale odpowiedzi z Moskwy nie dostał<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 27 grudnia Jelcyn w telewizyjnym orędziu do obywateli Rosji ogłosił: „reżim w Groznym [tak prezydent Rosji nazywał rząd Iczkerii] jest nielegalny”, a o rokowaniach powiedział: „Przedmiot rokowań - przerwanie ognia i złożenie broni”<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Центральное телевидение России. Обращение Президента РФ Б. Н. Ельцина к гражданам в связи с ситуацией в Чечне (телеэфир 27 декабря 1994 года). 1994." data-reference="Обращение Президента РФ Б. Н. Ельцина к гражданам в связи с ситуацией в Чечне (телеэфир 27 декабря 1994 года) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/747" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 31 grudnia armia rosyjska rozpoczęła szturm Groznego, stolicy Iczkerii (więcej: „Interwencja zbrojna”)<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>18 stycznia 1995 roku prezydent Rosji Jelcyn powiedział w rosyjskiej telewizji, że z Dżocharem Dudajewem rozmawiać nie będzie<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Od lutego do czerwca 1995 roku minister obrony Rosji Graczow i dowódca wojsk okupacyjnych Kulikow odpowiadali na propozycje rozejmu, które składał Asłan Maschadow, szef Sztabu Głównego Sił Zbrojnych Iczkerii, że będą rozmawiać tylko o złożeniu broni i rozwiązaniu armii Iczkerii<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia: Three Months of War in Chechnya. 1995." data-reference="Russia: Three Months of War in Chechnya 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/654" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span><span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span><span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Open Media Research Institute. OMRI Daily Digest, 19 May 1995. 1995." data-reference="OMRI Daily Digest, 19 May 1995 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1411" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>. 19 maja 1995 roku Jelcyn odrzucił ustawę, którą 12 kwietnia rosyjscy deputowani polecili rządowi Rosji natychmiast rozpocząć bezpośrednie rokowania z kierownictwem Iczkerii bez warunków wstępnych<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span><span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Open Media Research Institute. OMRI Daily Digest, 22 May 1995. 1995." data-reference="OMRI Daily Digest, 22 May 1995 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1373" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>. 5 lipca 1995 roku, dwa tygodnie po rozpoczęciu rokowań z Iczkerią w Groznym, premier Rosji Czernomyrdin i rosyjscy negocjatorzy ogłosili, że nie będą rozmawiać o jej statusie<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>10 stycznia 1996 roku premier Rosji Czernomyrdin powiedział: „Czeczenia — to Rosja”<span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Беленкин Б., Черкасов А. В. У нас там не оказалось подводной лодки: Кизляр - Первомайское, январь 1996. 1996." data-reference="У нас там не оказалось подводной лодки: Кизляр - Первомайское, январь 1996 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1122" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span>. 11 stycznia rząd Rosji w liście do sekretarza generalnego ONZ nazwał przyczyną wojny władze Iczkerii, ogłaszając je nielegalnymi, a samą Iczkerię - częścią Rosji<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="UN Commission on Human Rights, 52nd session. The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13). 1996." data-reference="The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/658" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>. 7 kwietnia rosyjski minister do spraw narodowości Michajłow powiedział, że stronami rokowań powinni zostać dowódcy Sił Zbrojnych Iczkerii. 17 kwietnia minister sprawiedliwości Rosji Kowalow oświadczył, że z Dżocharem Dudajewem, „podmiotem postępowania karnego”, bezpośrednie rokowania są niemożliwe, i zaproponował mu, by przyszedł do rosyjskiego sądu. 21 kwietnia rosyjscy wojskowi zabili prezydenta Iczkerii (więcej: „Neutralizacja opozycji”). 25 kwietnia minister sprawiedliwości Kowalow ogłosił, że rokowania z dowódcami Sił Zbrojnych Iczkerii poprowadzi marionetkowy rząd w Groznym<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>27 maja 1996 roku prezydent Rosji Jelcyn przyjmował na Kremlu na rokowaniach o przerwaniu ognia delegację Iczkerii na czele z Zelimchanem Jandarbijewem, pełniącym obowiązki prezydenta Iczkerii. Rosyjscy organizatorzy spotkania wyznaczyli przedstawicielom Iczkerii miejsca z boku stołu, a Jelcyn usiadł u jego szczytu. Zelimchan Jandarbijew zażądał miejsca naprzeciw prezydenta Rosji, jak na rokowaniach dwóch państw, a na „Niech pan siada” Jelcyna odpowiedział mu przy stole rokowań: „Przy takim tonie nie usiądę”. Prezydent Rosji przesiadł się na miejsce pośrodku stołu<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="НТВ. Итоги: переговоры Ельцина и Яндарбиева в Кремле. 1996." data-reference="Итоги: переговоры Ельцина и Яндарбиева в Кремле 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1134" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. Rosyjska delegacja nie wpisała do porozumienia o przerwaniu ognia nazw stron i premier Rosji Czernomyrdin z Zelimchanem Jandarbijewem podpisali się pod nim nazwiskami bez stanowisk. Rosyjski minister do spraw narodowości Michajłow wyjaśnił to dziennikarzom na konferencji prasowej w rosyjskiej agencji „Interfax”: „Gdyby napisać «Iczkeria», to praktycznie uznać istnienie republiki, która nie istnieje...”<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="НТВ. Итоги: переговоры Ельцина и Яндарбиева в Кремле. 1996." data-reference="Итоги: переговоры Ельцина и Яндарбиева в Кремле 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1134" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. 28 maja rosyjscy organizatorzy spotkania nie pozwolili delegacji Iczkerii spotkać się z moskiewskimi dziennikarzami i wieczorem delegacja odleciała do kontrolowanej przez Rosję Inguszetii<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>25 lipca 1996 roku generał Pulikowski, pełniący obowiązki dowódcy wojsk okupacyjnych, powiedział dziennikarzom, że z dowódcami Sił Zbrojnych Iczkerii omówi tylko miejsce i czas złożenia broni<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-145). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-145) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1421" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>. 28 lipca Pulikowski odpowiedział na antenie rosyjskiego kanału telewizyjnego RTR na propozycję Asłana Maschadowa, by omówić zakończenie wojny, że nie wie, gdzie szukać kierownictwa Iczkerii<span onclick=scrollToRef('scite-31') id="scite-ref-31-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-146). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-146) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1161" target="_blank" data-hasqtip="30" aria-describedby="qtip-30">[31]</a></sup></span><span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>Obrońcy praw człowieka z „Memoriału” piszą, że prezydent i rząd Rosji nazywali wojnę swoją sprawą wewnętrzną<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>31 sierpnia 1996 roku generał Lebiedź, sekretarz Rady Bezpieczeństwa Rosji, i Asłan Maschadow, szef Sztabu Głównego Sił Zbrojnych Iczkerii, podpisali w Chasawjurcie, mieście w kontrolowanym przez Rosję Dagestanie, porozumienia o wycofaniu wojsk okupacyjnych (więcej: „Fikcyjne traktaty”). Rosja i Iczkeria odłożyły decyzję o niepodległości Iczkerii na pięć lat, do 31 grudnia 2001 roku<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Słowa „Iczkeria” w porozumieniach nie ma: republikę nazwano Republiką Czeczeńską<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. We wrześniu 1999 roku armia rosyjska wtargnęła do Iczkerii po raz drugi od 1994 roku<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1193.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0008</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozbawianie podmiotowości oficjalne odmówienie narodowi ukraińskiemu prawa do samodzielnej państwowości: artykuł przywódcy federacji rosyjskiej wprost deklaruje, że „prawdziwa suwerenność ukrainy jest możliwa właśnie w partnerstwie z rosją”, a „mur, który wyrósł w ostatnich latach między rosją a ukrainą”, ogłasza się rozłamem „między częściami w istocie jednej przestrzeni historycznej i duchowej”(citation: статья владимира путина «об историческом единстве русских и украинцев» 2021)."
+                 data-people="Ukraińcy"
+                 data-groups="G0011"
+                 data-tools="S0009"
+                 data-date="2020-01-01 00:00:00+00:00" data-seen="Styczeń 2020">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">2020–2021</span>
+                <span class="dc-proc-t">
+Ideologiczne przygotowanie pełnoskalowej inwazji                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0102/" data-kind="campaign" data-id="C0102">Ideologiczne przygotowanie pełnoskalowej inwazji (2020–2021)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Oficjalne odmówienie narodowi ukraińskiemu prawa do samodzielnej państwowości: artykuł przywódcy Federacji Rosyjskiej wprost deklaruje, że „prawdziwa suwerenność Ukrainy jest możliwa właśnie w partnerstwie z Rosją”, a „mur, który wyrósł w ostatnich latach między Rosją a Ukrainą”, ogłasza się rozłamem „między częściami w istocie jednej przestrzeni historycznej i duchowej”<span onclick=scrollToRef('scite-33') id="scite-ref-33-a" class="scite-citeref-number" title="Путин В. В. Статья Владимира Путина «Об историческом единстве русских и украинцев». 2021." data-reference="Статья Владимира Путина «Об историческом единстве русских и украинцев» 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/245" target="_blank" data-hasqtip="32" aria-describedby="qtip-32">[33]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0102.T0008/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0102.T0008</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0001/">Legitymizacja dominacji</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0010/"><span aria-hidden="true">←</span>Nieuznawanie odrębnej tożsamości</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0004/"><span aria-hidden="true">→</span>Przepisywanie historii</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/92" target="_blank">
+                        Кушева Е. Н. Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I. 1957.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/185" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/249" target="_blank">
+                        Грушевський М. С. Історія України-Руси: Т. IX. 1931.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/4" target="_blank">
+                        Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/250" target="_blank">
+                        Грушевський М. С. Ілюстрована історія України. 1921.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/332" target="_blank">
+                        Орлик П. С. Договори і постанови прав і свобод військових (Конституція Пилипа Орлика). 1710.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/196" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/393" target="_blank">
+                        Бантыш-Каменский Д. Н. Источники Малороссийской истории, собранные Д.Н.Бантышем-Каменским и изданные О.Бодянским. Часть 2 (1691-1722). 1859.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/145" target="_blank">
+                        Екатерина II. Указ об учреждении Малороссийской коллегии. 1764.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/144" target="_blank">
+                        Екатерина II. Наставление Екатерины II князю Вяземскому. 1764.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/248" target="_blank">
+                        Деникин А. И. К населению Малороссии. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/495" target="_blank">
+                        Начальна Команда Української Галицької Армії. Денник Начальної Команди Української Галицької Армії. 1974.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/22" target="_blank">
+                        Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/174" target="_blank">
+                        Bush G. H. W. Remarks to the Supreme Soviet of the Republic of the Ukraine in Kiev. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/651" target="_blank">
+                        Правительство Российской Федерации. Постановление Правительства Российской Федерации № 1360 Об обеспечении государственной безопасности и территориальной целостности Российской Федерации, законности, прав и свобод граждан, разоружения незаконных вооруженных формирований на территории Чеченской Республики. 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/1369" target="_blank">
+                        Open Media Research Institute. OMRI Daily Digest, 2 February 1995. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/1580" target="_blank">
+                        Сосламбеков Ю. Чечня (Нохчичьо) - взгляд изнутри. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/1131" target="_blank">
+                        Delegations of the Russian Federation and the Chechen Republic of Ichkeria. Agreement on the peaceful regulation of the situation in the Chechen Republic (on a set of military issues). 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/1342" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-243). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/1343" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-244). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/en/747" target="_blank">
+                        Центральное телевидение России. Обращение Президента РФ Б. Н. Ельцина к гражданам в связи с ситуацией в Чечне (телеэфир 27 декабря 1994 года). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/en/654" target="_blank">
+                        Human Rights Watch/Helsinki. Russia: Three Months of War in Chechnya. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/en/1411" target="_blank">
+                        Open Media Research Institute. OMRI Daily Digest, 19 May 1995. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/en/1373" target="_blank">
+                        Open Media Research Institute. OMRI Daily Digest, 22 May 1995. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/en/1122" target="_blank">
+                        Беленкин Б., Черкасов А. В. У нас там не оказалось подводной лодки: Кизляр - Первомайское, январь 1996. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-28" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-28" href="https://archive.decolonial.ist/en/658" target="_blank">
+                        UN Commission on Human Rights, 52nd session. The situation of human rights in the Republic of Chechnya of the Russian Federation. Report of the Secretary-General (E/CN.4/1996/13). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-29" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-29" href="https://archive.decolonial.ist/en/1134" target="_blank">
+                        НТВ. Итоги: переговоры Ельцина и Яндарбиева в Кремле. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-30" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-30" href="https://archive.decolonial.ist/en/1421" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-145). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-31" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-31" href="https://archive.decolonial.ist/en/1161" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-146). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-32" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-32" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-33" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-33" href="https://archive.decolonial.ist/en/245" target="_blank">
+                        Путин В. В. Статья Владимира Путина «Об историческом единстве русских и украинцев». 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 9 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0008" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0008.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

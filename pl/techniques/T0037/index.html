@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0037/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0037/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0037/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0037/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0037/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0037/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0037/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Rząd marionetkowy, technika T0037 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0037/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Rząd marionetkowy, technika T0037 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0037/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0037/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0037/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0037/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0037/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Rząd marionetkowy</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0037</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a>, <a href="/pl/tactics/TA0005/">Utrwalenie</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą sztucznie tworzyć i ustanawiać na okupowanych terytoriach całkowicie kontrolowane przez siebie organy władzy. Utworzenie rządu marionetkowego pozwala agresorowi pozorować wojnę domową dla początkowego zagarnięcia władzy, a potem rządzić regionem cudzymi rękami dla długotrwałego instytucjonalnego utrwalenia.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">7</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="rząd marionetkowy ustanowienie rządu całkowicie podporządkowanego moskwie po zniszczeniu stolicy: wybory nowego hetmana odbyły się w obecności piotra zaraz po egzekucji baturyńskiej starszyzny. historyczka t. g. tairowa-jakowlewa pisze: „w powstałych warunkach starszyzna po prostu zatwierdziła skoropadskiego, którego przedstawił piotr”(citation: мазепа 2007). mechanikę zależności odnotowuje hruszewski: „rezydencję hetmańską przeniesiono z baturyna do głuchowa, pod samą granicę moskiewską, i postawiono garnizonem dwa pułki moskiewskie, żeby ci rezydenci mogli od razu aresztować hetmana i starszyznę”, i „każdy w ukrainie rozumiał, że siła nie jest w hetmanie, tylko w tych rezydentach”(citation: ілюстрована історія україни 1921)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0010"
+                 data-date="1708-10-01 00:00:00+00:00" data-seen="Październik 1708">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1708</span>
+                <span class="dc-proc-t">
+Przejście Mazepy na stronę Szwecji i rzeź Baturyna                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0012/" data-kind="campaign" data-id="C0012">Przejście Mazepy na stronę Szwecji i rzeź Baturyna (1708)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ustanowienie rządu całkowicie podporządkowanego Moskwie po zniszczeniu stolicy: wybory nowego hetmana odbyły się w obecności Piotra zaraz po egzekucji baturyńskiej starszyzny. Historyczka T. G. Tairowa-Jakowlewa pisze: „W powstałych warunkach starszyzna po prostu zatwierdziła Skoropadskiego, którego przedstawił Piotr”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Mechanikę zależności odnotowuje Hruszewski: „Rezydencję hetmańską przeniesiono z Baturyna do Głuchowa, pod samą granicę moskiewską, i postawiono garnizonem dwa pułki moskiewskie, żeby ci rezydenci mogli od razu aresztować hetmana i starszyznę”, i „każdy w Ukrainie rozumiał, że siła nie jest w hetmanie, tylko w tych rezydentach”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Грушевський М. С. Ілюстрована історія України. 1921." data-reference="Ілюстрована історія України 1921"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/250" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0012.T0037/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0012.T0037</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="rząd marionetkowy w grudniu 1917 roku bolszewicy zebrali w charkowie własny zjazd rad i utworzyli rząd podporządkowany piotrogrodowi, „sekretariat ludowy”. cel: przedstawić wojnę rosji przeciw ukrainie jako wewnętrzną walkę ukraińców. encyklopedia historii ukrainy opisuje go tak: utworzony „jako alternatywa dla ukraińskiej centralnej rady i sekretariatu generalnego ukraińskiej centralnej rady”, „działał w ścisłym kontakcie i pod bezpośrednim kierownictwem najwyższych instytucji państwowych i partyjnych sowieckiej rosji”(citation: енциклопедія історії україни: т. 7 2010). zjazd ogłosił ukrainę częścią rosji. 12(25) grudnia 1917 roku przyjął rezolucję o samostanowieniu ukrainy. zjazd uznał w niej „republikę ukraińską jako federacyjną część republiki rosyjskiej” i ogłosił „zdecydowaną walkę ze zgubną dla mas robotniczo-chłopskich polityką centralnej rady, ujawniając jej burżuazyjny, kontrrewolucyjny charakter”(citation: резолюция i всеукраинского съезда советов о самоопределении украины 1917). zjazd tłumaczył swoje prawo do władzy przewrotem w piotrogrodzie i zapisał w rezolucji: „zasada prawa narodów do samostanowienia, ogłoszona przez rewolucję lutową, mogła zostać wcielona w życie tylko dzięki rewolucji październikowej, która doprowadziła do utworzenia rządu robotniczo-chłopskiego — rady komisarzy ludowych”(citation: резолюция i всеукраинского съезда советов о самоопределении украины 1917). własnych praw marionetkowy rząd w charkowie nie miał: wprowadzał w ukrainie gotowe dekrety piotrogrodu. tak postanowił sam zjazd: „niezwłocznie rozciągnąć na terytorium republiki ukraińskiej wszystkie dekrety i rozporządzenia robotniczo-chłopskiego rządu federacji” i „uznać za nieważne wszystkie rozporządzenia rady, które wydała i wyda”(citation: резолюции i всеукраинского съезда советов 1917). cała nowa „wszechukraińska” władza sowiecka składała się z 40 osób wybranych przez zjazd. chłopów wśród nich nie było: 20 miejsc zjazd zostawił zjazdowi chłopskiemu, który jeszcze się nie zebrał(citation: извещение цик советов украины 1917). pierwszymi decyzjami marionetkowy rząd zwrócił się do rady komisarzy ludowych (rząd sowieckiej rosji) i unieważnił odpowiedź sekretariatu generalnego (rząd ukraińskiej republiki ludowej przy centralnej radzie) na ultimatum piotrogrodu(citation: извещение цик советов украины 1917). cel tego wystąpienia wyjaśnił tak: „aby uniknąć możliwości wybuchu bratobójczej wojny między narodami pracującymi, które zamieszkują rosję”(citation: извещение цик советов украины 1917). to ultimatum rada komisarzy ludowych przesłała telegraficznie do kijowa wcześniej, 4(17) grudnia(citation: енциклопедія історії україни: т. 6 2009). stawiało ono radzie cztery żądania. nie rozbijać wspólnego frontu odwoływaniem ukraińskich oddziałów. nie przepuszczać bez zgody piotrogrodu oddziałów kozackich nad don, do kaledina (generał, ataman wojska dońskiego, władzy rady komisarzy ludowych nie uznał). pomagać wojskom sowieckiej rosji przeciw kaledinowi. zaprzestać rozbrajania sowieckich pułków i czerwonej gwardii. rada komisarzy ludowych zapisała w ultimatum: „w razie nieotrzymania zadowalającej odpowiedzi na te pytania w ciągu 48 godzin rada komisarzy ludowych będzie uważać radę za pozostającą w stanie otwartej wojny przeciw władzy sowieckiej w rosji i na ukrainie”(citation: манифест к украинскому народу с ультимативными требованиями к украинской раде 1917). sekretariat generalny następnego dnia odpowiedział odmową(citation: енциклопедія історії україни: т. 6 2009). marionetkowy rząd cofnął tę odmowę. tak piotrogród dostał ukraiński rząd, który warunki ultimatum przyjmuje. piotrogród trzymał swojego człowieka także wewnątrz rządu. sekretarz ludowy do spraw międzynarodowościowych bakinski był jednocześnie przedstawicielem rady komisarzy ludowych rosji(citation: енциклопедія історії україни: т. 7 2010). historyk stanisław kulczycki opisuje bezpośredni nadzór: „ponieważ ukraińskiego centrum partyjnego nie było, lenin postawił nad charkowskim rządem tymczasowego komisarza nadzwyczajnego”(citation: ленінська система влади і власності в окупованій україні. 1917—1923 2024). został nim ordżonikidze, pracownik centralnego aparatu partyjnego(citation: ленінська система влади і власності в окупованій україні. 1917—1923 2024). czasopismo „letopiś riewolucyi” (wydawnictwo istpartu, partyjnej komisji do spraw historii) pisało w 1924 roku: „rząd wszechukraiński był centrum bez peryferii, sztabem bez armii, gdy nie miał ani terytorium, ani podległej mu ludności, ani siły zbrojnej”(citation: відносини держави, суспільства і особи під час створення радянського ладу в україні (1917 – 1938 рр.) 2013)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0012"
+                 data-date="1917-12-01 00:00:00+00:00" data-seen="Grudzień 1917">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1917–1918</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: pierwsza inwazja i rząd marionetkowy                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0072/" data-kind="campaign" data-id="C0072">Wojna sowiecko-ukraińska: pierwsza inwazja i rząd marionetkowy (grudzień 1917 - kwiecień 1918)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W grudniu 1917 roku bolszewicy zebrali w Charkowie własny zjazd Rad i utworzyli rząd podporządkowany Piotrogrodowi, „Sekretariat Ludowy”. Cel: przedstawić wojnę Rosji przeciw Ukrainie jako wewnętrzną walkę Ukraińców. Encyklopedia historii Ukrainy opisuje go tak: utworzony „jako alternatywa dla Ukraińskiej Centralnej Rady i Sekretariatu Generalnego Ukraińskiej Centralnej Rady”, „działał w ścisłym kontakcie i pod bezpośrednim kierownictwem najwyższych instytucji państwowych i partyjnych sowieckiej Rosji”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 7. 2010." data-reference="Енциклопедія історії України: Т. 7 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/24" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Zjazd ogłosił Ukrainę częścią Rosji. 12(25) grudnia 1917 roku przyjął rezolucję o samostanowieniu Ukrainy. Zjazd uznał w niej „Republikę Ukraińską jako federacyjną część Republiki Rosyjskiej” i ogłosił „zdecydowaną walkę ze zgubną dla mas robotniczo-chłopskich polityką Centralnej Rady, ujawniając jej burżuazyjny, kontrrewolucyjny charakter”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="I Всеукраинский съезд Советов. Резолюция I Всеукраинского съезда Советов о самоопределении Украины. 1917." data-reference="Резолюция I Всеукраинского съезда Советов о самоопределении Украины 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/490" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Zjazd tłumaczył swoje prawo do władzy przewrotem w Piotrogrodzie i zapisał w rezolucji: „zasada prawa narodów do samostanowienia, ogłoszona przez rewolucję lutową, mogła zostać wcielona w życie tylko dzięki rewolucji październikowej, która doprowadziła do utworzenia Rządu Robotniczo-Chłopskiego — Rady Komisarzy Ludowych”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="I Всеукраинский съезд Советов. Резолюция I Всеукраинского съезда Советов о самоопределении Украины. 1917." data-reference="Резолюция I Всеукраинского съезда Советов о самоопределении Украины 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/490" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Własnych praw marionetkowy rząd w Charkowie nie miał: wprowadzał w Ukrainie gotowe dekrety Piotrogrodu. Tak postanowił sam zjazd: „niezwłocznie rozciągnąć na terytorium Republiki Ukraińskiej wszystkie dekrety i rozporządzenia robotniczo-chłopskiego rządu Federacji” i „uznać za nieważne wszystkie rozporządzenia Rady, które wydała i wyda”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="I Всеукраинский съезд Советов. Резолюции I Всеукраинского съезда Советов. 1917." data-reference="Резолюции I Всеукраинского съезда Советов 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/601" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Cała nowa „wszechukraińska” władza sowiecka składała się z 40 osób wybranych przez zjazd. Chłopów wśród nich nie było: 20 miejsc zjazd zostawił zjazdowi chłopskiemu, który jeszcze się nie zebrał<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="ЦИК Советов Украины. Извещение ЦИК Советов Украины. 1917." data-reference="Извещение ЦИК Советов Украины 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/602" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Pierwszymi decyzjami marionetkowy rząd zwrócił się do Rady Komisarzy Ludowych (rząd sowieckiej Rosji) i unieważnił odpowiedź Sekretariatu Generalnego (rząd Ukraińskiej Republiki Ludowej przy Centralnej Radzie) na ultimatum Piotrogrodu<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="ЦИК Советов Украины. Извещение ЦИК Советов Украины. 1917." data-reference="Извещение ЦИК Советов Украины 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/602" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Cel tego wystąpienia wyjaśnił tak: „aby uniknąć możliwości wybuchu bratobójczej wojny między narodami pracującymi, które zamieszkują Rosję”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="ЦИК Советов Украины. Извещение ЦИК Советов Украины. 1917." data-reference="Извещение ЦИК Советов Украины 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/602" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. To ultimatum Rada Komisarzy Ludowych przesłała telegraficznie do Kijowa wcześniej, 4(17) grudnia<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 6. 2009." data-reference="Енциклопедія історії України: Т. 6 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/194" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Stawiało ono Radzie cztery żądania. Nie rozbijać wspólnego frontu odwoływaniem ukraińskich oddziałów. Nie przepuszczać bez zgody Piotrogrodu oddziałów kozackich nad Don, do Kaledina (generał, ataman Wojska Dońskiego, władzy Rady Komisarzy Ludowych nie uznał). Pomagać wojskom sowieckiej Rosji przeciw Kaledinowi. Zaprzestać rozbrajania sowieckich pułków i Czerwonej Gwardii. Rada Komisarzy Ludowych zapisała w ultimatum: „w razie nieotrzymania zadowalającej odpowiedzi na te pytania w ciągu 48 godzin Rada Komisarzy Ludowych będzie uważać Radę za pozostającą w stanie otwartej wojny przeciw władzy sowieckiej w Rosji i na Ukrainie”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Ленин В. И. Манифест к украинскому народу с ультимативными требованиями к Украинской Раде. 1917." data-reference="Манифест к украинскому народу с ультимативными требованиями к Украинской Раде 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/621" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Sekretariat Generalny następnego dnia odpowiedział odmową<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 6. 2009." data-reference="Енциклопедія історії України: Т. 6 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/194" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Marionetkowy rząd cofnął tę odmowę. Tak Piotrogród dostał ukraiński rząd, który warunki ultimatum przyjmuje. Piotrogród trzymał swojego człowieka także wewnątrz rządu. Sekretarz ludowy do spraw międzynarodowościowych Bakinski był jednocześnie przedstawicielem Rady Komisarzy Ludowych Rosji<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 7. 2010." data-reference="Енциклопедія історії України: Т. 7 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/24" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Historyk Stanisław Kulczycki opisuje bezpośredni nadzór: „ponieważ ukraińskiego centrum partyjnego nie było, Lenin postawił nad charkowskim rządem tymczasowego komisarza nadzwyczajnego”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Кульчицький С. В. Ленінська система влади і власності в окупованій Україні. 1917—1923. 2024." data-reference="Ленінська система влади і власності в окупованій Україні. 1917—1923 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/494" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Został nim Ordżonikidze, pracownik centralnego aparatu partyjnego<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Кульчицький С. В. Ленінська система влади і власності в окупованій Україні. 1917—1923. 2024." data-reference="Ленінська система влади і власності в окупованій Україні. 1917—1923 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/494" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Czasopismo „Letopiś riewolucyi” (wydawnictwo Istpartu, partyjnej komisji do spraw historii) pisało w 1924 roku: „Rząd wszechukraiński był centrum bez peryferii, sztabem bez armii, gdy nie miał ani terytorium, ani podległej mu ludności, ani siły zbrojnej”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/22" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0072.T0037/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0072.T0037</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="rząd marionetkowy 28 listopada 1918 roku komitet centralny partii bolszewickiej (kc rkp(b)) utworzył w rosyjskim kursku marionetkowy rząd dla ukrainy, który nazwał się „tymczasowym robotniczo-chłopskim rządem ukrainy” - polityczną przykrywkę dla inwazji wojsk sowieckiej rosji na ukrainę. manifestem z 29 listopada ogłosił on ustanowienie władzy sowieckiej w ukrainie, a 29 stycznia 1919 roku został przekształcony w radę komisarzy ludowych usrr na wzór rosyjskiej(citation: енциклопедія історії україни: т. 10 2013). dekretem z 3 grudnia 1918 roku - miesiąc przed zagarnięciem charkowa - rząd ten założył własną tajną policję: wszechukraińską komisję nadzwyczajną(citation: об организации всеукраинской чрезвычайной комиссии 1919).
+
+latem 1919 roku moskwa odebrała stworzonemu przez siebie parawanowi także jego aparat represji. 11 czerwca 1919 roku zastępca przewodniczącego ukraińskiej tajnej policji szyszkow telegrafował do kc rkp(b), że nie jest ona organizacyjnie w żaden sposób związana z rosyjską i że wszystkie miejscowe komisje w ukrainie podlegają tylko ukraińskiej, a nie moskiewskiej(citation: телеграмма а. шишкова в цк ркп(б) 1919). 22 lipca 1919 roku szef rosyjskiej tajnej policji dzierżyński napisał do szefa ukraińskiej łacisa, że rzeczą ukraińskiej komisji jest prowadzić w ukrainie politykę moskiewskiego centrum partii: „wobec nas staliście się samostijnikiem, staliście się takimi obiektywnie”, a jej zadanie to „być przekaźnikiem polityki kc rkp [komitetu centralnego rosyjskiej partii komunistycznej] na ukrainie”(citation: письмо ф. э. дзержинского м. и. лацису о положении в вучк 1919). 13 sierpnia 1919 roku politbiuro kc rkp(b) postanowiło rozwiązać ukraińską tajną policję, zlewając ją z rosyjską, i zleciło wykonanie petersowi; 14 sierpnia politbiuro ukraińskiej filii partii (kc kp(b)u) podporządkowało się, a 16 sierpnia peters został mianowany przedstawicielem rosyjskiej komisji przy administracji kolonialnej ukrainy (usrr)(citation: протоколы политбюро цк ркп(б) 1919)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0012"
+                 data-date="1919-01-01 00:00:00+00:00" data-seen="Styczeń 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1919</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0074/" data-kind="campaign" data-id="C0074">Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów (1919)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>28 listopada 1918 roku Komitet Centralny partii bolszewickiej (KC RKP(b)) utworzył w rosyjskim Kursku marionetkowy rząd dla Ukrainy, który nazwał się „Tymczasowym Robotniczo-Chłopskim Rządem Ukrainy” - polityczną przykrywkę dla inwazji wojsk sowieckiej Rosji na Ukrainę. Manifestem z 29 listopada ogłosił on ustanowienie władzy sowieckiej w Ukrainie, a 29 stycznia 1919 roku został przekształcony w Radę Komisarzy Ludowych USRR na wzór rosyjskiej<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 10. 2013." data-reference="Енциклопедія історії України: Т. 10 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/334" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Dekretem z 3 grudnia 1918 roku - miesiąc przed zagarnięciem Charkowa - rząd ten założył własną tajną policję: Wszechukraińską Komisję Nadzwyczajną<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Временное рабоче-крестьянское правительство Украины. Об организации Всеукраинской Чрезвычайной Комиссии. 1919." data-reference="Об организации Всеукраинской Чрезвычайной Комиссии 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/575" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>.</p><p>Latem 1919 roku Moskwa odebrała stworzonemu przez siebie parawanowi także jego aparat represji. 11 czerwca 1919 roku zastępca przewodniczącego ukraińskiej tajnej policji Szyszkow telegrafował do KC RKP(b), że nie jest ona organizacyjnie w żaden sposób związana z rosyjską i że wszystkie miejscowe komisje w Ukrainie podlegają tylko ukraińskiej, a nie moskiewskiej<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Шишков А. Телеграмма А. Шишкова в ЦК РКП(б). 1919." data-reference="Телеграмма А. Шишкова в ЦК РКП(б) 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/590" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. 22 lipca 1919 roku szef rosyjskiej tajnej policji Dzierżyński napisał do szefa ukraińskiej Łacisa, że rzeczą ukraińskiej komisji jest prowadzić w Ukrainie politykę moskiewskiego centrum partii: „wobec nas staliście się samostijnikiem, staliście się takimi obiektywnie”, a jej zadanie to „być przekaźnikiem polityki KC RKP [Komitetu Centralnego Rosyjskiej Partii Komunistycznej] na Ukrainie”<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Дзержинский Ф. Э. Письмо Ф. Э. Дзержинского М. И. Лацису о положении в ВУЧК. 1919." data-reference="Письмо Ф. Э. Дзержинского М. И. Лацису о положении в ВУЧК 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/577" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. 13 sierpnia 1919 roku politbiuro KC RKP(b) postanowiło rozwiązać ukraińską tajną policję, zlewając ją z rosyjską, i zleciło wykonanie Petersowi; 14 sierpnia politbiuro ukraińskiej filii partii (KC KP(b)U) podporządkowało się, a 16 sierpnia Peters został mianowany przedstawicielem rosyjskiej komisji przy administracji kolonialnej Ukrainy (USRR)<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Политбюро ЦК РКП(б). Протоколы политбюро ЦК РКП(б). 1919." data-reference="Протоколы политбюро ЦК РКП(б) 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/584" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0074.T0037/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0074.T0037</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="rząd marionetkowy w 1919 roku generał denikin nie uznał rządu górskiego i rozwiązał go(citation: повстанческое движение на северном кавказе в 1920-1925 годах 2013); mianowany rządcą obwodu terskiego generał lachow zgodził się uważać parlament republiki jedynie za „organ doradczy przy swojej osobie”(citation: история чечни в xix-xx веках 2005). rządcą czeczenii armia ochotnicza mianowała generała spośród czeczenów - historycy j. z. achmadow i e. ch. chasmagomadow piszą: „rządcą zaś czeczenii z ramienia armii ochotniczej mianowano znanego wojskowego - generała erischana (irischana) alijewa, czeczena z pochodzenia”(citation: история чечни в xix-xx веках 2005). 29 marca 1919 roku denikin zwołał w groznym naradę - jak piszą ci sami historycy, „która miała położyć kres rozlewowi krwi i zatwierdzić e. alijewa jako rządcę czeczenii” - obecni byli przedstawiciele 42 wsi, głównie zwolennicy rady atagińskiej (czeczeńskiej rady narodowej, która obradowała w starych atagach), przedsiębiorcy i część duchowieństwa(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0014"
+                 data-tools="S0010"
+                 data-date="1919-02-19 00:00:00+00:00" data-seen="Luty 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1919</span>
+                <span class="dc-proc-t">
+Terror denikinowski w Czeczenii: zburzone auły i 15 tysięcy zabitych                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1174/" data-kind="campaign" data-id="C1174">Terror denikinowski w Czeczenii: zburzone auły i 15 tysięcy zabitych (1919)</a></span> <span><a href="/pl/groups/G0014/" data-kind="group" data-id="G0014">Ruch białych (Siły Zbrojne Południa Rosji)</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W 1919 roku generał Denikin nie uznał Rządu Górskiego i rozwiązał go<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Жупикова Е. Ф. Повстанческое движение на Северном Кавказе в 1920-1925 годах. 2013." data-reference="Повстанческое движение на Северном Кавказе в 1920-1925 годах 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/256" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>; mianowany rządcą obwodu terskiego generał Lachow zgodził się uważać parlament republiki jedynie za „organ doradczy przy swojej osobie”<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Rządcą Czeczenii Armia Ochotnicza mianowała generała spośród Czeczenów - historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „Rządcą zaś Czeczenii z ramienia Armii Ochotniczej mianowano znanego wojskowego - generała Erischana (Irischana) Alijewa, Czeczena z pochodzenia”<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 29 marca 1919 roku Denikin zwołał w Groznym naradę - jak piszą ci sami historycy, „która miała położyć kres rozlewowi krwi i zatwierdzić E. Alijewa jako rządcę Czeczenii” - obecni byli przedstawiciele 42 wsi, głównie zwolennicy Rady Atagińskiej (Czeczeńskiej Rady Narodowej, która obradowała w Starych Atagach), przedsiębiorcy i część duchowieństwa<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1174.T0037/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1174.T0037</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="rząd marionetkowy 15 września 1991 roku deputowani rady najwyższej czeczeno-inguszetii na ostatniej sesji, którą osobiście prowadził chasbułatow, czeczen z moskiewskiego kierownictwa, pełniący wtedy obowiązki szefa parlamentu, sami się rozwiązali i wybrali ze swojego grona tymczasową radę najwyższą złożoną z 32 osób, na czele z chusejnem achmadowem, żeby ta przeprowadziła nowe wybory(citation: russia confronts chechnya: roots of a separatist conflict 1998). fiłatow, w 1991 roku sekretarz kierownictwa parlamentu w moskwie, wspominał: „przy energicznym udziale chasbułatowa rozpędzono radę najwyższą republiki — została tak zwana mała rada, jakiś sztuczny twór, który ma pracować do czasu przeprowadzenia nowych wyborów”(citation: совершенно несекретно 1999). chusejn achmadow stanął po stronie kongresu dżochara dudajewa i 4 października podpisał uchwałę o kgb (poprzedniku dzisiejszej fsb): „zakończyć działalność kgb czir [republiki czeczeńsko-inguskiej] i wszystkich jego struktur na terytorium republiki czeczeńskiej”(citation: постановление временного совета чеченской республики о прекращении деятельности комитета государственной безопасности чечено-ингушской республики 1991). wtedy moskwa zaczęła budować z tej rady własną władzę. 25 września pięciu jej członków na czele z zastępcą przewodniczącego rady czornym, człowiekiem chasbułatowa, wystąpiło przeciw kongresowi dżochara dudajewa; 26 września sam chasbułatow w telegramie zagroził, że nie uzna wyborów; 5 października trzynastu z trzydziestu dwóch członków rady przy wsparciu miejscowego kgb spróbowało usunąć chusejna achmadowa(citation: russia confronts chechnya: roots of a separatist conflict 1998). 8 października moskiewskie kierownictwo z podpisem chasbułatowa, po wysłuchaniu wiceprezydenta ruckoja, który wrócił z groznego, ogłosiło legalną w republice tylko radę „pod przewodnictwem tow. bachmadowa b.d.” - prokuratora, którego samo postawiło - i poleciło jej „podjąć wszelkie niezbędne kroki w celu ustabilizowania sytuacji”(citation: постановление президиума вс рсфср № 1723-i о политической ситуации в чечено-ингушской республике 1991). generał sokołow, komendant okupacyjnego wojskowego ośrodka szkoleniowego w groznym, meldował dowództwu: „przewodniczący bachmadow w.d. został mianowany przez przewodniczącego rady najwyższej rfsrr chasbułatowa r.i.”, a sama rada „praktycznej władzy nie ma”(citation: чечня 1990-1991: хроника и документы 2007). 9 października kierownictwo ogólnonarodowego kongresu narodu czeczeńskiego, kongresu dżochara dudajewa, nazwało radę bachmadowa „nielegalną, marionetkową” i zażądało od niej, by „odcięła się od próby reanimowania rozwiązanej przez naród” rady najwyższej(citation: постановление президиума исполкома окчн от 09.10.1991 1991). po wyborach 27 października rada bachmadowa zwróciła się do mieszkańców republiki: wybory „są antykonstytucyjne i nie mają mocy obowiązującej, żaden dekret tzw. prezydenta d.dudajewa, żadna uchwała parlamentu tzw. republiki czeczeńskiej nie mają mocy prawnej i nie podlegają wykonaniu”(citation: обращение временного высшего совета чечено-ингушской республики к народам, партиям, движениям, трудовым коллективам 1991). 7 listopada prezydent rfsrr jelcyn dekretem nr 178 postanowił: „wprowadzić... na terytorium republiki czeczeńsko-inguskiej jako szczególną formę zarządzania tymczasową administrację republiki czeczeńsko-inguskiej”; jej szefem mianował swojego przedstawiciela w republice arsanowa, zastępcą - ministra spraw wewnętrznych republiki ibragimowa i polecił im „utworzyć w terminie 3 dni tymczasową administrację republiki czeczeńsko-inguskiej”(citation: указ президента рсфср № 178 о введении чрезвычайного положения в чечено-ингушской республике 1991). 8 listopada parlament republiki czeczeńskiej pod przewodnictwem chusejna achmadowa odpowiedział: „kierownictwo rosji, idąc na pasku obalonych sił totalitarnych, kierując się interesami imperialnymi, wprowadziło takowy [stan wyjątkowy] na terytorium republiki, której suwerenność ogłoszono jeszcze w listopadzie 1990 r.” - i uznał dekret za „nielegalny i niemający mocy prawnej”(citation: постановление парламента чеченской республики № 25 о незаконности указа президента рсфср о введении чрезвычайного положения на территории чеченской республики 1991). ani rada bachmadowa, ani tymczasowa administracja arsanowa w czeczenii nigdy nie zaczęły działać: 11 listopada deputowani w moskwie odmówili zatwierdzenia dekretu jelcyna(citation: постановление вс рсфср № 1855-i 1991)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0011"
+                 data-tools="S0008"
+                 data-date="1991-09-10 00:00:00+00:00" data-seen="Wrzesień 1991">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1991</span>
+                <span class="dc-proc-t">
+Nieuznanie i próba zbrojnej inwazji: odpowiedź Moskwy na niepodległość Republiki Czeczeńskiej                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1183/" data-kind="campaign" data-id="C1183">Nieuznanie i próba zbrojnej inwazji: odpowiedź Moskwy na niepodległość Republiki Czeczeńskiej (wrzesień-listopad 1991)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>15 września 1991 roku deputowani Rady Najwyższej Czeczeno-Inguszetii na ostatniej sesji, którą osobiście prowadził Chasbułatow, Czeczen z moskiewskiego kierownictwa, pełniący wtedy obowiązki szefa parlamentu, sami się rozwiązali i wybrali ze swojego grona Tymczasową Radę Najwyższą złożoną z 32 osób, na czele z Chusejnem Achmadowem, żeby ta przeprowadziła nowe wybory<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Dunlop J. B. Russia Confronts Chechnya: Roots of a Separatist Conflict. 1998." data-reference="Russia Confronts Chechnya: Roots of a Separatist Conflict 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/710" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. Fiłatow, w 1991 roku sekretarz kierownictwa parlamentu w Moskwie, wspominał: „przy energicznym udziale Chasbułatowa rozpędzono Radę Najwyższą republiki — została tak zwana Mała Rada, jakiś sztuczny twór, który ma pracować do czasu przeprowadzenia nowych wyborów”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Филатов С. А. Совершенно несекретно. 1999." data-reference="Совершенно несекретно 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/709" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Chusejn Achmadow stanął po stronie kongresu Dżochara Dudajewa i 4 października podpisał uchwałę o KGB (poprzedniku dzisiejszej FSB): „zakończyć działalność KGB CzIR [Republiki Czeczeńsko-Inguskiej] i wszystkich jego struktur na terytorium Republiki Czeczeńskiej”<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Временный Совет Чеченской Республики. Постановление Временного Совета Чеченской Республики О прекращении деятельности Комитета Государственной безопасности Чечено-Ингушской Республики. 1991." data-reference="Постановление Временного Совета Чеченской Республики О прекращении деятельности Комитета Государственной безопасности Чечено-Ингушской Республики 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/708" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. Wtedy Moskwa zaczęła budować z tej rady własną władzę. 25 września pięciu jej członków na czele z zastępcą przewodniczącego rady Czornym, człowiekiem Chasbułatowa, wystąpiło przeciw kongresowi Dżochara Dudajewa; 26 września sam Chasbułatow w telegramie zagroził, że nie uzna wyborów; 5 października trzynastu z trzydziestu dwóch członków rady przy wsparciu miejscowego KGB spróbowało usunąć Chusejna Achmadowa<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Dunlop J. B. Russia Confronts Chechnya: Roots of a Separatist Conflict. 1998." data-reference="Russia Confronts Chechnya: Roots of a Separatist Conflict 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/710" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. 8 października moskiewskie kierownictwo z podpisem Chasbułatowa, po wysłuchaniu wiceprezydenta Ruckoja, który wrócił z Groznego, ogłosiło legalną w republice tylko radę „pod przewodnictwem tow. Bachmadowa B.D.” - prokuratora, którego samo postawiło - i poleciło jej „podjąć wszelkie niezbędne kroki w celu ustabilizowania sytuacji”<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Президиум Верховного Совета РСФСР. Постановление Президиума ВС РСФСР № 1723-I О политической ситуации в Чечено-Ингушской Республике. 1991." data-reference="Постановление Президиума ВС РСФСР № 1723-I О политической ситуации в Чечено-Ингушской Республике 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/624" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span>. Generał Sokołow, komendant okupacyjnego wojskowego ośrodka szkoleniowego w Groznym, meldował dowództwu: „przewodniczący Bachmadow W.D. został mianowany przez Przewodniczącego Rady Najwyższej RFSRR Chasbułatowa R.I.”, a sama rada „praktycznej władzy nie ma”<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="ИНИОН РАН. Чечня 1990-1991: хроника и документы. 2007." data-reference="Чечня 1990-1991: хроника и документы 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/707" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. 9 października kierownictwo Ogólnonarodowego Kongresu Narodu Czeczeńskiego, kongresu Dżochara Dudajewa, nazwało radę Bachmadowa „nielegalną, marionetkową” i zażądało od niej, by „odcięła się od próby reanimowania rozwiązanej przez naród” Rady Najwyższej<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Президиум Исполкома Общенационального конгресса чеченского народа. Постановление Президиума Исполкома ОКЧН от 09.10.1991. 1991." data-reference="Постановление Президиума Исполкома ОКЧН от 09.10.1991 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/706" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>. Po wyborach 27 października rada Bachmadowa zwróciła się do mieszkańców republiki: wybory „są antykonstytucyjne i nie mają mocy obowiązującej, żaden dekret tzw. prezydenta D.Dudajewa, żadna uchwała parlamentu tzw. Republiki Czeczeńskiej nie mają mocy prawnej i nie podlegają wykonaniu”<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Временный Высший Совет Чечено-Ингушской Республики. Обращение Временного Высшего Совета Чечено-Ингушской Республики к народам, партиям, движениям, трудовым коллективам. 1991." data-reference="Обращение Временного Высшего Совета Чечено-Ингушской Республики к народам, партиям, движениям, трудовым коллективам 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/629" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span>. 7 listopada prezydent RFSRR Jelcyn dekretem nr 178 postanowił: „Wprowadzić... na terytorium Republiki Czeczeńsko-Inguskiej jako szczególną formę zarządzania Tymczasową Administrację Republiki Czeczeńsko-Inguskiej”; jej szefem mianował swojego przedstawiciela w republice Arsanowa, zastępcą - ministra spraw wewnętrznych republiki Ibragimowa i polecił im „utworzyć w terminie 3 dni Tymczasową Administrację Republiki Czeczeńsko-Inguskiej”<span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Ельцин Б. Н. Указ Президента РСФСР № 178 О введении чрезвычайного положения в Чечено-Ингушской Республике. 1991." data-reference="Указ Президента РСФСР № 178 О введении чрезвычайного положения в Чечено-Ингушской Республике 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/274" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>. 8 listopada parlament Republiki Czeczeńskiej pod przewodnictwem Chusejna Achmadowa odpowiedział: „Kierownictwo Rosji, idąc na pasku obalonych sił totalitarnych, kierując się interesami imperialnymi, wprowadziło takowy [stan wyjątkowy] na terytorium republiki, której suwerenność ogłoszono jeszcze w listopadzie 1990 r.” - i uznał dekret za „nielegalny i niemający mocy prawnej”<span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Парламент Чеченской Республики. Постановление Парламента Чеченской Республики № 25 О незаконности Указа Президента РСФСР о введении чрезвычайного положения на территории Чеченской Республики. 1991." data-reference="Постановление Парламента Чеченской Республики № 25 О незаконности Указа Президента РСФСР о введении чрезвычайного положения на территории Чеченской Республики 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/627" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>. Ani rada Bachmadowa, ani Tymczasowa Administracja Arsanowa w Czeczenii nigdy nie zaczęły działać: 11 listopada deputowani w Moskwie odmówili zatwierdzenia dekretu Jelcyna<span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Верховный Совет РСФСР. Постановление ВС РСФСР № 1855-I. 1991." data-reference="Постановление ВС РСФСР № 1855-I 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/275" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1183.T0037/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1183.T0037</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="rząd marionetkowy jesienią 1994 roku rosja napadła na czeczeńską republikę iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. rosja ustanawiała w iczkerii podporządkowane sobie rządy.
+
+23 listopada 1994 roku rada tymczasowa, marionetkowa opozycja, ogłosiła utworzenie „rządu odrodzenia narodowego” z chadżyjewem na czele(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). armia rosyjska przekazała radzie tymczasowej pojazdy opancerzone i śmigłowce z załogami do szturmu na grozny, stolicę iczkerii, ale 26 listopada siły zbrojne iczkerii rozbiły wojska napastników (więcej: „organizowanie zamachu stanu”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+17 grudnia 1994 roku, sześć dni po otwartej inwazji, prezydent rosji jelcyn dekretem nr 2200 utworzył w iczkerii zarząd okupacyjny z rosyjskim ministrem do spraw narodowości jegorowem na czele (więcej: „wprowadzanie nowego systemu rządów”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: указ президента российской федерации № 2200 о восстановлении федеральных территориальных органов исполнительной власти на территории чеченской республики 1994). 26 grudnia marionetkowa opozycja ogłosiła „rząd” chadżyjewa po raz drugi. „rząd” oświadczył, że jest gotowy do rokowań z rosją i nie żąda wycofania wojsk rosyjskich(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+24 października 1995 roku, dwa tygodnie po tym, jak moskwa wstrzymała rokowania z kierownictwem iczkerii, rosja wymieniła szefa marionetkowego rządu chadżyjewa na zawgajewa, ostatniego szefa władzy sowieckiej w czeczeno-inguszetii. 14-17 grudnia rosja przeprowadziła pod okupacją „głosowanie” i ogłosiła swojego człowieka „wybranym” szefem republiki (więcej: „pozorowanie woli narodu”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+pod koniec stycznia 1996 roku szef rządu rosji czernomyrdin napisał do deputowanych rosyjskiego parlamentu, że wyniki „głosowania” pokazały poparcie dla zawgajewa w republice, i zaproponował, by wojnę rozstrzygać jako spór czeczenów między sobą(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+27 maja 1996 roku prezydent rosji jelcyn przyjmował na kremlu delegację iczkerii, na której czele stał zelimchan jandarbijew, pełniący obowiązki prezydenta. rosja włączyła zawgajewa do swojej delegacji. czeczeńscy negocjatorzy zażądali, żeby człowiek moskwy odszedł od stołu, ale strona rosyjska odmówiła. rosja nalegała, żeby szef marionetkowego rządu podpisał porozumienie o zawieszeniu broni, i delegacja iczkerii znów się sprzeciwiła. wszyscy członkowie rosyjskiej delegacji, w tym zawgajew, podpisali dokument, tak jak przedstawiciele iczkerii. w materiale korespondentów ntw czerkasowa, riebrowa i mielichowa dla programu „itogi” powiedziano, że człowiek rosji nie chciał podpisywać żadnych porozumień z zelimchanem jandarbijewem: „jednak centrum [moskwa] rozkazało i region [marionetkowy rząd] odpowiedział «tak jest»”(citation: итоги: переговоры ельцина и яндарбиева в кремле 1996).
+
+14 lipca 1996 roku prezydent rosji jelcyn dekretem „o środkach stabilizacji działalności organów władzy państwowej republiki czeczeńskiej” ogłosił, że marionetkowy komitet zgody narodowej i „rząd odrodzenia narodowego” nie są już potrzebne(citation: daily report: central eurasia (fbis-sov-96-136) 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). zamiast nich moskwa uznała za kierownictwo republiki „wybranego” zawgajewa, jego rząd, marionetkowy parlament i szefów rejonów(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: daily report: central eurasia (fbis-sov-96-136) 1996).
+
+obrońcy praw człowieka z „memoriału” piszą, że rosyjski zarząd okupacyjny w rzeczywistości kontrolował marionetkowy rząd(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). piszą oni o dekrecie nr 435, którym prezydent rosji jelcyn 31 marca 1996 roku obiecał wstrzymać ofensywę, rozpocząć rokowania z iczkerią i ogłosić amnestię: „wszystkie te środki traktowano jako pomocnicze w procesie legitymizacji [uznania za legalny] marionetkowego reżimu”(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). tim guldimann, od stycznia 1996 roku szef misji organizacji bezpieczeństwa i współpracy w europie w groznym, pisał w 1998 roku, że moskwa wojskami spychała siły zbrojne iczkerii na południe i wykorzystywała rząd zawgajewa, żeby wzmocnić wpływy rosji w republice czeczeńskiej(citation: supporting the doves against the hawks: experiences of the osce assistance group to chechnya 1998).
+
+31 lipca 1996 roku na spotkaniu z czeczenami mieszkającymi w moskwie szef marionetkowego rządu zawgajew powiedział, że siły zbrojne iczkerii nie kontrolują większości rejonów republiki(citation: daily report: central eurasia (fbis-sov-96-148) 1996). 6 sierpnia armia iczkerii zaatakowała okupantów w groznym(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 7 sierpnia zawgajew uciekł do bazy wojsk okupacyjnych w chankale, na wschodnim skraju miasta(citation: the war in chechnya 1999), a potem opuścił republikę czeczeńską(citation: доку завгаев видит в чечне только хорошее 2001). pod koniec sierpnia milicjanci marionetkowego rządu przeszli ze swoich budynków do rosyjskich wojskowych na lotnisko „siewiernyj” na północ od stolicy(citation: the war in chechnya 1999). obrońcy wyzwolili grozny od okupantów i zmusili rosję, by zasiadła do stołu rokowań. 31 sierpnia 1996 roku moskwa podpisała z kierownictwem iczkerii porozumienia pokojowe w chasawjurcie, mieście w kontrolowanym przez rosję dagestanie (więcej: „fikcyjne traktaty”)(citation: хасавюртовские соглашения 1996). do listopada 1996 roku kolonizator nazywał zawgajewa, który wyjechał, „szefem republiki”(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: премьер в загоне 1999). 31 grudnia 1996 roku ostatnie wojska rosyjskie opuściły iczkerię. 27 stycznia 1997 roku czeczeni wybrali asłana maschadowa na prezydenta iczkerii(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0011"
+                 data-tools="S0012"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Wrzesień 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1994–1996</span>
+                <span class="dc-proc-t">
+Pierwsza wojna rosyjsko-czeczeńska                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1193/" data-kind="campaign" data-id="C1193">Pierwsza wojna rosyjsko-czeczeńska (1994–1996)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Jesienią 1994 roku Rosja napadła na Czeczeńską Republikę Iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. Rosja ustanawiała w Iczkerii podporządkowane sobie rządy.</p><p>23 listopada 1994 roku Rada Tymczasowa, marionetkowa opozycja, ogłosiła utworzenie „Rządu Odrodzenia Narodowego” z Chadżyjewem na czele<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>. Armia rosyjska przekazała Radzie Tymczasowej pojazdy opancerzone i śmigłowce z załogami do szturmu na Grozny, stolicę Iczkerii, ale 26 listopada Siły Zbrojne Iczkerii rozbiły wojska napastników (więcej: „Organizowanie zamachu stanu”)<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>.</p><p>17 grudnia 1994 roku, sześć dni po otwartej inwazji, prezydent Rosji Jelcyn dekretem nr 2200 utworzył w Iczkerii zarząd okupacyjny z rosyjskim ministrem do spraw narodowości Jegorowem na czele (więcej: „Wprowadzanie nowego systemu rządów”)<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Ельцин Б. Н. Указ Президента Российской Федерации № 2200 О восстановлении федеральных территориальных органов исполнительной власти на территории Чеченской Республики. 1994." data-reference="Указ Президента Российской Федерации № 2200 О восстановлении федеральных территориальных органов исполнительной власти на территории Чеченской Республики 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/985" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. 26 grudnia marionetkowa opozycja ogłosiła „rząd” Chadżyjewa po raz drugi. „Rząd” oświadczył, że jest gotowy do rokowań z Rosją i nie żąda wycofania wojsk rosyjskich<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>.</p><p>24 października 1995 roku, dwa tygodnie po tym, jak Moskwa wstrzymała rokowania z kierownictwem Iczkerii, Rosja wymieniła szefa marionetkowego rządu Chadżyjewa na Zawgajewa, ostatniego szefa władzy sowieckiej w Czeczeno-Inguszetii. 14-17 grudnia Rosja przeprowadziła pod okupacją „głosowanie” i ogłosiła swojego człowieka „wybranym” szefem republiki (więcej: „Pozorowanie woli narodu”)<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>.</p><p>Pod koniec stycznia 1996 roku szef rządu Rosji Czernomyrdin napisał do deputowanych rosyjskiego parlamentu, że wyniki „głosowania” pokazały poparcie dla Zawgajewa w republice, i zaproponował, by wojnę rozstrzygać jako spór Czeczenów między sobą<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>.</p><p>27 maja 1996 roku prezydent Rosji Jelcyn przyjmował na Kremlu delegację Iczkerii, na której czele stał Zelimchan Jandarbijew, pełniący obowiązki prezydenta. Rosja włączyła Zawgajewa do swojej delegacji. Czeczeńscy negocjatorzy zażądali, żeby człowiek Moskwy odszedł od stołu, ale strona rosyjska odmówiła. Rosja nalegała, żeby szef marionetkowego rządu podpisał porozumienie o zawieszeniu broni, i delegacja Iczkerii znów się sprzeciwiła. Wszyscy członkowie rosyjskiej delegacji, w tym Zawgajew, podpisali dokument, tak jak przedstawiciele Iczkerii. W materiale korespondentów NTW Czerkasowa, Riebrowa i Mielichowa dla programu „Itogi” powiedziano, że człowiek Rosji nie chciał podpisywać żadnych porozumień z Zelimchanem Jandarbijewem: „Jednak centrum [Moskwa] rozkazało i region [marionetkowy rząd] odpowiedział «tak jest»”<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="НТВ. Итоги: переговоры Ельцина и Яндарбиева в Кремле. 1996." data-reference="Итоги: переговоры Ельцина и Яндарбиева в Кремле 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1134" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>.</p><p>14 lipca 1996 roku prezydent Rosji Jelcyn dekretem „O środkach stabilizacji działalności organów władzy państwowej Republiki Czeczeńskiej” ogłosił, że marionetkowy Komitet Zgody Narodowej i „Rząd Odrodzenia Narodowego” nie są już potrzebne<span onclick=scrollToRef('scite-31') id="scite-ref-31-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-136). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-136) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1160" target="_blank" data-hasqtip="30" aria-describedby="qtip-30">[31]</a></sup></span><span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>. Zamiast nich Moskwa uznała za kierownictwo republiki „wybranego” Zawgajewa, jego rząd, marionetkowy parlament i szefów rejonów<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-31') id="scite-ref-31-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-136). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-136) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1160" target="_blank" data-hasqtip="30" aria-describedby="qtip-30">[31]</a></sup></span>.</p><p>Obrońcy praw człowieka z „Memoriału” piszą, że rosyjski zarząd okupacyjny w rzeczywistości kontrolował marionetkowy rząd<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>. Piszą oni o dekrecie nr 435, którym prezydent Rosji Jelcyn 31 marca 1996 roku obiecał wstrzymać ofensywę, rozpocząć rokowania z Iczkerią i ogłosić amnestię: „wszystkie te środki traktowano jako pomocnicze w procesie legitymizacji [uznania za legalny] marionetkowego reżimu”<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>. Tim Guldimann, od stycznia 1996 roku szef misji Organizacji Bezpieczeństwa i Współpracy w Europie w Groznym, pisał w 1998 roku, że Moskwa wojskami spychała Siły Zbrojne Iczkerii na południe i wykorzystywała rząd Zawgajewa, żeby wzmocnić wpływy Rosji w Republice Czeczeńskiej<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Guldimann T. Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya. 1998." data-reference="Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/681" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>.</p><p>31 lipca 1996 roku na spotkaniu z Czeczenami mieszkającymi w Moskwie szef marionetkowego rządu Zawgajew powiedział, że Siły Zbrojne Iczkerii nie kontrolują większości rejonów republiki<span onclick=scrollToRef('scite-33') id="scite-ref-33-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-148). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-148) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1266" target="_blank" data-hasqtip="32" aria-describedby="qtip-32">[33]</a></sup></span>. 6 sierpnia armia Iczkerii zaatakowała okupantów w Groznym<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>. 7 sierpnia Zawgajew uciekł do bazy wojsk okupacyjnych w Chankale, na wschodnim skraju miasta<span onclick=scrollToRef('scite-34') id="scite-ref-34-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="33" aria-describedby="qtip-33">[34]</a></sup></span>, a potem opuścił Republikę Czeczeńską<span onclick=scrollToRef('scite-35') id="scite-ref-35-a" class="scite-citeref-number" title="Барахова А. Доку Завгаев видит в Чечне только хорошее. 2001." data-reference="Доку Завгаев видит в Чечне только хорошее 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1165" target="_blank" data-hasqtip="34" aria-describedby="qtip-34">[35]</a></sup></span>. Pod koniec sierpnia milicjanci marionetkowego rządu przeszli ze swoich budynków do rosyjskich wojskowych na lotnisko „Siewiernyj” na północ od stolicy<span onclick=scrollToRef('scite-34') id="scite-ref-34-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="33" aria-describedby="qtip-33">[34]</a></sup></span>. Obrońcy wyzwolili Grozny od okupantów i zmusili Rosję, by zasiadła do stołu rokowań. 31 sierpnia 1996 roku Moskwa podpisała z kierownictwem Iczkerii porozumienia pokojowe w Chasawjurcie, mieście w kontrolowanym przez Rosję Dagestanie (więcej: „Fikcyjne traktaty”)<span onclick=scrollToRef('scite-36') id="scite-ref-36-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="35" aria-describedby="qtip-35">[36]</a></sup></span>. Do listopada 1996 roku kolonizator nazywał Zawgajewa, który wyjechał, „szefem republiki”<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-37') id="scite-ref-37-a" class="scite-citeref-number" title="Коммерсантъ Власть. Премьер в загоне. 1999." data-reference="Премьер в загоне 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/687" target="_blank" data-hasqtip="36" aria-describedby="qtip-36">[37]</a></sup></span>. 31 grudnia 1996 roku ostatnie wojska rosyjskie opuściły Iczkerię. 27 stycznia 1997 roku Czeczeni wybrali Asłana Maschadowa na prezydenta Iczkerii<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1193.T0037/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0037</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="rząd marionetkowy doprowadzenie do władzy podporządkowanej administracji pod osłoną wojska: decyzje krymskiego parlamentu zapadały w warunkach, gdy „za plecami sił samoobrony krymu oczywiście stanęli nasi żołnierze”(citation: прямая линия с владимиром путиным 2014). zgromadzenie ogólne onz uznało referendum, które potem nastąpiło, za pozbawione mocy i potwierdziło, że „nie zostało usankcjonowane przez ukrainę”(citation: territorial integrity of ukraine (a/res/68/262) 2014). biuro wysokiego komisarza onz do spraw praw człowieka odnotowało też samą scenę „wyboru”: w nocy poprzedzającej 27 lutego „uzbrojone grupy bez oznak rozpoznawczych opanowały budynki lokalnego rządu i parlamentu”, a „27 lutego członkowie parlamentu krymu, w obecności uzbrojonych ludzi, odwołali lokalny rząd i wybrali siergieja aksionowa na szefa krymu”(citation: situation of human rights in the temporarily occupied autonomous republic of crimea and the city of sevastopol 2017)."
+                 data-people="Ukraińcy"
+                 data-groups="G0011"
+                 data-tools="S0017"
+                 data-date="2014-02-20 00:00:00+00:00" data-seen="Luty 2014">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">2014</span>
+                <span class="dc-proc-t">
+Początek wojny rosyjsko-ukraińskiej: zbrojna inwazja i okupacja Krymu                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0100/" data-kind="campaign" data-id="C0100">Początek wojny rosyjsko-ukraińskiej: zbrojna inwazja i okupacja Krymu (2014)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Doprowadzenie do władzy podporządkowanej administracji pod osłoną wojska: decyzje krymskiego parlamentu zapadały w warunkach, gdy „za plecami sił samoobrony Krymu oczywiście stanęli nasi żołnierze”<span onclick=scrollToRef('scite-38') id="scite-ref-38-a" class="scite-citeref-number" title="Путин В. В. Прямая линия с Владимиром Путиным. 2014." data-reference="Прямая линия с Владимиром Путиным 2014"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/203" target="_blank" data-hasqtip="37" aria-describedby="qtip-37">[38]</a></sup></span>. Zgromadzenie Ogólne ONZ uznało referendum, które potem nastąpiło, za pozbawione mocy i potwierdziło, że „nie zostało usankcjonowane przez Ukrainę”<span onclick=scrollToRef('scite-39') id="scite-ref-39-a" class="scite-citeref-number" title="United Nations General Assembly. Territorial integrity of Ukraine (A/RES/68/262). 2014." data-reference="Territorial integrity of Ukraine (A/RES/68/262) 2014"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/202" target="_blank" data-hasqtip="38" aria-describedby="qtip-38">[39]</a></sup></span>. Biuro Wysokiego Komisarza ONZ do spraw Praw Człowieka odnotowało też samą scenę „wyboru”: w nocy poprzedzającej 27 lutego „uzbrojone grupy bez oznak rozpoznawczych opanowały budynki lokalnego rządu i parlamentu”, a „27 lutego członkowie parlamentu Krymu, w obecności uzbrojonych ludzi, odwołali lokalny rząd i wybrali Siergieja Aksionowa na szefa Krymu”<span onclick=scrollToRef('scite-40') id="scite-ref-40-a" class="scite-citeref-number" title="Управление Верховного комиссара ООН по правам человека. Situation of human rights in the temporarily occupied Autonomous Republic of Crimea and the city of Sevastopol. 2017." data-reference="Situation of human rights in the temporarily occupied Autonomous Republic of Crimea and the city of Sevastopol 2017"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/326" target="_blank" data-hasqtip="39" aria-describedby="qtip-39">[40]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0100.T0037/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0100.T0037</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0015/"><span aria-hidden="true">←</span>Przekupywanie elit</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0105/"><span aria-hidden="true">→</span>Totalne niszczenie infrastruktury</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/250" target="_blank">
+                        Грушевський М. С. Ілюстрована історія України. 1921.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/24" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 7. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/490" target="_blank">
+                        I Всеукраинский съезд Советов. Резолюция I Всеукраинского съезда Советов о самоопределении Украины. 1917.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/601" target="_blank">
+                        I Всеукраинский съезд Советов. Резолюции I Всеукраинского съезда Советов. 1917.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/602" target="_blank">
+                        ЦИК Советов Украины. Извещение ЦИК Советов Украины. 1917.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/194" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 6. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/621" target="_blank">
+                        Ленин В. И. Манифест к украинскому народу с ультимативными требованиями к Украинской Раде. 1917.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/494" target="_blank">
+                        Кульчицький С. В. Ленінська система влади і власності в окупованій Україні. 1917—1923. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/22" target="_blank">
+                        Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/334" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 10. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/575" target="_blank">
+                        Временное рабоче-крестьянское правительство Украины. Об организации Всеукраинской Чрезвычайной Комиссии. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/590" target="_blank">
+                        Шишков А. Телеграмма А. Шишкова в ЦК РКП(б). 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/577" target="_blank">
+                        Дзержинский Ф. Э. Письмо Ф. Э. Дзержинского М. И. Лацису о положении в ВУЧК. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/584" target="_blank">
+                        Политбюро ЦК РКП(б). Протоколы политбюро ЦК РКП(б). 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/256" target="_blank">
+                        Жупикова Е. Ф. Повстанческое движение на Северном Кавказе в 1920-1925 годах. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/710" target="_blank">
+                        Dunlop J. B. Russia Confronts Chechnya: Roots of a Separatist Conflict. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/709" target="_blank">
+                        Филатов С. А. Совершенно несекретно. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/708" target="_blank">
+                        Временный Совет Чеченской Республики. Постановление Временного Совета Чеченской Республики О прекращении деятельности Комитета Государственной безопасности Чечено-Ингушской Республики. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/624" target="_blank">
+                        Президиум Верховного Совета РСФСР. Постановление Президиума ВС РСФСР № 1723-I О политической ситуации в Чечено-Ингушской Республике. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/707" target="_blank">
+                        ИНИОН РАН. Чечня 1990-1991: хроника и документы. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/en/706" target="_blank">
+                        Президиум Исполкома Общенационального конгресса чеченского народа. Постановление Президиума Исполкома ОКЧН от 09.10.1991. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/en/629" target="_blank">
+                        Временный Высший Совет Чечено-Ингушской Республики. Обращение Временного Высшего Совета Чечено-Ингушской Республики к народам, партиям, движениям, трудовым коллективам. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/en/274" target="_blank">
+                        Ельцин Б. Н. Указ Президента РСФСР № 178 О введении чрезвычайного положения в Чечено-Ингушской Республике. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/en/627" target="_blank">
+                        Парламент Чеченской Республики. Постановление Парламента Чеченской Республики № 25 О незаконности Указа Президента РСФСР о введении чрезвычайного положения на территории Чеченской Республики. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/en/275" target="_blank">
+                        Верховный Совет РСФСР. Постановление ВС РСФСР № 1855-I. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-28" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-28" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-29" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-29" href="https://archive.decolonial.ist/en/985" target="_blank">
+                        Ельцин Б. Н. Указ Президента Российской Федерации № 2200 О восстановлении федеральных территориальных органов исполнительной власти на территории Чеченской Республики. 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-30" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-30" href="https://archive.decolonial.ist/en/1134" target="_blank">
+                        НТВ. Итоги: переговоры Ельцина и Яндарбиева в Кремле. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-31" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-31" href="https://archive.decolonial.ist/en/1160" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-136). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-32" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-32" href="https://archive.decolonial.ist/en/681" target="_blank">
+                        Guldimann T. Supporting the Doves against the Hawks: Experiences of the OSCE Assistance Group to Chechnya. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-33" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-33" href="https://archive.decolonial.ist/en/1266" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-148). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-34" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-34" href="https://archive.decolonial.ist/en/1127" target="_blank">
+                        Knezys S., Sedlickas R. The War in Chechnya. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-35" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-35" href="https://archive.decolonial.ist/en/1165" target="_blank">
+                        Барахова А. Доку Завгаев видит в Чечне только хорошее. 2001.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-36" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-36" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-37" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-37" href="https://archive.decolonial.ist/en/687" target="_blank">
+                        Коммерсантъ Власть. Премьер в загоне. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-38" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-38" href="https://archive.decolonial.ist/en/203" target="_blank">
+                        Путин В. В. Прямая линия с Владимиром Путиным. 2014.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-39" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-39" href="https://archive.decolonial.ist/en/202" target="_blank">
+                        United Nations General Assembly. Territorial integrity of Ukraine (A/RES/68/262). 2014.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-40" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-40" href="https://archive.decolonial.ist/en/326" target="_blank">
+                        Управление Верховного комиссара ООН по правам человека. Situation of human rights in the temporarily occupied Autonomous Republic of Crimea and the city of Sevastopol. 2017.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 9 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0037" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0037.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

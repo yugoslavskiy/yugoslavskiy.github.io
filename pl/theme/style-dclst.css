@@ -1,0 +1,235 @@
+@font-face {
+  font-family: 'Chivo Mono';
+  src: url('/theme/fonts/Chivo_Mono/chivo-mono-700-latin.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* decolonial(.)ist mark - Chivo Mono 700, caps, +0.12em */
+.dclst, .dclst-line {
+  font-family: "Chivo Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+.dclst-line {               /* навбар: габариты старой картинки (h24 + m8) */
+  white-space: nowrap;
+  display: block;
+  height: 24px;
+  line-height: 24px;
+  margin: 8px 0;
+  font-size: 13px;
+  color: #f5f5f5;
+}
+@media (min-width: 1024px) { .dclst-line { font-size: 15px; } }
+@media (min-width: 1280px) { .dclst-line { font-size: 17px; } }
+.dclst-line .dot { background: #3b82f6; }
+.dclst {                    /* лендинг: диагональный знак */
+  display: inline-block;
+  line-height: 1.32;
+  text-align: left;
+  font-size: clamp(34px, 5vw, 64px);
+  color: var(--c-body-on, #111111); /* следует теме; тёмная делает знак светлым */
+}
+.dclst .dot { background: #2563eb; }
+.dclst .l  { display: block; }
+.dclst .l3 { text-align: right; }
+.dclst-copy {
+  /* одна строка, растянутая трансформацией на весь знак:
+     ширина строки 14 знаков x 0.72em = 10.08em, знак 8 x 0.72em = 5.76em -> scaleX 0.57
+     высота строки 1.32em, знак 3 x 1.32em -> scaleY 3 */
+  position: absolute;
+  top: 0; left: 0;
+  width: auto; height: auto;
+  clip: auto;
+  color: transparent;
+  z-index: 1;
+  font-size: 1em;
+  line-height: 1.32;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transform: scale(0.57, 3);
+}
+.dclst .dot, .dclst-line .dot {
+  display: inline-block;
+  width: 0.32em; height: 0.32em;
+  margin-right: 0.07em;
+}
+.dclst-copy {               /* настоящая точка: невидима, но копируется */
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+/* нижняя строка футера: мелкий текст и ссылки не должны тонуть в тёмном фоне */
+.footer small { color: rgba(255, 255, 255, .75); }
+.footer small a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.footer small a:hover { color: #fff; }
+
+/* переключатель темы в навбаре: без фона, наследует цвета навбара */
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--c-primary-on, #f5f5f5);
+  opacity: 0.85;
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  line-height: 1;
+  height: 100%;
+}
+.theme-toggle:hover { opacity: 1; }
+
+/* ---------- главная: карта империи, цвета ---------- */
+.emp { --emp-sea: #dde5eb; --emp-land: #f9f9f7; --emp-coast: rgba(24, 32, 40, .30); --emp-bord: rgba(24, 32, 40, .50); --emp-grat: rgba(24, 32, 40, .07); --emp-edge: rgba(24, 32, 40, .12); --emp-chip: rgba(24, 32, 40, .22);
+  --emp-red: #c2301f; --emp-line: #8a1a10; --emp-hatch: rgba(194, 48, 31, .62); --emp-dot: #c2301f; --emp-ink: #1c2126; --emp-ink2: #46505a; --emp-mark: #2563eb; }
+:root[data-theme=dark] .emp { --emp-sea: #14171a; --emp-land: #272b2e; --emp-coast: rgba(255, 255, 255, .20); --emp-bord: rgba(255, 255, 255, .40); --emp-grat: rgba(255, 255, 255, .045); --emp-edge: rgba(255, 255, 255, .07); --emp-chip: rgba(255, 255, 255, .18);
+  --emp-red: #ad2619; --emp-line: #ea4f35; --emp-hatch: rgba(234, 79, 53, .62); --emp-dot: #e0492f; --emp-ink: #f5f5f5; --emp-ink2: #b9c0c6; --emp-mark: #3b82f6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .emp { --emp-sea: #14171a; --emp-land: #272b2e; --emp-coast: rgba(255, 255, 255, .20); --emp-bord: rgba(255, 255, 255, .40); --emp-grat: rgba(255, 255, 255, .045); --emp-edge: rgba(255, 255, 255, .07); --emp-chip: rgba(255, 255, 255, .18);
+  --emp-red: #ad2619; --emp-line: #ea4f35; --emp-hatch: rgba(234, 79, 53, .62); --emp-dot: #e0492f; --emp-ink: #f5f5f5; --emp-ink2: #b9c0c6; --emp-mark: #3b82f6; } }
+
+/* ---------- карта: устройство ---------- */
+.emp { margin: 0; min-width: 0; container-type: inline-size; container-name: emp; }
+.emp-panel { position: relative; container-type: inline-size; background: var(--emp-sea); border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--emp-edge); }
+.emp-svg { display: block; width: 100%; height: auto; }
+/* живая карта поверх картинки: до сообщения карты о готовности не видна и нажатий не берёт */
+.emp-live { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.emp--live .emp-live { opacity: 1; pointer-events: auto; }
+.emp-grat { fill: none; stroke: var(--emp-grat); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.emp-land { fill: var(--emp-land); stroke: var(--emp-coast); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.emp-bord { fill: none; stroke: var(--emp-bord); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.emp-red { fill: var(--emp-red); stroke: var(--emp-line); stroke-width: 1.25; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.emp-hatch { fill: var(--emp-hatch); }
+.emp-pale { fill: url(#emp-hatch); stroke: var(--emp-hatch); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.emp-dot0, .emp-dot { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.emp-dot0 { stroke: var(--emp-sea); stroke-width: 7.5px; }
+.emp-dot { stroke: var(--emp-dot); stroke-width: 4.5px; }
+.emp-step { opacity: 0; transition: opacity .5s cubic-bezier(.16, 1, .3, 1); }
+.emp-step.on { opacity: 1; }
+.emp-readout { position: absolute; left: 3.2cqw; top: 2.8cqw; margin: 0; pointer-events: none; text-shadow: 0 0 2px var(--emp-sea), 0 0 5px var(--emp-sea), 0 0 9px var(--emp-sea), 0 0 16px var(--emp-sea); }
+.emp-year { display: block; font: 700 36px/1 "Chivo Mono", ui-monospace, "SF Mono", Menlo, monospace; font-size: clamp(26px, 7.2cqw, 56px); letter-spacing: .06em; color: var(--emp-ink); }
+.emp-area { display: block; margin-top: .5em; font: 13px/1.2 "Roboto-Regular", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--emp-ink2); font-variant-numeric: tabular-nums; }
+
+/* ряд лет под картой */
+.emp-tabs { display: flex; align-items: stretch; margin-top: 12px; border-bottom: 1px solid var(--c-body-border); }
+.emp-play { flex: 0 0 40px; display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0; border: 0; border-right: 1px solid var(--c-body-border); border-radius: 0; background: none; color: var(--c-body-on); cursor: pointer; }
+.emp-play:hover { color: var(--c-body-on-emph); background: color-mix(in srgb, var(--c-body-on) 8%, transparent); }
+.emp-ico { width: 14px; height: 14px; fill: currentColor; }
+.emp-ico-stop, .emp-play.run .emp-ico-play { display: none; }
+.emp-play.run .emp-ico-stop { display: inline; }
+.emp-years { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(var(--emp-n, 11), minmax(0, 1fr)); }
+.emp-years .emp-y { position: relative; height: 34px; padding: 0; border: 0; background: none; color: var(--c-body-on-deemph); font: 15px/34px "Roboto-Regular", system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+.emp-years .emp-y:hover { color: var(--c-body-on-emph); }
+.emp-years .emp-y[aria-pressed=true] { color: var(--c-body-on-emph); font-family: "Roboto-Medium", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 500; }
+.emp-years .emp-y[aria-pressed=true]::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: -1px; height: 2px; background: var(--emp-mark); }
+.emp button:focus:not(:focus-visible) { outline: none; }
+.emp button:focus-visible, .emp a:focus-visible { outline: 2px solid var(--emp-mark); outline-offset: 2px; }
+
+/* условные знаки, ссылки, описание */
+.emp-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 0 24px; margin-top: 10px; }
+.emp-legend { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 18px; list-style: none; margin: 0; padding: 0; min-height: 20px; font-size: 13px; line-height: 20px; color: var(--c-body-on-deemph); }
+
+.emp-legend li { display: flex; align-items: flex-start; }   /* знак стоит у первой строки длинной подписи */
+/* отступ знака - полем, не gap: Safari не учитывает gap в ширине пункта и ломал «сфера влияния» в две строки при свободном месте */
+.emp-legend li[data-k="red"], .emp-legend li[data-k="pale"] { white-space: nowrap; }
+.emp-legend li[hidden] { display: none; }
+.emp-legend i { flex: 0 0 12px; height: 10px; margin-top: 5px; margin-right: 7px; }
+.emp-k-red { background: var(--emp-red); box-shadow: inset 0 0 0 1px var(--emp-line); }
+.emp-k-pale { background: repeating-linear-gradient(135deg, var(--emp-hatch) 0 1.6px, transparent 1.6px 3.6px); box-shadow: inset 0 0 0 1px var(--emp-hatch); }
+.emp-k-dot { background: radial-gradient(circle, var(--emp-dot) 0 2.4px, transparent 2.9px); }
+.emp-links { flex: 0 0 auto; display: flex; gap: 26px; margin: 0; font-size: 15px; line-height: 20px; white-space: nowrap; }
+/* «Полная карта»: на широкой карте - кнопка в углу карты, на узкой - ссылка в строке под годами */
+.emp-full--map { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 4px; font-size: 15px; line-height: 1; color: var(--emp-ink2); background: color-mix(in srgb, var(--emp-sea) 84%, transparent); box-shadow: inset 0 0 0 1px var(--emp-chip); }
+.emp-full--map:hover { color: var(--emp-ink); box-shadow: inset 0 0 0 1px var(--emp-ink2); text-decoration: none; }
+.emp-full--row { display: none; }
+.emp-links a, .emp-more { color: var(--dc-link, var(--c-link)); }
+.emp-more { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.emp-more:hover { text-decoration: underline; }
+.emp-out, .emp-chev { width: 11px; height: 11px; margin-left: 5px; }
+.emp-more[aria-expanded=true] .emp-chev { transform: rotate(180deg); }
+/* описание шага занимает всю ширину карты */
+.emp-text { margin: 14px 0 8px; font-size: 15px; line-height: 23px; color: var(--c-body-on-deemph); }
+@media (min-width: 768px) { .emp-text { font-size: 17px; line-height: 27px; } }
+.emp-text b { font-family: "Roboto-Medium", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 500; color: var(--c-body-on-emph); }
+
+/* узкая карта: ссылки строкой под годами, знаки ниже */
+@container emp (max-width: 679px) {
+  .emp-full--map { display: none; }
+  .emp-full--row { display: inline; }
+  .emp-foot { flex-direction: column-reverse; gap: 10px 0; margin-top: 12px; }
+}
+@container emp (max-width: 560px) { .emp-years .emp-y { font-size: 13px; } }
+@container emp (min-width: 560px) { .emp-area { font-size: 17px; } }
+/* телефон: годы - одна строка с прокруткой, выбранный год по центру, по пять в окне; край затухает только там, где ряд продолжается */
+@container emp (max-width: 479px) {
+  .emp-years { display: flex; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
+  .emp-years::-webkit-scrollbar { display: none; }
+  .emp-years .emp-y { flex: 0 0 20%; font-size: 15px; }
+  .emp-years .emp-y[aria-pressed=true]::after { bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .emp-step { transition: none; } .emp-years { scroll-behavior: auto; } }
+
+/* ---------- главная: карта империи, под ней первый абзац вступления, кнопка экскурсии и почта ---------- */
+.home-hero { padding-top: 32px; padding-bottom: 16px; }
+.home-one { display: flex; flex-direction: column; align-items: center; row-gap: 24px; }
+.home-one .emp, .home-one .home-text { width: 100%; max-width: 700px; }
+.home-lead { margin: 0; font-size: 20px; line-height: 30px; color: var(--c-body-on-emph); text-wrap: pretty; }
+.home-entry { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 32px 0 0; }
+.home-tour { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 16px; border: 1px solid var(--c-body-on-deemph); border-radius: 4px; color: var(--c-body-on-emph); font: 17px/1 "Roboto-Regular", system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.home-tour:hover { color: var(--c-body-on-emph); border-color: var(--c-body-on-emph); background: color-mix(in srgb, var(--c-body-on) 8%, transparent); text-decoration: none; }
+.home-go { width: 15px; height: 15px; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.home-tour:hover .home-go { transform: translateX(3px); }
+.home-entry a:focus-visible { outline: 2px solid var(--c-link); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .home-go { transition: none; } }
+@media (max-width: 767px) {
+  .home-hero { padding-top: 24px; padding-bottom: 8px; }
+  .home-one { row-gap: 16px; }
+  .home-entry { margin-top: 24px; row-gap: 2px; }
+  .home-tour { height: 44px; }
+  .home-mail { padding: 10px 0; }
+}
+
+/* пояснение о проекте: под матрицей, перед подвалом */
+.home-about { padding: 0 16px 56px; }
+.home-about-in { box-sizing: content-box; max-width: var(--dc-col, 700px); margin: 0 auto; padding-top: 28px; border-top: 1px solid var(--dc-rule, var(--c-body-border)); }
+.home-about p { margin: 0 0 12px; font-size: 15px; line-height: 23px; color: var(--dc-muted, var(--c-body-on-deemph)); text-wrap: pretty; }
+.home-about p:last-child { margin-bottom: 0; }
+@media (max-width: 767px) { .home-about { padding-bottom: 40px; } }
+
+/* окно от 560 px (телефон в повороте, планшет, компьютер): карта, абзац и пояснение занимают всю ширину окна
+   с полями по 16 px, но не шире матрицы (1560 px) */
+@media (min-width: 560px) {
+  body.dc #attack-jumbotron { padding-left: 0; padding-right: 0; }
+  /* отступ над картой: 16 px в низком окне, 32 px, где высоты хватает; --home-top - высота шапки с плашкой */
+  .home-banner.home-hero { --home-pad: clamp(16px, calc((100vh - 760px) * .25), 32px); --home-top: 104px; max-width: 1592px; padding: var(--home-pad) 16px 16px; }
+  .home-one { align-items: stretch; row-gap: 24px; }
+  .home-one .emp, .home-one .home-text { max-width: none; }
+  /* кадр карты: сверху и снизу срезаны полосы, где ни на одном шаге нет закрашенного (--emp-low, --emp-high, --emp-mid
+     считает сборка и скрипт карты). В низком окне кадр ниже, чтобы карта с рядом лет помещалась в первый экран;
+     в высоком - выше, пока под картой остаются условные знаки и первые строки абзаца */
+  .home-one .emp-panel { height: clamp(calc(100cqw * var(--emp-low, .4545)), calc(100vh - var(--home-top) - var(--home-pad) - 168px), calc(100cqw * var(--emp-high, .4805))); }
+  .home-one .emp-svg { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(calc(-1 * var(--emp-mid, 50%))); }
+  /* абзац во всю ширину: выключка с переносами, правый край - по краю карты */
+  .home-lead, .home-about p { text-align: justify; text-align-last: left; hyphens: auto; hyphenate-limit-chars: 11 4 4; }
+  .home-about-in { max-width: 1560px; }
+}
+/* окно, где матрица стоит таблицей: год на карте крупнее, описание шага в колонках */
+@media (min-width: 1024px) {
+  .home-banner.home-hero { --home-top: 126px; }   /* шапка в две строки */
+  .home-one { row-gap: 32px; }
+  .home-one .emp-tabs { margin-top: 8px; }
+  .home-one .emp-readout { left: 2.4cqw; top: 2cqw; }
+  .home-one .emp-year { font-size: clamp(56px, 4.6cqw, 72px); }
+  /* описание шага - в две колонки, строка 52-76 знаков; отступ под ним больше, чем над ним: оно относится к карте */
+  .home-one .emp-text { margin: 20px 0 16px; columns: 2; column-gap: 48px; orphans: 2; widows: 2; }
+  .home-entry { margin-top: 28px; }
+}
+@media (min-width: 1280px) { .home-banner.home-hero { --home-top: 88px; } }   /* шапка в одну строку */
+@media (min-width: 1560px) { .home-one .emp-text { columns: 3; } }

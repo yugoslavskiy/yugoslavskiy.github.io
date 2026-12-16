@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0031/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0031/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0031/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0031/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0031/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0031/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0031/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Omezování suverenity, technika T0031 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0031/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Omezování suverenity, technika T0031 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0031/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0031/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0031/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0031/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0031/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0005/">Upevnění</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Omezování suverenity</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0031</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0005/">Upevnění</a></span> <span id="card-platforms">Nochčiové (Čečenci), Ukrajinci</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou vnucovat podmínky, které radikálně oklešťují politická práva a nezávislost místní vlády. Tím, že kategoricky zakáže samostatnou zahraniční politiku, zbaví původní národ práva svobodně si volit své vůdce a přímo zasahuje do vnitřního zákonodárství, agresor plánovitě mění samosprávný útvar v plně ovládanou, bezprávnou provincii.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">11</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v procedurách" aria-label="Hledat v procedurách"></label>
+  <button type="button" class="dc-sort" data-oldest="od nejstarších" data-newest="od nejnovějších"><span class="dc-sort-l">Řazení:</span> <span class="dc-sort-v">od nejstarších</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Všechny národy"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity moskva od samého začátku položila vztahům asymetrický základ a tvrdě osekala mezinárodní subjektivitu autonomie. výsadní listina cara alexeje (27. března 1654) přímo omezila hetmanovy zahraniční styky: „a s tureckým sultánem a s polským králem bez ukazu našeho carského veličenstva styky neudržovat“(citation: жалованная грамота царя алексея михайловича войску запорожскому 1654)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1654-01-01 00:00:00+00:00" data-seen="Leden 1654">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1654</span>
+                <span class="dc-proc-t">
+Perejaslavská rada                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0001/" data-kind="campaign" data-id="C0001">Perejaslavská rada (1654)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Moskva od samého začátku položila vztahům asymetrický základ a tvrdě osekala mezinárodní subjektivitu autonomie. Výsadní listina cara Alexeje (27. března 1654) přímo omezila hetmanovy zahraniční styky: „A s tureckým sultánem a s polským králem bez ukazu našeho carského veličenstva styky neudržovat“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Алексей Михайлович. Жалованная грамота царя Алексея Михайловича Войску Запорожскому. 1654." data-reference="Жалованная грамота царя Алексея Михайловича Войску Запорожскому 1654"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/142" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0001.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0001.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity carství využilo politické krize, obklíčilo vůdce autonomie svými vojsky a donutilo je podepsat novou, naprosto zotročující smlouvu. články měnily konfederativní svazek s moskvou ve federativní: „perejaslavské články převáděly konfederativní vazby ukrajiny s ruskem do podoby federace. ukrajinský stát ztrácel samostatnost a získával status politické autonomie v rámci ruského státu“(citation: енциклопедія історії україни: т. 8 2011). sám základ smlouvy byl podvržený: „kníže trubeckoj využil své vojenské převahy nad j. chmelnickým, odmítl žerdivské články a donutil ukrajinskou stranu přijmout 14 bodů tzv. dávných článků z roku 1654 (které ve skutečnosti představovaly falzifikát smlouvy z roku 1654)“(citation: енциклопедія історії україни: т. 8 2011). samotných 14 vnucených bodů je otištěno ve „sbírce státních listin a smluv“(citation: собрание государственных грамот и договоров. часть 4 1828)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1659-10-01 00:00:00+00:00" data-seen="Říjen 1659">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1659</span>
+                <span class="dc-proc-t">
+Perejaslavské články                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0004/" data-kind="campaign" data-id="C0004">Perejaslavské články (1659)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Carství využilo politické krize, obklíčilo vůdce autonomie svými vojsky a donutilo je podepsat novou, naprosto zotročující smlouvu. Články měnily konfederativní svazek s Moskvou ve federativní: „Perejaslavské články převáděly konfederativní vazby Ukrajiny s Ruskem do podoby federace. Ukrajinský stát ztrácel samostatnost a získával status politické autonomie v rámci Ruského státu“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/195" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Sám základ smlouvy byl podvržený: „kníže Trubeckoj využil své vojenské převahy nad J. Chmelnickým, odmítl Žerdivské články a donutil ukrajinskou stranu přijmout 14 bodů tzv. dávných článků z roku 1654 (které ve skutečnosti představovaly falzifikát smlouvy z roku 1654)“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/195" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Samotných 14 vnucených bodů je otištěno ve „Sbírce státních listin a smluv“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Коллегия иностранных дел. Собрание государственных грамот и договоров. Часть 4. 1828." data-reference="Собрание государственных грамот и договоров. Часть 4 1828"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/398" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0004.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0004.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity odnětí kontroly autonomie nad jejím vlastním správním a hospodářským životem: „do rukou carských vojvodů přecházelo přímé řízení vojensko-správního a finančně-hospodářského života ukrajiny“(citation: енциклопедія історії україни: т. 7 2010) – svrchované funkce hetmanské moci přecházely na představitele metropole."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1665-09-01 00:00:00+00:00" data-seen="Září 1665">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1665</span>
+                <span class="dc-proc-t">
+Moskevské články Ivana Brjuchoveckého                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0024/" data-kind="campaign" data-id="C0024">Moskevské články Ivana Brjuchoveckého (1665)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Odnětí kontroly autonomie nad jejím vlastním správním a hospodářským životem: „do rukou carských vojvodů přecházelo přímé řízení vojensko-správního a finančně-hospodářského života Ukrajiny“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 7. 2010." data-reference="Енциклопедія історії України: Т. 7 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/24" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span> – svrchované funkce hetmanské moci přecházely na představitele metropole.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0024.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0024.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity vměšování do vnitřní správy: „hetman ztrácel právo svévolně (bez projednání věci u vojskového soudu) vydávat rozkazy k popravě svých podřízených a k jejich zbavení funkcí“(citation: україна в міжнародних відносинах 2012) – personální a soudní rozhodnutí byla vyjímána z výlučné moci hetmana. sama norma je starší než tato smlouva: poprvé ji zakotvily konotopské články z roku 1672 („soudem a důkazem vojskovým popravoval a z hodnosti… sesazoval“)(citation: собрание государственных грамот и договоров. часть 4 1828)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1672-06-01 00:00:00+00:00" data-seen="Červen 1672">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1672</span>
+                <span class="dc-proc-t">
+Konotopské články Ivana Samojlovyče                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0025/" data-kind="campaign" data-id="C0025">Konotopské články Ivana Samojlovyče (1672)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Vměšování do vnitřní správy: „hetman ztrácel právo svévolně (bez projednání věci u vojskového soudu) vydávat rozkazy k popravě svých podřízených a k jejich zbavení funkcí“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Україна в міжнародних відносинах. 2012." data-reference="Україна в міжнародних відносинах 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/199" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span> – personální a soudní rozhodnutí byla vyjímána z výlučné moci hetmana. Sama norma je starší než tato smlouva: poprvé ji zakotvily Konotopské články z roku 1672 („soudem a důkazem vojskovým popravoval a z hodnosti… sesazoval“)<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Коллегия иностранных дел. Собрание государственных грамот и договоров. Часть 4. 1828." data-reference="Собрание государственных грамот и договоров. Часть 4 1828"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/398" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0025.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0025.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity systematická demontáž demokratických institucí autonomie. moskva kozákům kategoricky zakázala samostatně si volit vůdce a vést nezávislou zahraniční politiku: „a bez pokorné prosby a bez ukazu velkých panovníků... hetmana nevolit... a sami od sebe... nikomu nic nepsat“(citation: иван мазепа и российская империя. история «предательства» 2011). zrušení historického práva poskytovat azyl: autonomii donutili plnit funkce moskevského represivního aparátu a vydávat uprchlíky: „a ty uprchlíky a lidi všech stavů nepřijímat a u sebe je nedržet“(citation: иван мазепа и российская империя. история «предательства» 2011)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1687-01-01 00:00:00+00:00" data-seen="Leden 1687">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1687</span>
+                <span class="dc-proc-t">
+Kolomacké články                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0007/" data-kind="campaign" data-id="C0007">Kolomacké články (1687)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Systematická demontáž demokratických institucí autonomie. Moskva kozákům kategoricky zakázala samostatně si volit vůdce a vést nezávislou zahraniční politiku: „a bez pokorné prosby a bez ukazu velkých panovníků... hetmana nevolit... a sami od sebe... nikomu nic nepsat“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Zrušení historického práva poskytovat azyl: autonomii donutili plnit funkce moskevského represivního aparátu a vydávat uprchlíky: „a ty uprchlíky a lidi všech stavů nepřijímat a u sebe je nedržet“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0007.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0007.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity příprava demontáže autonomie během reforem roku 1707: podle orlykova svědectví kozácká staršina očekávala, že se impérium chystá „kozáky proměnit v pravidelné vojsko… vojsková práva a svobody zlomit“(citation: иван мазепа и российская империя. история «предательства» 2011)(citation: мазепа 2007)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0008"
+                 data-date="1700-01-01 00:00:00+00:00" data-seen="Leden 1700">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1700–1708</span>
+                <span class="dc-proc-t">
+Integrační reformy Petra I. a severní válka                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0011/" data-kind="campaign" data-id="C0011">Integrační reformy Petra I. a severní válka (1700–1708)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Příprava demontáže autonomie během reforem roku 1707: podle Orlykova svědectví kozácká staršina očekávala, že se impérium chystá „kozáky proměnit v pravidelné vojsko… vojsková práva a svobody zlomit“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0011.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0011.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity upevnění kontroly carské moci nad zahraniční politikou autonomie: články „plně zachovávaly dříve zavedenou kontrolu carátu nad… zahraniční politikou“(citation: енциклопедія історії україни: т. 9 2012)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0008"
+                 data-date="1709-07-01 00:00:00+00:00" data-seen="Červenec 1709">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1709</span>
+                <span class="dc-proc-t">
+Rešetylivské články                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0016/" data-kind="campaign" data-id="C0016">Rešetylivské články (1709)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Upevnění kontroly carské moci nad zahraniční politikou autonomie: články „plně zachovávaly dříve zavedenou kontrolu carátu nad… zahraniční politikou“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0016.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0016.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity úplná diplomatická izolace autonomie: „čl. 19 zakazuje hetmanovi styky s jinými zeměmi. s dopisy, které dostal ze zahraničí, měl seznamovat carského rezidenta, jejich překlady posílat na carský dvůr a posly mezitím zadržovat“(citation: енциклопедія історії україни: т. 9 2012)."
+                 data-people="Ukrajinci"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1728-01-01 00:00:00+00:00" data-seen="Leden 1728">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1728</span>
+                <span class="dc-proc-t">
+Rozhodné body                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0028/" data-kind="campaign" data-id="C0028">Rozhodné body (1728)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Úplná diplomatická izolace autonomie: „Čl. 19 zakazuje hetmanovi styky s jinými zeměmi. S dopisy, které dostal ze zahraničí, měl seznamovat carského rezidenta, jejich překlady posílat na carský dvůr a posly mezitím zadržovat“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0028.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0028.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity předání kontroly nad vojenskými záležitostmi, financemi, spoji a dopravními cestami ukrajinské republiky do rukou ústředních orgánů rsfsr(citation: відносини держави, суспільства і особи під час створення радянського ладу в україні (1917 – 1938 рр.) 2013)."
+                 data-people="Ukrajinci"
+                 data-groups="G0013"
+                 data-tools="S0009"
+                 data-date="1919-06-01 00:00:00+00:00" data-seen="Červen 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1919–1921</span>
+                <span class="dc-proc-t">
+Institucionální pohlcení prostřednictvím „vojensko-politického svazu“                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0075/" data-kind="campaign" data-id="C0075">Institucionální pohlcení prostřednictvím „vojensko-politického svazu“ (1919–1921)</a></span> <span><a href="/cs/groups/G0013/" data-kind="group" data-id="G0013">Sovětské Rusko (RSFSR)</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Předání kontroly nad vojenskými záležitostmi, financemi, spoji a dopravními cestami ukrajinské republiky do rukou ústředních orgánů RSFSR<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/22" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0075.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0075.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity zbavení ukrajinské ssr kontroly nad zahraniční politikou, armádou, zahraničním obchodem, dopravou a spoji prostřednictvím ústavy sssr z roku 1924 a jejich předání do pravomoci svazových lidových komisariátů(citation: відносини держави, суспільства і особи під час створення радянського ладу в україні (1917 – 1938 рр.) 2013)."
+                 data-people="Ukrajinci"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1922-12-30 00:00:00+00:00" data-seen="Prosinec 1922">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1922–1924</span>
+                <span class="dc-proc-t">
+Právní pohlcení vytvořením SSSR                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0076/" data-kind="campaign" data-id="C0076">Právní pohlcení vytvořením SSSR (1922–1924)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Zbavení Ukrajinské SSR kontroly nad zahraniční politikou, armádou, zahraničním obchodem, dopravou a spoji prostřednictvím Ústavy SSSR z roku 1924 a jejich předání do pravomoci svazových lidových komisariátů<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/22" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0076.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0076.T0031</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování suverenity 10. září 1991 prezident rsfsr jelcin poslal do čečensko-ingušska delegaci v čele se státním tajemníkem burbulisem a uložil jí „vysvětlit politiku ruské federace a prezidenta rsfsr v dané etapě“(citation: распоряжение президента рсфср № 38-рп о направлении делегации рсфср в чечено-ингушскую республику 1991); delegace se vrátila s prázdnou(citation: чечня 1990-1991: хроника и документы 2007). 8. října se moskevské vedení s podpisem chasbulatova usneslo „až do zvolení nového složení nejvyššího sovětu čečensko-ingušské republiky považovat za jediný zákonný orgán státní moci na území čečensko-ingušské republiky prozatímní nejvyšší radu republiky“ a nařídilo „nezákonným ozbrojeným formacím [tak kolonizátor nazval bojovníky za nezávislost na rusku] odevzdat do 24 hodin 10. října 1991 zbraně orgánům vnitra“(citation: постановление президиума вс рсфср № 1723-i о политической ситуации в чечено-ингушской республике 1991). čečenci zbraně neodevzdali: 9. října vedení celonárodního kongresu čečenského národa odpovědělo, že usnesení bylo přijato „s jediným cílem zachovat koloniální nadvládu nad čečenským národem, nad národy kavkazu a jejich přírodním bohatstvím“, vyhlásilo mobilizaci mužů od 15 do 55 let a uvedlo národní gardu do bojové pohotovosti(citation: постановление президиума исполкома окчн от 09.10.1991 1991). 10. října moskva uložila viceprezidentovi ruckému a vládě rsfsr „zajistit nezbytné podmínky pro obnovení zákonnosti a právního pořádku v čečensko-ingušské republice“(citation: постановление вс рсфср № 1733-i о положении в чечено-ингушской республике 1991). 15. října předseda kgb rsfsr (předchůdce dnešní fsb) ivaněnko pozastavil činnost kgb čečensko-ingušska „do 27. října 1991“ a svým rozkazem mu jmenoval úřadujícího předsedu(citation: чечня 1990-1991: хроника и документы 2007). 19. října se jelcin obrátil na vedení kongresu s ultimátem: „požaduji od vůdců výkonného výboru celonárodního kongresu čečenského národa a skupin, které je podporují, ukončení protiprávního jednání a bezvýhradné podřízení se zákonu… budou přijata všechna opatření stanovená zákony rsfsr“(citation: обращение президента рсфср к лидерам исполкома общенационального конгресса чеченского народа 1991). 24. října se moskva usnesla, že volby vyhlášené na 27. října „nemají právní základ a jejich výsledky nemohou být uznány za zákonné“, a přípravou jiných voleb pověřila prozatímní nejvyšší radu a poslance rsfsr za republiku(citation: постановление вс рсфср № 1804-i о проведении выборов в высшие органы государственной власти чечено-ингушской республики 1991). čečenci hlasovali i tak: 27. října podle údajů volební komise čečenské republiky přišlo 72 % voličů, pro džochara dudajeva - 90,1 %(citation: чечня 1990-1991: хроника и документы 2007). 1. listopadu džochar dudajev podepsal dekret: „na základě deklarace o státní suverenitě republiky a vůle občanů čečenské republiky vyjádřené přímými a všeobecnými volbami vyhlásit státní suverenitu čečenské republiky od 1. listopadu 1991“(citation: указ президента чеченской республики о государственном суверенитете чеченской республики 1991). 2. listopadu moskva odpověděla usnesením: „uznat volby do nejvyššího orgánu státní moci (nejvyššího sovětu) a volby prezidenta republiky, které se konaly v čečensko-ingušské republice 27. října 1991, za nezákonné a akty jimi přijaté za nevykonatelné“(citation: постановление снд рсфср № 1847-i о признании незаконными выборов, проведенных 27 октября 1991 года в чечено-ингушской республике 1991). 7. listopadu jelcin v dekretu č. 178 označil za důvod výjimečného stavu vyhrocení situace, „vyvolané nezákonným jednáním výkonného výboru celonárodního kongresu čečenského národa a jeho vůdců, kteří se organizováním masových nepokojů a s použitím násilí snaží odstavit od moci zákonně působící státní orgány“, a bodem 6 zakázal jakékoli volby: „volby orgánů státní moci a místní samosprávy se po celou dobu výjimečného stavu nekonají“(citation: указ президента рсфср № 178 о введении чрезвычайного положения в чечено-ингушской республике 1991). žádný z těchto zákazů nezabral: volby proběhly, prezident a parlament čečenska pracovali a 11. listopadu poslanci v moskvě odmítli schválit i samotný dekret(citation: постановление вс рсфср № 1855-i 1991)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0011"
+                 data-tools="S0008"
+                 data-date="1991-09-10 00:00:00+00:00" data-seen="Září 1991">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1991</span>
+                <span class="dc-proc-t">
+Neuznání a pokus o vojenskou invazi: odpověď Moskvy na nezávislost Čečenské republiky                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1183/" data-kind="campaign" data-id="C1183">Neuznání a pokus o vojenskou invazi: odpověď Moskvy na nezávislost Čečenské republiky (září-listopad 1991)</a></span> <span><a href="/cs/groups/G0011/" data-kind="group" data-id="G0011">Ruská federace</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>10. září 1991 prezident RSFSR Jelcin poslal do Čečensko-Ingušska delegaci v čele se státním tajemníkem Burbulisem a uložil jí „vysvětlit politiku Ruské federace a Prezidenta RSFSR v dané etapě“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ельцин Б. Н. Распоряжение Президента РСФСР № 38-рп О направлении делегации РСФСР в Чечено-Ингушскую Республику. 1991." data-reference="Распоряжение Президента РСФСР № 38-рп О направлении делегации РСФСР в Чечено-Ингушскую Республику 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/704" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>; delegace se vrátila s prázdnou<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="ИНИОН РАН. Чечня 1990-1991: хроника и документы. 2007." data-reference="Чечня 1990-1991: хроника и документы 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/707" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 8. října se moskevské vedení s podpisem Chasbulatova usneslo „až do zvolení nového složení Nejvyššího sovětu Čečensko-ingušské republiky považovat za jediný zákonný orgán státní moci na území Čečensko-ingušské republiky Prozatímní nejvyšší radu republiky“ a nařídilo „nezákonným ozbrojeným formacím [tak kolonizátor nazval bojovníky za nezávislost na Rusku] odevzdat do 24 hodin 10. října 1991 zbraně orgánům vnitra“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Президиум Верховного Совета РСФСР. Постановление Президиума ВС РСФСР № 1723-I О политической ситуации в Чечено-Ингушской Республике. 1991." data-reference="Постановление Президиума ВС РСФСР № 1723-I О политической ситуации в Чечено-Ингушской Республике 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/624" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Čečenci zbraně neodevzdali: 9. října vedení Celonárodního kongresu čečenského národa odpovědělo, že usnesení bylo přijato „s jediným cílem zachovat koloniální nadvládu nad čečenským národem, nad národy Kavkazu a jejich přírodním bohatstvím“, vyhlásilo mobilizaci mužů od 15 do 55 let a uvedlo národní gardu do bojové pohotovosti<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Президиум Исполкома Общенационального конгресса чеченского народа. Постановление Президиума Исполкома ОКЧН от 09.10.1991. 1991." data-reference="Постановление Президиума Исполкома ОКЧН от 09.10.1991 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/706" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. 10. října Moskva uložila viceprezidentovi Ruckému a vládě RSFSR „zajistit nezbytné podmínky pro obnovení zákonnosti a právního pořádku v Čečensko-ingušské republice“<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Верховный Совет РСФСР. Постановление ВС РСФСР № 1733-I О положении в Чечено-Ингушской Республике. 1991." data-reference="Постановление ВС РСФСР № 1733-I О положении в Чечено-Ингушской Республике 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/705" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. 15. října předseda KGB RSFSR (předchůdce dnešní FSB) Ivaněnko pozastavil činnost KGB Čečensko-Ingušska „do 27. října 1991“ a svým rozkazem mu jmenoval úřadujícího předsedu<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="ИНИОН РАН. Чечня 1990-1991: хроника и документы. 2007." data-reference="Чечня 1990-1991: хроника и документы 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/707" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 19. října se Jelcin obrátil na vedení kongresu s ultimátem: „požaduji od vůdců Výkonného výboru Celonárodního kongresu čečenského národa a skupin, které je podporují, ukončení protiprávního jednání a bezvýhradné podřízení se zákonu… budou přijata všechna opatření stanovená zákony RSFSR“<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Ельцин Б. Н. Обращение Президента РСФСР к лидерам исполкома Общенационального конгресса чеченского народа. 1991." data-reference="Обращение Президента РСФСР к лидерам исполкома Общенационального конгресса чеченского народа 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/626" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. 24. října se Moskva usnesla, že volby vyhlášené na 27. října „nemají právní základ a jejich výsledky nemohou být uznány za zákonné“, a přípravou jiných voleb pověřila Prozatímní nejvyšší radu a poslance RSFSR za republiku<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Верховный Совет РСФСР. Постановление ВС РСФСР № 1804-I О проведении выборов в высшие органы государственной власти Чечено-Ингушской Республики. 1991." data-reference="Постановление ВС РСФСР № 1804-I О проведении выборов в высшие органы государственной власти Чечено-Ингушской Республики 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/625" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. Čečenci hlasovali i tak: 27. října podle údajů volební komise Čečenské republiky přišlo 72 % voličů, pro Džochara Dudajeva - 90,1 %<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="ИНИОН РАН. Чечня 1990-1991: хроника и документы. 2007." data-reference="Чечня 1990-1991: хроника и документы 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/707" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 1. listopadu Džochar Dudajev podepsal dekret: „Na základě Deklarace o státní suverenitě republiky a vůle občanů Čečenské republiky vyjádřené přímými a všeobecnými volbami vyhlásit státní suverenitu Čečenské republiky od 1. listopadu 1991“<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Дудаев Д. Указ Президента Чеченской Республики О государственном суверенитете Чеченской Республики. 1991." data-reference="Указ Президента Чеченской Республики О государственном суверенитете Чеченской Республики 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/630" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 2. listopadu Moskva odpověděla usnesením: „Uznat volby do nejvyššího orgánu státní moci (Nejvyššího sovětu) a volby Prezidenta republiky, které se konaly v Čečensko-ingušské republice 27. října 1991, za nezákonné a akty jimi přijaté za nevykonatelné“<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Съезд народных депутатов РСФСР. Постановление СНД РСФСР № 1847-I О признании незаконными выборов, проведенных 27 октября 1991 года в Чечено-Ингушской Республике. 1991." data-reference="Постановление СНД РСФСР № 1847-I О признании незаконными выборов, проведенных 27 октября 1991 года в Чечено-Ингушской Республике 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/622" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. 7. listopadu Jelcin v dekretu č. 178 označil za důvod výjimečného stavu vyhrocení situace, „vyvolané nezákonným jednáním výkonného výboru Celonárodního kongresu čečenského národa a jeho vůdců, kteří se organizováním masových nepokojů a s použitím násilí snaží odstavit od moci zákonně působící státní orgány“, a bodem 6 zakázal jakékoli volby: „volby orgánů státní moci a místní samosprávy se po celou dobu výjimečného stavu nekonají“<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ельцин Б. Н. Указ Президента РСФСР № 178 О введении чрезвычайного положения в Чечено-Ингушской Республике. 1991." data-reference="Указ Президента РСФСР № 178 О введении чрезвычайного положения в Чечено-Ингушской Республике 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/274" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Žádný z těchto zákazů nezabral: volby proběhly, prezident a parlament Čečenska pracovali a 11. listopadu poslanci v Moskvě odmítli schválit i samotný dekret<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Верховный Совет РСФСР. Постановление ВС РСФСР № 1855-I. 1991." data-reference="Постановление ВС РСФСР № 1855-I 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/275" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1183.T0031/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1183.T0031</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0005/">Upevnění</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0142/"><span aria-hidden="true">←</span>Omezování oblastí osídlení</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0032/"><span aria-hidden="true">→</span>Právní segregace obyvatelstva</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/142" target="_blank">
+                        Алексей Михайлович. Жалованная грамота царя Алексея Михайловича Войску Запорожскому. 1654.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/195" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/398" target="_blank">
+                        Коллегия иностранных дел. Собрание государственных грамот и договоров. Часть 4. 1828.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/24" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 7. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/199" target="_blank">
+                        Інститут історії України НАН України. Україна в міжнародних відносинах. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/4" target="_blank">
+                        Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/196" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/22" target="_blank">
+                        Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/704" target="_blank">
+                        Ельцин Б. Н. Распоряжение Президента РСФСР № 38-рп О направлении делегации РСФСР в Чечено-Ингушскую Республику. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/707" target="_blank">
+                        ИНИОН РАН. Чечня 1990-1991: хроника и документы. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/624" target="_blank">
+                        Президиум Верховного Совета РСФСР. Постановление Президиума ВС РСФСР № 1723-I О политической ситуации в Чечено-Ингушской Республике. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/706" target="_blank">
+                        Президиум Исполкома Общенационального конгресса чеченского народа. Постановление Президиума Исполкома ОКЧН от 09.10.1991. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/705" target="_blank">
+                        Верховный Совет РСФСР. Постановление ВС РСФСР № 1733-I О положении в Чечено-Ингушской Республике. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/626" target="_blank">
+                        Ельцин Б. Н. Обращение Президента РСФСР к лидерам исполкома Общенационального конгресса чеченского народа. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/625" target="_blank">
+                        Верховный Совет РСФСР. Постановление ВС РСФСР № 1804-I О проведении выборов в высшие органы государственной власти Чечено-Ингушской Республики. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/630" target="_blank">
+                        Дудаев Д. Указ Президента Чеченской Республики О государственном суверенитете Чеченской Республики. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/622" target="_blank">
+                        Съезд народных депутатов РСФСР. Постановление СНД РСФСР № 1847-I О признании незаконными выборов, проведенных 27 октября 1991 года в Чечено-Ингушской Республике. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/274" target="_blank">
+                        Ельцин Б. Н. Указ Президента РСФСР № 178 О введении чрезвычайного положения в Чечено-Ингушской Республике. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/275" target="_blank">
+                        Верховный Совет РСФСР. Постановление ВС РСФСР № 1855-I. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 9. srpna 2026</span> <span>verze 1.1</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0031" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0031.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

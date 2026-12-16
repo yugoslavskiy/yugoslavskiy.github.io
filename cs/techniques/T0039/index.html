@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0039/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0039/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0039/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0039/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0039/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0039/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0039/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Spolčení s třetí stranou za zády národa, technika T0039 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0039/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Spolčení s třetí stranou za zády národa, technika T0039 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0039/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0039/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0039/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0039/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0039/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0003/">Uchvácení správy</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Spolčení s třetí stranou za zády národa</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0039</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0003/">Uchvácení správy</a>, <a href="/cs/tactics/TA0002/">Příprava na zabrání</a></span> <span id="card-platforms">Nochčiové (Čečenci), Ukrajinci</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou s dalšími geopolitickými hráči uzavírat tajné nebo otevřené diplomatické dohody o rozdělení sfér vlivu a zcela přitom ignorovat suverenitu a zájmy původního národa. Tato technika se používá k diplomatické přípravě na zabrání a k následnému uchvácení správy. Dohody za zády kolonizované společnosti umožňují agresorovi připravit ji o možné mezinárodní spojence, legitimizovat okupaci na zahraničněpolitické úrovni a bez překážek rozkouskovat území místního obyvatelstva.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">14</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v procedurách" aria-label="Hledat v procedurách"></label>
+  <button type="button" class="dc-sort" data-oldest="od nejstarších" data-newest="od nejnovějších"><span class="dc-sort-l">Řazení:</span> <span class="dc-sort-v">od nejstarších</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Všechny národy"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa jakmile se politické zájmy změnily, moskva přistoupila na separátní mír se svým nedávným nepřítelem – polskem, přičemž vyjednávala za zády ukrajinského spojence: „prioritou jednání byly územní a finanční otázky a také podmínky elekce (zvolení) ruského cara na polský trůn“(citation: енциклопедія історії україни: т. 1 2003) – osud kozáckých zemí se v tomto handlu stal platidlem. jednání se vedla v obci niemieża u vilna od srpna 1656; příměří bylo podepsáno 24. října(citation: енциклопедія історії україни: т. 1 2003)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1656-10-01 00:00:00+00:00" data-seen="Říjen 1656">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1656</span>
+                <span class="dc-proc-t">
+Vilenské příměří                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0002/" data-kind="campaign" data-id="C0002">Vilenské příměří (1656)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Jakmile se politické zájmy změnily, Moskva přistoupila na separátní mír se svým nedávným nepřítelem – Polskem, přičemž vyjednávala za zády ukrajinského spojence: „Prioritou jednání byly územní a finanční otázky a také podmínky elekce (zvolení) ruského cara na polský trůn“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span> – osud kozáckých zemí se v tomto handlu stal platidlem. Jednání se vedla v obci Niemieża u Vilna od srpna 1656; příměří bylo podepsáno 24. října<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0002.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0002.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa oficiální rozdělení ukrajinských zemí mezi dva sousední státy. smlouvu podepsali výhradně zástupci moskvy a varšavy: „uzavřeno 30. 1. (9. 2.) ve vsi andrušovo u smolenska na 13,5 roku. ruskou delegaci vedl okolničí a. l. ordin-naščokin, polskou – komisař j. hlebowicz“(citation: андрусовское перемирие 1667 2005). názor samotné autonomie byl zcela ignorován: „zájmy hetmanů a ukrajiny se přitom samozřejmě nebraly v úvahu“(citation: мазепа 2007). zvláštní uzel tajné dohody - kyjev: článek 7 andrušovské smlouvy (30. ledna 1667) ukládal, že „samo město kyjev… má být vydáno a vyklizeno… to jest do dvou let, počítáno od nynější smlouvy… v příštím roce 1669, v měsíci dubnu, 15. dne“(citation: полное собрание законов российской империи. т. i 1830); „moskva ho potom nevydala“(citation: ілюстрована історія україни 1921) - a v roce 1686 legalizovala to, co si ponechala, když „za kyjev doplatila ještě jednou“ (viz kampaň „věčný mír“). schéma „území za peníze“ je založeno tamtéž: článek 34 zaznamenává souhlas cara alexeje vyplatit „nějakou důstojnou sumu z pokladny k uspokojení šlechty, vyhnanců… z části ukrajiny postoupené na stranu jeho carského veličenstva“(citation: полное собрание законов российской империи. т. i 1830) - částku odložili na příští poselstva."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1667-01-01 00:00:00+00:00" data-seen="Leden 1667">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1667</span>
+                <span class="dc-proc-t">
+Andrušovské příměří                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0005/" data-kind="campaign" data-id="C0005">Andrušovské příměří (1667)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Oficiální rozdělení ukrajinských zemí mezi dva sousední státy. Smlouvu podepsali výhradně zástupci Moskvy a Varšavy: „Uzavřeno 30. 1. (9. 2.) ve vsi Andrušovo u Smolenska na 13,5 roku. Ruskou delegaci vedl okolničí A. L. Ordin-Naščokin, polskou – komisař J. Hlebowicz“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Дубовицкий А. Б. Андрусовское перемирие 1667. 2005." data-reference="Андрусовское перемирие 1667 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/187" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Názor samotné autonomie byl zcela ignorován: „Zájmy hetmanů a Ukrajiny se přitom samozřejmě nebraly v úvahu“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Zvláštní uzel tajné dohody - Kyjev: článek 7 Andrušovské smlouvy (30. ledna 1667) ukládal, že „samo město Kyjev… má být vydáno a vyklizeno… to jest do dvou let, počítáno od nynější smlouvy… v příštím roce 1669, v měsíci dubnu, 15. dne“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Второе отделение Собственной Его Императорского Величества канцелярии. Полное собрание законов Российской империи. Т. I. 1830." data-reference="Полное собрание законов Российской империи. Т. I 1830"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/312" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>; „Moskva ho potom nevydala“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Грушевський М. С. Ілюстрована історія України. 1921." data-reference="Ілюстрована історія України 1921"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/250" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span> - a v roce 1686 legalizovala to, co si ponechala, když „za Kyjev doplatila ještě jednou“ (viz kampaň „Věčný mír“). Schéma „území za peníze“ je založeno tamtéž: článek 34 zaznamenává souhlas cara Alexeje vyplatit „nějakou důstojnou sumu z pokladny k uspokojení šlechty, vyhnanců… z části Ukrajiny postoupené na stranu Jeho carského Veličenstva“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Второе отделение Собственной Его Императорского Величества канцелярии. Полное собрание законов Российской империи. Т. I. 1830." data-reference="Полное собрание законов Российской империи. Т. I 1830"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/312" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span> - částku odložili na příští poselstva.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0005.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0005.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa rozdělení sfér vlivu za zády ukrajinského spojence, které doprovázel finanční obchod o území: podle smlouvy z roku 1686 se moskva zavázala „odpočítat sto čtyřicet šest tisíc moskevských rublů a odevzdat je republice obou národů“(citation: сборник грамот и договоров о присоединении царств и областей 1922)(citation: мазепа 2007)(citation: иван мазепа и российская империя. история «предательства» 2011). ukrajinská historiografie zaznamenala tento obchod jako obyčejnou koupi a prodej - hruševskyj: moskva „uzavřela s polskem věčnou dohodu (a přitom za kyjev doplatila ještě jednou 146 tisíc rublů)“(citation: ілюстрована історія україни 1921)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1686-01-01 00:00:00+00:00" data-seen="Leden 1686">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1686</span>
+                <span class="dc-proc-t">
+„Věčný mír“ s Polskem                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0009/" data-kind="campaign" data-id="C0009">„Věčný mír“ s Polskem (1686)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rozdělení sfér vlivu za zády ukrajinského spojence, které doprovázel finanční obchod o území: podle smlouvy z roku 1686 se Moskva zavázala „odpočítat sto čtyřicet šest tisíc moskevských rublů a odevzdat je Republice obou národů“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Пазухин А. А. Сборник грамот и договоров о присоединении царств и областей. 1922." data-reference="Сборник грамот и договоров о присоединении царств и областей 1922"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/162" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Ukrajinská historiografie zaznamenala tento obchod jako obyčejnou koupi a prodej - Hruševskyj: Moskva „uzavřela s Polskem věčnou dohodu (a přitom za Kyjev doplatila ještě jednou 146 tisíc rublů)“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Грушевський М. С. Ілюстрована історія України. 1921." data-reference="Ілюстрована історія України 1921"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/250" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0009.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0009.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa zákulisní rozdělení ukrajiny podél dněpru: „věčným mírem“ z roku 1686 moskva oficiálně postoupila pravobřeží varšavě, bez účasti a souhlasu samotných ukrajinců. o osudu pravobřežního kozáctva rozhodovala cizí hlavní města: zákaz z roku 1699 toto rozdělení uskutečnil a palijovi kozáci proti němu „navzdory podmínkám ‚věčného míru‘ 1686“ dál bojovali za sjednocení obou břehů(citation: енциклопедія історії україни: т. 8 2011)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1699-01-01 00:00:00+00:00" data-seen="Leden 1699">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1699</span>
+                <span class="dc-proc-t">
+Likvidace kozáctva v Pravobřežní Ukrajině                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0026/" data-kind="campaign" data-id="C0026">Likvidace kozáctva v Pravobřežní Ukrajině (1699)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Zákulisní rozdělení Ukrajiny podél Dněpru: „Věčným mírem“ z roku 1686 Moskva oficiálně postoupila Pravobřeží Varšavě, bez účasti a souhlasu samotných Ukrajinců. O osudu pravobřežního kozáctva rozhodovala cizí hlavní města: zákaz z roku 1699 toto rozdělení uskutečnil a Palijovi kozáci proti němu „Navzdory podmínkám ‚Věčného míru‘ 1686“ dál bojovali za sjednocení obou břehů<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/195" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0026.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0026.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa diplomatický aparát moskevského carství uzavřel s kalmyckými silami spojeneckou dohodu o společném postupu proti původnímu obyvatelstvu: historik j. z. achmadov konstatuje, že 30. září 1708 „byla na jednání petrova vojevůdce p. m. apraksina s kalmyckým chánem ajukou uzavřena dohoda o osmi článcích, včetně článku ‚o pronásledování čečenců a nogajců‘“(citation: чечено-русские отношения в xviii веке. исследования и материалы. том i 2019)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1708-01-01 00:00:00+00:00" data-seen="Leden 1708">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1708</span>
+                <span class="dc-proc-t">
+Potlačení povstání Murata Kučukova a teror proti původnímu obyvatelstvu                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1126/" data-kind="campaign" data-id="C1126">Potlačení povstání Murata Kučukova a teror proti původnímu obyvatelstvu (1708)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Diplomatický aparát Moskevského carství uzavřel s kalmyckými silami spojeneckou dohodu o společném postupu proti původnímu obyvatelstvu: historik J. Z. Achmadov konstatuje, že 30. září 1708 „byla na jednání Petrova vojevůdce P. M. Apraksina s kalmyckým chánem Ajukou uzavřena dohoda o osmi článcích, včetně článku ‚o pronásledování Čečenců a Nogajců‘“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/94" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1126.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1126.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa rozpad protimoskevské koalice zevnitř: na pravobřeží tatarští spojenci zradili kozáky a začali zajímat civilní obyvatelstvo – „tataři neposlouchali orlyka, rozptýlili se v nájezdnických oddílech a začali po ukrajinských vsích brát jasyr“(citation: мазепинцы 1885). sám orlyk psal švédskému králi: „jakých pod měsícem neslýchaných ukrutností se tehdy divocí tataři nedopustili!“(citation: мазепинцы 1885)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1711-01-01 00:00:00+00:00" data-seen="Leden 1711">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1711</span>
+                <span class="dc-proc-t">
+Tažení Pylypa Orlyka na Pravobřeží                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0027/" data-kind="campaign" data-id="C0027">Tažení Pylypa Orlyka na Pravobřeží (1711)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rozpad protimoskevské koalice zevnitř: na Pravobřeží tatarští spojenci zradili kozáky a začali zajímat civilní obyvatelstvo – „Tataři neposlouchali Orlyka, rozptýlili se v nájezdnických oddílech a začali po ukrajinských vsích brát jasyr“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Костомаров Н. И. Мазепинцы. 1885." data-reference="Мазепинцы 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/156" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Sám Orlyk psal švédskému králi: „Jakých pod měsícem neslýchaných ukrutností se tehdy divocí Tataři nedopustili!“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Костомаров Н. И. Мазепинцы. 1885." data-reference="Мазепинцы 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/156" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0027.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0027.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa diplomatický aparát moskevského carství využíval loajální elity sousedních národů ke společným ozbrojeným akcím proti společenstvím nochčiů: historik j. z. achmadov konstatuje, že v roce 1718 byla podniknuta výprava do zemí nochčiů silami „kabardských knížat, spojenců petra i.“(citation: чечено-русские отношения в xviii веке. исследования и материалы. том i 2019)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1718-01-01 00:00:00+00:00" data-seen="Leden 1718">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1718–1721</span>
+                <span class="dc-proc-t">
+Loupežné výpravy kozáků a spojeneckých knížat                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1128/" data-kind="campaign" data-id="C1128">Loupežné výpravy kozáků a spojeneckých knížat (1718–1721)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Diplomatický aparát Moskevského carství využíval loajální elity sousedních národů ke společným ozbrojeným akcím proti společenstvím Nochčiů: historik J. Z. Achmadov konstatuje, že v roce 1718 byla podniknuta výprava do zemí Nochčiů silami „kabardských knížat, spojenců Petra I.“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/94" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1128.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1128.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa diplomatický aparát ruského impéria získával loajální síly sousedních národů pro společné ozbrojené akce proti společenstvím nochčiů: historik š. b. achmadov konstatuje, že součástí vojenské výpravy roku 1722 byl „ozbrojený oddíl kalmyků, vyslaný ajuka-chánem na žádost cara, v počtu 3730 mužů“(citation: чечня и ингушетия в xviii - начале xix века 2002)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0009"
+                 data-date="1722-01-01 00:00:00+00:00" data-seen="Leden 1722">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1722</span>
+                <span class="dc-proc-t">
+Potlačení povstání, vojenská intervence a nucené stvrzení poddanství                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1129/" data-kind="campaign" data-id="C1129">Potlačení povstání, vojenská intervence a nucené stvrzení poddanství (1722)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Diplomatický aparát Ruského impéria získával loajální síly sousedních národů pro společné ozbrojené akce proti společenstvím Nochčiů: historik Š. B. Achmadov konstatuje, že součástí vojenské výpravy roku 1722 byl „ozbrojený oddíl Kalmyků, vyslaný Ajuka-chánem na žádost cara, v počtu 3730 mužů“<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002." data-reference="Чечня и Ингушетия в XVIII - начале XIX века 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/66" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1129.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1129.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa podpis kučuk-kajnardžské smlouvy: diplomatické odříznutí krymu od osmanské říše prostřednictvím fiktivní „nezávislosti“ – „ani ruský dvůr, ani osmanská porta se nesmějí pod žádnou záminkou vměšovat ani do volby a nastolení zmíněného chána, ani do jejich domácích, politických, občanských a vnitřních záležitostí“(citation: кючук-кайнарджийский мирный договор 1774) – jako příprava následné anexe."
+                 data-people="Ukrajinci"
+                 data-groups="G0009"
+                 data-tools="S0009"
+                 data-date="1768-01-01 00:00:00+00:00" data-seen="Leden 1768">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1768–1774</span>
+                <span class="dc-proc-t">
+Rusko-turecká válka a kučuk-kajnardžská smlouva                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0032/" data-kind="campaign" data-id="C0032">Rusko-turecká válka a kučuk-kajnardžská smlouva (1768–1774)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Podpis Kučuk-kajnardžské smlouvy: diplomatické odříznutí Krymu od Osmanské říše prostřednictvím fiktivní „nezávislosti“ – „ani ruský dvůr, ani Osmanská Porta se nesmějí pod žádnou záminkou vměšovat ani do volby a nastolení zmíněného chána, ani do jejich domácích, politických, občanských a vnitřních záležitostí“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Российская империя, Османская империя. Кючук-Кайнарджийский мирный договор. 1774." data-reference="Кючук-Кайнарджийский мирный договор 1774"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/146" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span> – jako příprava následné anexe.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0032.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0032.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa diplomatické spolčení velmocí za zády národů čtvrcené republiky: „druhé dělení polska provedlo rusko společně s pruskem“(citation: енциклопедія історії україни: т. 8 2011), třetího se zúčastnily všechny tři monarchie – o osudu pravobřeží se rozhodovalo v petrohradě, berlíně a vídni."
+                 data-people="Ukrajinci"
+                 data-groups="G0009"
+                 data-tools="S0009"
+                 data-date="1793-01-01 00:00:00+00:00" data-seen="Leden 1793">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1793–1795</span>
+                <span class="dc-proc-t">
+Druhé a třetí dělení Republiky obou národů                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0037/" data-kind="campaign" data-id="C0037">Druhé a třetí dělení Republiky obou národů (1793–1795)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Diplomatické spolčení velmocí za zády národů čtvrcené republiky: „Druhé dělení Polska provedlo Rusko společně s Pruskem“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/195" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>, třetího se zúčastnily všechny tři monarchie – o osudu Pravobřeží se rozhodovalo v Petrohradě, Berlíně a Vídni.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0037.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0037.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa podpis rižské mírové smlouvy v březnu 1921: zákulisní rozdělení sfér vlivu a území ukrajiny s polskem za zády ukrajinského národa, legalizované formální účastí loutkové ukrajinské ssr(citation: україна й українці в постімперську добу (1917—1939) 2021)."
+                 data-people="Ukrajinci"
+                 data-groups="G0013"
+                 data-tools="S0009"
+                 data-date="1919-06-01 00:00:00+00:00" data-seen="Červen 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1919–1921</span>
+                <span class="dc-proc-t">
+Institucionální pohlcení prostřednictvím „vojensko-politického svazu“                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0075/" data-kind="campaign" data-id="C0075">Institucionální pohlcení prostřednictvím „vojensko-politického svazu“ (1919–1921)</a></span> <span><a href="/cs/groups/G0013/" data-kind="group" data-id="G0013">Sovětské Rusko (RSFSR)</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Podpis Rižské mírové smlouvy v březnu 1921: zákulisní rozdělení sfér vlivu a území Ukrajiny s Polskem za zády ukrajinského národa, legalizované formální účastí loutkové Ukrajinské SSR<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/25" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0075.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0075.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa rozdělení východní evropy za zády jejích národů: tajný protokol stanovil, že „v případě územně-politického přeuspořádání oblastí náležejících k polskému státu bude hranice sfér zájmů německa a sssr probíhat přibližně po linii řek narew, visla a san“(citation: секретный дополнительный протокол к договору о ненападении между германией и ссср 1939). o půl století později sjezd lidových poslanců sssr „uznává tajné protokoly za právně neudržitelné a neplatné od okamžiku jejich podpisu“(citation: постановление съезда народных депутатов ссср о секретных протоколах 1989). invaze byla kryta molotovovou nótou polskému velvyslanci grzybowskému (17. září 1939): „polský stát a jeho vláda fakticky přestaly existovat“(citation: нота правительства ссср послу польши 1939)."
+                 data-people="Ukrajinci"
+                 data-groups="G0010"
+                 data-tools="S0009"
+                 data-date="1939-09-17 00:00:00+00:00" data-seen="Září 1939">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1939–1941</span>
+                <span class="dc-proc-t">
+Anexe a sovětizace západní Ukrajiny                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0081/" data-kind="campaign" data-id="C0081">Anexe a sovětizace západní Ukrajiny (1939–1941)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rozdělení východní Evropy za zády jejích národů: tajný protokol stanovil, že „V případě územně-politického přeuspořádání oblastí náležejících k polskému státu bude hranice sfér zájmů Německa a SSSR probíhat přibližně po linii řek Narew, Visla a San“<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Германия, СССР. Секретный дополнительный протокол к Договору о ненападении между Германией и СССР. 1939." data-reference="Секретный дополнительный протокол к Договору о ненападении между Германией и СССР 1939"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/166" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. O půl století později Sjezd lidových poslanců SSSR „uznává tajné protokoly za právně neudržitelné a neplatné od okamžiku jejich podpisu“<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Съезд народных депутатов СССР. Постановление Съезда народных депутатов СССР о секретных протоколах. 1989." data-reference="Постановление Съезда народных депутатов СССР о секретных протоколах 1989"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/172" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Invaze byla kryta Molotovovou nótou polskému velvyslanci Grzybowskému (17. září 1939): „Polský stát a jeho vláda fakticky přestaly existovat“<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Молотов В. М. Нота правительства СССР послу Польши. 1939." data-reference="Нота правительства СССР послу Польши 1939"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/165" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0081.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0081.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa koordinace postupu s prosovětskou vládou polska při ničení ukrajinského podzemí: akce „visla“ „byla jako deportační podrobně připravována a prováděna polskými úřady“, ale její provedení „se koordinovalo se stranickými a sovětskými mocenskými orgány sssr“ - sovětské velení přesunulo „ze lvovské obl. jednu tankovou divizi, zvláštní jednotky nkvd a zablokovalo pohraničními vojsky ukrajinsko-polskou hranici“(citation: енциклопедія історії україни: т. 1 2003)."
+                 data-people="Ukrajinci"
+                 data-groups="G0010"
+                 data-tools="S0009"
+                 data-date="1944-01-01 00:00:00+00:00" data-seen="Leden 1944">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1944–1951</span>
+                <span class="dc-proc-t">
+Potlačení odporu UPA a operace „Visla“                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0084/" data-kind="campaign" data-id="C0084">Potlačení odporu UPA a operace „Visla“ (1944–1951)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Koordinace postupu s prosovětskou vládou Polska při ničení ukrajinského podzemí: akce „Visla“ „byla jako deportační podrobně připravována a prováděna polskými úřady“, ale její provedení „se koordinovalo se stranickými a sovětskými mocenskými orgány SSSR“ - sovětské velení přesunulo „ze Lvovské obl. jednu tankovou divizi, zvláštní jednotky NKVD a zablokovalo pohraničními vojsky ukrajinsko-polskou hranici“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0084.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0084.T0039</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="spolčení s třetí stranou za zády národa pokus dohodnout se s lídrem usa za zády kyjeva a pod hrozbou rozčlenění ukrajiny zablokovat její euroatlantickou integraci: vstup ukrajiny do nato vytvoří „pole konfliktu pro vás i pro nás, dlouhodobou konfrontaci“, a moskva, opírající se o protinatovské síly, „bude pracovat na tom, aby nato připravila o možnost rozšiřování. rusko tam bude neustále vytvářet problémy“(citation: memorandum of conversation: meeting with president of russia (sochi) 2008). podle převyprávění zdroje „kommersantu“ přímo ze summitu: „ty přece chápeš, georgi, že ukrajina — to není ani stát! co je to ukrajina? část jejích území — to je východní evropa, a část, a to značná, je darem od nás!“ - s průhlednou narážkou, „že rusko může začít s odtržením krymu a východní ukrajiny“(citation: блок нато разошелся на блокпакеты 2008)."
+                 data-people="Ukrajinci"
+                 data-groups="G0011"
+                 data-tools="S0009"
+                 data-date="2008-04-01 00:00:00+00:00" data-seen="Duben 2008">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">2008</span>
+                <span class="dc-proc-t">
+Diplomatický útok proti rozšíření NATO                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0098/" data-kind="campaign" data-id="C0098">Diplomatický útok proti rozšíření NATO (2008)</a></span> <span><a href="/cs/groups/G0011/" data-kind="group" data-id="G0011">Ruská federace</a></span> <span><a href="/cs/software/S0009/" data-kind="tool" data-id="S0009">Diplomacie</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Pokus dohodnout se s lídrem USA za zády Kyjeva a pod hrozbou rozčlenění Ukrajiny zablokovat její euroatlantickou integraci: vstup Ukrajiny do NATO vytvoří „pole konfliktu pro vás i pro nás, dlouhodobou konfrontaci“, a Moskva, opírající se o protinatovské síly, „bude pracovat na tom, aby NATO připravila o možnost rozšiřování. Rusko tam bude neustále vytvářet problémy“<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Білий дім. Memorandum of Conversation: Meeting with President of Russia (Sochi). 2008." data-reference="Memorandum of Conversation: Meeting with President of Russia (Sochi) 2008"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/220" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Podle převyprávění zdroje „Kommersantu“ přímo ze summitu: „Ty přece chápeš, Georgi, že Ukrajina — to není ani stát! Co je to Ukrajina? Část jejích území — to je východní Evropa, a část, a to značná, je darem od nás!“ - s průhlednou narážkou, „že Rusko může začít s odtržením Krymu a východní Ukrajiny“<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Коммерсантъ. Блок НАТО разошелся на блокпакеты. 2008." data-reference="Блок НАТО разошелся на блокпакеты 2008"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/318" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0098.T0039/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0098.T0039</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0003/">Uchvácení správy</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0132/"><span aria-hidden="true">←</span>Pronikání do místních politických struktur</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0105/"><span aria-hidden="true">→</span>Totální ničení infrastruktury</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/185" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/187" target="_blank">
+                        Дубовицкий А. Б. Андрусовское перемирие 1667. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/312" target="_blank">
+                        Второе отделение Собственной Его Императорского Величества канцелярии. Полное собрание законов Российской империи. Т. I. 1830.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/250" target="_blank">
+                        Грушевський М. С. Ілюстрована історія України. 1921.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/162" target="_blank">
+                        Пазухин А. А. Сборник грамот и договоров о присоединении царств и областей. 1922.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/4" target="_blank">
+                        Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/195" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/94" target="_blank">
+                        Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/156" target="_blank">
+                        Костомаров Н. И. Мазепинцы. 1885.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/66" target="_blank">
+                        Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/146" target="_blank">
+                        Российская империя, Османская империя. Кючук-Кайнарджийский мирный договор. 1774.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/25" target="_blank">
+                        Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/166" target="_blank">
+                        Германия, СССР. Секретный дополнительный протокол к Договору о ненападении между Германией и СССР. 1939.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/172" target="_blank">
+                        Съезд народных депутатов СССР. Постановление Съезда народных депутатов СССР о секретных протоколах. 1989.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/165" target="_blank">
+                        Молотов В. М. Нота правительства СССР послу Польши. 1939.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/220" target="_blank">
+                        Білий дім. Memorandum of Conversation: Meeting with President of Russia (Sochi). 2008.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/318" target="_blank">
+                        Коммерсантъ. Блок НАТО разошелся на блокпакеты. 2008.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 9. srpna 2026</span> <span>verze 1.1</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0039" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0039.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

@@ -27,6 +27,10 @@
         var legend = root.querySelectorAll('.emp-legend li'), text = root.querySelector('.emp-text');
         var more = root.querySelector('.emp-more'), play = root.querySelector('.emp-play'), strip = root.querySelector('.emp-years');
         var lang = root.getAttribute('data-lang') || 'ru';
+        // язык карты (ru, en, uk): у страницы на другом языке - английский; тексты шагов без своего языка берутся на нём
+        var mapLang = root.getAttribute('data-map-lang') || lang;
+        // месяцы и вид даты: дату шага на языке без текстов в файле карты скрипт пишет сам из поля d
+        var months = (root.getAttribute('data-months') || '').split(' '), dateFormat = root.getAttribute('data-date-format') || '';
         var current = years.length - 1, timer = null;
         var auto = !calm && 'IntersectionObserver' in window;   // карта сама пройдёт шаги от первого до последнего
         var picked = false;                     // читатель сам выбрал шаг, открыл описание или экскурсию: автопрогон не нужен
@@ -41,8 +45,10 @@
         // Неразрывные пробелы в тексте шага: короткое слово не остаётся в конце строки, число не отрывается от слова
         // за ним, тире не начинает строку, составное слово и диапазон лет не рвутся по дефису. Слова не меняются.
         var NB_SHORT = /(^|[\s\u00a0(\u00ab\u201e\u201c"])([A-Za-z\u0400-\u04ff]{1,2}) (?=\S)/g;
+        var NB_SHORT_LATIN = /(^|[\s\u00a0(\u00ab\u201e\u201c"])([A-Za-z\u00c0-\u024f]{1,2}) (?=\S)/g;   // польский, чешский: «że», «až»
         function nb(t) {
             if (lang === 'ru' || lang === 'uk') t = t.replace(NB_SHORT, '$1$2\u00a0').replace(NB_SHORT, '$1$2\u00a0');   // два прохода: короткие слова подряд
+            else if (lang === 'pl' || lang === 'cs') t = t.replace(NB_SHORT_LATIN, '$1$2\u00a0').replace(NB_SHORT_LATIN, '$1$2\u00a0');
             return t.replace(/(\d) (?=[A-Za-z\u0400-\u04ff])/g, '$1\u00a0').replace(/ ([-\u2013\u2014]) /g, '\u00a0$1 ')
                     .replace(/([A-Za-z\u0400-\u04ff\d])-(?=[A-Za-z\u0400-\u04ff\d])/g, '$1-\u2060');
         }
@@ -100,7 +106,22 @@
         }
 
         // ---------- свежие шаги с сайта карты ----------
-        function local(texts) { return (texts && (texts[lang] || texts.ru)) || ''; }
+        function local(texts) { return (texts && (texts[lang] || texts[mapLang] || texts.ru)) || ''; }
+
+        // дата шага: из файла карты на языке страницы, иначе - из поля d по месяцам и виду даты сайта
+        function stepDate(s) {
+            var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.d || '');
+            if ((s.date && s.date[lang]) || !p || months.length !== 12 || !dateFormat) return local(s.date);
+            return dateFormat.replace('{day}', String(+p[3])).replace('{month}', months[+p[2] - 1]).replace('{year}', p[1]);
+        }
+
+        // площадь: «16.96 million km²» файла карты - в виде языка страницы, если карта его не знает
+        var areaFormat = root.getAttribute('data-area-format') || '';
+        function stepArea(s) {
+            var n = /^[\d.]+/.exec((s.area && s.area.en) || '');
+            if ((s.area && s.area[lang]) || !n || !areaFormat) return local(s.area);
+            return areaFormat.replace('{n}', n[0].replace('.', ','));
+        }
 
         function str(v) { return typeof v === 'string'; }
 
@@ -144,8 +165,8 @@
                 b.type = 'button';
                 b.className = 'emp-y';
                 b.setAttribute('aria-pressed', 'false');
-                b.setAttribute('data-area', local(s.area));
-                b.setAttribute('data-date', local(s.date));
+                b.setAttribute('data-area', stepArea(s));
+                b.setAttribute('data-date', stepDate(s));
                 b.setAttribute('data-text', local(s.text));
                 b.setAttribute('data-d', s.d || s.year);   // дата шага: по ней шкала лет ставит шаг внутри года
                 b.textContent = s.year;
@@ -153,8 +174,9 @@
             });
             strip.style.setProperty('--emp-n', m.steps.length);
             for (k = 0; k < legend.length; k++) {
-                var label = local(m.legend[legend[k].getAttribute('data-k')]);
-                if (label) {
+                var words = m.legend[legend[k].getAttribute('data-k')], label = local(words);
+                // знаки на языке, которого нет в файле карты, написала сборка: английскими их не заменять
+                if (label && !(areaFormat && !words[lang])) {
                     while (legend[k].lastChild && legend[k].lastChild.nodeType === 3) legend[k].removeChild(legend[k].lastChild);
                     legend[k].appendChild(document.createTextNode(label));
                 }
@@ -273,8 +295,8 @@
             for (var k = 0; k < 4; k++) v[k] = Math.round(v[k]);
             var busy = liveBusy();
             for (k = 0; k < busy.length; k++) busy[k] = busy[k].join(',');
-            // язык страницы - для подписей самой карты (русская версия - без ключа); названия стран от него не зависят
-            liveFrame.src = liveUrl + '?embed=' + encodeURIComponent(liveEmbed) + '&bare=1' + (lang === 'en' || lang === 'uk' ? '&lang=' + lang : '') +
+            // язык карты - для подписей самой карты (русская версия - без ключа); названия стран от него не зависят
+            liveFrame.src = liveUrl + '?embed=' + encodeURIComponent(liveEmbed) + '&bare=1' + (mapLang !== 'ru' ? '&lang=' + mapLang : '') +
                 '&theme=' + liveTheme() + '&rect=' + v.join(',') + (busy.length ? '&busy=' + busy.join(';') : '');
             panel.insertBefore(liveFrame, svg.nextSibling);
         }

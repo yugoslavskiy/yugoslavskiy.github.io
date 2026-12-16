@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0109/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0109/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0109/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0109/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0109/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0109/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0109/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Pozorowanie woli narodu, technika T0109 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0109/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Pozorowanie woli narodu, technika T0109 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0109/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0109/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0109/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0109/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0109/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0005/">Utrwalenie</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Pozorowanie woli narodu</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0109</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0005/">Utrwalenie</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą organizować fikcyjne procedury wyborcze (referenda, wybory) w warunkach okupacji, braku wolności słowa i presji wojskowej. Pozorowanie procesów demokratycznych pozwala kolonizatorowi formalnie zalegalizować reżim lub proces aneksji, zapewniając prawne i polityczne utrwalenie kontroli nad terytorium w oczach własnego społeczeństwa i społeczności międzynarodowej.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">6</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="pozorowanie woli narodu formalne ustanowienie reżimu okupacyjnego przez fikcyjne procedury. zastraszoną rzezią starszyznę zmuszono, by zagłosowała na kandydata wygodnego dla metropolii: „po zakończeniu tego aktu odbyła się egzekucja starszyzny pojmanej w baturynie, a potem formalne wybory nowego hetmana. w powstałych warunkach starszyzna po prostu zatwierdziła skoropadskiego, którego przedstawił piotr”(citation: мазепа 2007)(citation: иван мазепа и российская империя. история «предательства» 2011)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0010"
+                 data-date="1708-10-01 00:00:00+00:00" data-seen="Październik 1708">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1708</span>
+                <span class="dc-proc-t">
+Przejście Mazepy na stronę Szwecji i rzeź Baturyna                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0012/" data-kind="campaign" data-id="C0012">Przejście Mazepy na stronę Szwecji i rzeź Baturyna (1708)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Formalne ustanowienie reżimu okupacyjnego przez fikcyjne procedury. Zastraszoną rzezią starszyznę zmuszono, by zagłosowała na kandydata wygodnego dla metropolii: „Po zakończeniu tego aktu odbyła się egzekucja starszyzny pojmanej w Baturynie, a potem formalne wybory nowego hetmana. W powstałych warunkach starszyzna po prostu zatwierdziła Skoropadskiego, którego przedstawił Piotr”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0012.T0109/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0012.T0109</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozorowanie woli narodu w grudniu 1917 roku bolszewicy przeprowadzili w charkowie fikcyjny „wszechukraiński” zjazd, żeby nadać zagarnięciu władzy w ukrainie pozór woli narodu. wybieralne zgromadzenia robotników i żołnierzy, przez które bolszewicy próbowali zagarnąć władzę, zjechały na prawdziwy wszechukraiński zjazd rad w kijowie 4–6 (17–19) grudnia 1917 roku. na prawdziwym zjeździe ukraińcy bolszewików prawie nie zauważyli: z ponad 2500 delegatów „bolszewików reprezentowało tylko 150”, a zjazd poparł centralną radę(citation: енциклопедія історії україни: т. 1 2003). komuniści postanowili się nie poddawać. zatonski (jeden z nich, później członek marionetkowego rządu w charkowie) wspominał: „zebrawszy się nielegalnie w lokalu związków zawodowych, delegaci zjazdu, sami bolszewicy, poza dwoma czy trzema lewicowymi eserowcami, postanowili ogłosić się pełnoprawnym zjazdem rad kraju, wybrać centralny komitet wykonawczy i rząd sowieckiej ukrainy oraz, po przeniesieniu się do charkowa, stanąć do otwartej walki z centralną radą”(citation: уривки з спогадів про українську революцію 1929). nowy „zjazd” zebrał się w mieście już zagarniętym przez wojska rosyjskie. historyk stanisław kulczycki pisze: „dzień przed rozpoczęciem zjazdu rad garnizon centralnej rady w charkowie został rozbrojony przez wojska w. antonowa-owsiejenki, któremu rada komisarzy ludowych poleciła zająć ukrainę siłą oręża”(citation: ленінська система влади і власності в окупованій україні. 1917—1923 2024). 9(22) grudnia w charkowie rozpoczął się obwodowy zjazd rad donbasu i krzyworoża. przy sprawdzaniu pełnomocnictw delegatów naliczono 77 osób z prawem głosu i jeszcze 6 bez prawa głosu. w donbasie i krzyworożu było 140 wybieralnych zgromadzeń robotników i żołnierzy, a delegatów przysłało tylko 46 z nich. według reguły poprzedniego zjazdu obwodowego obradować można było tylko przy delegatach z połowy tych zgromadzeń. zebrani w charkowie znieśli tę regułę w głosowaniu, 46 przeciw 18 przy 5 wstrzymujących się, i uznali, że mają prawo obradować. potem do zebranych zwrócili się delegaci, którzy odeszli z kijowa. większością 43 przeciw 11 zgromadzenie postanowiło „połączyć się z przedstawicielami zjazdu krajowego i nazwać zjazd «zjazdem rad delegatów robotniczych i żołnierskich ukrainy z udziałem części delegatów chłopskich»”(citation: сообщение о решении iii съезда советов донецкого и криворожского бассейнов в харькове объединиться с делегатами советов, прибывшими из киева, и провозгласить себя всеукраинским съездом советов 1917). tak zgromadzenie jednego obwodu zaczęło mówić w imieniu całej ukrainy. prawo do obrad przyznało sobie samo, znosząc własną regułę, że obradować można tylko przy delegatach z co najmniej połowy zgromadzeń obwodu. nową nazwę dało głosowanie 43 przeciw 11 w charkowskiej sali, a nie wybory: poza salą na ten zjazd nikt nie głosował. historyk władysław werstiuk nazywa go „naprędce zainscenizowanym alternatywnym zjazdem rad”: „200 delegatów reprezentowało na nim 89 rad i komitetów wojskowo-rewolucyjnych”, podczas gdy „samych tylko rad było w tym momencie w ukrainie ponad 300”(citation: нариси історії української революції 1917–1921 років: кн. 1 2011). historyczka łarysa jakubowa zauważa: delegatów chłopskich „prawie nie było”, a zastrzeżenie „z udziałem delegatów chłopskich” sowiecka historiografia później wyczyściła z nazwy zjazdu(citation: україна й українці в постімперську добу (1917—1939) 2021). w uchwale z 9(22) grudnia to zastrzeżenie jest(citation: сообщение о решении iii съезда советов донецкого и криворожского бассейнов в харькове объединиться с делегатами советов, прибывшими из киева, и провозгласить себя всеукраинским съездом советов 1917). większość ludności ukrainy została za drzwiami sali. zgromadzenie ogłosiło się wszechukraińskim zjazdem rad i proklamowało utworzenie sowieckiej - „niby to naprawdę ludowej” - ukraińskiej republiki ludowej(citation: україна й українці в постімперську добу (1917—1939) 2021)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0020"
+                 data-date="1917-12-01 00:00:00+00:00" data-seen="Grudzień 1917">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1917–1918</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: pierwsza inwazja i rząd marionetkowy                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0072/" data-kind="campaign" data-id="C0072">Wojna sowiecko-ukraińska: pierwsza inwazja i rząd marionetkowy (grudzień 1917 - kwiecień 1918)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0020/" data-kind="tool" data-id="S0020">Koncesjonowana opozycja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W grudniu 1917 roku bolszewicy przeprowadzili w Charkowie fikcyjny „wszechukraiński” zjazd, żeby nadać zagarnięciu władzy w Ukrainie pozór woli narodu. Wybieralne zgromadzenia robotników i żołnierzy, przez które bolszewicy próbowali zagarnąć władzę, zjechały na prawdziwy Wszechukraiński Zjazd Rad w Kijowie 4–6 (17–19) grudnia 1917 roku. Na prawdziwym zjeździe Ukraińcy bolszewików prawie nie zauważyli: z ponad 2500 delegatów „bolszewików reprezentowało tylko 150”, a zjazd poparł Centralną Radę<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Komuniści postanowili się nie poddawać. Zatonski (jeden z nich, później członek marionetkowego rządu w Charkowie) wspominał: „zebrawszy się nielegalnie w lokalu związków zawodowych, delegaci zjazdu, sami bolszewicy, poza dwoma czy trzema lewicowymi eserowcami, postanowili ogłosić się pełnoprawnym Zjazdem Rad Kraju, wybrać Centralny Komitet Wykonawczy i rząd Sowieckiej Ukrainy oraz, po przeniesieniu się do Charkowa, stanąć do otwartej walki z Centralną Radą”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Затонський В. П. Уривки з спогадів про українську революцію. 1929." data-reference="Уривки з спогадів про українську революцію 1929"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/492" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Nowy „zjazd” zebrał się w mieście już zagarniętym przez wojska rosyjskie. Historyk Stanisław Kulczycki pisze: „dzień przed rozpoczęciem zjazdu rad garnizon Centralnej Rady w Charkowie został rozbrojony przez wojska W. Antonowa-Owsiejenki, któremu Rada Komisarzy Ludowych poleciła zająć Ukrainę siłą oręża”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Кульчицький С. В. Ленінська система влади і власності в окупованій Україні. 1917—1923. 2024." data-reference="Ленінська система влади і власності в окупованій Україні. 1917—1923 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/494" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. 9(22) grudnia w Charkowie rozpoczął się obwodowy zjazd rad Donbasu i Krzyworoża. Przy sprawdzaniu pełnomocnictw delegatów naliczono 77 osób z prawem głosu i jeszcze 6 bez prawa głosu. W Donbasie i Krzyworożu było 140 wybieralnych zgromadzeń robotników i żołnierzy, a delegatów przysłało tylko 46 z nich. Według reguły poprzedniego zjazdu obwodowego obradować można było tylko przy delegatach z połowy tych zgromadzeń. Zebrani w Charkowie znieśli tę regułę w głosowaniu, 46 przeciw 18 przy 5 wstrzymujących się, i uznali, że mają prawo obradować. Potem do zebranych zwrócili się delegaci, którzy odeszli z Kijowa. Większością 43 przeciw 11 zgromadzenie postanowiło „połączyć się z przedstawicielami Zjazdu Krajowego i nazwać zjazd «zjazdem Rad Delegatów Robotniczych i Żołnierskich Ukrainy z udziałem części delegatów chłopskich»”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Известия Юга. Сообщение о решении III съезда Советов Донецкого и Криворожского бассейнов в Харькове объединиться с делегатами Советов, прибывшими из Киева, и провозгласить себя Всеукраинским съездом Советов. 1917." data-reference="Сообщение о решении III съезда Советов Донецкого и Криворожского бассейнов в Харькове объединиться с делегатами Советов, прибывшими из Киева, и провозгласить себя Всеукраинским съездом Советов 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/600" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Tak zgromadzenie jednego obwodu zaczęło mówić w imieniu całej Ukrainy. Prawo do obrad przyznało sobie samo, znosząc własną regułę, że obradować można tylko przy delegatach z co najmniej połowy zgromadzeń obwodu. Nową nazwę dało głosowanie 43 przeciw 11 w charkowskiej sali, a nie wybory: poza salą na ten zjazd nikt nie głosował. Historyk Władysław Werstiuk nazywa go „naprędce zainscenizowanym alternatywnym zjazdem Rad”: „200 delegatów reprezentowało na nim 89 rad i komitetów wojskowo-rewolucyjnych”, podczas gdy „samych tylko rad było w tym momencie w Ukrainie ponad 300”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Смолій В. А. та ін. Нариси історії Української революції 1917–1921 років: Кн. 1. 2011." data-reference="Нариси історії Української революції 1917–1921 років: Кн. 1 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/493" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Historyczka Łarysa Jakubowa zauważa: delegatów chłopskich „prawie nie było”, a zastrzeżenie „z udziałem delegatów chłopskich” sowiecka historiografia później wyczyściła z nazwy zjazdu<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/25" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. W uchwale z 9(22) grudnia to zastrzeżenie jest<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Известия Юга. Сообщение о решении III съезда Советов Донецкого и Криворожского бассейнов в Харькове объединиться с делегатами Советов, прибывшими из Киева, и провозгласить себя Всеукраинским съездом Советов. 1917." data-reference="Сообщение о решении III съезда Советов Донецкого и Криворожского бассейнов в Харькове объединиться с делегатами Советов, прибывшими из Киева, и провозгласить себя Всеукраинским съездом Советов 1917"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/600" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Większość ludności Ukrainy została za drzwiami sali. Zgromadzenie ogłosiło się Wszechukraińskim Zjazdem Rad i proklamowało utworzenie sowieckiej - „niby to naprawdę ludowej” - Ukraińskiej Republiki Ludowej<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/25" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0072.T0109/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0072.T0109</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozorowanie woli narodu zorganizowanie bezalternatywnego „zgromadzenia ludowego” pod kontrolą wojsk okupacyjnych, by nadać zagarnięciu formę prawną: „27 października we lwowie zgromadzenie ludowe zachodniej ukrainy 1939 przyjęło deklarację o ponownym zjednoczeniu zachodniej ukrainy z ukraińską srr, a 1 listopada rada najwyższa zsrr przyjęła ustawę o włączeniu zachodniej ukrainy w składzie usrr do zsrr”(citation: енциклопедія історії україни: т. 1 2003)."
+                 data-people="Ukraińcy"
+                 data-groups="G0010"
+                 data-tools="S0012"
+                 data-date="1939-09-17 00:00:00+00:00" data-seen="Wrzesień 1939">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1939–1941</span>
+                <span class="dc-proc-t">
+Aneksja i sowietyzacja Zachodniej Ukrainy                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0081/" data-kind="campaign" data-id="C0081">Aneksja i sowietyzacja Zachodniej Ukrainy (1939–1941)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Zorganizowanie bezalternatywnego „Zgromadzenia Ludowego” pod kontrolą wojsk okupacyjnych, by nadać zagarnięciu formę prawną: „27 października we Lwowie Zgromadzenie Ludowe Zachodniej Ukrainy 1939 przyjęło Deklarację o ponownym zjednoczeniu Zachodniej Ukrainy z Ukraińską SRR, a 1 listopada Rada Najwyższa ZSRR przyjęła ustawę o włączeniu Zachodniej Ukrainy w składzie USRR do ZSRR”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/185" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0081.T0109/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0081.T0109</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozorowanie woli narodu referendum z niejasnym sformułowaniem dla legitymizacji kontroli związkowej: karta do głosowania w referendum 17 marca 1991 roku proponowała głosować za „zachowaniem związku socjalistycznych republik radzieckich jako odnowionej federacji równoprawnych suwerennych republik”(citation: постановление вс ссср об организации референдума 1991) – przy czym treści „odnowionej federacji” nigdzie nie określono, a wynik wykorzystano potem jako mandat do nowego traktatu związkowego."
+                 data-people="Ukraińcy"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1991-03-17 00:00:00+00:00" data-seen="Marzec 1991">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1991</span>
+                <span class="dc-proc-t">
+Manipulacyjne referendum w sprawie zachowania ZSRR                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0093/" data-kind="campaign" data-id="C0093">Manipulacyjne referendum w sprawie zachowania ZSRR (marzec 1991)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Referendum z niejasnym sformułowaniem dla legitymizacji kontroli związkowej: karta do głosowania w referendum 17 marca 1991 roku proponowała głosować za „zachowaniem Związku Socjalistycznych Republik Radzieckich jako odnowionej federacji równoprawnych suwerennych republik”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Верховный Совет СССР. Постановление ВС СССР об организации референдума. 1991." data-reference="Постановление ВС СССР об организации референдума 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/178" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span> – przy czym treści „odnowionej federacji” nigdzie nie określono, a wynik wykorzystano potem jako mandat do nowego traktatu związkowego.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0093.T0109/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0093.T0109</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozorowanie woli narodu jesienią 1994 roku rosja napadła na czeczeńską republikę iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. rosja dwukrotnie przeprowadziła na zagarniętej ziemi iczkerii „wybory”, żeby przedstawić rząd marionetkowy jako wybrany przez naród(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+do jesieni 1995 roku armia rosyjska zagarnęła grozny, stolicę iczkerii, i równinę na północy republiki. 24 października 1995 roku rosja postawiła zawgajewa na czele rządu marionetkowego w groznym (więcej: „rząd marionetkowy”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+1 listopada 1995 roku marionetkowy parlament, zebrany z deputowanych z czasów sowieckich, wprowadził stanowisko szefa republiki. 5 listopada deputowani wyznaczyli wybory na to stanowisko na 16 grudnia, dzień wyborów do rosyjskiego parlamentu. 12 maja 1996 roku marionetkowi deputowani wyznaczyli wybory nowego parlamentu na 16 czerwca, dzień wyborów prezydenta rosji(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+od 16 listopada 1995 roku do dnia głosowania rosyjscy wojskowi na posterunkach kontrolnych wpuszczali do stanicy assinowskiej i wsi sernowodsk na zachodzie iczkerii tylko zameldowanych tam ludzi, a kandydatów i agitatorów nie wpuszczali (więcej: „blokada transportowa”). od 11 do 20 grudnia dowódca wojsk okupacyjnych szkirko zakazał wjeżdżać do groznego bez specjalnej przepustki. okupanci na posterunkach kontrolnych nie wpuszczali do miasta dziennikarzy z akredytacją(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+12 grudnia 1995 roku marionetkowy parlament pozwolił głosować w dowolnym lokalu wyborczym na podstawie dowolnego dokumentu(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). kontrolowane przez rosję komisje wyborcze republiki i groznego podały liczby wyborców w mieście, które różniły się dwukrotnie: 120 i 250 tysięcy(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: daily report: central eurasia (fbis-sov-95-242) 1995). obie komisje odmówiły pokazania spisów wyborców(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+pracownicy grupy wsparcia, misji organizacji bezpieczeństwa i współpracy w europie (obwe), na dni głosowania w grudniu 1995 roku wyjechali z iczkerii. międzynarodowych obserwatorów na wyborach nie było. 9 czerwca 1996 roku, tydzień przed nowymi wyborami, rząd marionetkowy ogłosił grupę wsparcia niepożądaną (więcej: „wydalanie i niedopuszczanie misji międzynarodowych”)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+6 grudnia 1995 roku rosyjscy żołnierze na posterunkach kontrolnych nie przepuścili do groznego delegatów z południa iczkerii i zjazd zwolenników chasbułatowa, byłego szefa parlamentu w moskwie, się nie odbył. 9 grudnia chasbułatow, główny rywal zawgajewa, zrezygnował z udziału w wyborach(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+od 14 do 17 grudnia 1995 roku okupanci prowadzili głosowanie na szefa republiki. wojska rosyjskie nie kontrolowały rejonu szalińskiego na południowy wschód od groznego ani górskich rejonów na południu i głosowania tam nie było. setki tysięcy obywateli iczkerii uciekły przed wojną z republiki i nie mogły głosować(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 18 grudnia kontrolowana przez rosję komisja wyborcza w groznym ogłosiła, że zagłosowało ponad 60% ludności i około 90% z nich wybrało zawgajewa(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). rusłan achtachanow, doradca prezydenta iczkerii dżochara dudajewa, 21 kwietnia 1996 roku opowiedział trybunałowi społecznemu rosyjskiej fundacji „głasnost” w moskwie o głosowaniu w samaszkach, wsi na zachodzie iczkerii: „mieszkańcy samaszek mówili, że u nich we wsi wyborów nie było. &lt;...&gt; tydzień po wyznaczonych wyborach pan zawgajew, siedząc w studiu telewizyjnym, dziękował ludności republiki, która tak gorąco go poparła. i powiedział, że najbardziej go poparła — 70-80 procent ludności — wieś samaszki”. według rusłana achtachanowa przed wyborami członkowie podporządkowanej rosji administracji wsi obeszli wieś i wpisali na listy paszporty i podpisy czeczenów. 99 procent głosujących 17 grudnia, według niego, pochodziło z tych list(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+14 grudnia 1995 roku podporządkowana rosji administracja gudermesu, drugiego co do wielkości miasta republiki, podała przez radio, że wybory i tak się odbędą i nikt nie będzie strzelał do ludzi, a siły zbrojne iczkerii tego dnia wyzwoliły miasto od okupantów. 17 grudnia o dziewiątej wieczorem, gdy tylko zamknięto lokale wyborcze, rosyjscy lotnicy zaczęli bombardować gudermes (więcej: „ataki bez rozróżnienia”)(citation: caught in the crossfire: civilians in gudermes and pervomayskoye 1996).
+
+10 czerwca 1996 roku w nazraniu, mieście w kontrolowanej przez rosję inguszetii, delegacje rosji i iczkerii zapisały w protokole o zawieszeniu broni, że wybory odbędą się po wycofaniu wojsk rosyjskich i rozbrojeniu armii iczkerii(citation: протокол заседания комиссий по переговорам о прекращении огня, военных действий и мерах по урегулированию вооруженного конфликта на территории чеченской республики 1996). po podpisaniu protokołu przedstawiciel prezydenta rosji w iczkerii łobow powiedział w groznieńskiej telewizji: „nie widzę poważnych powodów do ich [wyborów] odwołania lub przełożenia, jak tego żądają separatyści” (tak rosjanie nazywali rząd i siły zbrojne iczkerii)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 14-16 czerwca kolonizator przeprowadził wybory nowego parlamentu republiki i prezydenta rosji, choć jego armia pozostawała w iczkerii. irina diemientjewa, korespondentka moskiewskiej gazety „izwiestija”, napisała 20 czerwca: „jeszcze rano szesnastego… szef republiki [zawgajew] podał procent głosujących — 50. półtorej godziny później przewodniczący republikańskiego izbirkomu [komisji wyborczej]… przekazał tym samym dziennikarzom: do godziny 12 w południe zagłosowało 23 procent wyborców”. kontrolowana przez rosję komisja wyborcza w groznym ogłosiła, że zagłosowało ponad 60% wyborców i że prezydent rosji jelcyn zdobył w republice czeczeńskiej ponad połowę głosów(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 17 i 18 czerwca obwe oświadczyła, że wybory nie były wolne i uczciwe, a decyzja o ich przeprowadzeniu naruszyła protokoły z 10 czerwca o wycofaniu wojsk(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: rfe/rl newsline, 19 june 1996 1996)(citation: osce dismisses chechnya election 1996).
+
+16 czerwca 1996 roku nie głosowały gudermes i wsie baczi-jurt, alleroj i centoroj na wschodzie iczkerii. nie głosowały stanica szełkowska na północy republiki, miasto szali oraz wsie kurczałoj i wedeno na południowy wschód od groznego(citation: the war in chechnya 1999). po 16 czerwca urzędnicy i działacze społeczni republiki potwierdzili na piśmie, że wyborów nie było w gudermesie, a także w 64 wsiach, stanicach i osiedlach sześciu rejonów iczkerii, w tym tam, gdzie według oficjalnych danych stały wojska rosyjskie. podlegli rosji szefowie administracji podpisali część tych pism i potwierdzili je pieczęciami z godłem rosji, a jedno pismo - przewodniczący i sekretarz komisji wyborczej rejonu gudermeskiego(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 3 lipca, w drugiej turze wyborów, głosowania nie było w szali, nowych atagach, gechi i gechi-czu na południe od groznego. komisja wyborcza zamknęła lokal wyborczy w urus-martanie, mieście na południowy zachód od groznego, o czwartej po południu, ogłaszając, że zagłosowało tam już 98% wyborców. według protokołów komisji w drugiej turze w republice czeczeńskiej zagłosowało 74% wyborców i 73% z nich wybrało jelcyna, a centralna komisja wyborcza rosji poinformowała, że nie dostała żadnych informacji o naruszeniach(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+obrońcy praw człowieka z „memoriału” piszą, że w obu przypadkach wybory nie były prawdziwe, a wyborcy nie mogli swobodnie wyrazić swojej woli(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+w sierpniu 1996 roku siły zbrojne iczkerii wyzwoliły grozny od okupantów, zmuszając rosję, by zasiadła do stołu rokowań(citation: the war in chechnya 1999). 31 sierpnia 1996 roku podpisano porozumienia pokojowe w chasawjurcie (więcej: „fikcyjne traktaty”)(citation: хасавюртовские соглашения 1996). 31 grudnia 1996 roku ostatnie wojska rosyjskie opuściły republikę. 27 stycznia 1997 roku obywatele iczkerii wybrali prezydenta i parlament republiki. prezydentem został asłan maschadow(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0011"
+                 data-tools="S0012"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Wrzesień 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1994–1996</span>
+                <span class="dc-proc-t">
+Pierwsza wojna rosyjsko-czeczeńska                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1193/" data-kind="campaign" data-id="C1193">Pierwsza wojna rosyjsko-czeczeńska (1994–1996)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Jesienią 1994 roku Rosja napadła na Czeczeńską Republikę Iczkerii pod szyldem marionetkowej opozycji, a 11 grudnia 1994 roku armia rosyjska otwarcie wtargnęła do republiki. Rosja dwukrotnie przeprowadziła na zagarniętej ziemi Iczkerii „wybory”, żeby przedstawić rząd marionetkowy jako wybrany przez naród<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>Do jesieni 1995 roku armia rosyjska zagarnęła Grozny, stolicę Iczkerii, i równinę na północy republiki. 24 października 1995 roku Rosja postawiła Zawgajewa na czele rządu marionetkowego w Groznym (więcej: „Rząd marionetkowy”)<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>1 listopada 1995 roku marionetkowy parlament, zebrany z deputowanych z czasów sowieckich, wprowadził stanowisko szefa republiki. 5 listopada deputowani wyznaczyli wybory na to stanowisko na 16 grudnia, dzień wyborów do rosyjskiego parlamentu. 12 maja 1996 roku marionetkowi deputowani wyznaczyli wybory nowego parlamentu na 16 czerwca, dzień wyborów prezydenta Rosji<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>Od 16 listopada 1995 roku do dnia głosowania rosyjscy wojskowi na posterunkach kontrolnych wpuszczali do stanicy Assinowskiej i wsi Sernowodsk na zachodzie Iczkerii tylko zameldowanych tam ludzi, a kandydatów i agitatorów nie wpuszczali (więcej: „Blokada transportowa”). Od 11 do 20 grudnia dowódca wojsk okupacyjnych Szkirko zakazał wjeżdżać do Groznego bez specjalnej przepustki. Okupanci na posterunkach kontrolnych nie wpuszczali do miasta dziennikarzy z akredytacją<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>12 grudnia 1995 roku marionetkowy parlament pozwolił głosować w dowolnym lokalu wyborczym na podstawie dowolnego dokumentu<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Kontrolowane przez Rosję komisje wyborcze republiki i Groznego podały liczby wyborców w mieście, które różniły się dwukrotnie: 120 i 250 tysięcy<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-95-242). 1995." data-reference="Daily Report: Central Eurasia (FBIS-SOV-95-242) 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1352" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Obie komisje odmówiły pokazania spisów wyborców<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>Pracownicy Grupy Wsparcia, misji Organizacji Bezpieczeństwa i Współpracy w Europie (OBWE), na dni głosowania w grudniu 1995 roku wyjechali z Iczkerii. Międzynarodowych obserwatorów na wyborach nie było. 9 czerwca 1996 roku, tydzień przed nowymi wyborami, rząd marionetkowy ogłosił Grupę Wsparcia niepożądaną (więcej: „Wydalanie i niedopuszczanie misji międzynarodowych”)<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>6 grudnia 1995 roku rosyjscy żołnierze na posterunkach kontrolnych nie przepuścili do Groznego delegatów z południa Iczkerii i zjazd zwolenników Chasbułatowa, byłego szefa parlamentu w Moskwie, się nie odbył. 9 grudnia Chasbułatow, główny rywal Zawgajewa, zrezygnował z udziału w wyborach<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>Od 14 do 17 grudnia 1995 roku okupanci prowadzili głosowanie na szefa republiki. Wojska rosyjskie nie kontrolowały rejonu szalińskiego na południowy wschód od Groznego ani górskich rejonów na południu i głosowania tam nie było. Setki tysięcy obywateli Iczkerii uciekły przed wojną z republiki i nie mogły głosować<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. 18 grudnia kontrolowana przez Rosję komisja wyborcza w Groznym ogłosiła, że zagłosowało ponad 60% ludności i około 90% z nich wybrało Zawgajewa<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Rusłan Achtachanow, doradca prezydenta Iczkerii Dżochara Dudajewa, 21 kwietnia 1996 roku opowiedział trybunałowi społecznemu rosyjskiej fundacji „Głasnost” w Moskwie o głosowaniu w Samaszkach, wsi na zachodzie Iczkerii: „Mieszkańcy Samaszek mówili, że u nich we wsi wyborów nie było. &lt;...&gt; tydzień po wyznaczonych wyborach pan Zawgajew, siedząc w studiu telewizyjnym, dziękował ludności republiki, która tak gorąco go poparła. I powiedział, że najbardziej go poparła — 70-80 procent ludności — wieś Samaszki”. Według Rusłana Achtachanowa przed wyborami członkowie podporządkowanej Rosji administracji wsi obeszli wieś i wpisali na listy paszporty i podpisy Czeczenów. 99 procent głosujących 17 grudnia, według niego, pochodziło z tych list<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>.</p><p>14 grudnia 1995 roku podporządkowana Rosji administracja Gudermesu, drugiego co do wielkości miasta republiki, podała przez radio, że wybory i tak się odbędą i nikt nie będzie strzelał do ludzi, a Siły Zbrojne Iczkerii tego dnia wyzwoliły miasto od okupantów. 17 grudnia o dziewiątej wieczorem, gdy tylko zamknięto lokale wyborcze, rosyjscy lotnicy zaczęli bombardować Gudermes (więcej: „Ataki bez rozróżnienia”)<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/656" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p><p>10 czerwca 1996 roku w Nazraniu, mieście w kontrolowanej przez Rosję Inguszetii, delegacje Rosji i Iczkerii zapisały w protokole o zawieszeniu broni, że wybory odbędą się po wycofaniu wojsk rosyjskich i rozbrojeniu armii Iczkerii<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Комиссии по переговорам Правительства Российской Федерации и Кабинета министров Чеченской Республики Ичкерия. Протокол заседания Комиссий по переговорам о прекращении огня, военных действий и мерах по урегулированию вооруженного конфликта на территории Чеченской Республики. 1996." data-reference="Протокол заседания Комиссий по переговорам о прекращении огня, военных действий и мерах по урегулированию вооруженного конфликта на территории Чеченской Республики 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1124" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. Po podpisaniu protokołu przedstawiciel prezydenta Rosji w Iczkerii Łobow powiedział w groznieńskiej telewizji: „Nie widzę poważnych powodów do ich [wyborów] odwołania lub przełożenia, jak tego żądają separatyści” (tak Rosjanie nazywali rząd i Siły Zbrojne Iczkerii)<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. 14-16 czerwca kolonizator przeprowadził wybory nowego parlamentu republiki i prezydenta Rosji, choć jego armia pozostawała w Iczkerii. Irina Diemientjewa, korespondentka moskiewskiej gazety „Izwiestija”, napisała 20 czerwca: „Jeszcze rano szesnastego… szef republiki [Zawgajew] podał procent głosujących — 50. Półtorej godziny później przewodniczący republikańskiego izbirkomu [komisji wyborczej]… przekazał tym samym dziennikarzom: do godziny 12 w południe zagłosowało 23 procent wyborców”. Kontrolowana przez Rosję komisja wyborcza w Groznym ogłosiła, że zagłosowało ponad 60% wyborców i że prezydent Rosji Jelcyn zdobył w Republice Czeczeńskiej ponad połowę głosów<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. 17 i 18 czerwca OBWE oświadczyła, że wybory nie były wolne i uczciwe, a decyzja o ich przeprowadzeniu naruszyła protokoły z 10 czerwca o wycofaniu wojsk<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Radio Free Europe/Radio Liberty. RFE/RL Newsline, 19 June 1996. 1996." data-reference="RFE/RL Newsline, 19 June 1996 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1330" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span><span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="The Jamestown Foundation. OSCE dismisses Chechnya election. 1996." data-reference="OSCE dismisses Chechnya election 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1331" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>.</p><p>16 czerwca 1996 roku nie głosowały Gudermes i wsie Baczi-Jurt, Alleroj i Centoroj na wschodzie Iczkerii. Nie głosowały stanica Szełkowska na północy republiki, miasto Szali oraz wsie Kurczałoj i Wedeno na południowy wschód od Groznego<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Po 16 czerwca urzędnicy i działacze społeczni republiki potwierdzili na piśmie, że wyborów nie było w Gudermesie, a także w 64 wsiach, stanicach i osiedlach sześciu rejonów Iczkerii, w tym tam, gdzie według oficjalnych danych stały wojska rosyjskie. Podlegli Rosji szefowie administracji podpisali część tych pism i potwierdzili je pieczęciami z godłem Rosji, a jedno pismo - przewodniczący i sekretarz komisji wyborczej rejonu gudermeskiego<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. 3 lipca, w drugiej turze wyborów, głosowania nie było w Szali, Nowych Atagach, Gechi i Gechi-Czu na południe od Groznego. Komisja wyborcza zamknęła lokal wyborczy w Urus-Martanie, mieście na południowy zachód od Groznego, o czwartej po południu, ogłaszając, że zagłosowało tam już 98% wyborców. Według protokołów komisji w drugiej turze w Republice Czeczeńskiej zagłosowało 74% wyborców i 73% z nich wybrało Jelcyna, a Centralna Komisja Wyborcza Rosji poinformowała, że nie dostała żadnych informacji o naruszeniach<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>Obrońcy praw człowieka z „Memoriału” piszą, że w obu przypadkach wybory nie były prawdziwe, a wyborcy nie mogli swobodnie wyrazić swojej woli<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>W sierpniu 1996 roku Siły Zbrojne Iczkerii wyzwoliły Grozny od okupantów, zmuszając Rosję, by zasiadła do stołu rokowań<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 31 sierpnia 1996 roku podpisano porozumienia pokojowe w Chasawjurcie (więcej: „Fikcyjne traktaty”)<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. 31 grudnia 1996 roku ostatnie wojska rosyjskie opuściły republikę. 27 stycznia 1997 roku obywatele Iczkerii wybrali prezydenta i parlament republiki. Prezydentem został Asłan Maschadow<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1193.T0109/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0109</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="pozorowanie woli narodu pozorowanie woli narodu pod okupacją wojskową: najpierw statyści z „sił samoobrony”, potem fikcyjne referendum. zgromadzenie ogólne onz orzekło, że referendum z 16 marca 2014 roku „nie zostało usankcjonowane przez ukrainę” i, „nie mając mocy prawnej, nie może stanowić podstawy jakiejkolwiek zmiany statusu autonomicznej republiki krymu ani miasta sewastopola”(citation: territorial integrity of ukraine (a/res/68/262) 2014). obraz ludowego zrywu zapewniali wiecowi i „ochotniczy” statyści, za którymi stali rosyjscy żołnierze, - przyznał to putin 17 kwietnia 2014 roku: „za plecami sił samoobrony krymu oczywiście stanęli nasi żołnierze”(citation: прямая линия с владимиром путиным 2014)."
+                 data-people="Ukraińcy"
+                 data-groups="G0011"
+                 data-tools="S0012"
+                 data-date="2014-02-20 00:00:00+00:00" data-seen="Luty 2014">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">2014</span>
+                <span class="dc-proc-t">
+Początek wojny rosyjsko-ukraińskiej: zbrojna inwazja i okupacja Krymu                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0100/" data-kind="campaign" data-id="C0100">Początek wojny rosyjsko-ukraińskiej: zbrojna inwazja i okupacja Krymu (2014)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Pozorowanie woli narodu pod okupacją wojskową: najpierw statyści z „sił samoobrony”, potem fikcyjne referendum. Zgromadzenie Ogólne ONZ orzekło, że referendum z 16 marca 2014 roku „nie zostało usankcjonowane przez Ukrainę” i, „nie mając mocy prawnej, nie może stanowić podstawy jakiejkolwiek zmiany statusu Autonomicznej Republiki Krymu ani miasta Sewastopola”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="United Nations General Assembly. Territorial integrity of Ukraine (A/RES/68/262). 2014." data-reference="Territorial integrity of Ukraine (A/RES/68/262) 2014"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/202" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Obraz ludowego zrywu zapewniali wiecowi i „ochotniczy” statyści, za którymi stali rosyjscy żołnierze, - przyznał to Putin 17 kwietnia 2014 roku: „za plecami sił samoobrony Krymu oczywiście stanęli nasi żołnierze”<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Путин В. В. Прямая линия с Владимиром Путиным. 2014." data-reference="Прямая линия с Владимиром Путиным 2014"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/203" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0100.T0109/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0100.T0109</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0005/">Utrwalenie</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0008/"><span aria-hidden="true">←</span>Pozbawianie podmiotowości</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0100/"><span aria-hidden="true">→</span>Przejmowanie instytucji religijnych</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/4" target="_blank">
+                        Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/185" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/492" target="_blank">
+                        Затонський В. П. Уривки з спогадів про українську революцію. 1929.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/494" target="_blank">
+                        Кульчицький С. В. Ленінська система влади і власності в окупованій Україні. 1917—1923. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/600" target="_blank">
+                        Известия Юга. Сообщение о решении III съезда Советов Донецкого и Криворожского бассейнов в Харькове объединиться с делегатами Советов, прибывшими из Киева, и провозгласить себя Всеукраинским съездом Советов. 1917.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/493" target="_blank">
+                        Смолій В. А. та ін. Нариси історії Української революції 1917–1921 років: Кн. 1. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/25" target="_blank">
+                        Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/178" target="_blank">
+                        Верховный Совет СССР. Постановление ВС СССР об организации референдума. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/1352" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-95-242). 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/988" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/656" target="_blank">
+                        Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/1124" target="_blank">
+                        Комиссии по переговорам Правительства Российской Федерации и Кабинета министров Чеченской Республики Ичкерия. Протокол заседания Комиссий по переговорам о прекращении огня, военных действий и мерах по урегулированию вооруженного конфликта на территории Чеченской Республики. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/1330" target="_blank">
+                        Radio Free Europe/Radio Liberty. RFE/RL Newsline, 19 June 1996. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/1331" target="_blank">
+                        The Jamestown Foundation. OSCE dismisses Chechnya election. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/1127" target="_blank">
+                        Knezys S., Sedlickas R. The War in Chechnya. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/202" target="_blank">
+                        United Nations General Assembly. Territorial integrity of Ukraine (A/RES/68/262). 2014.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/203" target="_blank">
+                        Путин В. В. Прямая линия с Владимиром Путиным. 2014.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 9 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0109" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0109.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

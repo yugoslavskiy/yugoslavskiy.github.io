@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0007/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0007/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0007/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0007/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0007/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0007/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0007/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Vnucování vlastního obrazu reality, technika T0007 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0007/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Vnucování vlastního obrazu reality, technika T0007 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0007/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0007/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0007/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0007/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0007/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0001/">Legitimizace nadvlády</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Vnucování vlastního obrazu reality</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0007</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0001/">Legitimizace nadvlády</a></span> <span id="card-platforms">Nochčiové (Čečenci), Ukrajinci</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou fakta o kolonizaci nahrazovat vlastním vyprávěním: popírat nebo překrucovat vlastní činy, vydávat zabrání za dobro pro ty, kterých se zmocnili. Kolonizátor vnucuje svou verzi propagandou, aby ospravedlnil svou nadvládu v očích metropole, původního národa a celého světa.</p>
+
+</div>
+
+<!--stop-indexing-for-search-->
+<section class="dc-sec" id="subtechniques">
+  <h2>Podtechniky<span class="dc-num">2</span></h2>
+  <div class="dc-rows">
+    <a class="dc-row" href="/cs/techniques/T0007/001/"><span class="dc-key">T0007.001</span><span class="dc-row-t">Lži o vlastních činech</span></a>
+    <a class="dc-row" href="/cs/techniques/T0007/002/"><span class="dc-key">T0007.002</span><span class="dc-row-t">Okupace jako záchrana</span></a>
+  </div>
+</section>
+<!--start-indexing-for-search-->
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">7</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v procedurách" aria-label="Hledat v procedurách"></label>
+  <button type="button" class="dc-sort" data-oldest="od nejstarších" data-newest="od nejnovějších"><span class="dc-sort-l">Řazení:</span> <span class="dc-sort-v">od nejstarších</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Všechny národy"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="vnucování vlastního obrazu reality prosazování narativu o nerozlučném poutu kyjeva a moskvy, který sloužil politickým cílům metropole: autor se snažil „dát moskevskému carovi motivaci pokračovat v boji s republikou obou národů“ a „usnadnit elitě hetmanátu začlenění do ruského vládnoucího stavu“(citation: украинский вопрос в политике властей и русском общественном мнении 2000)."
+                 data-people="Ukrajinci"
+                 data-groups="G0008"
+                 data-tools="S0011"
+                 data-date="1674-01-01 00:00:00+00:00" data-seen="Leden 1674">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1674</span>
+                <span class="dc-proc-t">
+Vydání „Synopsis“                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0006/" data-kind="campaign" data-id="C0006">Vydání „Synopsis“ (1674)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0011/" data-kind="tool" data-id="S0011">Moskevský patriarchát</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Prosazování narativu o nerozlučném poutu Kyjeva a Moskvy, který sloužil politickým cílům metropole: autor se snažil „dát moskevskému carovi motivaci pokračovat v boji s Republikou obou národů“ a „usnadnit elitě Hetmanátu začlenění do ruského vládnoucího stavu“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Миллер А. И. Украинский вопрос в политике властей и русском общественном мнении. 2000." data-reference="Украинский вопрос в политике властей и русском общественном мнении 2000"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/184" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0006.T0007/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0006.T0007</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vnucování vlastního obrazu reality v roce 1830, během pokračujícího zemětřesení, generál rozen 4., který velel vojskům na levém křídle kavkazské linie (východním úseku opevněné hranice impéria podél těreku a sunži), rozeslal na rozkaz vrchního velitele paskeviče po aulech proklamace, které národu vnucovaly umělý obraz světa: přírodní pohroma se prohlašovala za boží trest za odpor proti impériu. historik j. z. achmadov napsal o tom, jak tato lež zněla mezi nochčii: „stoupenci ruské orientace tvrdili, že zemětřesení vyvolal alláhův hněv za pokus o ozbrojené povstání“(citation: история чечни в xix-xx веках 2005). imperiální historik volkonskij přiznává zdroj tohoto vnucování: vrchní velitel „přikázal generálu rozenovi 4. šířit mezi lidem zcela opačné zvěsti, totiž že zemětřesení seslal bůh na horské národy za jejich zlovolné skutky proti ruské vládě“(citation: война на восточном кавказе с 1824 по 1834 г. в связи с мюридизмом 1886). imperiální historik potto zaznamenal tento čin: rozen „se uchýlil k proklamacím, v nichž se snažil lid přesvědčit, že zemětřesení na něj bylo sesláno za trest za jeho zradu a zlovolné skutky ruské vlády“(citation: кавказская война. в 5 томах. том 5. время паскевича, или бунт чечни 2006)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1830-01-01 00:00:00+00:00" data-seen="Leden 1830">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1830</span>
+                <span class="dc-proc-t">
+Instrumentalizace živelní pohromy kolonizátory: Paskevič a Rozen prohlašují zemětřesení za „Boží trest pro národ Nochčiů za neposlušnost vůči impériu“                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1151/" data-kind="campaign" data-id="C1151">Instrumentalizace živelní pohromy kolonizátory: Paskevič a Rozen prohlašují zemětřesení za „Boží trest pro národ Nochčiů za neposlušnost vůči impériu“ (1830)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>V roce 1830, během pokračujícího zemětřesení, generál Rozen 4., který velel vojskům na levém křídle Kavkazské linie (východním úseku opevněné hranice impéria podél Těreku a Sunži), rozeslal na rozkaz vrchního velitele Paskeviče po aulech proklamace, které národu vnucovaly umělý obraz světa: přírodní pohroma se prohlašovala za Boží trest za odpor proti impériu. Historik J. Z. Achmadov napsal o tom, jak tato lež zněla mezi Nochčii: „stoupenci ruské orientace tvrdili, že zemětřesení vyvolal Alláhův hněv za pokus o ozbrojené povstání“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Imperiální historik Volkonskij přiznává zdroj tohoto vnucování: vrchní velitel „přikázal generálu Rozenovi 4. šířit mezi lidem zcela opačné zvěsti, totiž že zemětřesení seslal Bůh na horské národy za jejich zlovolné skutky proti ruské vládě“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Волконский Н. А. Война на Восточном Кавказе с 1824 по 1834 г. в связи с мюридизмом. 1886." data-reference="Война на Восточном Кавказе с 1824 по 1834 г. в связи с мюридизмом 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/116" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Imperiální historik Potto zaznamenal tento čin: Rozen „se uchýlil k proklamacím, v nichž se snažil lid přesvědčit, že zemětřesení na něj bylo sesláno za trest za jeho zradu a zlovolné skutky ruské vlády“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006." data-reference="Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/78" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1151.T0007/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1151.T0007</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vnucování vlastního obrazu reality na začátku roku 1844, po porážkách imperiální armády v roce 1843, vydal generál nejdgardt, hlava imperiálních vojsk na kavkaze, provolání k horalům, které obraz války převrací: za uchvatitele v něm není vydáván imperiální generál, který přivedl vojska, ale šamil (imám, vůdce odporu horalů dagestánu a čečenska proti ruskému dobývání). provolání líčí šamila jako člověka, „který hlásá rovnost a vyhlazení všech dědičných vládců s jediným cílem zmocnit se dědictví chánů a beků“ a který „naplnil vaše auly nenáviděnými murtozigaty... zatížil vás těžkými daněmi...“ (murtazigatové - jízdní bojovníci stálého vojska imámátu)(citation: кавказские войны и имамат шамиля 2009). výsledek provolání popsal historik n. i. pokrovskij krátce: „ale nářky nepomáhaly“ - nářky nazývá samotné tyto imperiální domluvy(citation: кавказские войны и имамат шамиля 2009)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1840–1846</span>
+                <span class="dc-proc-t">
+„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1165/" data-kind="campaign" data-id="C1165">„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie (1840-1846)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na začátku roku 1844, po porážkách imperiální armády v roce 1843, vydal generál Nejdgardt, hlava imperiálních vojsk na Kavkaze, provolání k horalům, které obraz války převrací: za uchvatitele v něm není vydáván imperiální generál, který přivedl vojska, ale Šamil (imám, vůdce odporu horalů Dagestánu a Čečenska proti ruskému dobývání). Provolání líčí Šamila jako člověka, „který hlásá rovnost a vyhlazení všech dědičných vládců s jediným cílem zmocnit se dědictví chánů a beků“ a který „naplnil vaše auly nenáviděnými murtozigaty... zatížil vás těžkými daněmi...“ (murtazigatové - jízdní bojovníci stálého vojska imámátu)<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Výsledek provolání popsal historik N. I. Pokrovskij krátce: „Ale nářky nepomáhaly“ - nářky nazývá samotné tyto imperiální domluvy<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0007/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0007</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vnucování vlastního obrazu reality vojenskou operaci s dělostřeleckým ostřelováním popsaly dokumenty jejího štábu jako přinesení míru: „hlavní úkoly zvláštních operativních skupin ogpu při operaci v čečenské autonomní oblasti“, které schválili zplnomocněný představitel ogpu (politické policie, předchůdkyně dnešní fsb) pro kraj jevdokimov, velitel severokavkazského vojenského okruhu uborevič a člen revoluční vojenské rady okruhu volodin, začínají slovy, že masová operace „ve svém konečném výsledku má přinést čečensku všeobecné upokojení a vytvořit příslušné podmínky pro mírovou sovětsko-hospodářskou výstavbu oblasti“(citation: о подготовке к операции по разоружению и борьбе с бандитизмом в чечне 2022). stejný rámec se měl nahlas pronášet v každém aulu: podle instrukce o odzbrojení ze 4. srpna 1925 představitelé moci po vstupu do vesnice obklíčené vojsky oznamovali vesnickému shromáždění účel příchodu - „odebrání zbraní, aby čečenská moc mohla zajistit pracujícímu obyvatelstvu normální pracovní život“, a dělostřelecké ostřelování dostalo v tomto rámci jméno: „výstražná palba jako prostředek působení“(citation: о подготовке к операции по разоружению и борьбе с бандитизмом в чечне 2022). organizátor operace, tajemník severokavkazského krajského výboru strany mikojan, dovedl tento obraz ve svých pamětech ke konečné formulaci: „byla to skvělá operace bez jakéhokoli krveprolití“(citation: так было: размышления о минувшем 1999) - v téže kapitole sám popisuje čečenské starce, které čekisté vzali jako rukojmí, a ostřelování čečenské vesnice vojsky sssr."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1925-07-31 00:00:00+00:00" data-seen="Červenec 1925">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1925</span>
+                <span class="dc-proc-t">
+Odzbrojení Čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1177/" data-kind="campaign" data-id="C1177">Odzbrojení Čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů (1925)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0017/" data-kind="tool" data-id="S0017">Tajná policie a tajné služby</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Vojenskou operaci s dělostřeleckým ostřelováním popsaly dokumenty jejího štábu jako přinesení míru: „Hlavní úkoly Zvláštních operativních skupin OGPU při operaci v Čečenské autonomní oblasti“, které schválili zplnomocněný představitel OGPU (politické policie, předchůdkyně dnešní FSB) pro kraj Jevdokimov, velitel Severokavkazského vojenského okruhu Uborevič a člen Revoluční vojenské rady okruhu Volodin, začínají slovy, že masová operace „ve svém konečném výsledku má přinést Čečensku všeobecné upokojení a vytvořit příslušné podmínky pro mírovou sovětsko-hospodářskou výstavbu oblasti“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Орсаханов А. Р., Садаев С. В. О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне. 2022." data-reference="О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/479" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Stejný rámec se měl nahlas pronášet v každém aulu: podle instrukce o odzbrojení ze 4. srpna 1925 představitelé moci po vstupu do vesnice obklíčené vojsky oznamovali vesnickému shromáždění účel příchodu - „odebrání zbraní, aby čečenská moc mohla zajistit pracujícímu obyvatelstvu normální pracovní život“, a dělostřelecké ostřelování dostalo v tomto rámci jméno: „výstražná palba jako prostředek působení“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Орсаханов А. Р., Садаев С. В. О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне. 2022." data-reference="О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/479" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Organizátor operace, tajemník Severokavkazského krajského výboru strany Mikojan, dovedl tento obraz ve svých pamětech ke konečné formulaci: „Byla to skvělá operace bez jakéhokoli krveprolití“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Микоян А. И. Так было: Размышления о минувшем. 1999." data-reference="Так было: Размышления о минувшем 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/483" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span> - v téže kapitole sám popisuje čečenské starce, které čekisté vzali jako rukojmí, a ostřelování čečenské vesnice vojsky SSSR.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1177.T0007/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1177.T0007</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vnucování vlastního obrazu reality sssr prohlásil hospodářský protest čečenců za „povstání“ organizované „fašistickými agenty“. stranické orgány sovětské koloniální správy čečensko-ingušska daly „na popud nkvd-nkgb“ protestu z konce října 1941 jméno, které historici uvádějí takto: „otevřené protisovětské ‚kulacko-banditské povstání‘“; samotné události, jak píší historici j. z. achmadov a e. ch. chasmagomadov, nesly „rysy sociálního protestu“(citation: история чечни в xix-xx веках 2005). tato verze se uchytila v dokumentech: v hlášení velitele 141. pluku vnitřních vojsk nkvd (předchůdců dnešní rosgvardie) podplukovníka chaluchajeva z 26. června 1943 je říjen 1941 popsán takto: „německo-fašistickými agenty bylo vyvoláno ozbrojené kontrarevoluční povstání“(citation: вайнахи и имперская власть 2011). počty tajných služeb odporovaly obrazu, který tyto služby vnucovaly: za celý rok 1941 orgány nkvd zlikvidovaly 12 „band“ o celkovém počtu do 100 lidí a zaznamenaly čtyři „projevy banditismu“, při nichž zahynulo devět lidí(citation: история чечни в xix-xx веках 2005). za těmito čísly žádné povstání není: ve všech „bandách“, které nkvd za rok napočítala a zlikvidovala, bylo do sta lidí na celé čečensko a ve střetech zahynulo devět. dezerce, kterou kolonizátor přičetl čečenskému národu, byla dezercí nováčků, a ne frontových vojáků - ve zprávě náčelníka správy ministerstva vnitra grozněnské oblasti děmenťjeva z roku 1956 stojí: při první mobilizaci „cestou na místo odeslání dezertovalo 450 lidí, odvodu se vyhnulo 269 lidí“(citation: вайнахи и имперская власть 2011), a historici potvrzují: zadržení dezertéři byli „vůbec ne z fronty, ale z útvarů, které se formovaly v grozném nebo jím projížděly“(citation: история чечни в xix-xx веках 2005). o dezerci z fronty j. z. achmadov a e. ch. chasmagomadov píší: „za prvních šest měsíců války jsou známy případy dezerce 38 lidí z první linie“; přitom, jak píší, k „dezertérům“ v čečensko-ingušsku „začali počítat i ty, kdo utekli před smrtí z ‚pracovní armády‘ nebo se vyhnuli mobilizaci do ní“, a oni také píší o evidenci: „za toho, kdo se ‚vyhnul‘, ne-li rovnou za dezertéra, byli považováni i ti, kdo se na první výzvu nedostavili k odvodu, třeba kvůli invaliditě nebo vlastní smrti“(citation: история чечни в xix-xx веках 2005). historici poznamenávají, že odhady se opíraly „výhradně o údaje ústředního aparátu nkvd čečensko-ingušské assr“ a „skutečné tu bylo jen bombardování čečenských aulů a chutorů sovětským letectvem. všechno ostatní je s otazníkem“(citation: история чечни в xix-xx веках 2005). vojenské komisariáty provedly tři odvody: 29. srpna - 2. září 1941 (odvodu podléhalo 8 tisíc lidí), v říjnu 1941 (4733 lidí) a 17.-25. března 1942: „odvodu podléhalo 14 577 osob, z nichž bylo odvedeno jen 4395“(citation: вайнахи и имперская власть 2011) - lidé se odvodu hromadně vyhýbali. v dubnu 1942 sssr odvody čečenců a ingušů zrušil úplně - v děmenťjevově zprávě stojí: „v souvislosti s tím následoval v dubnu 1942 rozkaz nko sssr o zrušení odvodů čečenců a ingušů do armády“(citation: вайнахи и имперская власть 2011) (nko - ministerstvo obrany sssr). čečenský historik a. g. avtorchanov, který psal v emigraci, datuje osvobození od služby únorem 1942 a zdůvodnění rozkazu uvádí slovy „čečenci a inguši z náboženského přesvědčení odmítají jíst vepřové“(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952). historici j. z. achmadov a e. ch. chasmagomadov píší, že zastavení odvodů v březnu 1942 dosáhly orgány nkvd, a oficiální zdůvodnění uvádějí takto: „zastavení odvodů se zdůvodňovalo div ne péčí o čečence a inguše, dokonce i tím, že jim nelze zajistit masitou stravu (horalé nejedli vepřové a skopového a hovězího v konzervách nebylo připraveno prakticky nic)“(citation: история чечни в xix-xx веках 2005). o dva roky později sssr obvinil národ, který sám z odvodů vyřadil, z vyhýbání se službě a z přecházení k nepříteli; na tomto obvinění kolonizátor postavil dekret o deportaci národa z jeho země v roce 1944, známé jako operace „čečevica“ (kampaň c1180) a později uznané za genocidu čečenského národa: ruskem v roce 1991(citation: о реабилитации репрессированных народов 1991), evropským parlamentem v roce 2004(citation: рекомендация европейского парламента по отношениям ес-россия 2004) a ukrajinou v roce 2022(citation: заява верховної ради україни про засудження збройної агресії проти чеченської республіки ічкерія та геноциду чеченського народу 2022)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1941-09-01 00:00:00+00:00" data-seen="Září 1941">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1941–1942</span>
+                <span class="dc-proc-t">
+„Bomby se snesly na auly“: represe a letecké údery na horské Čečensko v předvečer deportace                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1190/" data-kind="campaign" data-id="C1190">„Bomby se snesly na auly“: represe a letecké údery na horské Čečensko v předvečer deportace (1941-1942)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0017/" data-kind="tool" data-id="S0017">Tajná policie a tajné služby</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>SSSR prohlásil hospodářský protest Čečenců za „povstání“ organizované „fašistickými agenty“. Stranické orgány sovětské koloniální správy Čečensko-Ingušska daly „na popud NKVD-NKGB“ protestu z konce října 1941 jméno, které historici uvádějí takto: „otevřené protisovětské ‚kulacko-banditské povstání‘“; samotné události, jak píší historici J. Z. Achmadov a E. Ch. Chasmagomadov, nesly „rysy sociálního protestu“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Tato verze se uchytila v dokumentech: v hlášení velitele 141. pluku vnitřních vojsk NKVD (předchůdců dnešní Rosgvardie) podplukovníka Chaluchajeva z 26. června 1943 je říjen 1941 popsán takto: „německo-fašistickými agenty bylo vyvoláno ozbrojené kontrarevoluční povstání“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Počty tajných služeb odporovaly obrazu, který tyto služby vnucovaly: za celý rok 1941 orgány NKVD zlikvidovaly 12 „band“ o celkovém počtu do 100 lidí a zaznamenaly čtyři „projevy banditismu“, při nichž zahynulo devět lidí<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Za těmito čísly žádné povstání není: ve všech „bandách“, které NKVD za rok napočítala a zlikvidovala, bylo do sta lidí na celé Čečensko a ve střetech zahynulo devět. Dezerce, kterou kolonizátor přičetl čečenskému národu, byla dezercí nováčků, a ne frontových vojáků - ve zprávě náčelníka správy ministerstva vnitra Grozněnské oblasti Děmenťjeva z roku 1956 stojí: při první mobilizaci „cestou na místo odeslání dezertovalo 450 lidí, odvodu se vyhnulo 269 lidí“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>, a historici potvrzují: zadržení dezertéři byli „vůbec ne z fronty, ale z útvarů, které se formovaly v Grozném nebo jím projížděly“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. O dezerci z fronty J. Z. Achmadov a E. Ch. Chasmagomadov píší: „za prvních šest měsíců války jsou známy případy dezerce 38 lidí z první linie“; přitom, jak píší, k „dezertérům“ v Čečensko-Ingušsku „začali počítat i ty, kdo utekli před smrtí z ‚pracovní armády‘ nebo se vyhnuli mobilizaci do ní“, a oni také píší o evidenci: „Za toho, kdo se ‚vyhnul‘, ne-li rovnou za dezertéra, byli považováni i ti, kdo se na první výzvu nedostavili k odvodu, třeba kvůli invaliditě nebo vlastní smrti“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Historici poznamenávají, že odhady se opíraly „výhradně o údaje ústředního aparátu NKVD Čečensko-ingušské ASSR“ a „skutečné tu bylo jen bombardování čečenských aulů a chutorů sovětským letectvem. Všechno ostatní je s otazníkem“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Vojenské komisariáty provedly tři odvody: 29. srpna - 2. září 1941 (odvodu podléhalo 8 tisíc lidí), v říjnu 1941 (4733 lidí) a 17.-25. března 1942: „Odvodu podléhalo 14 577 osob, z nichž bylo odvedeno jen 4395“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span> - lidé se odvodu hromadně vyhýbali. V dubnu 1942 SSSR odvody Čečenců a Ingušů zrušil úplně - v Děmenťjevově zprávě stojí: „V souvislosti s tím následoval v dubnu 1942 rozkaz NKO SSSR o zrušení odvodů Čečenců a Ingušů do armády“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span> (NKO - ministerstvo obrany SSSR). Čečenský historik A. G. Avtorchanov, který psal v emigraci, datuje osvobození od služby únorem 1942 a zdůvodnění rozkazu uvádí slovy „Čečenci a Inguši z náboženského přesvědčení odmítají jíst vepřové“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Historici J. Z. Achmadov a E. Ch. Chasmagomadov píší, že zastavení odvodů v březnu 1942 dosáhly orgány NKVD, a oficiální zdůvodnění uvádějí takto: „zastavení odvodů se zdůvodňovalo div ne péčí o Čečence a Inguše, dokonce i tím, že jim nelze zajistit masitou stravu (horalé nejedli vepřové a skopového a hovězího v konzervách nebylo připraveno prakticky nic)“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. O dva roky později SSSR obvinil národ, který sám z odvodů vyřadil, z vyhýbání se službě a z přecházení k nepříteli; na tomto obvinění kolonizátor postavil dekret o deportaci národa z jeho země v roce 1944, známé jako operace „Čečevica“ (kampaň C1180) a později uznané za genocidu čečenského národa: Ruskem v roce 1991<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Верховный Совет РСФСР. О реабилитации репрессированных народов. 1991." data-reference="О реабилитации репрессированных народов 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/550" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>, Evropským parlamentem v roce 2004<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Европейский парламент. Рекомендация Европейского парламента по отношениям ЕС-Россия. 2004." data-reference="Рекомендация Европейского парламента по отношениям ЕС-Россия 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/551" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span> a Ukrajinou v roce 2022<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Верховна Рада України. Заява Верховної Ради України про засудження збройної агресії проти Чеченської Республіки Ічкерія та геноциду Чеченського народу. 2022." data-reference="Заява Верховної Ради України про засудження збройної агресії проти Чеченської Республіки Ічкерія та геноциду Чеченського народу 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/552" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1190.T0007/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1190.T0007</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vnucování vlastního obrazu reality sssr stavěl obvinění čečenců z „banditismu“ na zfalšované statistice: kontrola, kterou v létě 1943 provedl ústřední aparát sovětského nkvd (předchůdce dnešní fsb), ukázala, že z 213 „banditů“ prohlášených za zabité bylo v evidenci jen 22 lidí; ke konci srpna 1943 bylo v evidenci 359 členů „banditských skupin“ na celé čečensko-ingušsko(citation: история чечни в xix-xx веках 2005). 9. listopadu 1943 podal zástupce lidového komisaře (ministra) vnitra kobulov lidovému komisaři (ministru) vnitra berijovi hlášení „o situaci v okresech čečensko-ingušské assr“ „s vědomě falešnými čísly o údajně masovém počtu aktivních banditů a dezertérů. ‚kobulove! velmi dobrá zpráva,‘ - napsal berija na hlášení a spustil přípravu operace ‚čečevica‘“(citation: история чечни в xix-xx веках 2005). berija lhal i v závěrečném hlášení - hlásil vedení sssr, že vysídlení proběhlo „bez vážných případů odporu a incidentů“; historici j. z. achmadov a e. ch. chasmagomadov píší: „ve svém hlášení vedení země lidový komisař vnitra otevřeně lhal: vysídlení čečenců provázelo množství incidentů a masové vraždění civilních obyvatel“(citation: история чечни в xix-xx веках 2005). čečenský historik a. g. avtorchanov, který o tom psal v emigraci v roce 1952, rozebral oficiální verzi bod po bodu. důvod vyhlášený dekretem z 25. června 1946 cituje doslova - „mnozí čečenci a inguši se na popud německých agentů dobrovolně připojili k formacím organizovaným němci a spolu s německými ozbrojenými silami vystupovali se zbraní v ruce proti rudé armádě... proto se čečensko-ingušská republika ruší a její obyvatelstvo se vysídluje“ - a říká o něm, že počítá „s nevědomostí sovětského lidu a s neinformovaností západu“(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952). proti této verzi staví dvě fakta: „za druhé světové války na území čečensko-ingušské republiky ani jednou nevkročila noha německého vojáka, nepočítáme-li krátké obsazení pohraničního městečka malgobek, obývaného rusy“, a „připojovat se k německým formacím čečenci a inguši ani fyzicky nemohli, protože v čečensko-ingušsku nebyla povinná mobilizace“(citation: убийство чечено-ингушского народа. народоубийство в ссср 1952)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1943-02-11 00:00:00+00:00" data-seen="Únor 1943">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1943–1949</span>
+                <span class="dc-proc-t">
+Operace „Čečevica“: totální deportace čečenského národa a režim zvláštního osídlení                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1180/" data-kind="campaign" data-id="C1180">Operace „Čečevica“: totální deportace čečenského národa a režim zvláštního osídlení (1943-1949)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0017/" data-kind="tool" data-id="S0017">Tajná policie a tajné služby</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>SSSR stavěl obvinění Čečenců z „banditismu“ na zfalšované statistice: kontrola, kterou v létě 1943 provedl ústřední aparát sovětského NKVD (předchůdce dnešní FSB), ukázala, že z 213 „banditů“ prohlášených za zabité bylo v evidenci jen 22 lidí; ke konci srpna 1943 bylo v evidenci 359 členů „banditských skupin“ na celé Čečensko-Ingušsko<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. 9. listopadu 1943 podal zástupce lidového komisaře (ministra) vnitra Kobulov lidovému komisaři (ministru) vnitra Berijovi hlášení „O situaci v okresech Čečensko-ingušské ASSR“ „s vědomě falešnými čísly o údajně masovém počtu aktivních banditů a dezertérů. ‚Kobulove! Velmi dobrá zpráva,‘ - napsal Berija na hlášení a spustil přípravu operace ‚Čečevica‘“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Berija lhal i v závěrečném hlášení - hlásil vedení SSSR, že vysídlení proběhlo „bez vážných případů odporu a incidentů“; historici J. Z. Achmadov a E. Ch. Chasmagomadov píší: „Ve svém hlášení vedení země lidový komisař vnitra otevřeně lhal: vysídlení Čečenců provázelo množství incidentů a masové vraždění civilních obyvatel“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Čečenský historik A. G. Avtorchanov, který o tom psal v emigraci v roce 1952, rozebral oficiální verzi bod po bodu. Důvod vyhlášený dekretem z 25. června 1946 cituje doslova - „Mnozí Čečenci a Inguši se na popud německých agentů dobrovolně připojili k formacím organizovaným Němci a spolu s německými ozbrojenými silami vystupovali se zbraní v ruce proti Rudé armádě... Proto se Čečensko-ingušská republika ruší a její obyvatelstvo se vysídluje“ - a říká o něm, že počítá „s nevědomostí sovětského lidu a s neinformovaností Západu“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Proti této verzi staví dvě fakta: „za druhé světové války na území Čečensko-ingušské republiky ani jednou nevkročila noha německého vojáka, nepočítáme-li krátké obsazení pohraničního městečka Malgobek, obývaného Rusy“, a „připojovat se k německým formacím Čečenci a Inguši ani fyzicky nemohli, protože v Čečensko-Ingušsku nebyla povinná mobilizace“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/369" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1180.T0007/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1180.T0007</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vnucování vlastního obrazu reality vytváření umělého obrazu radiačního bezpečí a zločinné, nucené vyvedení lidí na prvomájové průvody v kyjevě do radioaktivního spadu, aby se katastrofa zamaskovala(citation: двойное преступление ссср: как советы скрывали чернобыльскую катастрофу 2026)."
+                 data-people="Ukrajinci"
+                 data-groups="G0010"
+                 data-tools="S0021"
+                 data-date="1986-04-26 00:00:00+00:00" data-seen="Duben 1986">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1986</span>
+                <span class="dc-proc-t">
+Informační blokáda kolem černobylské katastrofy                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0090/" data-kind="campaign" data-id="C0090">Informační blokáda kolem černobylské katastrofy (1986)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0021/" data-kind="tool" data-id="S0021">Propaganda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Vytváření umělého obrazu radiačního bezpečí a zločinné, nucené vyvedení lidí na prvomájové průvody v Kyjevě do radioaktivního spadu, aby se katastrofa zamaskovala<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Obozrevatel. Двойное преступление СССР: как советы скрывали Чернобыльскую катастрофу. 2026." data-reference="Двойное преступление СССР: как советы скрывали Чернобыльскую катастрофу 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/38" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0090.T0007/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0090.T0007</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0001/">Legitimizace nadvlády</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0001/"><span aria-hidden="true">←</span>Vnucování obrazu zaostalosti</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0008/"><span aria-hidden="true">→</span>Zbavování subjektivity</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/184" target="_blank">
+                        Миллер А. И. Украинский вопрос в политике властей и русском общественном мнении. 2000.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/116" target="_blank">
+                        Волконский Н. А. Война на Восточном Кавказе с 1824 по 1834 г. в связи с мюридизмом. 1886.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/78" target="_blank">
+                        Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/129" target="_blank">
+                        Покровский Н. И. Кавказские войны и имамат Шамиля. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/479" target="_blank">
+                        Орсаханов А. Р., Садаев С. В. О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/483" target="_blank">
+                        Микоян А. И. Так было: Размышления о минувшем. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/369" target="_blank">
+                        Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/550" target="_blank">
+                        Верховный Совет РСФСР. О реабилитации репрессированных народов. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/551" target="_blank">
+                        Европейский парламент. Рекомендация Европейского парламента по отношениям ЕС-Россия. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/552" target="_blank">
+                        Верховна Рада України. Заява Верховної Ради України про засудження збройної агресії проти Чеченської Республіки Ічкерія та геноциду Чеченського народу. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/38" target="_blank">
+                        Obozrevatel. Двойное преступление СССР: как советы скрывали Чернобыльскую катастрофу. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 18. října 2026</span> <span>verze 1.1</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0007" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0007.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

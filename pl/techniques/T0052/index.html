@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0052/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0052/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0052/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0052/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0052/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0052/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0052/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Zabór zasobów, technika T0052 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0052/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Zabór zasobów, technika T0052 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0052/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0052/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0052/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0052/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0052/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0006/">Czerpanie korzyści</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Zabór zasobów</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0052</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0006/">Czerpanie korzyści</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą na wielką skalę i systematycznie konfiskować zasoby naturalne, finansowe i materialne na zagarniętym terytorium. Przy stosowaniu tej techniki organizuje się wywóz urządzeń przemysłowych, zabór skarbu, konfiskatę żywności i niekontrolowaną eksploatację surowców mineralnych wyłącznie w celu czerpania korzyści i zaspokajania potrzeb metropolii.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">17</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów przedstawiciele metropolii skonfiskowali na rzecz skarbu państwa osobisty majątek delegata nochczi, który zginął: w nocie z prikazu poselskiego do prikazu pałacu kazańskiego nakazywano zbadać śmierć okockiego murzy kochostrowa bijtemirowa, który utonął, a znalezione „jego ubranie i wszelki dobytek zabrano do naszego skarbu”(citation: русско-чеченские отношения. вторая пол. xvi-xvii в. 1997)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0008"
+                 data-tools="S0012"
+                 data-date="1617-01-01 00:00:00+00:00" data-seen="Styczeń 1617">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1617–1622</span>
+                <span class="dc-proc-t">
+Wyzysk gospodarczy i tworzenie zależności Nochczi                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1115/" data-kind="campaign" data-id="C1115">Wyzysk gospodarczy i tworzenie zależności Nochczi (1617–1622)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Przedstawiciele metropolii skonfiskowali na rzecz skarbu państwa osobisty majątek delegata Nochczi, który zginął: w nocie z Prikazu Poselskiego do Prikazu Pałacu Kazańskiego nakazywano zbadać śmierć okockiego murzy Kochostrowa Bijtemirowa, który utonął, a znalezione „jego ubranie i wszelki dobytek zabrano do naszego skarbu”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/82" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1115.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1115.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów rozgrabienie na wielką skalę państwowych arsenałów i skarbu podczas karnego rajdu na stolicę autonomii: „mienszykow zdążył wywieźć część artylerii”(citation: мазепа 2007)(citation: иван мазепа и российская империя. история «предательства» 2011), pozostałe działa wysadzono, a miasto spalono."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0010"
+                 data-date="1708-10-01 00:00:00+00:00" data-seen="Październik 1708">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1708</span>
+                <span class="dc-proc-t">
+Przejście Mazepy na stronę Szwecji i rzeź Baturyna                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0012/" data-kind="campaign" data-id="C0012">Przejście Mazepy na stronę Szwecji i rzeź Baturyna (1708)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rozgrabienie na wielką skalę państwowych arsenałów i skarbu podczas karnego rajdu na stolicę autonomii: „Mienszykow zdążył wywieźć część artylerii”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>, pozostałe działa wysadzono, a miasto spalono.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0012.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0012.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów zniszczenie wojskowo-gospodarczej bazy kozaczyzny niżowej. sicz „była swoistą bazą wojskową, gdzie mieściły się flota, artyleria, arsenał”(citation: енциклопедія історії україни: т. 3 2005) – całą tę infrastrukturę zniszczono lub zagarnięto podczas szturmu."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0010"
+                 data-date="1709-01-01 00:00:00+00:00" data-seen="Styczeń 1709">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1709</span>
+                <span class="dc-proc-t">
+Likwidacja Siczy Zaporoskiej                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0014/" data-kind="campaign" data-id="C0014">Likwidacja Siczy Zaporoskiej (1709)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Zniszczenie wojskowo-gospodarczej bazy kozaczyzny niżowej. Sicz „była swoistą bazą wojskową, gdzie mieściły się flota, artyleria, arsenał”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 3. 2005." data-reference="Енциклопедія історії України: Т. 3 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/189" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span> – całą tę infrastrukturę zniszczono lub zagarnięto podczas szturmu.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0014.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0014.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów sekularyzacja i konfiskata ziem ukraińskich monasterów prawosławnych na rzecz skarbu imperium: „w 1786 podczas sekularyzacji monaster zamknięto, jego majątek i grunty przeszły do skarbu państwa”(citation: енциклопедія історії україни: т. 9 2012) - los monasteru świętogórskiego jest typowy dla całej kampanii 1786 roku, która pozbawiła lokalną cerkiew bazy gospodarczej."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1781-01-01 00:00:00+00:00" data-seen="Styczeń 1781">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1781–1786</span>
+                <span class="dc-proc-t">
+Demontaż administracyjny Lewobrzeża i wprowadzenie poddaństwa chłopów                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0034/" data-kind="campaign" data-id="C0034">Demontaż administracyjny Lewobrzeża i wprowadzenie poddaństwa chłopów (1781–1786)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Sekularyzacja i konfiskata ziem ukraińskich monasterów prawosławnych na rzecz skarbu imperium: „w 1786 podczas sekularyzacji monaster zamknięto, jego majątek i grunty przeszły do skarbu państwa”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span> - los Monasteru Świętogórskiego jest typowy dla całej kampanii 1786 roku, która pozbawiła lokalną Cerkiew bazy gospodarczej.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0034.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0034.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów w wyniku wyprawy z sierpnia - września 1832 roku wojska dowódcy korpusu rosena ściągnęły z czeczeńskich wsi daniny i grzywny w pieniądzach i bydle: rosen donosił ministrowi wojny czernyszowowi, że w sumie w czasie wyprawy „daniny i grzywny w pieniądzach i bydle zapłacono... około 5 tys. r. s. [pięciu tysięcy rubli srebrem]”(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1832-08-22 00:00:00+00:00" data-seen="Sierpień 1832">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1832</span>
+                <span class="dc-proc-t">
+Zagłada 61 wsi równinnej Czeczenii i górskiej Iczkerii z rąk wojsk Rosena, spalenie żywcem obrońców Germenczuka i wymuszenie zakładników od 80 wsi                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1155/" data-kind="campaign" data-id="C1155">Zagłada 61 wsi równinnej Czeczenii i górskiej Iczkerii z rąk wojsk Rosena, spalenie żywcem obrońców Germenczuka i wymuszenie zakładników od 80 wsi (1832)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W wyniku wyprawy z sierpnia - września 1832 roku wojska dowódcy korpusu Rosena ściągnęły z czeczeńskich wsi daniny i grzywny w pieniądzach i bydle: Rosen donosił ministrowi wojny Czernyszowowi, że w sumie w czasie wyprawy „daniny i grzywny w pieniądzach i bydle zapłacono... około 5 tys. r. s. [pięciu tysięcy rubli srebrem]”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1155.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1155.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów imperium zabierało majątek i ziemię czeczenów zarządzeniami. w kwietniu 1840 roku imperialne zarządzenie nakazało „zaaresztować auchowskie stada, gdziekolwiek tylko znajdują się one na pastwisku w kumyckich posiadłościach” (auchowcy - czeczeńska społeczność na północnym wschodzie, przy granicy kumyckiej)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). ziemię czeczenów imperium rozdawało lojalistom: list ówczesnego świadka z tyflisu, który przytacza historyk n. i. pokrowski, wymienia wśród przyczyn powstania 1840 roku „nadanie księciu bekowiczowi czerkaskiemu ziem, które posiadali czeczeni” (bekowicz-czerkaski - kabardyjski książę w rosyjskiej służbie)(citation: кавказские войны и имамат шамиля 2009)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1838-11-17 00:00:00+00:00" data-seen="Listopad 1838">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1838–1840</span>
+                <span class="dc-proc-t">
+Zmuszanie Czeczenii do podporządkowania się po zniszczeniu Achulgo i stłumienie powszechnego powstania 1840 roku                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1164/" data-kind="campaign" data-id="C1164">Zmuszanie Czeczenii do podporządkowania się po zniszczeniu Achulgo i stłumienie powszechnego powstania 1840 roku (1838-1840)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium zabierało majątek i ziemię Czeczenów zarządzeniami. W kwietniu 1840 roku imperialne zarządzenie nakazało „zaaresztować auchowskie stada, gdziekolwiek tylko znajdują się one na pastwisku w kumyckich posiadłościach” (Auchowcy - czeczeńska społeczność na północnym wschodzie, przy granicy kumyckiej)<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Ziemię Czeczenów imperium rozdawało lojalistom: list ówczesnego świadka z Tyflisu, który przytacza historyk N. I. Pokrowski, wymienia wśród przyczyn powstania 1840 roku „nadanie księciu Bekowiczowi Czerkaskiemu ziem, które posiadali Czeczeni” (Bekowicz-Czerkaski - kabardyjski książę w rosyjskiej służbie)<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1164.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1164.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów po ucieczce mieszkańców dwunastu nadtereckich wsi (czeczeńskich wsi na lewym brzegu tereku) do powstańców w czerwcu 1840 roku imperium oddało ich majątek kozakom. „raport kancelarii do spraw zarządu pokojowymi góralami”, sporządzony nie wcześniej niż w lipcu 1841 roku, wylicza wsie - stary naur, nowy naur, emingułowska, murdarowa, bojan-jurt, kaczerman-jurt, nagaj mirza-jurt, miży-jurt, kożachi, kałauzowa, mamakaj-jurt i guneszki - i odnotowuje zasady: „zboże, które zostało u nich na pniu, pozwolono kozakom liniowym... zebrać na własną korzyść, a domy, które zostały na miejscu, rozebrać i przewieźć do stanic” (kozacy liniowi - wojska kozackie imperialnej linii granicznej)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). ten sam raport odnotowuje podział łupu: 800 baranów, zdobytych przez podpułkownika bekowicza-czerkaskiego (z kabardyjskiego rodu panującego, w rosyjskiej służbie) podczas pościgu za zbiegłymi mieszkańcami miży-jurtu i kożachów, „rozkazano rozdać jako wynagrodzenie tym mieszkańcom wspomnianych dwóch wsi, którzy pozostali nam oddani”(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). ziemię odebraną wygnanym imperium przekazało wojsku kozackiemu. historycy j. z. achmadow i e. ch. chasmagomadow odnotowują: „kozakom oddano w małej czeczenii «rdzenne» ziemie mieszkańców karabułaku i gałaszek” (mała czeczenia - równinno-podgórska zachodnia część czeczenii; gałaszki - wajnachska społeczność w dolinie assy)(citation: история чечни в xix-xx веках 2005). słowo „rdzenne” - z samych imperialnych papierów: oddawano nie pustkowie, lecz ziemię, na której ludzie żyli od pokoleń."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Czerwiec 1840">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1840–1846</span>
+                <span class="dc-proc-t">
+„Ścieśnienie Czeczenii ze wszystkich stron”: blokada, tajna wojna, ekspedycje karne i Linia Sunżeńska                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1165/" data-kind="campaign" data-id="C1165">„Ścieśnienie Czeczenii ze wszystkich stron”: blokada, tajna wojna, ekspedycje karne i Linia Sunżeńska (1840-1846)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Po ucieczce mieszkańców dwunastu nadtereckich wsi (czeczeńskich wsi na lewym brzegu Tereku) do powstańców w czerwcu 1840 roku imperium oddało ich majątek kozakom. „Raport kancelarii do spraw zarządu pokojowymi góralami”, sporządzony nie wcześniej niż w lipcu 1841 roku, wylicza wsie - Stary Naur, Nowy Naur, Emingułowska, Murdarowa, Bojan-Jurt, Kaczerman-Jurt, Nagaj Mirza-Jurt, Miży-Jurt, Kożachi, Kałauzowa, Mamakaj-Jurt i Guneszki - i odnotowuje zasady: „zboże, które zostało u nich na pniu, pozwolono kozakom liniowym... zebrać na własną korzyść, a domy, które zostały na miejscu, rozebrać i przewieźć do stanic” (kozacy liniowi - wojska kozackie imperialnej linii granicznej)<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Ten sam raport odnotowuje podział łupu: 800 baranów, zdobytych przez podpułkownika Bekowicza-Czerkaskiego (z kabardyjskiego rodu panującego, w rosyjskiej służbie) podczas pościgu za zbiegłymi mieszkańcami Miży-Jurtu i Kożachów, „rozkazano rozdać jako wynagrodzenie tym mieszkańcom wspomnianych dwóch wsi, którzy pozostali nam oddani”<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Ziemię odebraną wygnanym imperium przekazało wojsku kozackiemu. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow odnotowują: „kozakom oddano w Małej Czeczenii «rdzenne» ziemie mieszkańców Karabułaku i Gałaszek” (Mała Czeczenia - równinno-podgórska zachodnia część Czeczenii; Gałaszki - wajnachska społeczność w dolinie Assy)<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Słowo „rdzenne” - z samych imperialnych papierów: oddawano nie pustkowie, lecz ziemię, na której ludzie żyli od pokoleń.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1165.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów imperium rosyjskie odebrało czeczenom studnie ropne koło twierdzy groznaja i 16 lutego 1845 roku utrwaliło zabór prawem: paragraf 154 „ustawy o kaukaskim wojsku liniowym”, zatwierdzonej przez cesarza mikołaja i, głosił: „na znak szczególnej łaskawości…na rzecz wojska przyznaje się najmiłościwiej nadany mu dochód ze źródeł ropy w pobliżu twierdzy groznaja”(citation: мир чеченцев. xix век 2007). przed zaborem ropa żywiła samych czeczenów - historyczka z. ch. ibragimowa pisze na podstawie dokumentów: w 1788 roku czeczeński władca kazbułat „handlował i miał pewien dochód ze studni ropnych położonych w jego posiadłościach”; kozacy mozdoccy w prośbie z 1811 roku wspominali, jak ropę „przywożono na sprzedaż... i sprzedawano po wolnej cenie”; „później ropę odebrano czeczenom i stała się własnością kaukaskiego pułku liniowego, który oddawał ją w dzierżawę”(citation: мир чеченцев. xix век 2007). przez 57 lat systemu dzierżaw, od 1833 do 1890 roku, wojsko otrzymało 152 500 rubli srebrem czystego dochodu(citation: мир чеченцев. xix век 2007)(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1845-02-16 00:00:00+00:00" data-seen="Luty 1845">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1845–1917</span>
+                <span class="dc-proc-t">
+Kolonialna ropa: zabór grozneńskich złóż i renta wojska kozackiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1173/" data-kind="campaign" data-id="C1173">Kolonialna ropa: zabór grozneńskich złóż i renta wojska kozackiego (1845-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium Rosyjskie odebrało Czeczenom studnie ropne koło twierdzy Groznaja i 16 lutego 1845 roku utrwaliło zabór prawem: paragraf 154 „Ustawy o Kaukaskim Wojsku Liniowym”, zatwierdzonej przez cesarza Mikołaja I, głosił: „na znak szczególnej łaskawości…na rzecz wojska przyznaje się najmiłościwiej nadany mu dochód ze źródeł ropy w pobliżu twierdzy Groznaja”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Przed zaborem ropa żywiła samych Czeczenów - historyczka Z. Ch. Ibragimowa pisze na podstawie dokumentów: w 1788 roku czeczeński władca Kazbułat „handlował i miał pewien dochód ze studni ropnych położonych w jego posiadłościach”; Kozacy mozdoccy w prośbie z 1811 roku wspominali, jak ropę „przywożono na sprzedaż... i sprzedawano po wolnej cenie”; „Później ropę odebrano Czeczenom i stała się własnością Kaukaskiego Pułku Liniowego, który oddawał ją w dzierżawę”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Przez 57 lat systemu dzierżaw, od 1833 do 1890 roku, wojsko otrzymało 152 500 rubli srebrem czystego dochodu<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1173.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1173.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów ziemia wysiedlonych wspólnot małej czeczenii (równinno-podgórskiej zachodniej części czeczenii) przechodziła w ręce imperium. generał slepcow w raporcie dla generała iljinskiego z 4 października 1850 roku podsumował przesiedlenie górskich aułów: „bogate ziemie między sunżą a rosyjską drogą dostały się w nieograniczone władanie rządu, tak że cała równina małej czeczenii jest teraz zupełnie oczyszczona z wrogiej ludności”(citation: акты собранные кавказскою археографическою комиссиею. том x (1844-1854) 1885). „nieograniczone władanie” to formuła samego raportu: ziemię zabrano bez jakiegokolwiek uregulowania praw dawnych właścicieli."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1847-01-05 00:00:00+00:00" data-seen="Styczeń 1847">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1847–1851</span>
+                <span class="dc-proc-t">
+„Wyrok śmierci” na Małą Czeczenię: rzeź w chutorze Duby, przesieki, twierdze, eksterminacja ludności i stanice na miejscu spalonych aułów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1166/" data-kind="campaign" data-id="C1166">„Wyrok śmierci” na Małą Czeczenię: rzeź w chutorze Duby, przesieki, twierdze, eksterminacja ludności i stanice na miejscu spalonych aułów (1847-1851)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ziemia wysiedlonych wspólnot Małej Czeczenii (równinno-podgórskiej zachodniej części Czeczenii) przechodziła w ręce imperium. Generał Slepcow w raporcie dla generała Iljinskiego z 4 października 1850 roku podsumował przesiedlenie górskich aułów: „bogate ziemie między Sunżą a Rosyjską drogą dostały się w nieograniczone władanie rządu, tak że cała równina Małej Czeczenii jest teraz zupełnie oczyszczona z wrogiej ludności”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854) 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/107" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. „Nieograniczone władanie” to formuła samego raportu: ziemię zabrano bez jakiegokolwiek uregulowania praw dawnych właścicieli.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1166.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1166.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów przesieki odbierały czeczenom ziemię, która ich żywiła, a imperium zapisywało ten zabór po stronie swoich zysków: rozkaz woroncowa, namiestnika na kaukazie, dla samodzielnego korpusu kaukaskiego z 5 stycznia 1853 roku podliczał wynik przesieki kaczkałykowskiej: „urządzenie tej przesieki odebrało niepokornym czeczenom znaczną ilość ziemi, która mogła wyżywić do 1,500 dusz”(citation: акты собранные кавказскою археографическою комиссиею. том x (1844-1854) 1885)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1852-01-04 00:00:00+00:00" data-seen="Styczeń 1852">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1852–1857</span>
+                <span class="dc-proc-t">
+„Ani orać, ani siać”: pogrom Czeczenii, zorganizowany głód, przekupywanie elit i instytucje podporządkowania                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1167/" data-kind="campaign" data-id="C1167">„Ani orać, ani siać”: pogrom Czeczenii, zorganizowany głód, przekupywanie elit i instytucje podporządkowania (1852-1857)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Przesieki odbierały Czeczenom ziemię, która ich żywiła, a imperium zapisywało ten zabór po stronie swoich zysków: rozkaz Woroncowa, namiestnika na Kaukazie, dla Samodzielnego Korpusu Kaukaskiego z 5 stycznia 1853 roku podliczał wynik przesieki kaczkałykowskiej: „Urządzenie tej przesieki odebrało niepokornym Czeczenom znaczną ilość ziemi, która mogła wyżywić do 1,500 dusz”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854) 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/107" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1167.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1167.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów według zestawienia historyków j. z. achmadowa i e. ch. chasmagomadowa z 643 tysięcy dziesięcin (dziesięcina - nieco ponad hektar) równinnej i podgórskiej czeczenii czeczeńskim wsiom zostawiono 347 tysięcy, kozackim stanicom przekazano 222 tysiące - jedną trzecią, oficerom jako prywatnym właścicielom - 28 tysięcy, fortom - 17 tysięcy, skarbowi państwa - około 30 tysięcy „zapasowych”(citation: история чечни в xix-xx веках 2005). ten sam podział urząd opisał sam: terski urząd mierniczy, licząc samą tylko równinną część wielkiej i małej czeczenii (zakres węższy niż równinna i podgórska czeczenia w zestawieniu historyków), podsumował: „cała równinna część wielkiej i małej czeczenii, z przyległym lasem małoczeczeńskim, ma powierzchnię 271086 dziesięcin. z niej w różnym czasie przeszło do 6 stanic kozackich 650 dziesięcin, do terskiego wojska kozackiego 1560 dziesięcin lasu, nadano na własność prywatną za zasługi poszczególnych osób 8645 dziesięcin, oddano miastom i słobodom 8266 dziesięcin, 43 czeczeńskim aułom nadzielono 234970 dziesięcin, w zarządzie urzędu leśnego było 16965 dziesięcin. a zatem wolnych ziem nie ma…”(citation: мир чеченцев. xix век 2007). lasy skonfiskowano w całości: „w czeczenii i inguszetii carat przywłaszczył sobie lasy o łącznej powierzchni 225,5 tysiąca dziesięcin (stały się «skarbowe») i jeszcze 33,5 tysiąca dziesięcin nad sunżą i jej dopływami przekazał wojsku kozackiemu. lasy brano pod zbrojną straż, a nieszczęsnych chłopów przyłapanych na wyrębie lasu ścigano ciężkimi karami”(citation: история чечни в xix-xx веках 2005). górskim aułom, według historyczki z. ch. ibragimowej, „skonfiskowano na rzecz skarbu 50989 dziesięcin pastwisk”, a potem te same pastwiska przekazano wspólnotom „na warunkach użytkowania za czynsz”(citation: мир чеченцев. xix век 2007). odbierano też to, co ludzie wykarczowali własnymi rękami: w 1874 roku w okręgu wiedieńskim właścicielom 250 dziesięcin działek wykarczowanych spod lasu zaproponowano, by przysięgli na koran, że karczowali za zgodą wspólnot, - „w całym okręgu tylko sz. dołatmurzijew, mieszkaniec wsi biełgatoj, mógł przysiąc... wszystkie pozostałe działki, których właściciele, co przynosi im zaszczyt, nie zaryzykowali fałszywej przysięgi, uznano za wspólnotowe”(citation: история чечни в xix-xx веках 2005); po powstaniu 1877 roku mieszkańcom dyszni-wiedieno odebrano 74 świadectwa na wykarczowane działki „jako karę, za poparcie powstańców”(citation: мир чеченцев. xix век 2007). w 1888 roku czeczeńskie wspólnoty zwróciły się z prośbą do cesarza: materiały budowlane i drewno na opał są „zmuszone kupować od prywatnych właścicieli albo od skarbu, a wcześniej korzystały z nich za darmo”(citation: мир чеченцев. xix век 2007). w 1891 roku towarzystwo kolei władykaukaskiej dostało koncesję na odnogę od stacji biesłan przez grozny do pietrowska(citation: владикавказская железная дорога 1892). 15 czerwca 1891 roku aleksander iii imiennym ukazem do ministra komunikacji nakazał zabór ziem pod trasę: „zezwoliwszy na budowę kolei pietrowskiej, zamiast wcześniej wskazanego jej kierunku z władykaukazu do pietrowska, w kierunku od stacji biesłan... do pietrowska, rozkazujemy: 1) wydać stosowne zarządzenia w celu wywłaszczenia... ziem potrzebnych do tego celu”(citation: полное собрание законов российской империи. собрание третье. том xi (1891) 1894). tor, stacja i całe zaplecze kolejowe znalazły się na ziemiach, które w tym czasie były zapisane na terskie wojsko kozackie i stanicę grozneńską, - na tej samej równinnej ziemi, którą odebrano czeczeńskim aułom i przekazano wojsku: historycy j. z. achmadow i e. ch. chasmagomadow piszą, że „tor kolejowy (a więc także stacja i całe zaplecze kolejowe) przeszedł przez ziemie należące do terskiego wojska kozackiego”, a „grozneński dworzec miejski zbudowano na ziemi stanicy grozneńskiej”(citation: история чечни в xix-xx веках 2005). targ o cenę toczył się między koleją, miastem i kozakami: władze miejskie zażądały „po 60 rubli za każdy sążeń kwadratowy ziem miejskich wywłaszczanych pod budowę dworca, lokomotywowni z warsztatami, stacji towarowej i torów dojazdowych”, a kozacy ze stanicy grozneńskiej zaproponowali budowniczym swoją działkę za darmo - licząc, że w ślad za stacją wyrosną u nich rafinerie ropy i inne przedsiębiorstwa(citation: история чечни в xix-xx веках 2005). pieniądze za wywłaszczenie dostawali posiadacze zagarniętej ziemi, czeczeńskie wspólnoty w tym rozliczeniu nie uczestniczyły."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1860-01-01 00:00:00+00:00" data-seen="Styczeń 1860">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1860–1917</span>
+                <span class="dc-proc-t">
+Grabież ziemi: kolonialny podział gruntów, głód ziemi i kozacka kolonizacja obwodu terskiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1171/" data-kind="campaign" data-id="C1171">Grabież ziemi: kolonialny podział gruntów, głód ziemi i kozacka kolonizacja obwodu terskiego (1860-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Według zestawienia historyków J. Z. Achmadowa i E. Ch. Chasmagomadowa z 643 tysięcy dziesięcin (dziesięcina - nieco ponad hektar) równinnej i podgórskiej Czeczenii czeczeńskim wsiom zostawiono 347 tysięcy, kozackim stanicom przekazano 222 tysiące - jedną trzecią, oficerom jako prywatnym właścicielom - 28 tysięcy, fortom - 17 tysięcy, skarbowi państwa - około 30 tysięcy „zapasowych”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Ten sam podział urząd opisał sam: Terski Urząd Mierniczy, licząc samą tylko równinną część Wielkiej i Małej Czeczenii (zakres węższy niż równinna i podgórska Czeczenia w zestawieniu historyków), podsumował: „Cała równinna część Wielkiej i Małej Czeczenii, z przyległym lasem małoczeczeńskim, ma powierzchnię 271086 dziesięcin. Z niej w różnym czasie przeszło do 6 stanic kozackich 650 dziesięcin, do Terskiego Wojska Kozackiego 1560 dziesięcin lasu, nadano na własność prywatną za zasługi poszczególnych osób 8645 dziesięcin, oddano miastom i słobodom 8266 dziesięcin, 43 czeczeńskim aułom nadzielono 234970 dziesięcin, w zarządzie urzędu leśnego było 16965 dziesięcin. A zatem wolnych ziem nie ma…”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Lasy skonfiskowano w całości: „w Czeczenii i Inguszetii carat przywłaszczył sobie lasy o łącznej powierzchni 225,5 tysiąca dziesięcin (stały się «skarbowe») i jeszcze 33,5 tysiąca dziesięcin nad Sunżą i jej dopływami przekazał wojsku kozackiemu. Lasy brano pod zbrojną straż, a nieszczęsnych chłopów przyłapanych na wyrębie lasu ścigano ciężkimi karami”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Górskim aułom, według historyczki Z. Ch. Ibragimowej, „skonfiskowano na rzecz skarbu 50989 dziesięcin pastwisk”, a potem te same pastwiska przekazano wspólnotom „na warunkach użytkowania za czynsz”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Odbierano też to, co ludzie wykarczowali własnymi rękami: w 1874 roku w okręgu wiedieńskim właścicielom 250 dziesięcin działek wykarczowanych spod lasu zaproponowano, by przysięgli na Koran, że karczowali za zgodą wspólnot, - „w całym okręgu tylko Sz. Dołatmurzijew, mieszkaniec wsi Biełgatoj, mógł przysiąc... wszystkie pozostałe działki, których właściciele, co przynosi im zaszczyt, nie zaryzykowali fałszywej przysięgi, uznano za wspólnotowe”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>; po powstaniu 1877 roku mieszkańcom Dyszni-Wiedieno odebrano 74 świadectwa na wykarczowane działki „jako karę, za poparcie powstańców”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. W 1888 roku czeczeńskie wspólnoty zwróciły się z prośbą do cesarza: materiały budowlane i drewno na opał są „zmuszone kupować od prywatnych właścicieli albo od skarbu, a wcześniej korzystały z nich za darmo”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. W 1891 roku Towarzystwo Kolei Władykaukaskiej dostało koncesję na odnogę od stacji Biesłan przez Grozny do Pietrowska<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Воейков А. И. Владикавказская железная дорога. 1892." data-reference="Владикавказская железная дорога 1892"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/460" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. 15 czerwca 1891 roku Aleksander III imiennym ukazem do ministra komunikacji nakazał zabór ziem pod trasę: „Zezwoliwszy na budowę Kolei Pietrowskiej, zamiast wcześniej wskazanego jej kierunku z Władykaukazu do Pietrowska, w kierunku od stacji Biesłan... do Pietrowska, rozkazujemy: 1) wydać stosowne zarządzenia w celu wywłaszczenia... ziem potrzebnych do tego celu”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Александр III. Полное собрание законов Российской империи. Собрание третье. Том XI (1891). 1894." data-reference="Полное собрание законов Российской империи. Собрание третье. Том XI (1891) 1894"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/462" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Tor, stacja i całe zaplecze kolejowe znalazły się na ziemiach, które w tym czasie były zapisane na Terskie Wojsko Kozackie i stanicę Grozneńską, - na tej samej równinnej ziemi, którą odebrano czeczeńskim aułom i przekazano wojsku: historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą, że „tor kolejowy (a więc także stacja i całe zaplecze kolejowe) przeszedł przez ziemie należące do Terskiego Wojska Kozackiego”, a „grozneński dworzec miejski zbudowano na ziemi stanicy Grozneńskiej”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Targ o cenę toczył się między koleją, miastem i Kozakami: władze miejskie zażądały „po 60 rubli za każdy sążeń kwadratowy ziem miejskich wywłaszczanych pod budowę dworca, lokomotywowni z warsztatami, stacji towarowej i torów dojazdowych”, a Kozacy ze stanicy Grozneńskiej zaproponowali budowniczym swoją działkę za darmo - licząc, że w ślad za stacją wyrosną u nich rafinerie ropy i inne przedsiębiorstwa<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Pieniądze za wywłaszczenie dostawali posiadacze zagarniętej ziemi, czeczeńskie wspólnoty w tym rozliczeniu nie uczestniczyły.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1171.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1171.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów w raporcie dowódcy armii kaukaskiej do ministra wojny z 6 sierpnia 1860 roku o wysiedlonych akkińcach zapisano: „ziemię, którą zajmowali, ogłoszono skarbową i w ten sposób sprawa z akińcami została rozstrzygnięta ostatecznie”(citation: акты собранные кавказскою археографическою комиссиею. том xii (1856-1862) 1904). historycy j. z. achmadow i e. ch. chasmagomadow potwierdzają: mieszkańców wspólnoty akkińskiej „w lipcu rozsiedlono we wspólnocie gałaszewskiej i w innych sąsiednich wspólnotach. ziemie wspólnoty akkińskiej ogłoszono przy tym «skarbowymi»”(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1860-06-01 00:00:00+00:00" data-seen="Czerwiec 1860">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1860–1864</span>
+                <span class="dc-proc-t">
+Stłumienie powstań 1860-1861, egzekucja Bajsangura i rozstrzelanie zikrystów pod Szali                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1169/" data-kind="campaign" data-id="C1169">Stłumienie powstań 1860-1861, egzekucja Bajsangura i rozstrzelanie zikrystów pod Szali (1860-1864)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>W raporcie dowódcy Armii Kaukaskiej do ministra wojny z 6 sierpnia 1860 roku o wysiedlonych Akkińcach zapisano: „ziemię, którą zajmowali, ogłoszono skarbową i w ten sposób sprawa z Akińcami została rozstrzygnięta ostatecznie”<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том XII (1856-1862). 1904." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том XII (1856-1862) 1904"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/109" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow potwierdzają: mieszkańców wspólnoty akkińskiej „w lipcu rozsiedlono we wspólnocie gałaszewskiej i w innych sąsiednich wspólnotach. Ziemie wspólnoty akkińskiej ogłoszono przy tym «skarbowymi»”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1169.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1169.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów po stłumieniu powstania 1877 roku imperium odbierało ziemię górskim wspólnotom: historyczka z. ch. ibragimowa odnotowuje - „tysiące mieszkańców górskich wsi przesiedlono na równinę, ich ziemie konfiskowano”(citation: мир чеченцев. xix век 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1877-04-13 00:00:00+00:00" data-seen="Kwiecień 1877">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1877–1878</span>
+                <span class="dc-proc-t">
+„Koście wszystko, bijcie i wieszajcie bez litości”: stłumienie powstania 1877 roku i egzekucje w Groznym                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1172/" data-kind="campaign" data-id="C1172">„Koście wszystko, bijcie i wieszajcie bez litości”: stłumienie powstania 1877 roku i egzekucje w Groznym (1877-1878)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Po stłumieniu powstania 1877 roku imperium odbierało ziemię górskim wspólnotom: historyczka Z. Ch. Ibragimowa odnotowuje - „Tysiące mieszkańców górskich wsi przesiedlono na równinę, ich ziemie konfiskowano”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1172.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1172.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów zastępca ministra wojny sowieckiej administracji kolonialnej ukrainy (usrr) mieżłauk 5 kwietnia 1919 roku telegrafował do lenina: nie można patrzeć na ukrainę „jak na ziemię obiecaną” z niewyczerpanymi zapasami - jej zasoby trzeba w najkrótszym czasie zaliczyć do ogólnorosyjskich i wykorzystać według jednolitego planu(citation: телеграмма в. и. межлаука в. и. ленину 1919). lenin w drugiej połowie kwietnia 1919 roku proponował organizacjom piotrogrodzkim, by wywieźć robotników do ukrainy dla uzupełnienia zapasów żywności i paliwa: „mobilizację robotników w pitrze prowadzić dalej, i na ukrainę, i nad don… radzę rzucić tych robotników co do jednego na ukrainę, nad don, na wschód na 3 miesiące. głupio głodować, ginąć w pitrze, kiedy można wywalczyć chleb i węgiel”(citation: петроградским организациям 1919). administracja ta dekretem z 12 kwietnia 1919 roku zobowiązała każdą wieś do oddawania państwu wyznaczonej jej ilości zboża(citation: енциклопедія історії україни: т. 9 2012). zboże odbierał ukraińcom resort żywności tej administracji: wysyłał do wsi uzbrojone oddziały robotników, a razem z nimi zboże odbierały oddziały tajnej policji bolszewików - komisji nadzwyczajnych (czeka) - oraz jednostki armii rosyjskiej(citation: енциклопедія історії україни: т. 9 2012). oddziały te konfiskowały chłopom mienie i inwentarz, brały zakładników, a za jednego mieszkańca kazały odpowiadać całej wsi. oddziały tego samego resortu i czeki przechwytywały na drogach i stacjach kolejowych ukraińców wiozących zboże na wymianę lub sprzedaż z pominięciem monopolu państwowego: żywność odbierały, a przewóz zboża karały aż po rozstrzelanie(citation: енциклопедія історії україни: т. 9 2012). odmowa oddania mienia kosztowała życie: w czerwcu 1919 roku agenci chersońskiej powiatowej komisji nadzwyczajnej zatrzymali chłopa ze wsi roksandriwka w powiecie chersońskim nykyfora potaczenkę, lat 24, „za niechęć do dostarczenia koni”; na mocy postanowienia komisji rozstrzelali go w nocy na 15 czerwca (publikacja krajoznawcza podaje 15 lipca) w piwnicy domu tiulpanowa - dwa razy wydostawał się żywy z zasypanego grobu i zabili go dopiero trzecim rozstrzelaniem(citation: красный террор в годы гражданской войны 2004).
+
+14 czerwca 1919 roku lenin telegrafował do kijowa pod trzy adresy naraz - do szefa administracji kolonialnej rakowskiego, jej ministra żywności szlichtera i ministra wojny podwojskiego - i przerzucił zaopatrzenie rosyjskich frontów na ukraińskie zboże: „wobec całkowitej niemożności zaopatrzenia w żywność frontów zachodniego i północnego kosztem wyczerpanych zapasów centrum cały ciężar tego ogólnopaństwowego zadania w naturalny sposób przechodzi na delegację cekomprodarmu, kierowaną przez orłowa i pracującą zgodnie z rozkazem trockiego dla całej armii rosyjskiej jako całości”; w tym samym telegramie żądał od resortu wojny administracji pomocy dla tej delegacji, „aby mogła natychmiast wysłać ładunki żywności do armii zachodu i północy”(citation: телеграмма х. г. раковскому, а. г. шлихтеру, н. и. подвойскому 1919). tydzień później, 21 czerwca, lenin posłał rakowskiemu telegram z adnotacjami „poza wszelką kolejnością” i „ze sprawdzeniem, kiedy dokładnie doręczono”, i wyznaczył termin: „armii zachodniej absolutnie niezbędne są w najbliższych dniach trzy eszelony zboża. usilnie proszę o podjęcie najbardziej energicznych kroków, by zaspokoić tę potrzebę. ostateczność zupełna”(citation: телеграмма х. г. раковскому 1919)."
+                 data-people="Ukraińcy"
+                 data-groups="G0013"
+                 data-tools="S0010"
+                 data-date="1919-01-01 00:00:00+00:00" data-seen="Styczeń 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1919</span>
+                <span class="dc-proc-t">
+Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0074/" data-kind="campaign" data-id="C0074">Wojna sowiecko-ukraińska: druga inwazja i drenaż zasobów (1919)</a></span> <span><a href="/pl/groups/G0013/" data-kind="group" data-id="G0013">Rosja Sowiecka (RFSRR)</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Zastępca ministra wojny sowieckiej administracji kolonialnej Ukrainy (USRR) Mieżłauk 5 kwietnia 1919 roku telegrafował do Lenina: nie można patrzeć na Ukrainę „jak na ziemię obiecaną” z niewyczerpanymi zapasami - jej zasoby trzeba w najkrótszym czasie zaliczyć do ogólnorosyjskich i wykorzystać według jednolitego planu<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Межлаук В. И. Телеграмма В. И. Межлаука В. И. Ленину. 1919." data-reference="Телеграмма В. И. Межлаука В. И. Ленину 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/592" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Lenin w drugiej połowie kwietnia 1919 roku proponował organizacjom piotrogrodzkim, by wywieźć robotników do Ukrainy dla uzupełnienia zapasów żywności i paliwa: „Mobilizację robotników w Pitrze prowadzić dalej, i na Ukrainę, i nad Don… Radzę rzucić tych robotników co do jednego na Ukrainę, nad Don, na Wschód na 3 miesiące. Głupio głodować, ginąć w Pitrze, kiedy można wywalczyć chleb i węgiel”<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Ленин В. И. Петроградским организациям. 1919." data-reference="Петроградским организациям 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/576" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. Administracja ta dekretem z 12 kwietnia 1919 roku zobowiązała każdą wieś do oddawania państwu wyznaczonej jej ilości zboża<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Zboże odbierał Ukraińcom resort żywności tej administracji: wysyłał do wsi uzbrojone oddziały robotników, a razem z nimi zboże odbierały oddziały tajnej policji bolszewików - komisji nadzwyczajnych (Czeka) - oraz jednostki armii rosyjskiej<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Oddziały te konfiskowały chłopom mienie i inwentarz, brały zakładników, a za jednego mieszkańca kazały odpowiadać całej wsi. Oddziały tego samego resortu i Czeki przechwytywały na drogach i stacjach kolejowych Ukraińców wiozących zboże na wymianę lub sprzedaż z pominięciem monopolu państwowego: żywność odbierały, a przewóz zboża karały aż po rozstrzelanie<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/196" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Odmowa oddania mienia kosztowała życie: w czerwcu 1919 roku agenci chersońskiej powiatowej komisji nadzwyczajnej zatrzymali chłopa ze wsi Roksandriwka w powiecie chersońskim Nykyfora Potaczenkę, lat 24, „za niechęć do dostarczenia koni”; na mocy postanowienia komisji rozstrzelali go w nocy na 15 czerwca (publikacja krajoznawcza podaje 15 lipca) w piwnicy domu Tiulpanowa - dwa razy wydostawał się żywy z zasypanego grobu i zabili go dopiero trzecim rozstrzelaniem<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004." data-reference="Красный террор в годы гражданской войны 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/574" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>.</p><p>14 czerwca 1919 roku Lenin telegrafował do Kijowa pod trzy adresy naraz - do szefa administracji kolonialnej Rakowskiego, jej ministra żywności Szlichtera i ministra wojny Podwojskiego - i przerzucił zaopatrzenie rosyjskich frontów na ukraińskie zboże: „Wobec całkowitej niemożności zaopatrzenia w żywność frontów Zachodniego i Północnego kosztem wyczerpanych zapasów Centrum cały ciężar tego ogólnopaństwowego zadania w naturalny sposób przechodzi na delegację Cekomprodarmu, kierowaną przez Orłowa i pracującą zgodnie z rozkazem Trockiego dla całej armii rosyjskiej jako całości”; w tym samym telegramie żądał od resortu wojny administracji pomocy dla tej delegacji, „aby mogła natychmiast wysłać ładunki żywności do armii Zachodu i Północy”<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Ленин В. И. Телеграмма Х. Г. Раковскому, А. Г. Шлихтеру, Н. И. Подвойскому. 1919." data-reference="Телеграмма Х. Г. Раковскому, А. Г. Шлихтеру, Н. И. Подвойскому 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/595" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. Tydzień później, 21 czerwca, Lenin posłał Rakowskiemu telegram z adnotacjami „poza wszelką kolejnością” i „ze sprawdzeniem, kiedy dokładnie doręczono”, i wyznaczył termin: „Armii Zachodniej absolutnie niezbędne są w najbliższych dniach trzy eszelony zboża. Usilnie proszę o podjęcie najbardziej energicznych kroków, by zaspokoić tę potrzebę. Ostateczność zupełna”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ленин В. И. Телеграмма Х. Г. Раковскому. 1919." data-reference="Телеграмма Х. Г. Раковскому 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/594" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0074.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0074.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów zsrr odbierał czeczeńskim chłopom zwierzęta gospodarskie i ziemię. w ciągu jednego roku przymusowego łączenia gospodarstw w kołchozy („kolektywizacji”) czeczenia straciła 184 tysiące sztuk zwierząt gospodarskich. w raporcie z kontroli organizacji partyjnej czeczeńskiego obwodu autonomicznego, wysłanym 7-9 marca 1931 roku do wszechrosyjskiego centralnego komitetu wykonawczego (wcik) - najwyższego organu władzy okupacyjnej rfsrr, zamieszczono tabelę statystyki obwodowej: wszystkich zwierząt gospodarskich w obwodzie w 1929 roku - 993 200 sztuk, w 1930 roku - 809 063. w raporcie przyznano: „przyrost pogłowia zwierząt wszystkich gatunków, który zarysował się w 1929 r., w 1930 r. nie utrzymał się, a przeciwnie, nastąpił znaczny spadek pogłowia, który ominął tylko konie”(citation: вайнахи и имперская власть 2011) - i tamże podano przyczynę: spadek nastąpił „głównie wiosną 1930 r., kiedy kułactwo, stawiając wściekły opór rozwojowi budownictwa kołchozowego, po rabunkowemu niszczyło zwierzęta”(citation: вайнахи и имперская власть 2011). tak kolonizatorzy opisali działania chłopów: ludzie zarzynali własne zwierzęta, byle nie oddawać ich do kołchozów. historycy j. z. achmadow i e. ch. chasmagomadow oceniają stratę jeszcze wyżej: „zmuszeni wstępować do kołchozu, chłopi starali się ukryć przed uspołecznieniem choćby część swojego gospodarstwa, a jeśli się to nie udawało, po prostu się go pozbywali. i tak kolektywizacji towarzyszył gwałtowny spadek pogłowia zwierząt — w samym tylko 1930 r. zmalało ono w czeczenii o prawie 300 tysięcy sztuk”(citation: история чечни в xix-xx веках 2005). komitet centralny partii („kc wkp(b)”) też przyznał, że zwierzęta zabierano siłą: w uchwale „o przymusowym uspołecznianiu zwierząt gospodarskich” z 26 marca 1932 roku zapisał, że „w szeregu rejonów obserwuje się praktykę uspołeczniania krów i drobnego inwentarza u poszczególnych kołchoźników sposobami faktycznie przymusowymi”, i zażądał, by takie próby „ukrócić”(citation: постановление цк о принудительном обобществлении скота 1932). kolonizator zabierał nochczi także ziemię. przy nowym podziale ziemi, który rosjanie nazywali „urządzaniem gruntów”, piszą j. z. achmadow i e. ch. chasmagomadow, „w okręgach wedeńskim, itum-kalińskim i szatojskim kułakom i meczetom odebrano około 1,5 tysiąca hektarów ziemi”(citation: история чечни в xix-xx веках 2005). wytyczna „przyciskać” przy odbieraniu ziemi czeczeńskim chłopom uznanym za zamożnych stoi w tym samym raporcie wcik(citation: вайнахи и имперская власть 2011)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1927-01-01 00:00:00+00:00" data-seen="Styczeń 1927">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1927–1936</span>
+                <span class="dc-proc-t">
+Kolektywizacja Czeczenii                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1178/" data-kind="campaign" data-id="C1178">Kolektywizacja Czeczenii (1927-1936)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>ZSRR odbierał czeczeńskim chłopom zwierzęta gospodarskie i ziemię. W ciągu jednego roku przymusowego łączenia gospodarstw w kołchozy („kolektywizacji”) Czeczenia straciła 184 tysiące sztuk zwierząt gospodarskich. W raporcie z kontroli organizacji partyjnej Czeczeńskiego Obwodu Autonomicznego, wysłanym 7-9 marca 1931 roku do Wszechrosyjskiego Centralnego Komitetu Wykonawczego (WCIK) - najwyższego organu władzy okupacyjnej RFSRR, zamieszczono tabelę statystyki obwodowej: wszystkich zwierząt gospodarskich w obwodzie w 1929 roku - 993 200 sztuk, w 1930 roku - 809 063. W raporcie przyznano: „Przyrost pogłowia zwierząt wszystkich gatunków, który zarysował się w 1929 r., w 1930 r. nie utrzymał się, a przeciwnie, nastąpił znaczny spadek pogłowia, który ominął tylko konie”<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span> - i tamże podano przyczynę: spadek nastąpił „głównie wiosną 1930 r., kiedy kułactwo, stawiając wściekły opór rozwojowi budownictwa kołchozowego, po rabunkowemu niszczyło zwierzęta”<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. Tak kolonizatorzy opisali działania chłopów: ludzie zarzynali własne zwierzęta, byle nie oddawać ich do kołchozów. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow oceniają stratę jeszcze wyżej: „Zmuszeni wstępować do kołchozu, chłopi starali się ukryć przed uspołecznieniem choćby część swojego gospodarstwa, a jeśli się to nie udawało, po prostu się go pozbywali. I tak kolektywizacji towarzyszył gwałtowny spadek pogłowia zwierząt — w samym tylko 1930 r. zmalało ono w Czeczenii o prawie 300 tysięcy sztuk”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Komitet Centralny partii („KC WKP(b)”) też przyznał, że zwierzęta zabierano siłą: w uchwale „O przymusowym uspołecznianiu zwierząt gospodarskich” z 26 marca 1932 roku zapisał, że „w szeregu rejonów obserwuje się praktykę uspołeczniania krów i drobnego inwentarza u poszczególnych kołchoźników sposobami faktycznie przymusowymi”, i zażądał, by takie próby „ukrócić”<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Центральный комитет ВКП(б). Постановление ЦК о принудительном обобществлении скота. 1932." data-reference="Постановление ЦК о принудительном обобществлении скота 1932"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/539" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span>. Kolonizator zabierał Nochczi także ziemię. Przy nowym podziale ziemi, który Rosjanie nazywali „urządzaniem gruntów”, piszą J. Z. Achmadow i E. Ch. Chasmagomadow, „w okręgach wedeńskim, itum-kalińskim i szatojskim kułakom i meczetom odebrano około 1,5 tysiąca hektarów ziemi”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Wytyczna „przyciskać” przy odbieraniu ziemi czeczeńskim chłopom uznanym za zamożnych stoi w tym samym raporcie WCIK<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1178.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1178.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów masowe pozbawianie majątku i przymusowe wysiedlanie setek tysięcy chłopów, którzy stawiali opór (tak zwanych „kurkuli”), do odległych specjalnych osiedleń na syberii i północy(citation: відносини держави, суспільства і особи під час створення радянського ладу в україні (1917 – 1938 рр.) 2013)."
+                 data-people="Ukraińcy"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1928-01-01 00:00:00+00:00" data-seen="Styczeń 1928">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1928–1932</span>
+                <span class="dc-proc-t">
+Przymusowa kolektywizacja i rozkułaczanie                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0077/" data-kind="campaign" data-id="C0077">Przymusowa kolektywizacja i rozkułaczanie (1928–1932)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Masowe pozbawianie majątku i przymusowe wysiedlanie setek tysięcy chłopów, którzy stawiali opór (tak zwanych „kurkuli”), do odległych specjalnych osiedleń na Syberii i Północy<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/22" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0077.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0077.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zabór zasobów totalny wywóz wyposażenia przemysłowego i żywności w głąb zsrr: „w głąb zsrr przeniesiono 550 obiektów przemysłowych (190 — podporządkowania związkowego i 360 — republikańskiego)”; „z prawobrzeża na lewy brzeg dniepru przeprawiono 4498 traktorów, 680 kombajnów, 690 samochodów”(citation: енциклопедія історії україни: т. 3 2005)."
+                 data-people="Ukraińcy"
+                 data-groups="G0010"
+                 data-tools="S0008"
+                 data-date="1941-06-22 00:00:00+00:00" data-seen="Czerwiec 1941">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1941–1945</span>
+                <span class="dc-proc-t">
+Taktyka „spalonej ziemi” i zbrodnicza mobilizacja                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0082/" data-kind="campaign" data-id="C0082">Taktyka „spalonej ziemi” i zbrodnicza mobilizacja (1941–1945)</a></span> <span><a href="/pl/groups/G0010/" data-kind="group" data-id="G0010">ZSRR</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Totalny wywóz wyposażenia przemysłowego i żywności w głąb ZSRR: „w głąb ZSRR przeniesiono 550 obiektów przemysłowych (190 — podporządkowania związkowego i 360 — republikańskiego)”; „Z Prawobrzeża na lewy brzeg Dniepru przeprawiono 4498 traktorów, 680 kombajnów, 690 samochodów”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 3. 2005." data-reference="Енциклопедія історії України: Т. 3 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/189" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0082.T0052/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0082.T0052</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0006/">Czerpanie korzyści</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0057/"><span aria-hidden="true">←</span>Wyzysk pracy</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0148/"><span aria-hidden="true">→</span>Łupieżcze najazdy</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/82" target="_blank">
+                        Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/4" target="_blank">
+                        Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/189" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 3. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/196" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/105" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/129" target="_blank">
+                        Покровский Н. И. Кавказские войны и имамат Шамиля. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/251" target="_blank">
+                        Ибрагимова З. Х. Мир чеченцев. XIX век. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/107" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/460" target="_blank">
+                        Воейков А. И. Владикавказская железная дорога. 1892.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/462" target="_blank">
+                        Александр III. Полное собрание законов Российской империи. Собрание третье. Том XI (1891). 1894.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/109" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том XII (1856-1862). 1904.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/592" target="_blank">
+                        Межлаук В. И. Телеграмма В. И. Межлаука В. И. Ленину. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/576" target="_blank">
+                        Ленин В. И. Петроградским организациям. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/574" target="_blank">
+                        Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/595" target="_blank">
+                        Ленин В. И. Телеграмма Х. Г. Раковскому, А. Г. Шлихтеру, Н. И. Подвойскому. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/594" target="_blank">
+                        Ленин В. И. Телеграмма Х. Г. Раковскому. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/539" target="_blank">
+                        Центральный комитет ВКП(б). Постановление ЦК о принудительном обобществлении скота. 1932.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/22" target="_blank">
+                        Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 9 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0052" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0052.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

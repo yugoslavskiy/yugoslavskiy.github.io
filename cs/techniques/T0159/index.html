@@ -1,0 +1,736 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0159/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0159/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0159/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0159/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0159/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0159/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0159/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Kolektivní tresty, technika T0159 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0159/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Kolektivní tresty, technika T0159 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0159/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0159/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0159/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0159/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0159/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0004/">Oslabení obrany</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Kolektivní tresty</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0159</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0004/">Oslabení obrany</a>, <a href="/cs/tactics/TA0005/">Upevnění</a></span> <span id="card-platforms">Nochčiové (Čečenci), Ukrajinci</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou uplatňovat kolektivní tresty: za činy jednotlivců dopadá odveta na celou komunitu - vesnicím a okruhům se ukládají peněžité pokuty, vojska se ubytovávají na útraty obyvatel, rodiny a příbuzní se posílají do vyhnanství, obydlí se bourají, berou se rukojmí. Zákaz je zakotven ve všech klíčových kodifikacích válečného práva: článek 50 Haagského řádu zákonů a obyčejů pozemní války (1899, 1907) nepřipouští hromadné tresty uložené obyvatelstvu za činy jednotlivců; článek 33 čtvrté Ženevské úmluvy (1949) výslovně zakazuje „kolektivní tresty, stejně jako veškerá opatření k zastrašování nebo terorizování“; Dodatkový protokol II k Ženevským úmluvám (1977) rozšiřuje zákaz na ozbrojené konflikty, které nemají mezinárodní charakter, a studie Mezinárodního výboru Červeného kříže o obyčejovém mezinárodním humanitárním právu (2005, pravidlo č. 103) jej stanoví pro jakékoli konflikty.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">6</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v procedurách" aria-label="Hledat v procedurách"></label>
+  <button type="button" class="dc-sort" data-oldest="od nejstarších" data-newest="od nejnovějších"><span class="dc-sort-l">Řazení:</span> <span class="dc-sort-v">od nejstarších</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Všechny národy"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="kolektivní tresty na podzim 1830 generál veljaminov zavedl kolektivní majetkové postihy čečenských vesnic, které za cizí činy neodpovídaly: za to, že čečenci odehnali deset kusů dobytka ze stanice červlennaja, „ihned přikázal odebrat obyvatelům dvou vesnic, braguny a novyj-jurt, kolem nichž skupina prošla, také deset kusů dobytka a vrátit ho kozákům“, za odehnání stáda koní v nogajské stepi „braguny opět zaplatily přesně stejným počtem kusů“ a majitel novyj-jurtu šach-girej byl za nečinnost vesnické stráže vsazen do kasematy - vězeňské cely pevnosti groznaja. zaznamenal to imperiální historik potto(citation: кавказская война. в 5 томах. том 5. время паскевича, или бунт чечни 2006)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1830-09-01 00:00:00+00:00" data-seen="Září 1830">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1830–1831</span>
+                <span class="dc-proc-t">
+Vypalování rovinného Čečenska výpravou Veljaminova: bourání vesnic od Sunže po Mairtup, zajetí rodiny Astemira, kolektivní postihy čečenských vesnic, posekání prchajících obyvatel Dzulgaj-Jurtu a zničení zimních zásob                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1152/" data-kind="campaign" data-id="C1152">Vypalování rovinného Čečenska výpravou Veljaminova: bourání vesnic od Sunže po Mairtup, zajetí rodiny Astemira, kolektivní postihy čečenských vesnic, posekání prchajících obyvatel Dzulgaj-Jurtu a zničení zimních zásob (1830-1831)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na podzim 1830 generál Veljaminov zavedl kolektivní majetkové postihy čečenských vesnic, které za cizí činy neodpovídaly: za to, že Čečenci odehnali deset kusů dobytka ze stanice Červlennaja, „ihned přikázal odebrat obyvatelům dvou vesnic, Braguny a Novyj-Jurt, kolem nichž skupina prošla, také deset kusů dobytka a vrátit ho kozákům“, za odehnání stáda koní v Nogajské stepi „Braguny opět zaplatily přesně stejným počtem kusů“ a majitel Novyj-Jurtu Šach-Girej byl za nečinnost vesnické stráže vsazen do kasematy - vězeňské cely pevnosti Groznaja. Zaznamenal to imperiální historik Potto<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006." data-reference="Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/78" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1152.T0159/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1152.T0159</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="kolektivní tresty dubnovým nájezdem roku 1837 na gertlinskou vesnici uložila vojska generála fezeho celé vsi kolektivní majetkový postih: podle rozenova hlášení ministru války černyšovovi z 30. května byla kromě dobytka zabraného při nájezdu „vesnici uložena pokuta 132 kusů dobytka“(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881) - platila vesnice jako celek, bez ohledu na osobní podíl jednotlivých obyvatel."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1837-02-04 00:00:00+00:00" data-seen="Únor 1837">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1837</span>
+                <span class="dc-proc-t">
+Nucení Čečenska k přísaze při jarní objížďce Fezeho: amanáti od společenství donucených k přísaze, zničení aulů podél Džalky, pokuta v dobytku                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1161/" data-kind="campaign" data-id="C1161">Nucení Čečenska k přísaze při jarní objížďce Fezeho: amanáti od společenství donucených k přísaze, zničení aulů podél Džalky, pokuta v dobytku (únor-duben 1837)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Dubnovým nájezdem roku 1837 na gertlinskou vesnici uložila vojska generála Fezeho celé vsi kolektivní majetkový postih: podle Rozenova hlášení ministru války Černyšovovi z 30. května byla kromě dobytka zabraného při nájezdu „vesnici uložena pokuta 132 kusů dobytka“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span> - platila vesnice jako celek, bez ohledu na osobní podíl jednotlivých obyvatel.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1161.T0159/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1161.T0159</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="kolektivní tresty ruské impérium po „červlenských poradách“ z let 1905-1906 zavedlo mechanismus společného peněžního ručení: pokuty od viníků, „a v případě jejich platební neschopnosti - pokuty přecházely na vesnickou obec, k níž viník patřil“(citation: история чечни в xix-xx веках 2005). vesnice staryje atagi byla za ukrývání krajana-abreka pokutována dvakrát - 3 a poté 6 tisíci rublů; dostala také příkaz do tří dnů odevzdat „100 pušek, dva tisíce nábojů a 500 dýk“, vydat abreky tomajeva a chorsijeva, kteří se ve vesnici ukrývali, a „vybrat prostředky na vybavení vesnické policejní stanice telefonním spojením“(citation: история чечни в xix-xx веках 2005). cacan-jurt v roce 1908 zaplatil „kontribuci“ za neodevzdané zbraně - 7 tisíc rublů(citation: история чечни в xix-xx веках 2005). v roce 1911 bylo rozkazem místodržitele od veškerého čečenského obyvatelstva grozněnského a vedenského okruhu „vymoženo 100 tisíc rublů“ na odškodnění poškozeným „...při útoku zelimchanovy tlupy“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1905-10-10 00:00:00+00:00" data-seen="Říjen 1905">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1905–1913</span>
+                <span class="dc-proc-t">
+Kolektivní tresty v éře abreků: pokuty, ubytování vojsk a posílání do vyhnanství za Zelimchana                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1175/" data-kind="campaign" data-id="C1175">Kolektivní tresty v éře abreků: pokuty, ubytování vojsk a posílání do vyhnanství za Zelimchana (1905-1913)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0012/" data-kind="tool" data-id="S0012">Okupační a podřízené správy</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ruské impérium po „červlenských poradách“ z let 1905-1906 zavedlo mechanismus společného peněžního ručení: pokuty od viníků, „a v případě jejich platební neschopnosti - pokuty přecházely na vesnickou obec, k níž viník patřil“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Vesnice Staryje Atagi byla za ukrývání krajana-abreka pokutována dvakrát - 3 a poté 6 tisíci rublů; dostala také příkaz do tří dnů odevzdat „100 pušek, dva tisíce nábojů a 500 dýk“, vydat abreky Tomajeva a Chorsijeva, kteří se ve vesnici ukrývali, a „vybrat prostředky na vybavení vesnické policejní stanice telefonním spojením“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Cacan-Jurt v roce 1908 zaplatil „kontribuci“ za neodevzdané zbraně - 7 tisíc rublů<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. V roce 1911 bylo rozkazem místodržitele od veškerého čečenského obyvatelstva Grozněnského a Vedenského okruhu „vymoženo 100 tisíc rublů“ na odškodnění poškozeným „...při útoku Zelimchanovy tlupy“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1175.T0159/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1175.T0159</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="kolektivní tresty ústřední orgán koloniální správy ukrajiny (vucik) se 29. června 1919 usnesl: „přijmout nejenergičtější opatření k potlačení kulackých povstání a vystoupení band a použít přitom ukládání kontribucí bouřícím se oblastem a braní rukojmí“; usnesení podepsali polozov v zastoupení předsedy tohoto orgánu a jeho tajemník lapčinskij(citation: постановление вуцик о проведении всеобщей мобилизации 1919). ručit podle tohoto usnesení - penězi a rukojmími - neměl ten, kdo povstal, ale celá oblast naráz.
+
+ke konci roku moskva tuto praxi zakotvila už pro celou armádu: 11. prosince 1919 ministr války rsfsr trockij a vrchní velitel ozbrojených sil rsfsr kameněv podepsali tajný rozkaz č. 579 - každá armáda „se zavazuje v oblasti svého působení odzbrojit obyvatelstvo všemi prostředky, které má k dispozici (agitace, agenturní rozvědka, placení za odevzdané zbraně penězi i v naturáliích, plošné prohlídky, pokuty v penězích i v naturáliích, kolektivní ručení, systém rukojmí, zastřelení viníků atd., atd.)“, a tento rozkaz, jak se v něm říká, se vztahuje „v první řadě na armády vstupující do ukrajiny“(citation: приказ реввоенсовета республики № 579 о мерах по борьбе с партизанщиной в красной армии 1919).
+
+26. července 1919 zmocněnec rady obrany téže správy skrypnyk telegrafoval z oblasti povstání zeleného - stejnými slovy jako rozkazy: „povstání rolníků trypilského rajónu je však potlačeno... teď zbývá... vymoci na něm všechny výdaje, které dělnicko-rolnický stát vynaložil na potlačení“, - a upřesňoval: „je nutné provést vymáhání v produktech, vymoci na rolnících výdaje způsobené povstáním“(citation: телеграмма н. а. скрыпника о ликвидации банд зеленого 1919). v mohylivu-podilském, kterého se sovětská vojska 5. dubna 1919 zmocnila bez boje, městu hned uložili nucenou platbu - telegram do byra ukrajinského tisku s podpisem ivanického oznamoval: „ve městě je vzorný pořádek, s nímž je spokojena dokonce i buržoazie, navzdory uložené kontribuci ve výši jednoho a půl milionu“(citation: телеграмма из могилева-подольского в бюро украинской печати 1919). v hlášeních zvláštní vyšetřovací komise při velení bílých (vsjur) je o oděse zapsáno: „400 lidí bylo za nezaplacení kontribucí posláno na nucené práce“, a o izjumu v charkovské gubernii - „očití svědci vyprávěli o oloupení všech rodin bez výjimky, jejichž příbuzní odešli ke ‚kadetům‘“(citation: красный террор в годы гражданской войны 2004).
+
+ve fastivu v kyjevské gubernii nucenou platbu, uloženou městu za sovětské moci, zaplatila židovská obec - pracovník redakčního kolegia, orgánu, který shromažďoval svědectví o pogromech, ch. hofman zapsal: „celou uloženou kontribuci téměř úplně zaplatili židé, přestože jsou chudší a je jich podstatně méně než křesťanů. mnoho židů bylo vzato jako rukojmí, dlouho seděli ve vězení, mnozí museli fastiv úplně opustit“(citation: доклад х. гофмана о погромах в м. фастов киевской губ. 1919)."
+                 data-people="Ukrajinci"
+                 data-groups="G0013"
+                 data-tools="S0010"
+                 data-date="1919-01-01 00:00:00+00:00" data-seen="Leden 1919">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukrajinci">1919</span>
+                <span class="dc-proc-t">
+Sovětsko-ukrajinská válka: druhá invaze a vyčerpání zdrojů                </span>
+                <span class="dc-proc-p">Ukrajinci</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C0074/" data-kind="campaign" data-id="C0074">Sovětsko-ukrajinská válka: druhá invaze a vyčerpání zdrojů (1919)</a></span> <span><a href="/cs/groups/G0013/" data-kind="group" data-id="G0013">Sovětské Rusko (RSFSR)</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ústřední orgán koloniální správy Ukrajiny (VUCIK) se 29. června 1919 usnesl: „Přijmout nejenergičtější opatření k potlačení kulackých povstání a vystoupení band a použít přitom ukládání kontribucí bouřícím se oblastem a braní rukojmí“; usnesení podepsali Polozov v zastoupení předsedy tohoto orgánu a jeho tajemník Lapčinskij<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Коммунист. Постановление ВУЦИК о проведении всеобщей мобилизации. 1919." data-reference="Постановление ВУЦИК о проведении всеобщей мобилизации 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/578" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Ručit podle tohoto usnesení - penězi a rukojmími - neměl ten, kdo povstal, ale celá oblast naráz.</p><p>Ke konci roku Moskva tuto praxi zakotvila už pro celou armádu: 11. prosince 1919 ministr války RSFSR Trockij a vrchní velitel ozbrojených sil RSFSR Kameněv podepsali tajný rozkaz č. 579 - každá armáda „se zavazuje v oblasti svého působení odzbrojit obyvatelstvo všemi prostředky, které má k dispozici (agitace, agenturní rozvědka, placení za odevzdané zbraně penězi i v naturáliích, plošné prohlídky, pokuty v penězích i v naturáliích, kolektivní ručení, systém rukojmí, zastřelení viníků atd., atd.)“, a tento rozkaz, jak se v něm říká, se vztahuje „v první řadě na armády vstupující do Ukrajiny“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Реввоенсовет Республики. Приказ Реввоенсовета Республики № 579 о мерах по борьбе с партизанщиной в Красной Армии. 1919." data-reference="Приказ Реввоенсовета Республики № 579 о мерах по борьбе с партизанщиной в Красной Армии 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/579" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p><p>26. července 1919 zmocněnec Rady obrany téže správy Skrypnyk telegrafoval z oblasti povstání Zeleného - stejnými slovy jako rozkazy: „Povstání rolníků Trypilského rajónu je však potlačeno... teď zbývá... vymoci na něm všechny výdaje, které dělnicko-rolnický stát vynaložil na potlačení“, - a upřesňoval: „Je nutné provést vymáhání v produktech, vymoci na rolnících výdaje způsobené povstáním“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Скрыпник Н. А. Телеграмма Н. А. Скрыпника о ликвидации банд Зеленого. 1919." data-reference="Телеграмма Н. А. Скрыпника о ликвидации банд Зеленого 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/593" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. V Mohylivu-Podilském, kterého se sovětská vojska 5. dubna 1919 zmocnila bez boje, městu hned uložili nucenou platbu - telegram do Byra ukrajinského tisku s podpisem Ivanického oznamoval: „ve městě je vzorný pořádek, s nímž je spokojena dokonce i buržoazie, navzdory uložené kontribuci ve výši jednoho a půl milionu“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Иваницкий. Телеграмма из Могилева-Подольского в Бюро украинской печати. 1919." data-reference="Телеграмма из Могилева-Подольского в Бюро украинской печати 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/596" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. V hlášeních Zvláštní vyšetřovací komise při velení bílých (VSJUR) je o Oděse zapsáno: „400 lidí bylo za nezaplacení kontribucí posláno na nucené práce“, a o Izjumu v Charkovské gubernii - „očití svědci vyprávěli o oloupení všech rodin bez výjimky, jejichž příbuzní odešli ke ‚kadetům‘“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004." data-reference="Красный террор в годы гражданской войны 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/574" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p><p>Ve Fastivu v Kyjevské gubernii nucenou platbu, uloženou městu za sovětské moci, zaplatila židovská obec - pracovník Redakčního kolegia, orgánu, který shromažďoval svědectví o pogromech, Ch. Hofman zapsal: „Celou uloženou kontribuci téměř úplně zaplatili Židé, přestože jsou chudší a je jich podstatně méně než křesťanů. Mnoho Židů bylo vzato jako rukojmí, dlouho seděli ve vězení, mnozí museli Fastiv úplně opustit“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Гофман Х. Доклад Х. Гофмана о погромах в м. Фастов Киевской губ. 1919." data-reference="Доклад Х. Гофмана о погромах в м. Фастов Киевской губ. 1919"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/568" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C0074.T0159/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0074.T0159</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="kolektivní tresty ještě před operací sestavovala vesnická shromáždění spolu s revkomy (nevolenými výbory dosazenými místo zvolených sovětů - kampaň c1176) seznamy „zkaženého živlu“ - obyvatel přistižených při loupežích; historička j. f. župikovová píše: „oni a jejich příbuzní nesli hmotnou odpovědnost za všechny případy krádeží na území čečenska“(citation: к вопросу о разоружении чечни в 1920-1925 годах 1998) - příbuzní platili za cizí krádeže na základě příbuzenství a zápisu v seznamu. ze seznamu se dalo dostat jen přísahou se závazkem donášet: „pokud ‚zkažený živel‘ složil přísahu, že po dobu jednoho roku nebude loupit a bude donášet na zloděje, ze seznamu ho vyškrtli“(citation: к вопросу о разоружении чечни в 1920-1925 годах 1998). když vojska došla do hor, počítali zničené podle téže kategorie: po skončení bombardování 16 aulů „vyhodili do povětří 119 domů ‚zkaženého živlu‘“(citation: к вопросу о разоружении чечни в 1920-1925 годах 1998); historici j. z. achmadov a e. ch. chasmagomadov číslo potvrzují - „vyhozeno do povětří 119 domů“(citation: история чечни в xix-xx веках 2005): dům vyhazovali do povětří za to, že jeho majitel byl veden v seznamu."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0010"
+                 data-date="1925-07-31 00:00:00+00:00" data-seen="Červenec 1925">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1925</span>
+                <span class="dc-proc-t">
+Odzbrojení Čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1177/" data-kind="campaign" data-id="C1177">Odzbrojení Čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů (1925)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ještě před operací sestavovala vesnická shromáždění spolu s revkomy (nevolenými výbory dosazenými místo zvolených sovětů - kampaň C1176) seznamy „zkaženého živlu“ - obyvatel přistižených při loupežích; historička J. F. Župikovová píše: „Oni a jejich příbuzní nesli hmotnou odpovědnost za všechny případy krádeží na území Čečenska“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998." data-reference="К вопросу о разоружении Чечни в 1920-1925 годах 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/257" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span> - příbuzní platili za cizí krádeže na základě příbuzenství a zápisu v seznamu. Ze seznamu se dalo dostat jen přísahou se závazkem donášet: „Pokud ‚zkažený živel‘ složil přísahu, že po dobu jednoho roku nebude loupit a bude donášet na zloděje, ze seznamu ho vyškrtli“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998." data-reference="К вопросу о разоружении Чечни в 1920-1925 годах 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/257" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Když vojska došla do hor, počítali zničené podle téže kategorie: po skončení bombardování 16 aulů „vyhodili do povětří 119 domů ‚zkaženého živlu‘“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998." data-reference="К вопросу о разоружении Чечни в 1920-1925 годах 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/257" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>; historici J. Z. Achmadov a E. Ch. Chasmagomadov číslo potvrzují - „vyhozeno do povětří 119 domů“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>: dům vyhazovali do povětří za to, že jeho majitel byl veden v seznamu.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1177.T0159/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1177.T0159</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="kolektivní tresty na podzim 1994 rusko napadlo čečenskou republiku ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. okupanti ostřelovali a bombardovali celé vesnice a města ičkerie za to, že se odmítly podřídit.
+
+velení okupačních vojsk zpravidla po čečencích ve vesnicích požadovalo, aby odevzdali zbraně, nestříleli na ruské vojáky nebo aby dosáhli toho, že ozbrojené síly ičkerie z vesnice odejdou(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). v jiných vesnicích ruští velitelé požadovali, aby jim vydali zajaté ruské vojáky nebo aby vesnicí nechali projet jejich techniku(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997)(citation: прощения нам не будет 1996). velitelé okupačních vojsk s odkazem na údaje své rozvědky požadovali po čečencích ve vesnici, aby výměnou za bezpečí odevzdali libovolně stanovený počet samopalů(citation: russia: partisan war in chechnya on the eve of the world war ii commemoration 1995).
+
+pokud vesnice požadavky nesplnila, ruská vojska ji obklíčila. okupanti nepouštěli čečence z vesnice a nepropouštěli k nim jídlo ani léky (více: „zdravotnická a humanitární blokáda“). ruské dělostřelectvo obklíčenou vesnici ostřelovalo a letectvo ji bombardovalo (více: „nerozlišující útoky“). ruští vojáci zahajovali palbu před lhůtou, kterou sami stanovili, nebo poté, co vesnice zbraně odevzdala(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: russia: partisan war in chechnya on the eve of the world war ii commemoration 1995).
+
+poté, co 8. ledna 1995 bojovníci armády ičkerie zajali příslušníky ruských speciálních jednotek, ruští letci z vrtulníků pohrozili, že budou bombardovat komsomolskoje, alchazurovo a rošni-ču, vesnice jihozápadně od grozného, a potom udeřili na okraj rošni-ču, přestože příslušníci speciálních jednotek ve vesnici nebyli(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). v lednu posádky ruských vrtulníků rozhazovaly nad bamutem, vesnicí jihozápadně od grozného, letáky velení okupačních vojsk s hrozbou, že odpoví „mohutnými raketovými a bombovými údery“, pokud z vesnice začnou střílet na ruská vojska(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). v lednu okupanti rozhazovali nad šali, městem jihovýchodně od grozného, letáky s hrozbou, že zahájí „odvetnou palbu“ „na celou vesnici“ za „jediný výstřel [směrem k okupantům] ze šali“(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995).
+
+od 26. února do 3. března 1995 ruští vojáci na stanovišti u samašek, vesnice na západě ičkerie, hrozili stařešinům úderem na vesnici, pokud nepřemluví ostatní vesničany, aby „věc vyřešili mírově“(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). 8. března se stařešinové zavázali vyvést z vesnice armádu ičkerie a odevzdat těžké zbraně a ruský generál kosolapov s nimi podepsal dohodu, podle které ruská vojska do samašek nevstoupí a nepoužijí sílu proti čečenským civilistům (více: „falešné záruky bezpečnosti“). stařešinové závazek splnili, ale od 13. března ruští vojáci na stanovištích 25 dní nikoho ze samašek nepouštěli a nepropouštěli tam jídlo ani léky (více: „dopravní blokáda“)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). 6. dubna zástupce velitele okupačních vojsk romanov požadoval, aby vesnice do sedmi hodin ráno 7. dubna odevzdala 264 samopalů, dva kulomety a jedno bojové vozidlo pěchoty a vpustila do vesnice vnitřní vojska ruského ministerstva vnitra (předchůdce dnešní rosgvardie), ale stařešinové odpověděli, že tolik zbraní ve vesnici není(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). 7. dubna ruský generál, který odmítl uvést své jméno, dal stařešinům lhůtu do 16 hodin, ale okupanti začali vesnici ostřelovat z minometů dříve. juzbek šovchalov, stařešina samašek, který se účastnil jednání s velením okupačních vojsk, 9. dubna 1995 vyprávěl pozorovateli memorialu, co se dělo, když ruská vojska na vesnici útočila: „‚vydej ozbrojence [tak rusové nazývali ozbrojené síly ičkerie]‘. říkám: ‚ozbrojenci tady nejsou‘… obrněné transportéry... střílejí z velkorážných kulometů. přímo ve vesnici. do domu, kde se bydlí... buď dům spálí, nebo dům zanikne, cokoli...“(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). 7. a 8. dubna ruští vojáci zabili v samaškách 103 čečenských civilistů, jejichž jména ochránci lidských práv sepsali (více: „masové vraždění civilistů“)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+3. března 1995 velení okupačních vojsk požadovalo po čečencích v argunu, gudermesu a šali, městech východně a jihovýchodně od grozného, aby v zájmu záchrany lidských životů přemluvili ozbrojené síly ičkerie k odchodu(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). 23. března se okupanti zmocnili argunu a 30.-31. března, když byli obránci nuceni odejít, gudermesu a šali (více: „vojenská intervence“)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 8. dubna velitel okupačních vojsk na jihu ičkerie labunec písemně pohrozil, že bude dělostřelectvem ostřelovat zakan-jurt, vesnici východně od samašek, pokud čečenci ve vesnici neodevzdají zbraně a nevydají bojovníky armády ičkerie, a 11. dubna vojáci ruského ministerstva vnitra prohledali každý dvůr a zbraně nenašli(citation: трагедия села самашки. чечня. апрель 1995. дневник правозащитника 1995)(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). v dubnu 1995 čečenci v bači-jurtu, koškeldy a alleroji, vesnicích na východě ičkerie, pod hrozbou bombardování koupili samopaly a odevzdali je okupantům, ale ruští vojáci tyto vesnice přesto ostřelovali (více: „totální ničení infrastruktury“)(citation: russia: partisan war in chechnya on the eve of the world war ii commemoration 1995)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). vnitřní vojska ruského ministerstva vnitra a ruská milice déle než pět měsíců, od 30. září 1995 do útoku v březnu 1996, svíraly v obklíčení sernovodsk, vesnici na západě ičkerie, kde žilo přes 10 000 lidí a přes 3000 uprchlíků(citation: прощения нам не будет 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). velitel okupačních vojsk na jihozápadě ičkerie artěmov písemně pohrozil vesnici dělostřeleckými a leteckými údery, pokud vesnice neodzbrojí asi sto bojovníků armády ičkerie a nepropustí přes sernovodsk ruskou techniku(citation: прощения нам не будет 1996).
+
+11. února 1996 velení okupačních vojsk požadovalo po čečencích v novogrozněnském, osadě na východě ičkerie, aby odevzdali zbraně a vyhnali obránce, a když obránci neodešli, okupanti ostřelováním a útokem zabili v osadě nejméně 50 čečenských civilistů (více: „nerozlišující útoky“)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). v březnu 1996 ruští vojáci požadovali po katyr-jurtu, vesnici jihozápadně od grozného, aby odevzdal samopaly a deset zajatých ruských vojáků, kteří ve vesnici nebyli, a 28. března ruský letec shodil na vesnici bomby a zabil devět lidí z rodiny chažgirijevových (více: „nerozlišující útoky“)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+na jaře 1996 velení okupačních vojsk a loutková vláda v grozném nutily vesnice podepisovat „protokol o míru a shodě“. podle tohoto dokumentu se vesnice zavazovala vydat obránce, odevzdat zbraně a vpustit ruské vojáky a za jediného bojovníka armády ičkerie nalezeného ve vesnici okupanti hrozili, že budou čečence střílet a vesnici zničí(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 31. března 1996 prezident ruska jelcin dekretem č. 435 učinil podepisování takových protokolů součástí svého programu pro ičkerii(citation: указ президента российской федерации от 31 марта 1996 г. № 435 «о программе урегулирования кризиса в чеченской республике» 1996) a ruské letectvo bombardovalo vesnice, které protokol odmítaly podepsat(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+17. dubna 1996 čečenci v čiri-jurtu, vesnici jižně od grozného, na základě ultimáta generála šamanova propustili zajaté ruské vojáky, ale když technika okupantů od vesnice odjížděla, ruští tankisté jediným výstřelem srovnali se zemí dům rodiny abdully dachajeva, představitele úřadů ičkerie v čiri-jurtu(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 19. dubna okupanti obklíčili šali a 25. dubna požadovali po městě, aby vydalo obránce, odevzdalo zbraně a propustilo zajaté ruské vojáky. téhož dne ruští letci město bombardovali (více: „nerozlišující útoky“)(citation: daily report: central eurasia (fbis-sov-96-083) 1996)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). koncem dubna stařešinové komsomolského podepsali s okupanty dohodu o míru, ale od 30. dubna do 1. května ruští letci vesnici bombardovali a zranili čtyři čečenské civilisty(citation: daily report: central eurasia (fbis-sov-96-087) 1996). 6. května se ruská vojska bez boje zmocnila šali, kde žádní obránci ani zajatci nebyli(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). toho dne okupanti obklíčili komsomolskoje a pohrozili, že ho zničí, pokud bojovníci armády ičkerie do noci neodevzdají zbraně, ale kolem třetí hodiny odpoledne, před uplynutím lhůty, ruské dělostřelectvo zahájilo palbu a zabilo několik čečenských civilistů(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+8. července 1996 velitel okupačních vojsk tichomirov na tiskové konferenci v chankale, hlavní základně okupačních vojsk na východním okraji grozného, pohrozil ičkerii odvetnými opatřeními, pokud zelimchan jandarbijev, úřadující prezident ičkerie, 9. července nevrátí všechny ruské zajatce(citation: ультиматум — оружие миротворцев 1996). od 9. do 15. července ruská vojska obklíčila a ostřelovala gechi, vesnici jihozápadně od grozného, kde stála jednotka armády ičkerie, a machkety, horskou vesnici na jihovýchodě republiky. v gechi okupanti zabili 19 čečenských civilistů, v machketech - 25 (více: „nerozlišující útoky“)(citation: daily report: central eurasia (fbis-sov-96-139) 1996)(citation: the war in chechnya 1999)(citation: путь к миру вымощен «адекватными мерами» 1996). od 10. července okupační velení zavedlo v ičkerii zákaz vycházení a zakázalo vjíždět auty do grozného a vyjíždět z města(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: the war in chechnya 1999).
+
+ruští vojáci ničili domy příbuzných představitelů ičkerie a velitelů její armády(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: the war in chechnya 1999). 15. července 1996 posádky sedmi ruských vrtulníků udeřily raketami na staryje atagi, vesnici jižně od grozného, a zničily dům matky zelimchana jandarbijeva, úřadujícího prezidenta ičkerie, ale matka i sousedé přežili(citation: the war in chechnya 1999)(citation: daily report: central eurasia (fbis-sov-96-139) 1996). v létě 1996 ruští vojáci vyhodili v horské vesnici veděno do povětří dům otce šamila basajeva, jednoho z velitelů armády ičkerie(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+19. srpna 1996 zastupující velitel okupačních vojsk pulikovskij požadoval, aby armáda ičkerie odešla z grozného, a dal občanům ičkerie 48 hodin na odchod z města, kde podle jedněch údajů zůstávalo nejméně 50-70 tisíc lidí, podle jiných - 300 tisíc(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: the war in chechnya 1999)(citation: human rights watch world report 1997: the russian federation 1997). generál pohrozil, že po uplynutí této lhůty udeří na město letectvem, dělostřelectvem a salvovými raketomety, které nemohou vést mířenou palbu, a v noci na 20. srpna, aniž počkali na konec lhůty, okupanti obnovili ostřelování a bombardování grozného(citation: the war in chechnya 1999).
+
+ochránci lidských práv z memorialu píší, že velení okupačních vojsk kladlo požadavky celé vesnici jako celku a při odmítnutí hrozilo masakrem všem, kdo v ní žili(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). ve zprávě human rights watch z května 1995 se uvádí, že požadavky na odevzdání zbraní někdy slouží ruským vojákům jako záminka k útoku na vesnici nebo k zadržování čečenců(citation: russia: partisan war in chechnya on the eve of the world war ii commemoration 1995). není známo, kolik takových zločinů okupační vojska spáchala od prosince 1994 do srpna 1996.
+
+21. srpna 1996 tajemník rady bezpečnosti ruska generál lebeď odvolal hrozbu generála pulikovského, že udeří na groznyj, a před novináři ji označil za nepovedený vtip(citation: the war in chechnya 1999)(citation: оказывается, это была шутка 1996).
+
+v srpnu 1996 ozbrojené síly ičkerie osvobodily groznyj od okupantů a donutily rusko zasednout k jednacímu stolu(citation: the war in chechnya 1999). 31. srpna 1996 byly v chasavjurtu podepsány mírové dohody (více: „fiktivní smlouvy“)(citation: хасавюртовские соглашения 1996). 31. prosince 1996 odešla z republiky poslední ruská vojska(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0011"
+                 data-tools="S0010"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Září 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1994–1996</span>
+                <span class="dc-proc-t">
+První rusko-čečenská válka                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1193/" data-kind="campaign" data-id="C1193">První rusko-čečenská válka (1994–1996)</a></span> <span><a href="/cs/groups/G0011/" data-kind="group" data-id="G0011">Ruská federace</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na podzim 1994 Rusko napadlo Čečenskou republiku Ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. Okupanti ostřelovali a bombardovali celé vesnice a města Ičkerie za to, že se odmítly podřídit.</p><p>Velení okupačních vojsk zpravidla po Čečencích ve vesnicích požadovalo, aby odevzdali zbraně, nestříleli na ruské vojáky nebo aby dosáhli toho, že Ozbrojené síly Ičkerie z vesnice odejdou<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. V jiných vesnicích ruští velitelé požadovali, aby jim vydali zajaté ruské vojáky nebo aby vesnicí nechali projet jejich techniku<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Блинушов А. Прощения нам не будет. 1996." data-reference="Прощения нам не будет 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1427" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Velitelé okupačních vojsk s odkazem na údaje své rozvědky požadovali po Čečencích ve vesnici, aby výměnou za bezpečí odevzdali libovolně stanovený počet samopalů<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration. 1995." data-reference="Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/655" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>.</p><p>Pokud vesnice požadavky nesplnila, ruská vojska ji obklíčila. Okupanti nepouštěli Čečence z vesnice a nepropouštěli k nim jídlo ani léky (více: „Zdravotnická a humanitární blokáda“). Ruské dělostřelectvo obklíčenou vesnici ostřelovalo a letectvo ji bombardovalo (více: „Nerozlišující útoky“). Ruští vojáci zahajovali palbu před lhůtou, kterou sami stanovili, nebo poté, co vesnice zbraně odevzdala<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration. 1995." data-reference="Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/655" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>.</p><p>Poté, co 8. ledna 1995 bojovníci armády Ičkerie zajali příslušníky ruských speciálních jednotek, ruští letci z vrtulníků pohrozili, že budou bombardovat Komsomolskoje, Alchazurovo a Rošni-Ču, vesnice jihozápadně od Grozného, a potom udeřili na okraj Rošni-Ču, přestože příslušníci speciálních jednotek ve vesnici nebyli<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. V lednu posádky ruských vrtulníků rozhazovaly nad Bamutem, vesnicí jihozápadně od Grozného, letáky velení okupačních vojsk s hrozbou, že odpoví „mohutnými raketovými a bombovými údery“, pokud z vesnice začnou střílet na ruská vojska<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. V lednu okupanti rozhazovali nad Šali, městem jihovýchodně od Grozného, letáky s hrozbou, že zahájí „odvetnou palbu“ „na celou vesnici“ za „jediný výstřel [směrem k okupantům] ze Šali“<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>.</p><p>Od 26. února do 3. března 1995 ruští vojáci na stanovišti u Samašek, vesnice na západě Ičkerie, hrozili stařešinům úderem na vesnici, pokud nepřemluví ostatní vesničany, aby „věc vyřešili mírově“<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. 8. března se stařešinové zavázali vyvést z vesnice armádu Ičkerie a odevzdat těžké zbraně a ruský generál Kosolapov s nimi podepsal dohodu, podle které ruská vojska do Samašek nevstoupí a nepoužijí sílu proti čečenským civilistům (více: „Falešné záruky bezpečnosti“). Stařešinové závazek splnili, ale od 13. března ruští vojáci na stanovištích 25 dní nikoho ze Samašek nepouštěli a nepropouštěli tam jídlo ani léky (více: „Dopravní blokáda“)<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. 6. dubna zástupce velitele okupačních vojsk Romanov požadoval, aby vesnice do sedmi hodin ráno 7. dubna odevzdala 264 samopalů, dva kulomety a jedno bojové vozidlo pěchoty a vpustila do vesnice vnitřní vojska ruského ministerstva vnitra (předchůdce dnešní Rosgvardie), ale stařešinové odpověděli, že tolik zbraní ve vesnici není<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. 7. dubna ruský generál, který odmítl uvést své jméno, dal stařešinům lhůtu do 16 hodin, ale okupanti začali vesnici ostřelovat z minometů dříve. Juzbek Šovchalov, stařešina Samašek, který se účastnil jednání s velením okupačních vojsk, 9. dubna 1995 vyprávěl pozorovateli Memorialu, co se dělo, když ruská vojska na vesnici útočila: „‚Vydej ozbrojence [tak Rusové nazývali Ozbrojené síly Ičkerie]‘. Říkám: ‚Ozbrojenci tady nejsou‘… Obrněné transportéry... Střílejí z velkorážných kulometů. Přímo ve vesnici. Do domu, kde se bydlí... Buď dům spálí, nebo dům zanikne, cokoli...“<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. 7. a 8. dubna ruští vojáci zabili v Samaškách 103 čečenských civilistů, jejichž jména ochránci lidských práv sepsali (více: „Masové vraždění civilistů“)<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p><p>3. března 1995 velení okupačních vojsk požadovalo po Čečencích v Argunu, Gudermesu a Šali, městech východně a jihovýchodně od Grozného, aby v zájmu záchrany lidských životů přemluvili Ozbrojené síly Ičkerie k odchodu<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. 23. března se okupanti zmocnili Argunu a 30.-31. března, když byli obránci nuceni odejít, Gudermesu a Šali (více: „Vojenská intervence“)<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 8. dubna velitel okupačních vojsk na jihu Ičkerie Labunec písemně pohrozil, že bude dělostřelectvem ostřelovat Zakan-Jurt, vesnici východně od Samašek, pokud Čečenci ve vesnici neodevzdají zbraně a nevydají bojovníky armády Ičkerie, a 11. dubna vojáci ruského ministerstva vnitra prohledali každý dvůr a zbraně nenašli<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Блинушов А. Трагедия села Самашки. Чечня. Апрель 1995. Дневник правозащитника. 1995." data-reference="Трагедия села Самашки. Чечня. Апрель 1995. Дневник правозащитника 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1136" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. V dubnu 1995 Čečenci v Bači-Jurtu, Koškeldy a Alleroji, vesnicích na východě Ičkerie, pod hrozbou bombardování koupili samopaly a odevzdali je okupantům, ale ruští vojáci tyto vesnice přesto ostřelovali (více: „Totální ničení infrastruktury“)<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration. 1995." data-reference="Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/655" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Vnitřní vojska ruského ministerstva vnitra a ruská milice déle než pět měsíců, od 30. září 1995 do útoku v březnu 1996, svíraly v obklíčení Sernovodsk, vesnici na západě Ičkerie, kde žilo přes 10 000 lidí a přes 3000 uprchlíků<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Блинушов А. Прощения нам не будет. 1996." data-reference="Прощения нам не будет 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1427" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Velitel okupačních vojsk na jihozápadě Ičkerie Artěmov písemně pohrozil vesnici dělostřeleckými a leteckými údery, pokud vesnice neodzbrojí asi sto bojovníků armády Ičkerie a nepropustí přes Sernovodsk ruskou techniku<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Блинушов А. Прощения нам не будет. 1996." data-reference="Прощения нам не будет 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1427" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>.</p><p>11. února 1996 velení okupačních vojsk požadovalo po Čečencích v Novogrozněnském, osadě na východě Ičkerie, aby odevzdali zbraně a vyhnali obránce, a když obránci neodešli, okupanti ostřelováním a útokem zabili v osadě nejméně 50 čečenských civilistů (více: „Nerozlišující útoky“)<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. V březnu 1996 ruští vojáci požadovali po Katyr-Jurtu, vesnici jihozápadně od Grozného, aby odevzdal samopaly a deset zajatých ruských vojáků, kteří ve vesnici nebyli, a 28. března ruský letec shodil na vesnici bomby a zabil devět lidí z rodiny Chažgirijevových (více: „Nerozlišující útoky“)<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p><p>Na jaře 1996 velení okupačních vojsk a loutková vláda v Grozném nutily vesnice podepisovat „Protokol o míru a shodě“. Podle tohoto dokumentu se vesnice zavazovala vydat obránce, odevzdat zbraně a vpustit ruské vojáky a za jediného bojovníka armády Ičkerie nalezeného ve vesnici okupanti hrozili, že budou Čečence střílet a vesnici zničí<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. 31. března 1996 prezident Ruska Jelcin dekretem č. 435 učinil podepisování takových protokolů součástí svého programu pro Ičkerii<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Ельцин Б. Н. Указ Президента Российской Федерации от 31 марта 1996 г. № 435 «О программе урегулирования кризиса в Чеченской Республике». 1996." data-reference="Указ Президента Российской Федерации от 31 марта 1996 г. № 435 «О программе урегулирования кризиса в Чеченской Республике» 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1326" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span> a ruské letectvo bombardovalo vesnice, které protokol odmítaly podepsat<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p><p>17. dubna 1996 Čečenci v Čiri-Jurtu, vesnici jižně od Grozného, na základě ultimáta generála Šamanova propustili zajaté ruské vojáky, ale když technika okupantů od vesnice odjížděla, ruští tankisté jediným výstřelem srovnali se zemí dům rodiny Abdully Dachajeva, představitele úřadů Ičkerie v Čiri-Jurtu<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 19. dubna okupanti obklíčili Šali a 25. dubna požadovali po městě, aby vydalo obránce, odevzdalo zbraně a propustilo zajaté ruské vojáky. Téhož dne ruští letci město bombardovali (více: „Nerozlišující útoky“)<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-083). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-083) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1359" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Koncem dubna stařešinové Komsomolského podepsali s okupanty dohodu o míru, ale od 30. dubna do 1. května ruští letci vesnici bombardovali a zranili čtyři čečenské civilisty<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-087). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-087) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1360" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. 6. května se ruská vojska bez boje zmocnila Šali, kde žádní obránci ani zajatci nebyli<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Toho dne okupanti obklíčili Komsomolskoje a pohrozili, že ho zničí, pokud bojovníci armády Ičkerie do noci neodevzdají zbraně, ale kolem třetí hodiny odpoledne, před uplynutím lhůty, ruské dělostřelectvo zahájilo palbu a zabilo několik čečenských civilistů<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>.</p><p>8. července 1996 velitel okupačních vojsk Tichomirov na tiskové konferenci v Chankale, hlavní základně okupačních vojsk na východním okraji Grozného, pohrozil Ičkerii odvetnými opatřeními, pokud Zelimchan Jandarbijev, úřadující prezident Ičkerie, 9. července nevrátí všechny ruské zajatce<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Камышев Д. Ультиматум — оружие миротворцев. 1996." data-reference="Ультиматум — оружие миротворцев 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1307" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. Od 9. do 15. července ruská vojska obklíčila a ostřelovala Gechi, vesnici jihozápadně od Grozného, kde stála jednotka armády Ičkerie, a Machkety, horskou vesnici na jihovýchodě republiky. V Gechi okupanti zabili 19 čečenských civilistů, v Machketech - 25 (více: „Nerozlišující útoky“)<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-139). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-139) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1364" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Камышев Д. Путь к миру вымощен «адекватными мерами». 1996." data-reference="Путь к миру вымощен «адекватными мерами» 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1309" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>. Od 10. července okupační velení zavedlo v Ičkerii zákaz vycházení a zakázalo vjíždět auty do Grozného a vyjíždět z města<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>.</p><p>Ruští vojáci ničili domy příbuzných představitelů Ičkerie a velitelů její armády<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. 15. července 1996 posádky sedmi ruských vrtulníků udeřily raketami na Staryje Atagi, vesnici jižně od Grozného, a zničily dům matky Zelimchana Jandarbijeva, úřadujícího prezidenta Ičkerie, ale matka i sousedé přežili<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-139). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-139) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1364" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span>. V létě 1996 ruští vojáci vyhodili v horské vesnici Veděno do povětří dům otce Šamila Basajeva, jednoho z velitelů armády Ičkerie<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p><p>19. srpna 1996 zastupující velitel okupačních vojsk Pulikovskij požadoval, aby armáda Ičkerie odešla z Grozného, a dal občanům Ičkerie 48 hodin na odchod z města, kde podle jedněch údajů zůstávalo nejméně 50-70 tisíc lidí, podle jiných - 300 tisíc<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Human Rights Watch. Human Rights Watch World Report 1997: The Russian Federation. 1997." data-reference="Human Rights Watch World Report 1997: The Russian Federation 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1253" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span>. Generál pohrozil, že po uplynutí této lhůty udeří na město letectvem, dělostřelectvem a salvovými raketomety, které nemohou vést mířenou palbu, a v noci na 20. srpna, aniž počkali na konec lhůty, okupanti obnovili ostřelování a bombardování Grozného<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>.</p><p>Ochránci lidských práv z Memorialu píší, že velení okupačních vojsk kladlo požadavky celé vesnici jako celku a při odmítnutí hrozilo masakrem všem, kdo v ní žili<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Ve zprávě Human Rights Watch z května 1995 se uvádí, že požadavky na odevzdání zbraní někdy slouží ruským vojákům jako záminka k útoku na vesnici nebo k zadržování Čečenců<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration. 1995." data-reference="Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/655" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. Není známo, kolik takových zločinů okupační vojska spáchala od prosince 1994 do srpna 1996.</p><p>21. srpna 1996 tajemník Rady bezpečnosti Ruska generál Lebeď odvolal hrozbu generála Pulikovského, že udeří na Groznyj, a před novináři ji označil za nepovedený vtip<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Камышев Д. Оказывается, это была шутка. 1996." data-reference="Оказывается, это была шутка 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1313" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>.</p><p>V srpnu 1996 Ozbrojené síly Ičkerie osvobodily Groznyj od okupantů a donutily Rusko zasednout k jednacímu stolu<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. 31. srpna 1996 byly v Chasavjurtu podepsány mírové dohody (více: „Fiktivní smlouvy“)<span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>. 31. prosince 1996 odešla z republiky poslední ruská vojska<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1193.T0159/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0159</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0004/">Oslabení obrany</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0138/"><span aria-hidden="true">←</span>Jaderné vydírání</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0128/"><span aria-hidden="true">→</span>Likvidace národních společenských organizací</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/78" target="_blank">
+                        Потто В. А. Кавказская война. В 5 томах. Том 5. Время Паскевича, или Бунт Чечни. 2006.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/105" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/578" target="_blank">
+                        Коммунист. Постановление ВУЦИК о проведении всеобщей мобилизации. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/579" target="_blank">
+                        Реввоенсовет Республики. Приказ Реввоенсовета Республики № 579 о мерах по борьбе с партизанщиной в Красной Армии. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/593" target="_blank">
+                        Скрыпник Н. А. Телеграмма Н. А. Скрыпника о ликвидации банд Зеленого. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/596" target="_blank">
+                        Иваницкий. Телеграмма из Могилева-Подольского в Бюро украинской печати. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/574" target="_blank">
+                        Фельштинский Ю., Чернявский Г. Красный террор в годы гражданской войны. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/568" target="_blank">
+                        Гофман Х. Доклад Х. Гофмана о погромах в м. Фастов Киевской губ. 1919.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/257" target="_blank">
+                        Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/988" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/1427" target="_blank">
+                        Блинушов А. Прощения нам не будет. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/655" target="_blank">
+                        Human Rights Watch/Helsinki. Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/662" target="_blank">
+                        Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/1136" target="_blank">
+                        Блинушов А. Трагедия села Самашки. Чечня. Апрель 1995. Дневник правозащитника. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/1326" target="_blank">
+                        Ельцин Б. Н. Указ Президента Российской Федерации от 31 марта 1996 г. № 435 «О программе урегулирования кризиса в Чеченской Республике». 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/1359" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-083). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/1360" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-087). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/1307" target="_blank">
+                        Камышев Д. Ультиматум — оружие миротворцев. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/1364" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-139). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/1127" target="_blank">
+                        Knezys S., Sedlickas R. The War in Chechnya. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/en/1309" target="_blank">
+                        Камышев Д. Путь к миру вымощен «адекватными мерами». 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/en/1253" target="_blank">
+                        Human Rights Watch. Human Rights Watch World Report 1997: The Russian Federation. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/en/1313" target="_blank">
+                        Камышев Д. Оказывается, это была шутка. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 6. srpna 2026</span> <span>verze 1.0</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0159" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0159.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

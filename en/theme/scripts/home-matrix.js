@@ -118,6 +118,7 @@
   };
   const syncMap = () => { const i = stepFor(st.toF), b = ys()[i]; if (b && mapStep() !== i) b.click(); };
 
+  let keyHtml = null;
   function render() {
     const sel = PEOPLE.map(x => x[0]).filter(p => st.peoples.has(p)), band = st.band != null ? BANDS[st.band] : null;
     $$('.cx-p').forEach(b => b.setAttribute('aria-pressed', st.peoples.has(b.dataset.p)));
@@ -133,13 +134,17 @@
     const yr = $('.cx-yrs'); if (b && ma.offsetTop > yr.offsetTop + 4) ma.textContent = fmt(T.mapat, {d: yearWord(b.textContent)});
     if (b) th.to.setAttribute('aria-valuetext', yearWord(st.to) + ', ' + fmt(T.mapat, {d: dateOf(b)}));
     tl.classList.toggle('cx-has-band', !!band);
-    // пункты легенды перерисовываются, кнопка сортировки остаётся последней в том же ряду
-    for (const x of $$('.cx-key > span')) x.parentNode.removeChild(x);
-    sortBtn.insertAdjacentHTML('beforebegin', (sel.length > 1
+    // пункты легенды перерисовываются, только когда изменились: автоперевод браузера переводит новые узлы заново,
+    // и на каждом шаге карты подписи мигали; кнопка сортировки остаётся последней в том же ряду
+    const key = (sel.length > 1
       ? '<span><i class="cx-k cx-k-all"></i>' + esc(T.all2) + '</span><span><i class="cx-k cx-k-part"></i>' + esc(T.part) + '</span>'
       : '<span><i class="cx-k cx-k-all"></i>' + esc(T.all1) + '</span>') +
       '<span><i class="cx-k cx-k-none"></i>' + esc(T.none) + '</span>' +
-      PEOPLE.filter(([p]) => st.peoples.has(p)).map(([p, n]) => '<span>' + glyph(p) + esc(n) + '</span>').join(''));
+      PEOPLE.filter(([p]) => st.peoples.has(p)).map(([p, n]) => '<span>' + glyph(p) + esc(n) + '</span>').join('');
+    if (key !== keyHtml) {
+      for (const x of $$('.cx-key > span')) x.parentNode.removeChild(x);
+      sortBtn.insertAdjacentHTML('beforebegin', key); keyHtml = key;
+    }
     const fits = r => band ? r[3].some(x => band[3].includes(x)) : (r[1] >= st.from && r[0] <= st.to);
     for (const c of cells) {
       const has = new Set(c.rows.filter(r => fits(r) && st.peoples.has(r[2])).map(r => r[2]));
@@ -147,7 +152,8 @@
       c.a.classList.remove('cx-all', 'cx-part', 'cx-none'); c.a.classList.add('cx-' + k);
       c.d.hidden = k === 'none';
       [...c.d.children].forEach((el, n) => { const p = PEOPLE[n][0]; el.className = !st.peoples.has(p) ? 'off' : has.has(p) ? 'on' : ''; });
-      c.sr.textContent = has.size ? ', ' + fmt(T.against, {list: PEOPLE.filter(([p]) => has.has(p)).map(x => x[2]).join(T.and || ', ')}) : '';
+      const sr = has.size ? ', ' + fmt(T.against, {list: PEOPLE.filter(([p]) => has.has(p)).map(x => x[2]).join(T.and || ', ')}) : '';
+      if (sr !== c.text) c.sr.textContent = c.text = sr;
     }
     sortState();
   }

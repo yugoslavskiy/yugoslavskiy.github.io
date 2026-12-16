@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/techniques/T0015/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0015/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0015/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0015/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0015/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0015/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0015/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Przekupywanie elit, technika T0015 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/techniques/T0015/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Przekupywanie elit, technika T0015 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/techniques/T0015/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0015/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/techniques/T0015/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/techniques/T0015/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0015/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/">Taktyki</a><a href="/pl/techniques/" aria-current="page">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a><span aria-hidden="true">›</span><a href="/pl/tactics/TA0005/">Utrwalenie</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Przekupywanie elit</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0015</span>
+<span id="card-tactics"><a href="/pl/tactics/TA0005/">Utrwalenie</a>, <a href="/pl/tactics/TA0003/">Zagarnięcie władzy</a>, <a href="/pl/tactics/TA0002/">Przygotowanie do zagarnięcia</a></span> <span id="card-platforms">Nochczi (Czeczeni), Ukraińcy</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresorzy mogą używać systemowej korupcji, rozdawania przywilejów, tytułów i dużych pieniędzy, żeby przeciągać na swoją stronę przedstawicieli najwyższego kierownictwa, inteligencji i kadry wojskowej państwa obranego za cel. Ta technika przenika wszystkie etapy kolonizacji: od przygotowania do zagarnięcia (werbowanie agentury wpływu) po zagarnięcie władzy (sabotaż podczas obrony) i instytucjonalne utrwalenie (kupowanie lojalności rządu marionetkowego). Podsycając osobiste ambicje elity kosztem interesów narodowych, kolonizator niszczy zdolność miejscowej ludności do zorganizowanego oporu.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Zrealizowane procedury<span class="dc-num" id="techProcsCount">21</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Nochczi (Czeczeni)": "russia/nokhchi", "Ukrai\u0144cy": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj w procedurach" aria-label="Szukaj w procedurach"></label>
+  <button type="button" class="dc-sort" data-oldest="od najstarszych" data-newest="od najnowszych"><span class="dc-sort-l">Kolejność:</span> <span class="dc-sort-v">od najstarszych</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Wszystkie narody"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit aby zapewnić polityczne podporządkowanie elity nochczi, administracja stosowała zachęty finansowe: historyk murat yasar wskazuje, że „podpisanie szertu [przysięgi składanej carowi] szło w parze z pieniężnym utrzymaniem i podarunkami, które car dawał miejscowym władcom”(citation: the north caucasus borderland: between muscovy and the ottoman empire, 1555–1605 2022)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1588-01-01 00:00:00+00:00" data-seen="Styczeń 1588">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1588–1591</span>
+                <span class="dc-proc-t">
+Początek politycznego podporządkowywania Nochczi                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1112/" data-kind="campaign" data-id="C1112">Początek politycznego podporządkowywania Nochczi (1588–1591)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Aby zapewnić polityczne podporządkowanie elity Nochczi, administracja stosowała zachęty finansowe: historyk Murat Yasar wskazuje, że „podpisanie szertu [przysięgi składanej carowi] szło w parze z pieniężnym utrzymaniem i podarunkami, które car dawał miejscowym władcom”<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Yaşar M. The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605. 2022." data-reference="The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/72" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1112.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1112.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit administracja okupacyjna rozdawała przywileje i przekazywała lojalnym przywódcom narodu nochczi władzę nad ludźmi zależnymi, żeby przeciągnąć ich na swoją stronę: w spisie spraw prikazu poselskiego za 1645 rok odnotowano prośbę służebnego okockiego murzy czepana kochostrowa do cara michała fiodorowicza oraz notatkę sprawozdawczą aparatu centralnego „o nadaniu mu dodatku do uposażenia i władania uzdeniami i «ludźmi» jego brata, murzy ałbira kochostrowa”(citation: русско-чеченские отношения. вторая пол. xvi-xvii в. 1997)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0008"
+                 data-tools="S0012"
+                 data-date="1645-01-01 00:00:00+00:00" data-seen="Styczeń 1645">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1645–1658</span>
+                <span class="dc-proc-t">
+Przekupywanie elit, zmuszanie do poddaństwa i branie amanatów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1107/" data-kind="campaign" data-id="C1107">Przekupywanie elit, zmuszanie do poddaństwa i branie amanatów (1645–1658)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Administracja okupacyjna rozdawała przywileje i przekazywała lojalnym przywódcom narodu Nochczi władzę nad ludźmi zależnymi, żeby przeciągnąć ich na swoją stronę: w spisie spraw Prikazu Poselskiego za 1645 rok odnotowano prośbę służebnego okockiego murzy Czepana Kochostrowa do cara Michała Fiodorowicza oraz notatkę sprawozdawczą aparatu centralnego „o nadaniu mu dodatku do uposażenia i władania uzdeniami i «ludźmi» jego brata, murzy Ałbira Kochostrowa”<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/82" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1107.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1107.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit postawienie na interesy stanowe starszyzny: „artykuły kołomackie ograniczały zarówno władzę hetmana, jak i odpowiednio autonomię hetmańszczyzny, za to znacznie rozszerzono prawa starszyzny kozackiej”(citation: україна в міжнародних відносинах 2012) - rozszerzając prawa oligarchii starszyzny kosztem hetmana, moskwa zyskiwała dźwignie wpływu na autonomię rękami jej własnej elity."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1672-06-01 00:00:00+00:00" data-seen="Czerwiec 1672">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1672</span>
+                <span class="dc-proc-t">
+Artykuły konotopskie Iwana Samojłowicza                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0025/" data-kind="campaign" data-id="C0025">Artykuły konotopskie Iwana Samojłowicza (1672)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Postawienie na interesy stanowe starszyzny: „Artykuły kołomackie ograniczały zarówno władzę hetmana, jak i odpowiednio autonomię Hetmańszczyzny, za to znacznie rozszerzono prawa starszyzny kozackiej”<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Україна в міжнародних відносинах. 2012." data-reference="Україна в міжнародних відносинах 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/199" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span> - rozszerzając prawa oligarchii starszyzny kosztem hetmana, Moskwa zyskiwała dźwignie wpływu na autonomię rękami jej własnej elity.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0025.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0025.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit żeby zdobyć kontrolę nad cerkwią, moskwa użyła korupcji na poziomie międzynarodowym: metropolię kijowską zagarnięto „drogą przekupstwa, manipulacji, szantażu”(citation: участь генерального осавула івана мазепи у виборах митрополита 1685 р. 2019). zapłatę odnotował sam patriarcha konstantynopola dionizy w liście do carów: „przyjęliśmy jałmużnę waszego świętego carstwa od waszego wysłannika, pana nikity aleksiejewicza, trzy czterdziestki soboli i dwieście czerwonych złotych”(citation: архив юго-западной россии. часть 1. том v 1872)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1685-01-01 00:00:00+00:00" data-seen="Styczeń 1685">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1685–1690</span>
+                <span class="dc-proc-t">
+Aneksja metropolii kijowskiej przez Patriarchat Moskiewski                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0008/" data-kind="campaign" data-id="C0008">Aneksja metropolii kijowskiej przez Patriarchat Moskiewski (1685–1690)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Żeby zdobyć kontrolę nad Cerkwią, Moskwa użyła korupcji na poziomie międzynarodowym: metropolię kijowską zagarnięto „drogą przekupstwa, manipulacji, szantażu”<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Павленко С. О. Участь генерального осавула Івана Мазепи у виборах митрополита 1685 р. 2019." data-reference="Участь генерального осавула Івана Мазепи у виборах митрополита 1685 р. 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/212" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Zapłatę odnotował sam patriarcha Konstantynopola Dionizy w liście do carów: „Przyjęliśmy jałmużnę waszego świętego carstwa od waszego wysłannika, pana Nikity Aleksiejewicza, trzy czterdziestki soboli i dwieście czerwonych złotych”<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Временная комиссия для разбора древних актов. Архив Юго-Западной России. Часть 1. Том V. 1872." data-reference="Архив Юго-Западной России. Часть 1. Том V 1872"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/152" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0008.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0008.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit żeby zagwarantować przyjęcie zniewalających warunków traktatu, carstwo przekupiło miejscową starszyznę gwarancjami, że zachowa urzędy, stawiając osobiste ambicje elity ponad narodowymi: „hetmanowi nikogo ze starszyzny generalnej bez woli i ukazu ich carskiej najjaśniejszej mości... z urzędu również nie usuwać”(citation: иван мазепа и российская империя. история «предательства» 2011)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1687-01-01 00:00:00+00:00" data-seen="Styczeń 1687">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1687</span>
+                <span class="dc-proc-t">
+Artykuły kołomackie                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0007/" data-kind="campaign" data-id="C0007">Artykuły kołomackie (1687)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Żeby zagwarantować przyjęcie zniewalających warunków traktatu, carstwo przekupiło miejscową starszyznę gwarancjami, że zachowa urzędy, stawiając osobiste ambicje elity ponad narodowymi: „hetmanowi nikogo ze starszyzny generalnej bez woli i ukazu ich carskiej najjaśniejszej mości... z urzędu również nie usuwać”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0007.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0007.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit rozdawanie najwyższych imperialnych odznaczeń, żeby kupić lojalność hetmana, na tle wyczerpania zasobów ukrainy: piotr i „raczył mianować mnie kawalerem sławnego orderu świętego andrzeja, pierwszego powołanego apostoła chrystusowego”(citation: иван мазепа и российская империя. история «предательства» 2011)(citation: мазепа 2007)."
+                 data-people="Ukraińcy"
+                 data-groups="G0008"
+                 data-tools="S0009"
+                 data-date="1695-01-01 00:00:00+00:00" data-seen="Styczeń 1695">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1695–1700</span>
+                <span class="dc-proc-t">
+Wyprawy azowskie i budowa twierdz                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0010/" data-kind="campaign" data-id="C0010">Wyprawy azowskie i budowa twierdz (1695–1700)</a></span> <span><a href="/pl/groups/G0008/" data-kind="group" data-id="G0008">Carstwo Moskiewskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rozdawanie najwyższych imperialnych odznaczeń, żeby kupić lojalność hetmana, na tle wyczerpania zasobów Ukrainy: Piotr I „raczył mianować mnie kawalerem sławnego orderu świętego Andrzeja, pierwszego powołanego apostoła Chrystusowego”<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/4" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/3" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0010.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0010.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit administracja okupacyjna imperium rosyjskiego kupowała lojalność miejscowych możnych państwowymi wypłatami: historyk j. z. achmadow stwierdza, że według generała en chef w. j. lewaszowa starszy książę czeczeński ajdemir „został przyjęty w rosyjskie poddaństwo i wyznaczono mu stałą carską pensję”(citation: чечено-русские отношения в xviii веке. исследования и материалы. том i 2019), a ogólnie „książęta i ich uzdenie zaczęli nawet dostawać pieniężne uposażenie od rosyjskiego rządu”(citation: чечено-русские отношения в xviii веке. исследования и материалы. том i 2019)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1735-01-01 00:00:00+00:00" data-seen="Styczeń 1735">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1735</span>
+                <span class="dc-proc-t">
+Przekupywanie możnych i instytucjonalizacja systemu zakładników                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1133/" data-kind="campaign" data-id="C1133">Przekupywanie możnych i instytucjonalizacja systemu zakładników (1735)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Administracja okupacyjna Imperium Rosyjskiego kupowała lojalność miejscowych możnych państwowymi wypłatami: historyk J. Z. Achmadow stwierdza, że według generała en chef W. J. Lewaszowa starszy książę czeczeński Ajdemir „został przyjęty w rosyjskie poddaństwo i wyznaczono mu stałą carską pensję”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/94" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>, a ogólnie „Książęta i ich uzdenie zaczęli nawet dostawać pieniężne uposażenie od rosyjskiego rządu”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/94" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1133.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1133.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit administracja okupacyjna imperium rosyjskiego kupowała lojalność przedstawicieli miejscowych możnych państwowymi wypłatami: historyk j. z. achmadow odnotowuje „przyznanie rosyjskiej pensji 4 czeczeńskim książętom i ich uzdeniom”(citation: чечено-русские отношения в xviii веке. исследования и материалы. том i 2019)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1741-01-01 00:00:00+00:00" data-seen="Styczeń 1741">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1741–1748</span>
+                <span class="dc-proc-t">
+Rozszerzanie systemu przekupstwa i zmuszanie górskich społeczności do poddaństwa                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1135/" data-kind="campaign" data-id="C1135">Rozszerzanie systemu przekupstwa i zmuszanie górskich społeczności do poddaństwa (1741–1748)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Administracja okupacyjna Imperium Rosyjskiego kupowała lojalność przedstawicieli miejscowych możnych państwowymi wypłatami: historyk J. Z. Achmadow odnotowuje „przyznanie rosyjskiej pensji 4 czeczeńskim książętom i ich uzdeniom”<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/94" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1135.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1135.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit imperium rosyjskie przez głównodowodzącego na kaukazie generała gudowicza zwróciło się do starszyzny nochczi z obwieszczeniem, proponując korzyści gospodarcze za przyjęcie poddaństwa i zaprzestanie zbrojnego oporu. starszyźnie za podporządkowanie się obiecywano dostęp do soli: im „wolno będzie brać ją z tutejszych jezior solnych na podstawie biletów, bezzwrotnie, za bardzo niską ustaloną cenę”, a także prawo „przepędzać bydło na tę stronę tereku i swobodnie korzystać z pustych pastwisk”. obwieszczenie podano do wiadomości czeczeńskiej społeczności i jej starszyzny (kusu al-temir, masaraj, idut), jednak poddaństwa nie przyjęto; na początku następnego roku imperium przeszło do zbrojnej inwazji.(citation: акты собранные кавказскою археографическою комиссиею. том iii (1806-1809) 1869). tę samą propozycję niezależnie odnotowuje imperialny historyk dubrowin: głównodowodzący na kaukazie generał gudowicz „obiecał… wydawać sól bez ograniczeń, za najbardziej znikomą opłatą; pozwolić przepędzać bydło na wypas zimą na lewy brzeg rzeki terek… i wreszcie zrównać ich z rosyjskimi poddanymi”(citation: история войны и владычества русских на кавказе. том 5 1887)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0009"
+                 data-date="1806-01-01 00:00:00+00:00" data-seen="Styczeń 1806">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1806</span>
+                <span class="dc-proc-t">
+Nieudana próba przekupienia starszyzny Nochczi obietnicami gospodarczymi w zamian za poddaństwo                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1139/" data-kind="campaign" data-id="C1139">Nieudana próba przekupienia starszyzny Nochczi obietnicami gospodarczymi w zamian za poddaństwo (1806)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium Rosyjskie przez głównodowodzącego na Kaukazie generała Gudowicza zwróciło się do starszyzny Nochczi z obwieszczeniem, proponując korzyści gospodarcze za przyjęcie poddaństwa i zaprzestanie zbrojnego oporu. Starszyźnie za podporządkowanie się obiecywano dostęp do soli: im „wolno będzie brać ją z tutejszych jezior solnych na podstawie biletów, bezzwrotnie, za bardzo niską ustaloną cenę”, a także prawo „przepędzać bydło na tę stronę Tereku i swobodnie korzystać z pustych pastwisk”. Obwieszczenie podano do wiadomości czeczeńskiej społeczności i jej starszyzny (Kusu Al-Temir, Masaraj, Idut), jednak poddaństwa nie przyjęto; na początku następnego roku imperium przeszło do zbrojnej inwazji.<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том III (1806-1809). 1869." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том III (1806-1809) 1869"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/99" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Tę samą propozycję niezależnie odnotowuje imperialny historyk Dubrowin: głównodowodzący na Kaukazie generał Gudowicz „obiecał… wydawać sól bez ograniczeń, za najbardziej znikomą opłatą; pozwolić przepędzać bydło na wypas zimą na lewy brzeg rzeki Terek… i wreszcie zrównać ich z rosyjskimi poddanymi”<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Дубровин Н. Ф. История войны и владычества русских на Кавказе. Том 5. 1887." data-reference="История войны и владычества русских на Кавказе. Том 5 1887"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/114" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1139.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1139.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit imperium rosyjskie kupowało lojalność starszyzny nochczi, żeby jej rękami przywieść do poddaństwa wsie, które się nie podporządkowały. głównodowodzący na kaukazie generał gudowicz polecił andriejewskiemu starszemu hadżi-redżebowi nakłaniać wsie „do uległości i poddaństwa”, a czeczeńskiemu uzdeniowi bik-bułatowi wyznaczył pensję - „namówiłem czeczeńskiego uzdenia bik-bułata… któremu powiedziałem… po 300 rubli srebrem pensji rocznie”; na pozyskanie pozostałych wsi przeznaczano „na przywiedzenie do wiernego poddaństwa około 3,000 rubli srebrem”(citation: акты собранные кавказскою археографическою комиссиею. том iii (1806-1809) 1869). to samo przekupstwo odnotowuje ze strony nochczi historyk d. a. chożajew: przez pośrednika hadżi-redżeba w imieniu głównodowodzącego na kaukazie generała gudowicza namówiono samego przywódcę czeczeńskiego oporu bejbułata tajmijewa, który złożył „przysięgę na wierność poddaństwu rosji”, a hadżi-redżeb prosił generałów o jeszcze 3000 rubli srebrem „na przywiedzenie do wiernego poddaństwa pozostałych niepokojowych czeczeńskich wsi”(citation: чеченцы в русско-кавказской войне 1998)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1807-01-01 00:00:00+00:00" data-seen="Styczeń 1807">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1807</span>
+                <span class="dc-proc-t">
+Wyprawa karna Bułgakowa: spustoszenie czeczeńskich wsi i zmuszanie do poddaństwa                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1140/" data-kind="campaign" data-id="C1140">Wyprawa karna Bułgakowa: spustoszenie czeczeńskich wsi i zmuszanie do poddaństwa (1807)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium Rosyjskie kupowało lojalność starszyzny Nochczi, żeby jej rękami przywieść do poddaństwa wsie, które się nie podporządkowały. Głównodowodzący na Kaukazie generał Gudowicz polecił andriejewskiemu starszemu Hadżi-Redżebowi nakłaniać wsie „do uległości i poddaństwa”, a czeczeńskiemu uzdeniowi Bik-Bułatowi wyznaczył pensję - „namówiłem czeczeńskiego uzdenia Bik-Bułata… któremu powiedziałem… po 300 rubli srebrem pensji rocznie”; na pozyskanie pozostałych wsi przeznaczano „na przywiedzenie do wiernego poddaństwa około 3,000 rubli srebrem”<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том III (1806-1809). 1869." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том III (1806-1809) 1869"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/99" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. To samo przekupstwo odnotowuje ze strony Nochczi historyk D. A. Chożajew: przez pośrednika Hadżi-Redżeba w imieniu głównodowodzącego na Kaukazie generała Gudowicza namówiono samego przywódcę czeczeńskiego oporu Bejbułata Tajmijewa, który złożył „przysięgę na wierność poddaństwu Rosji”, a Hadżi-Redżeb prosił generałów o jeszcze 3000 rubli srebrem „na przywiedzenie do wiernego poddaństwa pozostałych niepokojowych czeczeńskich wsi”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1140.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1140.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit imperium rosyjskie kupowało lojalność starszyzny nochczi, żeby jej rękami nakłonić czeczenów do podporządkowania się. w tym celu głównodowodzący na kaukazie generał tormasow przez esauła czernowa polecał wypłacić czeczeńskiej starszyźnie i duchowieństwu „po 250, a innym po 150 rubli srebrem jednorazowo, na co potrzebną sumę, razem 1,400 rubli”(citation: акты собранные кавказскою археографическою комиссиею. том iv (1809-1811) 1870). historyk j. z. achmadow zauważa, że władza kolonialna w ogóle działała, opierając się na górnych warstwach społecznych, „przekupując je wszelkimi możliwymi nagrodami i przywilejami za ich służbę na rzecz rosji”(citation: чечня и ингушетия в xviii - начале xix века 2002). historyk d. a. chożajew przytacza tę samą formułę z bezpośrednim wskazaniem źródła pieniędzy: głównodowodzący na kaukazie generał tormasow zgadzał się „nakłonić najważniejszych spośród czeczeńskiej starszyzny i ich duchowieństwo… dać po 250, a innym po 150 rubli srebrem, a wspomniane pieniądze zebrać od ich własnych wsi”, czyli przekupywanie górnych warstw opłacano ściąganiem pieniędzy z samych czeczeńskich wsi(citation: чеченцы в русско-кавказской войне 1998)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1809-01-01 00:00:00+00:00" data-seen="Styczeń 1809">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1809–1811</span>
+                <span class="dc-proc-t">
+Umacnianie się w Czeczenii: przekupywanie starszyzny, kontrola gospodarcza i skłócanie sąsiadów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1141/" data-kind="campaign" data-id="C1141">Umacnianie się w Czeczenii: przekupywanie starszyzny, kontrola gospodarcza i skłócanie sąsiadów (1809-1811)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium Rosyjskie kupowało lojalność starszyzny Nochczi, żeby jej rękami nakłonić Czeczenów do podporządkowania się. W tym celu głównodowodzący na Kaukazie generał Tormasow przez esauła Czernowa polecał wypłacić czeczeńskiej starszyźnie i duchowieństwu „po 250, a innym po 150 rubli srebrem jednorazowo, na co potrzebną sumę, razem 1,400 rubli”<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том IV (1809-1811). 1870." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том IV (1809-1811) 1870"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/100" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Historyk J. Z. Achmadow zauważa, że władza kolonialna w ogóle działała, opierając się na górnych warstwach społecznych, „przekupując je wszelkimi możliwymi nagrodami i przywilejami za ich służbę na rzecz Rosji”<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002." data-reference="Чечня и Ингушетия в XVIII - начале XIX века 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/66" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Historyk D. A. Chożajew przytacza tę samą formułę z bezpośrednim wskazaniem źródła pieniędzy: głównodowodzący na Kaukazie generał Tormasow zgadzał się „nakłonić najważniejszych spośród czeczeńskiej starszyzny i ich duchowieństwo… dać po 250, a innym po 150 rubli srebrem, a wspomniane pieniądze zebrać od ich własnych wsi”, czyli przekupywanie górnych warstw opłacano ściąganiem pieniędzy z samych czeczeńskich wsi<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1141.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1141.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit przeciągnięcie na stronę imperium atamana koszowego hładkiego w 1828 roku: część zadunajców „z atamanem koszowym o. hładkim na czele 30(18) maja 1828 przeprawiła się przez kilijskie ramię dunaju, weszła do portu w izmaile i przyłączyła się do armii rosyjskiej”(citation: енциклопедія історії україни: т. 3 2005)."
+                 data-people="Ukraińcy"
+                 data-groups="G0009"
+                 data-tools="S0017"
+                 data-date="1817-01-01 00:00:00+00:00" data-seen="Styczeń 1817">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">1817–1828</span>
+                <span class="dc-proc-t">
+Wprowadzenie kolonii wojskowych i likwidacja Siczy Zadunajskiej                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0041/" data-kind="campaign" data-id="C0041">Wprowadzenie kolonii wojskowych i likwidacja Siczy Zadunajskiej (1817–1828)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Przeciągnięcie na stronę imperium atamana koszowego Hładkiego w 1828 roku: część zadunajców „z atamanem koszowym O. Hładkim na czele 30(18) maja 1828 przeprawiła się przez kilijskie ramię Dunaju, weszła do portu w Izmaile i przyłączyła się do armii rosyjskiej”<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 3. 2005." data-reference="Енциклопедія історії України: Т. 3 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/189" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0041.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0041.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit we wrześniu 1837 roku, przygotowując przyjazd mikołaja i na kaukaz, imperium spróbowało zwerbować szamila (szamil - imam, przywódca oporu górali dagestanu i czeczenii przeciw rosyjskiemu podbojowi), oferując mu władzę i zaszczyty w zamian za podporządkowanie się imperium. wolę cesarza generał adlerberg przekazał generałowi rozenowi listem z 10 sierpnia 1837: podsunąć „szamilowi i głównym jego wspólnikom, taszow-hadżiemu, kibit-magometowi i karachskiemu kadiemu abdurrahmanowi, myśl... by wyprosili łaskę stawienia się przed obliczem samego monarchy” w tyflisie(citation: три года на кавказе (1837-1839) 1884); jako pierwszy na liście wymieniony jest taszu-hadżi (szejk, w latach 1834-1836 imam czeczenii, duchowy i wojskowy przywódca czeczeńskiego oporu). wykonując to, generał klugenau uzyskał osobiste spotkanie z szamilem 18 września 1837 przy źródle koło aułu karanaj; według zapisu kronikarza szamila, muhammada-tahira al-karachiego, generał „zaczął mówić, prosząc szamila, by przyjechał na spotkanie z rosyjskim mikołajem. twierdził, że cesarz wywyższy jego, szamila, okaże mu cześć, uczyni zarządcą spraw wszystkich dagestańskich muzułmanów. ze strony cesarza, jak mówił, nie będzie żadnej zdrady”(citation: блеск дагестанских шашек в некоторых шамилевских битвах 1941). równolegle generał feze polecił ahmed-chanowi mechtulińskiemu „przekonać szamila, by przybył do tyflisu na czas przyjazdu tam jego cesarskiej mości”, o czym generał rozen donosił czernyszowowi 25 września 1837(citation: акты собранные кавказскою археографическою комиссиею. том viii (1831-1837) 1881), a pułkownik pułło listem zażądał od szamila, by wysłał „do twierdzy groznaja dwóch deputowanych, aby przedstawić ich monarsze”(citation: три года на кавказе (1837-1839) 1884). propozycja przekupstwa dotarła do adresata i została odrzucona: 28 września 1837 szamil odpowiedział klugenauowi listem - „postanowiłem nie jechać do tyflisu, choćby mnie pocięto na kawałki, ponieważ wielokrotnie doznałem od was zdrady”(citation: три года на кавказе (1837-1839) 1884); do tyflisu nie pojechał ani szamil, ani taszu-hadżi. zaproponowanie szamilowi stanowiska „zarządcy spraw wszystkich dagestańskich muzułmanów” powtarzało linię, zgodnie z którą imperium w tych samych latach tworzyło lojalne wobec siebie instytucje religijne (kampania c1159)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1837-09-13 00:00:00+00:00" data-seen="Wrzesień 1837">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1837</span>
+                <span class="dc-proc-t">
+Próba przekupienia Szamila obietnicą władzy nad Dagestanem w zamian za stawienie się przed Mikołajem I w Tyflisie oraz wezwanie czeczeńskiego imama Taszu-Hadżiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1162/" data-kind="campaign" data-id="C1162">Próba przekupienia Szamila obietnicą władzy nad Dagestanem w zamian za stawienie się przed Mikołajem I w Tyflisie oraz wezwanie czeczeńskiego imama Taszu-Hadżiego (1837)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>We wrześniu 1837 roku, przygotowując przyjazd Mikołaja I na Kaukaz, imperium spróbowało zwerbować Szamila (Szamil - imam, przywódca oporu górali Dagestanu i Czeczenii przeciw rosyjskiemu podbojowi), oferując mu władzę i zaszczyty w zamian za podporządkowanie się imperium. Wolę cesarza generał Adlerberg przekazał generałowi Rozenowi listem z 10 sierpnia 1837: podsunąć „Szamilowi i głównym jego wspólnikom, Taszow-hadżiemu, Kibit-Magometowi i karachskiemu kadiemu Abdurrahmanowi, myśl... by wyprosili łaskę stawienia się przed obliczem Samego Monarchy” w Tyflisie<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Юров А. Три года на Кавказе (1837-1839). 1884." data-reference="Три года на Кавказе (1837-1839) 1884"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/133" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>; jako pierwszy na liście wymieniony jest Taszu-Hadżi (szejk, w latach 1834-1836 imam Czeczenii, duchowy i wojskowy przywódca czeczeńskiego oporu). Wykonując to, generał Klugenau uzyskał osobiste spotkanie z Szamilem 18 września 1837 przy źródle koło aułu Karanaj; według zapisu kronikarza Szamila, Muhammada-Tahira al-Karachiego, generał „zaczął mówić, prosząc Szamila, by przyjechał na spotkanie z rosyjskim Mikołajem. Twierdził, że cesarz wywyższy jego, Szamila, okaże mu cześć, uczyni zarządcą spraw wszystkich dagestańskich muzułmanów. Ze strony cesarza, jak mówił, nie będzie żadnej zdrady”<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Мухаммад Тахир аль-Карахи. Блеск дагестанских шашек в некоторых шамилевских битвах. 1941." data-reference="Блеск дагестанских шашек в некоторых шамилевских битвах 1941"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/128" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. Równolegle generał Feze polecił Ahmed-chanowi Mechtulińskiemu „przekonać Szamila, by przybył do Tyflisu na czas przyjazdu tam Jego Cesarskiej Mości”, o czym generał Rozen donosił Czernyszowowi 25 września 1837<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/105" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>, a pułkownik Pułło listem zażądał od Szamila, by wysłał „do twierdzy Groznaja dwóch deputowanych, aby przedstawić ich Monarsze”<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Юров А. Три года на Кавказе (1837-1839). 1884." data-reference="Три года на Кавказе (1837-1839) 1884"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/133" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>. Propozycja przekupstwa dotarła do adresata i została odrzucona: 28 września 1837 Szamil odpowiedział Klugenauowi listem - „postanowiłem nie jechać do Tyflisu, choćby mnie pocięto na kawałki, ponieważ wielokrotnie doznałem od was zdrady”<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Юров А. Три года на Кавказе (1837-1839). 1884." data-reference="Три года на Кавказе (1837-1839) 1884"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/133" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span>; do Tyflisu nie pojechał ani Szamil, ani Taszu-Hadżi. Zaproponowanie Szamilowi stanowiska „zarządcy spraw wszystkich dagestańskich muzułmanów” powtarzało linię, zgodnie z którą imperium w tych samych latach tworzyło lojalne wobec siebie instytucje religijne (kampania C1159).</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1162.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1162.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit przekupywanie elity górali imperium oparło na programie. minister wojny czernyszow w tajnym liście do generała gołowina, dowódcy samodzielnego korpusu kaukaskiego (zwierzchnika imperialnych wojsk i administracji na kaukazie), z 19 lipca 1842 roku zaproponował przejęcie doświadczeń brytyjskich indii: „anglicy umieli utwierdzić swoje panowanie w indiach środkami politycznymi... czy i my nie powinniśmy wypróbować tego systemu?”(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). gołowin w liście z odpowiedzią z 28 sierpnia 1842 roku sporządził listę kandydatów do przekupienia z otoczenia szamila (imama, przywódcy oporu górali dagestanu i czeczenii przeciw rosyjskiemu podbojowi) i poprosił o fundusz: „przeciągnięcie na naszą stronę niektórych z wyżej wymienionych osób znacznie osłabiłoby sojusz muridyzmu... uważam za konieczne, by tutejsza naczelna zwierzchność miała do dyspozycji do 15 tys. czerwońców gotówką” (czerwoniec - złota moneta imperium; muridyzm - w imperialnym słowniku ruch oporu górali)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). 1 lutego 1844 roku cesarz mikołaj i zatwierdził fundusz większy, niż proszono: oficjalnym pismem służbowym czernyszowa do generała neidhardta, który zastąpił gołowina na czele wojsk imperialnych na kaukazie, „o pańskich zamiarach co do tajnych stosunków z góralami” nakazano „zamiast 10 tysięcy czerwońców, o które pan prosi na ten cel, przeznaczyć do pańskiej dyspozycji 15 tysięcy czerwońców”(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). na ekspedycję dargińską 1845 roku (wyprawę armii imperialnej na siedzibę szamila, auł dargo) historycy j. z. achmadow i e. ch. chasmagomadow odnotowują osobny fundusz: „na przekupienie wpływowych osób spośród górali przeznaczono 45 tysięcy rubli srebrem”(citation: история чечни в xix-xx веках 2005). na budowanej linii sunżeńskiej (łańcuchu imperialnych kozackich stanic i umocnień nad rzeką sunżą) imperium kupowało lojalność poszczególnych czeczeńskich starszych. woroncow, namiestnik i głównodowodzący na kaukazie, pisał w raporcie z lata 1846 roku o starszym aułu natchoj-keżu: „zwróciłem szczególną uwagę na to, by pozyskać ałdumowa dla naszej sprawy. za straty zaś, które poniósł on i 4 jego towarzyszy... uważałbym za słuszne wyznaczyć wynagrodzenie”(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Czerwiec 1840">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1840–1846</span>
+                <span class="dc-proc-t">
+„Ścieśnienie Czeczenii ze wszystkich stron”: blokada, tajna wojna, ekspedycje karne i Linia Sunżeńska                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1165/" data-kind="campaign" data-id="C1165">„Ścieśnienie Czeczenii ze wszystkich stron”: blokada, tajna wojna, ekspedycje karne i Linia Sunżeńska (1840-1846)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Przekupywanie elity górali imperium oparło na programie. Minister wojny Czernyszow w tajnym liście do generała Gołowina, dowódcy Samodzielnego Korpusu Kaukaskiego (zwierzchnika imperialnych wojsk i administracji na Kaukazie), z 19 lipca 1842 roku zaproponował przejęcie doświadczeń brytyjskich Indii: „Anglicy umieli utwierdzić swoje panowanie w Indiach środkami politycznymi... Czy i my nie powinniśmy wypróbować tego systemu?”<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. Gołowin w liście z odpowiedzią z 28 sierpnia 1842 roku sporządził listę kandydatów do przekupienia z otoczenia Szamila (imama, przywódcy oporu górali Dagestanu i Czeczenii przeciw rosyjskiemu podbojowi) i poprosił o fundusz: „Przeciągnięcie na naszą stronę niektórych z wyżej wymienionych osób znacznie osłabiłoby sojusz muridyzmu... uważam za konieczne, by tutejsza naczelna zwierzchność miała do dyspozycji do 15 tys. czerwońców gotówką” (czerwoniec - złota moneta imperium; muridyzm - w imperialnym słowniku ruch oporu górali)<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. 1 lutego 1844 roku cesarz Mikołaj I zatwierdził fundusz większy, niż proszono: oficjalnym pismem służbowym Czernyszowa do generała Neidhardta, który zastąpił Gołowina na czele wojsk imperialnych na Kaukazie, „o Pańskich zamiarach co do tajnych stosunków z góralami” nakazano „zamiast 10 tysięcy czerwońców, o które Pan prosi na ten cel, przeznaczyć do Pańskiej dyspozycji 15 tysięcy czerwońców”<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. Na ekspedycję dargińską 1845 roku (wyprawę armii imperialnej na siedzibę Szamila, auł Dargo) historycy J. Z. Achmadow i E. Ch. Chasmagomadow odnotowują osobny fundusz: „na przekupienie wpływowych osób spośród górali przeznaczono 45 tysięcy rubli srebrem”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Na budowanej Linii Sunżeńskiej (łańcuchu imperialnych kozackich stanic i umocnień nad rzeką Sunżą) imperium kupowało lojalność poszczególnych czeczeńskich starszych. Woroncow, namiestnik i głównodowodzący na Kaukazie, pisał w raporcie z lata 1846 roku o starszym aułu Natchoj-Keżu: „zwróciłem szczególną uwagę na to, by pozyskać Ałdumowa dla naszej sprawy. Za straty zaś, które poniósł on i 4 jego towarzyszy... uważałbym za słuszne wyznaczyć wynagrodzenie”<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1165.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit rzeź w chutorze naiba duby (namiestnika imama szamila, przywódcy oporu górali przeciw rosyjskiemu podbojowi) 6 marca 1847 roku przygotowało punktowe przekupstwo wewnątrz rodziny naiba. imperialny oficer połtoracki, uczestnik szturmu, zapisał o przewodniku oddziału: „był to rodzony bratanek naiba duby, przekupiony razem ze swoim bratem za niezły grosz z kieszeni mellera” - mellera-zakomelskiego, który dowodził oddziałem(citation: воспоминания 1895). kupieni byli obaj bracia: jeden prowadził wojska na rodzinny chutor, drugi siedział jako zakładnik w wozdwiżenskoje - jako gwarancja, że przewodnik się nie rozmyśli."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1847-01-05 00:00:00+00:00" data-seen="Styczeń 1847">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1847–1851</span>
+                <span class="dc-proc-t">
+„Wyrok śmierci” na Małą Czeczenię: rzeź w chutorze Duby, przesieki, twierdze, eksterminacja ludności i stanice na miejscu spalonych aułów                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1166/" data-kind="campaign" data-id="C1166">„Wyrok śmierci” na Małą Czeczenię: rzeź w chutorze Duby, przesieki, twierdze, eksterminacja ludności i stanice na miejscu spalonych aułów (1847-1851)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rzeź w chutorze naiba Duby (namiestnika imama Szamila, przywódcy oporu górali przeciw rosyjskiemu podbojowi) 6 marca 1847 roku przygotowało punktowe przekupstwo wewnątrz rodziny naiba. Imperialny oficer Połtoracki, uczestnik szturmu, zapisał o przewodniku oddziału: „Był to rodzony bratanek naiba Duby, przekupiony razem ze swoim bratem za niezły grosz z kieszeni Mellera” - Mellera-Zakomelskiego, który dowodził oddziałem<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Полторацкий В. А. Воспоминания. 1895." data-reference="Воспоминания 1895"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/122" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. Kupieni byli obaj bracia: jeden prowadził wojska na rodzinny chutor, drugi siedział jako zakładnik w Wozdwiżenskoje - jako gwarancja, że przewodnik się nie rozmyśli.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1166.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1166.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit imperium demonstracyjnie nagradzało zbiegów z kierownictwa oporu rangami, pieniędzmi i ziemią. bata szamurzajew, naib szamila (namiestnik imama, przywódcy oporu górali dagestanu i czeczenii przeciw rosyjskiemu podbojowi), przeszedł na stronę imperium jesienią 1851 roku i dostał nagrody. bariatinski, który dowodził na lewej flance linii kaukaskiej (łańcucha imperialnych umocnień na ziemi nochczi), w liście do woroncowa, namiestnika na kaukazie, z 24 lutego 1852 roku prosił - „na jak wielką nagrodę zasługuje bata, i proszę pana o przebaczenie dla niego, a potem, za awtur, o przywrócenie mu rangi i renty 400 rubli rocznie; proszę pana także o stopień oficerski dla jego syna... który często służył nam za przewodnika”(citation: кавказские войны и имамат шамиля 2009). historycy j. z. achmadow i e. ch. chasmagomadow piszą: „bata szamurzajew aktywnie uczestniczył w wojnie przeciw imamowi, został awansowany na kapitana i nagrodzony 500 dziesięcinami ziemi... jako przykład dla innych potencjalnych zbiegów”(citation: история чечни в xix-xx веках 2005). przez batę woroncow, namiestnik na kaukazie, przekazywał czeczenom ultimata - w liście do bariatinskiego z 21 marca 1852 roku: „prosiłem batę, by usilnie powtarzał mieszkańcom północnej części wielkiej czeczenii, że nie pozwolimy im ani siać, ani kosić, jeśli nie okażą pokory”(citation: кавказские войны и имамат шамиля 2009). imperialny historyk wołkonski otwarcie przyznał, że system przekupstwa istniał: imperium działało „przez ich własnych współwyznawców i osoby podobne do batija szamurzowa”, przy czym „nie samymi tylko słowami, lecz także czymś bardziej kuszącym i konkretnym - zwłaszcza w czasach woroncowa i bariatinskiego”(citation: погром чечни (1852) 1880)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1852-01-04 00:00:00+00:00" data-seen="Styczeń 1852">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1852–1857</span>
+                <span class="dc-proc-t">
+„Ani orać, ani siać”: pogrom Czeczenii, zorganizowany głód, przekupywanie elit i instytucje podporządkowania                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1167/" data-kind="campaign" data-id="C1167">„Ani orać, ani siać”: pogrom Czeczenii, zorganizowany głód, przekupywanie elit i instytucje podporządkowania (1852-1857)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0010/" data-kind="tool" data-id="S0010">Armia regularna</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Imperium demonstracyjnie nagradzało zbiegów z kierownictwa oporu rangami, pieniędzmi i ziemią. Bata Szamurzajew, naib Szamila (namiestnik imama, przywódcy oporu górali Dagestanu i Czeczenii przeciw rosyjskiemu podbojowi), przeszedł na stronę imperium jesienią 1851 roku i dostał nagrody. Bariatinski, który dowodził na lewej flance Linii Kaukaskiej (łańcucha imperialnych umocnień na ziemi Nochczi), w liście do Woroncowa, namiestnika na Kaukazie, z 24 lutego 1852 roku prosił - „na jak wielką nagrodę zasługuje Bata, i proszę Pana o przebaczenie dla niego, a potem, za Awtur, o przywrócenie mu rangi i renty 400 rubli rocznie; proszę Pana także o stopień oficerski dla jego syna... który często służył nam za przewodnika”<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span>. Historycy J. Z. Achmadow i E. Ch. Chasmagomadow piszą: „Bata Szamurzajew aktywnie uczestniczył w wojnie przeciw imamowi, został awansowany na kapitana i nagrodzony 500 dziesięcinami ziemi... jako przykład dla innych potencjalnych zbiegów”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Przez Batę Woroncow, namiestnik na Kaukazie, przekazywał Czeczenom ultimata - w liście do Bariatinskiego z 21 marca 1852 roku: „Prosiłem Batę, by usilnie powtarzał mieszkańcom północnej części Wielkiej Czeczenii, że nie pozwolimy im ani siać, ani kosić, jeśli nie okażą pokory”<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span>. Imperialny historyk Wołkonski otwarcie przyznał, że system przekupstwa istniał: imperium działało „przez ich własnych współwyznawców i osoby podobne do Batija Szamurzowa”, przy czym „nie samymi tylko słowami, lecz także czymś bardziej kuszącym i konkretnym - zwłaszcza w czasach Woroncowa i Bariatinskiego”<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Волконский Н. А. Погром Чечни (1852). 1880." data-reference="Погром Чечни (1852) 1880"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/119" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1167.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1167.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit generał kunduchow, wcześniej sam naczelnik okręgu czeczeńskiego, dostał od namiestnika „bardzo delikatne zadanie – przeprowadzić nieoficjalne rozmowy z rządem tureckim o masowym przesiedleniu czeczenów” oraz pisemne polecenie, by „przystąpić do wzbudzania wśród ludności czeczeńskiej dążenia do odejścia do turcji”(citation: история чечни в xix-xx веках 2005). na agitację dostał ze skarbu 5 tysięcy rubli(citation: история чечни в xix-xx веках 2005); historyczka z. ch. ibragimowa pisze o 10 tysiącach „na «niejawne wynagrodzenie» trzech lub czterech osób najpopularniejszych wśród ludności, tj. na przekupienie wpływowych osób”(citation: мир чеченцев. xix век 2007); samemu kunduchowowi wypłacono 45 tysięcy rubli „rzekomo za majątek pozostawiony w rosji”, przy łącznych wydatkach skarbu ponad 130 tysięcy(citation: история чечни в xix-xx веках 2005). sam kunduchow opisał we wspomnieniach werbowanie czeczeńskiej elity w lutym 1865 roku: zaprosił naiba (postawionego przez władze zarządcę okręgu) małej czeczenii sadułłę osmanowa (w innych źródłach - saaduła osmajew) i starszego społeczności karabułackiej cugowa i doprowadził do tego, że „oni wszyscy bez najmniejszego sprzeciwu zgodzili się przesiedlić... i przysięgli szykować się do przesiedlenia”(citation: чеченцы в русско-кавказской войне 1998). osmanow nie był nominatem z zewnątrz: w zbiorczym spisie naibów imamatu figuruje jako „saadułła osmanow z nichałoja (naib małej czeczenii)”(citation: история чечни в xix-xx веках 2005) - człowiek, który walczył razem z szamilem, za imperialną pensję i ziemię pognał swój naród do turcji. cenę zakupu widać na nim samym: naibstwem zarządzał osiem lat, za służbę dostał 550 dziesięcin ziemi, przysiągł na koran, że będzie wspierał przesiedlenie „do końca”, i zobowiązał się prowadzić drugą falę odchodzących - iść przed pierwszymi było warunkiem wypłaty wynagrodzenia(citation: мир чеченцев. xix век 2007). pracował tak, że nawet naczelnik obwodu terskiego generał loris-mielikow przyznawał: naib „przeciąga strunę”, rozpuszczając fałszywe pogłoski, i chciał jak najszybciej pozbyć się zbyt zapalczywego agitatora(citation: мир чеченцев. xix век 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1858-01-01 00:00:00+00:00" data-seen="Styczeń 1858">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1858–1872</span>
+                <span class="dc-proc-t">
+Muhadżyrstwo: wysiedlenie Czeczenów do Imperium Osmańskiego, zakaz powrotu i zastąpienie ludności                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1022/" data-kind="campaign" data-id="C1022">Muhadżyrstwo: wysiedlenie Czeczenów do Imperium Osmańskiego, zakaz powrotu i zastąpienie ludności (1858-1872)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0008/" data-kind="tool" data-id="S0008">Rząd</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Generał Kunduchow, wcześniej sam naczelnik okręgu czeczeńskiego, dostał od namiestnika „bardzo delikatne zadanie – przeprowadzić nieoficjalne rozmowy z rządem tureckim o masowym przesiedleniu Czeczenów” oraz pisemne polecenie, by „przystąpić do wzbudzania wśród ludności czeczeńskiej dążenia do odejścia do Turcji”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Na agitację dostał ze skarbu 5 tysięcy rubli<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>; historyczka Z. Ch. Ibragimowa pisze o 10 tysiącach „na «niejawne wynagrodzenie» trzech lub czterech osób najpopularniejszych wśród ludności, tj. na przekupienie wpływowych osób”<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>; samemu Kunduchowowi wypłacono 45 tysięcy rubli „rzekomo za majątek pozostawiony w Rosji”, przy łącznych wydatkach skarbu ponad 130 tysięcy<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Sam Kunduchow opisał we wspomnieniach werbowanie czeczeńskiej elity w lutym 1865 roku: zaprosił naiba (postawionego przez władze zarządcę okręgu) Małej Czeczenii Sadułłę Osmanowa (w innych źródłach - Saaduła Osmajew) i starszego społeczności karabułackiej Cugowa i doprowadził do tego, że „Oni wszyscy bez najmniejszego sprzeciwu zgodzili się przesiedlić... i przysięgli szykować się do przesiedlenia”<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Osmanow nie był nominatem z zewnątrz: w zbiorczym spisie naibów imamatu figuruje jako „Saadułła Osmanow z Nichałoja (naib Małej Czeczenii)”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span> - człowiek, który walczył razem z Szamilem, za imperialną pensję i ziemię pognał swój naród do Turcji. Cenę zakupu widać na nim samym: naibstwem zarządzał osiem lat, za służbę dostał 550 dziesięcin ziemi, przysiągł na Koran, że będzie wspierał przesiedlenie „do końca”, i zobowiązał się prowadzić drugą falę odchodzących - iść przed pierwszymi było warunkiem wypłaty wynagrodzenia<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>. Pracował tak, że nawet naczelnik obwodu terskiego generał Loris-Mielikow przyznawał: naib „przeciąga strunę”, rozpuszczając fałszywe pogłoski, i chciał jak najszybciej pozbyć się zbyt zapalczywego agitatora<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1022.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1022.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit za zezwoleniem namiestnika z 6 kwietnia 1867 roku, pisze historyczka z. ch. ibragimowa, „na własność prywatną za zasługi rozdano miejscowym wpływowym ludziom czeczenii 8674 dziesięciny” (dziesięcina - nieco ponad hektar); dostało je 57 czeczenów, inicjatorem rozdawania ibragimowa nazywa namiestnika na kaukazie bariatinskiego(citation: мир чеченцев. xix век 2007); największe nadziały dostały czeczeńskie rody panujące - tajmazowowie (6550 dziesięcin), bekowiczowie-czerkasscy (ponad 6350), turłowowie, eldarowowie; ziemię rozdawano też rosyjskim oficerom - „pułkownik ippolitow dostał ponad 1 tysiąc dziesięcin ziemi w okręgu arguńskim”(citation: история чечни в xix-xx веках 2005). hierarchia rozdawania była stanowa: największym górskim właścicielom - „od 1 do 5 tys. dziesięcin, zależnie «od stopnia znaczenia i usług oddanych przez każdego rządowi»”, osobom drugiej kategorii (górska arystokracja, podczas gdy pierwszą była rosyjska szlachta) - do 1 tysiąca(citation: мир чеченцев. xix век 2007). ziemią opłacano też administrację najniższego szczebla: „starszynowie wiejscy dostawali po pięć udziałów ziemi ornej i łąk kośnych”(citation: история чечни в xix-xx веках 2005), sekretarze aułów - do 75 dziesięcin(citation: царское прошлое чеченцев. власть и общество 2009)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1860-01-01 00:00:00+00:00" data-seen="Styczeń 1860">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1860–1917</span>
+                <span class="dc-proc-t">
+Grabież ziemi: kolonialny podział gruntów, głód ziemi i kozacka kolonizacja obwodu terskiego                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1171/" data-kind="campaign" data-id="C1171">Grabież ziemi: kolonialny podział gruntów, głód ziemi i kozacka kolonizacja obwodu terskiego (1860-1917)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Za zezwoleniem namiestnika z 6 kwietnia 1867 roku, pisze historyczka Z. Ch. Ibragimowa, „Na własność prywatną za zasługi rozdano miejscowym wpływowym ludziom Czeczenii 8674 dziesięciny” (dziesięcina - nieco ponad hektar); dostało je 57 Czeczenów, inicjatorem rozdawania Ibragimowa nazywa namiestnika na Kaukazie Bariatinskiego<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>; największe nadziały dostały czeczeńskie rody panujące - Tajmazowowie (6550 dziesięcin), Bekowiczowie-Czerkasscy (ponad 6350), Turłowowie, Eldarowowie; ziemię rozdawano też rosyjskim oficerom - „pułkownik Ippolitow dostał ponad 1 tysiąc dziesięcin ziemi w okręgu arguńskim”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. Hierarchia rozdawania była stanowa: największym górskim właścicielom - „od 1 do 5 tys. dziesięcin, zależnie «od stopnia znaczenia i usług oddanych przez każdego rządowi»”, osobom drugiej kategorii (górska arystokracja, podczas gdy pierwszą była rosyjska szlachta) - do 1 tysiąca<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>. Ziemią opłacano też administrację najniższego szczebla: „starszynowie wiejscy dostawali po pięć udziałów ziemi ornej i łąk kośnych”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>, sekretarze aułów - do 75 dziesięcin<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1171.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1171.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit starszy wsi szali borszczik chambułatow, który w kwietniu 1877 roku zorganizował odpór powstańcom, „został nagrodzony stopniem chorążego milicji i roczną pensją 600 rubli oraz otrzymał dożywotnią emeryturę - 100 rubli rocznie”(citation: история чечни в xix-xx веках 2005); historyczka a. i. ismaiłowa podaje, że emerytura wynosiła „około 400 rb. rocznie”(citation: к вопросу о ходе и основных этапах восстания в чечне в 1877 году 2007)."
+                 data-people="Nochczi (Czeczeni)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1877-04-13 00:00:00+00:00" data-seen="Kwiecień 1877">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochczi (Czeczeni)">1877–1878</span>
+                <span class="dc-proc-t">
+„Koście wszystko, bijcie i wieszajcie bez litości”: stłumienie powstania 1877 roku i egzekucje w Groznym                </span>
+                <span class="dc-proc-p">Nochczi (Czeczeni)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C1172/" data-kind="campaign" data-id="C1172">„Koście wszystko, bijcie i wieszajcie bez litości”: stłumienie powstania 1877 roku i egzekucje w Groznym (1877-1878)</a></span> <span><a href="/pl/groups/G0009/" data-kind="group" data-id="G0009">Imperium Rosyjskie</a></span> <span><a href="/pl/software/S0012/" data-kind="tool" data-id="S0012">Administracje okupacyjne i podporządkowane</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Starszy wsi Szali Borszczik Chambułatow, który w kwietniu 1877 roku zorganizował odpór powstańcom, „został nagrodzony stopniem chorążego milicji i roczną pensją 600 rubli oraz otrzymał dożywotnią emeryturę - 100 rubli rocznie”<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>; historyczka A. I. Ismaiłowa podaje, że emerytura wynosiła „około 400 rb. rocznie”<span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Исмаилова А. И. К вопросу о ходе и основных этапах восстания в Чечне в 1877 году. 2007." data-reference="К вопросу о ходе и основных этапах восстания в Чечне в 1877 году 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/253" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C1172.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1172.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit narzucanie korupcyjnych schematów dostaw gazu przez spółkę-pośrednika: moskwa „korzystała z szeregu handlowych spółek-pośredników (itera od 1998 roku, eural trans gas od 2003, rosukrenergo (rue) od 2005) do transportu, a czasem także dostaw gazu do ukrainy”, przy czym taką praktykę „od dawna krytykowano w europejskich kręgach rządowych i w organach ładu korporacyjnego (gdzie niepokoiła ich nieprzejrzystość)”(citation: the russo-ukrainian gas dispute of january 2009 2009). współwłaściciel rue dmytro firtasz w grudniu 2008 roku, według zapisu ambasadora usa, „przyznał się do powiązań z postacią rosyjskiej przestępczości zorganizowanej siemionem mogilewiczem, stwierdzając, że potrzebował zgody mogilewicza, żeby w ogóle wejść do biznesu”(citation: cable 08kyiv2414: firtash makes his case to the usg 2008)."
+                 data-people="Ukraińcy"
+                 data-groups="G0011"
+                 data-tools="S0017"
+                 data-date="2006-01-01 00:00:00+00:00" data-seen="Styczeń 2006">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">2006–2009</span>
+                <span class="dc-proc-t">
+Wojny gazowe i szantaż energetyczny                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0097/" data-kind="campaign" data-id="C0097">Wojny gazowe i szantaż energetyczny (2006–2009)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0017/" data-kind="tool" data-id="S0017">Tajna policja i służby specjalne</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Narzucanie korupcyjnych schematów dostaw gazu przez spółkę-pośrednika: Moskwa „korzystała z szeregu handlowych spółek-pośredników (Itera od 1998 roku, Eural Trans Gas od 2003, Rosukrenergo (RUE) od 2005) do transportu, a czasem także dostaw gazu do Ukrainy”, przy czym taką praktykę „od dawna krytykowano w europejskich kręgach rządowych i w organach ładu korporacyjnego (gdzie niepokoiła ich nieprzejrzystość)”<span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Stern J., Pirani S., Yafimava K. The Russo-Ukrainian gas dispute of January 2009. 2009." data-reference="The Russo-Ukrainian gas dispute of January 2009 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/229" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>. Współwłaściciel RUE Dmytro Firtasz w grudniu 2008 roku, według zapisu ambasadora USA, „przyznał się do powiązań z postacią rosyjskiej przestępczości zorganizowanej Siemionem Mogilewiczem, stwierdzając, że potrzebował zgody Mogilewicza, żeby w ogóle wejść do biznesu”<span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Посольство США в Києві. Cable 08KYIV2414: Firtash makes his case to the USG. 2008." data-reference="Cable 08KYIV2414: Firtash makes his case to the USG 2008"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/215" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0097.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0097.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="przekupywanie elit wykorzystanie szantażu gospodarczego i obietnic kredytu wraz ze zniżką na gaz, żeby zmusić w. janukowycza do storpedowania podpisania umowy stowarzyszeniowej z ue: 17 grudnia 2013 roku ogłoszono obniżenie ceny gazu „do 268,5 dolara za tysiąc metrów sześciennych” (zamiast 410) oraz to, że „ukraina, zgodnie z dwustronnymi ustaleniami, otrzyma 15 miliardów dolarów z rosyjskiego funduszu dobrobytu narodowego, sprzedając moskwie za tę sumę swoje państwowe papiery wartościowe”. putin podkreślił przy tym: „uważamy, że to rozwiązanie tymczasowe, mając na uwadze, że długoterminowe, długotrwałe porozumienia powinny zostać i zostaną osiągnięte”(citation: виктор янукович и владимир путин достигли компромисса в москве 2013)."
+                 data-people="Ukraińcy"
+                 data-groups="G0011"
+                 data-tools="S0009"
+                 data-date="2013-10-01 00:00:00+00:00" data-seen="Październik 2013">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Ukraińcy">2013–2014</span>
+                <span class="dc-proc-t">
+Storpedowanie stowarzyszenia z UE                </span>
+                <span class="dc-proc-p">Ukraińcy</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/pl/campaigns/C0099/" data-kind="campaign" data-id="C0099">Storpedowanie stowarzyszenia z UE (2013–2014)</a></span> <span><a href="/pl/groups/G0011/" data-kind="group" data-id="G0011">Federacja Rosyjska</a></span> <span><a href="/pl/software/S0009/" data-kind="tool" data-id="S0009">Dyplomacja</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Wykorzystanie szantażu gospodarczego i obietnic kredytu wraz ze zniżką na gaz, żeby zmusić W. Janukowycza do storpedowania podpisania Umowy stowarzyszeniowej z UE: 17 grudnia 2013 roku ogłoszono obniżenie ceny gazu „do 268,5 dolara za tysiąc metrów sześciennych” (zamiast 410) oraz to, że „Ukraina, zgodnie z dwustronnymi ustaleniami, otrzyma 15 miliardów dolarów z rosyjskiego Funduszu Dobrobytu Narodowego, sprzedając Moskwie za tę sumę swoje państwowe papiery wartościowe”. Putin podkreślił przy tym: „Uważamy, że to rozwiązanie tymczasowe, mając na uwadze, że długoterminowe, długotrwałe porozumienia powinny zostać i zostaną osiągnięte”<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Радіо Свобода. Виктор Янукович и Владимир Путин достигли компромисса в Москве. 2013." data-reference="Виктор Янукович и Владимир Путин достигли компромисса в Москве 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/234" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/pl/procedures/C0099.T0015/">Strona procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C0099.T0015</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/TA0005/">Utrwalenie</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/techniques/T0100/"><span aria-hidden="true">←</span>Przejmowanie instytucji religijnych</a><a class="dc-nb dc-nb--next" href="/pl/techniques/T0161/"><span aria-hidden="true">→</span>Przemoc seksualizowana</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Źródła</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/72" target="_blank">
+                        Yaşar M. The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/82" target="_blank">
+                        Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/199" target="_blank">
+                        Інститут історії України НАН України. Україна в міжнародних відносинах. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/212" target="_blank">
+                        Павленко С. О. Участь генерального осавула Івана Мазепи у виборах митрополита 1685 р. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/152" target="_blank">
+                        Временная комиссия для разбора древних актов. Архив Юго-Западной России. Часть 1. Том V. 1872.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/4" target="_blank">
+                        Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/94" target="_blank">
+                        Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/99" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том III (1806-1809). 1869.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/114" target="_blank">
+                        Дубровин Н. Ф. История войны и владычества русских на Кавказе. Том 5. 1887.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/95" target="_blank">
+                        Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/100" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том IV (1809-1811). 1870.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/66" target="_blank">
+                        Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/189" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 3. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/133" target="_blank">
+                        Юров А. Три года на Кавказе (1837-1839). 1884.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/128" target="_blank">
+                        Мухаммад Тахир аль-Карахи. Блеск дагестанских шашек в некоторых шамилевских битвах. 1941.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/105" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/122" target="_blank">
+                        Полторацкий В. А. Воспоминания. 1895.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/129" target="_blank">
+                        Покровский Н. И. Кавказские войны и имамат Шамиля. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/119" target="_blank">
+                        Волконский Н. А. Погром Чечни (1852). 1880.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/en/251" target="_blank">
+                        Ибрагимова З. Х. Мир чеченцев. XIX век. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/en/252" target="_blank">
+                        Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/en/253" target="_blank">
+                        Исмаилова А. И. К вопросу о ходе и основных этапах восстания в Чечне в 1877 году. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/en/229" target="_blank">
+                        Stern J., Pirani S., Yafimava K. The Russo-Ukrainian gas dispute of January 2009. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/en/215" target="_blank">
+                        Посольство США в Києві. Cable 08KYIV2414: Firtash makes his case to the USG. 2008.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-28" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-28" href="https://archive.decolonial.ist/en/234" target="_blank">
+                        Радіо Свобода. Виктор Янукович и Владимир Путин достигли компромисса в Москве. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 9 sierpnia 2026</span> <span>wersja 1.1</span> <span>Współtwórcy: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0015" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0015.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/pl/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/pl/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

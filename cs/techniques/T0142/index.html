@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0142/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0142/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0142/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0142/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0142/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0142/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0142/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Omezování oblastí osídlení, technika T0142 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0142/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Omezování oblastí osídlení, technika T0142 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0142/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0142/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0142/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0142/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0142/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0004/">Oslabení obrany</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Omezování oblastí osídlení</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0142</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0004/">Oslabení obrany</a>, <a href="/cs/tactics/TA0006/">Získávání prospěchu</a>, <a href="/cs/tactics/TA0005/">Upevnění</a></span> <span id="card-platforms">Nochčiové (Čečenci)</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Koloniální úřady často používají právní nebo správní zákaz usazovat se v místech tradičního osídlení nebo se stěhovat. Taková praxe slouží k tomu, aby se původnímu obyvatelstvu zabránilo v přístupu ke zdrojům důležitým pro kolonizátory, např. k řekám; aby bylo původní obyvatelstvo donuceno k emigraci, protože nemá hospodářské ani sociální vyhlídky a bydlení je drahé; aby vznikly podmínky pro migraci skupin, kterým impérium dává přednost, na nová území; a konečně aby se oslabila možnost organizovaného odporu.</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">9</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v procedurách" aria-label="Hledat v procedurách"></label>
+  <button type="button" class="dc-sort" data-oldest="od nejstarších" data-newest="od nejnovějších"><span class="dc-sort-l">Řazení:</span> <span class="dc-sort-v">od nejstarších</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Všechny národy"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení okupační správa metropole právně zakázala původnímu obyvatelstvu svobodně žít v těrském městě a zorganizovala nucené vyhošťování neschválených osob a totální demografickou kontrolu: v roce 1631 car michail fjodorovič vydal ukaz adresovaný prikazu kazaňského paláce, který nařizoval sepsat příchozí nochčie (mičkizany a okočany) a stanovil, že ty z nich, „kterým nebude možné věřit“, je nutné „dát z těrského města vyhostit a nařídit jim, aby odjeli, odkud kdo přijel“(citation: кабардино-русские отношения в xvi-xviii вв. документы и материалы. том i 1957); aby zajistila dohled, zaznamenala ústřední moc ve státním soupisu služebných lidí v obvodu prikazu kazaňského paláce na rok 1637 podrobně počet podřízených obyvatel těrského města, včetně 350 „okockých lidí“ a 680 příchozích „okočanů, tatarů, mičkizanů a šibuťanů“(citation: русско-чеченские отношения. вторая пол. xvi-xvii в. 1997); a v roce 1640 z nařízení těrského vojevody sestavili těrský bojarský syn p. lukin a písař f. belkov jmenný soupis obyvatel těrských slobod, v němž napevno zaznamenali každý dvůr podřízených nochčiů (okočanů)(citation: кабардино-русские отношения в xvi-xviii вв. документы и материалы. том i 1957)(citation: русско-чеченские отношения. вторая пол. xvi-xvii в. 1997)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0008"
+                 data-tools="S0024"
+                 data-date="1631-01-01 00:00:00+00:00" data-seen="Leden 1631">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1631–1640</span>
+                <span class="dc-proc-t">
+Policejní evidence a omezení usídlování                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1117/" data-kind="campaign" data-id="C1117">Policejní evidence a omezení usídlování (1631–1640)</a></span> <span><a href="/cs/groups/G0008/" data-kind="group" data-id="G0008">Moskevské carství</a></span> <span><a href="/cs/software/S0024/" data-kind="tool" data-id="S0024">Policejní aparát</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Okupační správa metropole právně zakázala původnímu obyvatelstvu svobodně žít v Těrském městě a zorganizovala nucené vyhošťování neschválených osob a totální demografickou kontrolu: v roce 1631 car Michail Fjodorovič vydal ukaz adresovaný prikazu Kazaňského paláce, který nařizoval sepsat příchozí Nochčie (Mičkizany a Okočany) a stanovil, že ty z nich, „kterým nebude možné věřit“, je nutné „dát z Těrského města vyhostit a nařídit jim, aby odjeli, odkud kdo přijel“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Кушева Е. Н. Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I. 1957." data-reference="Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I 1957"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/92" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>; aby zajistila dohled, zaznamenala ústřední moc ve státním soupisu služebných lidí v obvodu prikazu Kazaňského paláce na rok 1637 podrobně počet podřízených obyvatel Těrského města, včetně 350 „okockých lidí“ a 680 příchozích „Okočanů, Tatarů, Mičkizanů a Šibuťanů“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/82" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>; a v roce 1640 z nařízení těrského vojevody sestavili těrský bojarský syn P. Lukin a písař F. Belkov jmenný soupis obyvatel Těrských slobod, v němž napevno zaznamenali každý dvůr podřízených Nochčiů (Okočanů)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Кушева Е. Н. Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I. 1957." data-reference="Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I 1957"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/92" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/82" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1117.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1117.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení ruské impérium vyhánělo nochčie z půdy na rovině, aby ji uvolnilo pro sebe a pro loajální sousedy, a návrat jim uzavíralo pevnostmi. historik d. a. chožajev uvádí přiznání generála orbelianiho, že takové vyhánění bylo všeobecným systémem: „v celém čečensku nezůstal jediný aul, jediný dvůr, který by se několikrát nestěhoval z jednoho místa na druhé“(citation: чеченцы в русско-кавказской войне 1998). sám generál jermolov to v hlášení císaři přiznává, pokud jde o kačkalyky z řad nochčiů: aby vyčistil břehy aksaje, vyhnal je odtud a na jejich místě postavil pevnosti amir-adži-jurt a vnězapnaja, kvůli „jeho [aksaje] osvobození od kačkalyků, které jsem ihned přikázal odtud vyhnat; zřídil jsem pevnost vnězapnaja“(citation: акты собранные кавказскою археографическою комиссиею. том vi, часть вторая (1816-1827) 1875)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1819-07-18 00:00:00+00:00" data-seen="Červenec 1819">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1819</span>
+                <span class="dc-proc-t">
+Exemplární zničení aulu Dadi-Jurt a stavba pevnosti Vnězapnaja k vytlačení Nochčiů z Kumycké roviny                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1143/" data-kind="campaign" data-id="C1143">Exemplární zničení aulu Dadi-Jurt a stavba pevnosti Vnězapnaja k vytlačení Nochčiů z Kumycké roviny (1819)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Ruské impérium vyhánělo Nochčie z půdy na rovině, aby ji uvolnilo pro sebe a pro loajální sousedy, a návrat jim uzavíralo pevnostmi. Historik D. A. Chožajev uvádí přiznání generála Orbelianiho, že takové vyhánění bylo všeobecným systémem: „v celém Čečensku nezůstal jediný aul, jediný dvůr, který by se několikrát nestěhoval z jednoho místa na druhé“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Sám generál Jermolov to v hlášení císaři přiznává, pokud jde o Kačkalyky z řad Nochčiů: aby vyčistil břehy Aksaje, vyhnal je odtud a na jejich místě postavil pevnosti Amir-Adži-Jurt a Vnězapnaja, kvůli „jeho [Aksaje] osvobození od Kačkalyků, které jsem ihned přikázal odtud vyhnat; zřídil jsem pevnost Vnězapnaja“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VI, часть вторая (1816-1827). 1875." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VI, часть вторая (1816-1827) 1875"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/103" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1143.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1143.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení „podmínky předepisované podrobujícím se horalům“, které 15. června 1840 vydal generál grabbe, velitel vojsk kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), zakázaly čečencům svobodně si vybírat, kde budou žít. bod 5 nařídil: „nestěhovat se z jednoho aulu do druhého k trvalému pobytu bez povolení místních úřadů“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). právo žít na své zemi tam, kde žili po generace, impérium změnilo v povolení, které vydávají úřady."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1838-11-17 00:00:00+00:00" data-seen="Listopad 1838">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1838–1840</span>
+                <span class="dc-proc-t">
+Nucení Čečenska k podřízení po rozdrcení Achulga a potlačení všeobecného povstání roku 1840                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1164/" data-kind="campaign" data-id="C1164">Nucení Čečenska k podřízení po rozdrcení Achulga a potlačení všeobecného povstání roku 1840 (1838-1840)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>„Podmínky předepisované podrobujícím se horalům“, které 15. června 1840 vydal generál Grabbe, velitel vojsk Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), zakázaly Čečencům svobodně si vybírat, kde budou žít. Bod 5 nařídil: „Nestěhovat se z jednoho aulu do druhého k trvalému pobytu bez povolení místních úřadů“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Právo žít na své zemi tam, kde žili po generace, impérium změnilo v povolení, které vydávají úřady.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1164.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1164.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení nadtěrečné čečence (obyvatele levého břehu těreku), kteří uprchli k povstalcům, impérium navždy zbavilo práva vrátit se domů. „zpráva kanceláře pro správu pokojných horalů“ (ne dříve než v červenci 1841) zaznamenává nařízení: „uprchlým čečencům oznámit, že navždy pozbyli práva usazovat se na místech, která před útěkem obývali“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959); podplukovníku bekoviči-čerkasskému (z kabardského vládnoucího rodu, v ruských službách, přidělenému k nadtěrečným aulům) „bylo nařízeno nepřijímat bez povolení čečence vracející se z útěku“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). domy dvanácti vesnic byly v té době už rozebrány a odvezeny do kozáckých stanic - vrátit se nebylo kam a bylo to zakázáno. program dobytí čečenska, schválený císařem mikulášem i. v roce 1843, předepsal, kde a jak smějí čečenci žít. ministr války černyšev ve zprávě císaři z 16. listopadu 1843 zaznamenal vůli mikuláše i.: povolit čečencům znovu se usadit na pravém břehu sunži poblíž imperiálních opevnění „ne jinak než ve velkých aulech, aby je bylo možné uzpůsobit k poněkud samostatné obraně a snáze udržet obyvatele v poslušnosti, přičemž je třeba mít na zřeteli, že budou časem převedeni do kozáckého stavu. levý břeh sunži a prostor až k těreku jsou pak určeny k zakládání kozáckých stanic a k jejich zaopatření půdou“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). norma zakotvila dvojí vyvlastnění: žít u svých řek směli čečenci jen ve velkých aulech pod děly opevnění a levý břeh sunži až k těreku byl připsán kozákům. přeživší obyvatele malého čečenska impérium sestěhovávalo na rovinu pod děla budovaných opevnění. voroncov, místodržitel a vrchní velitel na kavkaze, v hlášení z léta 1846 zaznamenal postup i váznutí této politiky: „přesídlování obyvatel malého čečenska na rovinu poblíž budovaného opevnění zatím nemá náležitý úspěch“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). u fortu ačchoj žili v srpnu 1846 už přesídlenci - právě mezi nimi se směly usadit rodiny čečence topiho, který slíbil sloužit impériu jako tajný zvěd v horách a průvodce vojsk(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). volba místa k životu byla nahrazena přidělením: žít - u opevnění, na očích posádky."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1840–1846</span>
+                <span class="dc-proc-t">
+„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1165/" data-kind="campaign" data-id="C1165">„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie (1840-1846)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Nadtěrečné Čečence (obyvatele levého břehu Těreku), kteří uprchli k povstalcům, impérium navždy zbavilo práva vrátit se domů. „Zpráva kanceláře pro správu pokojných horalů“ (ne dříve než v červenci 1841) zaznamenává nařízení: „uprchlým Čečencům oznámit, že navždy pozbyli práva usazovat se na místech, která před útěkem obývali“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>; podplukovníku Bekoviči-Čerkasskému (z kabardského vládnoucího rodu, v ruských službách, přidělenému k nadtěrečným aulům) „bylo nařízeno nepřijímat bez povolení Čečence vracející se z útěku“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Domy dvanácti vesnic byly v té době už rozebrány a odvezeny do kozáckých stanic - vrátit se nebylo kam a bylo to zakázáno. Program dobytí Čečenska, schválený císařem Mikulášem I. v roce 1843, předepsal, kde a jak smějí Čečenci žít. Ministr války Černyšev ve zprávě císaři z 16. listopadu 1843 zaznamenal vůli Mikuláše I.: povolit Čečencům znovu se usadit na pravém břehu Sunži poblíž imperiálních opevnění „ne jinak než ve velkých aulech, aby je bylo možné uzpůsobit k poněkud samostatné obraně a snáze udržet obyvatele v poslušnosti, přičemž je třeba mít na zřeteli, že budou časem převedeni do kozáckého stavu. Levý břeh Sunži a prostor až k Těreku jsou pak určeny k zakládání kozáckých stanic a k jejich zaopatření půdou“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Norma zakotvila dvojí vyvlastnění: žít u svých řek směli Čečenci jen ve velkých aulech pod děly opevnění a levý břeh Sunži až k Těreku byl připsán kozákům. Přeživší obyvatele Malého Čečenska impérium sestěhovávalo na rovinu pod děla budovaných opevnění. Voroncov, místodržitel a vrchní velitel na Kavkaze, v hlášení z léta 1846 zaznamenal postup i váznutí této politiky: „Přesídlování obyvatel Malého Čečenska na rovinu poblíž budovaného opevnění zatím nemá náležitý úspěch“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. U fortu Ačchoj žili v srpnu 1846 už přesídlenci - právě mezi nimi se směly usadit rodiny Čečence Topiho, který slíbil sloužit impériu jako tajný zvěd v horách a průvodce vojsk<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Volba místa k životu byla nahrazena přidělením: žít - u opevnění, na očích posádky.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení kolonizace sunženské linie (řetězu kozáckých stanic podél řeky sunži) nechala čečenskému národu malou část jeho vlastní země. historici j. z. achmadov a e. ch. chasmagomadov shrnují: „po vytvoření sunženské kozácké linie a mnoha dalších vojenských opevnění se větší část obyvatel země ocitla sehnaná na prostoru o délce zhruba 70 verst od západu k východu a 40 verst od jihu k severu“ (versta - o něco víc než kilometr); na osobu připadaly méně než 2 děsjatiny půdy (děsjatina - o něco víc než hektar), přičemž norma pro přežití byla 5(citation: история чечни в xix-xx веках 2005). ještě dřív se impérium pustilo do samotného uspořádání osídlení: „už ve 40. letech 19. století se ruské úřady snažily zlikvidovat četné chutory na území rovinného čečenska a nutily jejich obyvatele stěhovat se do velkých vesnic, aby usnadnily výběr daní a dávek a zajistily náležitou policejní kontrolu nad obyvatelstvem“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1847-01-05 00:00:00+00:00" data-seen="Leden 1847">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1847–1851</span>
+                <span class="dc-proc-t">
+„Rozsudek smrti“ nad Malým Čečenskem: masakr v Dubově chutoru, průseky, pevnosti, vyvraždění obyvatelstva a stanice na místě vypálených aulů                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1166/" data-kind="campaign" data-id="C1166">„Rozsudek smrti“ nad Malým Čečenskem: masakr v Dubově chutoru, průseky, pevnosti, vyvraždění obyvatelstva a stanice na místě vypálených aulů (1847-1851)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Kolonizace Sunženské linie (řetězu kozáckých stanic podél řeky Sunži) nechala čečenskému národu malou část jeho vlastní země. Historici J. Z. Achmadov a E. Ch. Chasmagomadov shrnují: „po vytvoření Sunženské kozácké linie a mnoha dalších vojenských opevnění se větší část obyvatel země ocitla sehnaná na prostoru o délce zhruba 70 verst od západu k východu a 40 verst od jihu k severu“ (versta - o něco víc než kilometr); na osobu připadaly méně než 2 děsjatiny půdy (děsjatina - o něco víc než hektar), přičemž norma pro přežití byla 5<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Ještě dřív se impérium pustilo do samotného uspořádání osídlení: „už ve 40. letech 19. století se ruské úřady snažily zlikvidovat četné chutory na území rovinného Čečenska a nutily jejich obyvatele stěhovat se do velkých vesnic, aby usnadnily výběr daní a dávek a zajistily náležitou policejní kontrolu nad obyvatelstvem“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1166.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1166.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení odpověď impéria na prosby navrátilců je zaznamenána formulí „na nejvyšší úrovni“: „o zpětném přesídlení horalů nemůže být ani řeči“(citation: история чечни в xix-xx веках 2005). podle pravidel, která v červnu 1861 schválil náčelník hlavního štábu kavkazské armády generál karcov, se horalům, kteří přijali turecké poddanství nebo jimž propadly pasy, návrat „rozhodně zakazoval“(citation: мир чеченцев. xix век 2007). do listopadu 1865 se na hranici nahromadilo 2600 lidí, kteří byli ochotni kvůli návratu přijmout pravoslaví, - „ruské vedení však ani za takových podmínek nespěchalo pustit je přes hranici... neměli se už kam vrátit, rodová půda byla buď zkonfiskována, nebo prodána“(citation: мир чеченцев. xix век 2007). ty, kdo se pokoušeli vrátit tajně, chytali celé roky: v roce 1867 bylo zadrženo 162 lidí, v roce 1868 - 663, v roce 1869 - 369, v roce 1870 - 1263; „za deset let, od roku 1862 do roku 1872, se do těrské oblasti dokázalo vrátit 5964 horalů (většinou čečenci), z nichž 2315 lidí úřady nuceně znovu vyhostily do turecka“(citation: история чечни в xix-xx веках 2005). ani ty, kterým návrat povolili, nepouštěli domů: karabulaci, kteří se vrátili (vajnašské společenství příbuzné čečencům), „nebyli vpuštěni do rodné země, ale byli usazeni jako jeden aul sagopši na půdě čečenské vesnice psedach“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0008"
+                 data-date="1858-01-01 00:00:00+00:00" data-seen="Leden 1858">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1858–1872</span>
+                <span class="dc-proc-t">
+Muhadžirství: vysídlení Čečenců do Osmanské říše, zákaz návratu a nahrazení obyvatelstva                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1022/" data-kind="campaign" data-id="C1022">Muhadžirství: vysídlení Čečenců do Osmanské říše, zákaz návratu a nahrazení obyvatelstva (1858-1872)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0008/" data-kind="tool" data-id="S0008">Vláda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Odpověď impéria na prosby navrátilců je zaznamenána formulí „na nejvyšší úrovni“: „O zpětném přesídlení horalů nemůže být ani řeči“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Podle pravidel, která v červnu 1861 schválil náčelník Hlavního štábu Kavkazské armády generál Karcov, se horalům, kteří přijali turecké poddanství nebo jimž propadly pasy, návrat „rozhodně zakazoval“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Do listopadu 1865 se na hranici nahromadilo 2600 lidí, kteří byli ochotni kvůli návratu přijmout pravoslaví, - „Ruské vedení však ani za takových podmínek nespěchalo pustit je přes hranici... neměli se už kam vrátit, rodová půda byla buď zkonfiskována, nebo prodána“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/251" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Ty, kdo se pokoušeli vrátit tajně, chytali celé roky: v roce 1867 bylo zadrženo 162 lidí, v roce 1868 - 663, v roce 1869 - 369, v roce 1870 - 1263; „Za deset let, od roku 1862 do roku 1872, se do Těrské oblasti dokázalo vrátit 5964 horalů (většinou Čečenci), z nichž 2315 lidí úřady nuceně znovu vyhostily do Turecka“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Ani ty, kterým návrat povolili, nepouštěli domů: Karabulaci, kteří se vrátili (vajnašské společenství příbuzné Čečencům), „nebyli vpuštěni do rodné země, ale byli usazeni jako jeden aul Sagopši na půdě čečenské vesnice Psedach“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1022.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1022.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení už v roce 1880 byli ukazem místodržitele ze slobody šatoj vyhoštěni všichni horalé - „v důsledku úbytku rusů ve slobodě“ - se zákazem napříště se tam usazovat(citation: царское прошлое чеченцев. власть и общество 2009). 14. května 1893 začalo vysídlování horalů z měst a slobod oblasti; zákazy se rušily postupně celá desetiletí: pro groznyj - 18. března 1901, pro slobodu vozdviženskaja - 27. února 1906, pro vedeno a šatoj - až 10. května 1916(citation: царское прошлое чеченцев. власть и общество 2009). zrušení náčelník oblasti nezdůvodňoval právy vysídlených - žádal o zrušení zákona ze 14. května 1893 jako zákona, „který slouží jako brzda poruštění kmenů“(citation: царское прошлое чеченцев. власть и общество 2009). rozkazem z 26. srpna 1898 velitel posádky opevnění šatoj zakázal vstup do opevnění bez propustky - obyvatelstvo tří úseků zůstalo bez přístupu k poštovnímu a telegrafnímu úřadu, spořitelně a lékárně(citation: царское прошлое чеченцев. власть и общество 2009)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0012"
+                 data-date="1858-04-01 00:00:00+00:00" data-seen="Duben 1858">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1858–1917</span>
+                <span class="dc-proc-t">
+„Vojensko-lidová správa“: koloniální režim Těrské oblasti                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1170/" data-kind="campaign" data-id="C1170">„Vojensko-lidová správa“: koloniální režim Těrské oblasti (1858-1917)</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0012/" data-kind="tool" data-id="S0012">Okupační a podřízené správy</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Už v roce 1880 byli ukazem místodržitele ze slobody Šatoj vyhoštěni všichni horalé - „v důsledku úbytku Rusů ve slobodě“ - se zákazem napříště se tam usazovat<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. 14. května 1893 začalo vysídlování horalů z měst a slobod oblasti; zákazy se rušily postupně celá desetiletí: pro Groznyj - 18. března 1901, pro slobodu Vozdviženskaja - 27. února 1906, pro Vedeno a Šatoj - až 10. května 1916<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Zrušení náčelník oblasti nezdůvodňoval právy vysídlených - žádal o zrušení zákona ze 14. května 1893 jako zákona, „který slouží jako brzda poruštění kmenů“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Rozkazem z 26. srpna 1898 velitel posádky opevnění Šatoj zakázal vstup do opevnění bez propustky - obyvatelstvo tří úseků zůstalo bez přístupu k poštovnímu a telegrafnímu úřadu, spořitelně a lékárně<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009." data-reference="Царское прошлое чеченцев. Власть и общество 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/252" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1170.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1170.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení kolonizátor uzavřel čečenské a ingušské vyhnance v místech, kam je nastěhoval: komandatury zakázaly vzdalovat se bez jejich povolení a platilo společné ručení „desetidvorek“ - deset sousedních usedlostí ručilo jedna za druhou(citation: история чечни в xix-xx веках 2005). lidé přesto utíkali: od jara 1944 do konce roku 1950 - přes 20,6 tisíce útěků, téměř všechny uprchlíky čekisté zadrželi(citation: история чечни в xix-xx веках 2005). v roce 1948 kolonizátor zakázal vyhnancům žít blíž než 100 kilometrů od hranice sssr a přes 6 tisíc lidí znovu přesídlil do nitra kazachstánu(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1943-02-11 00:00:00+00:00" data-seen="Únor 1943">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1943–1949</span>
+                <span class="dc-proc-t">
+Operace „Čečevica“: totální deportace čečenského národa a režim zvláštního osídlení                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1180/" data-kind="campaign" data-id="C1180">Operace „Čečevica“: totální deportace čečenského národa a režim zvláštního osídlení (1943-1949)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0017/" data-kind="tool" data-id="S0017">Tajná policie a tajné služby</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Kolonizátor uzavřel čečenské a ingušské vyhnance v místech, kam je nastěhoval: komandatury zakázaly vzdalovat se bez jejich povolení a platilo společné ručení „desetidvorek“ - deset sousedních usedlostí ručilo jedna za druhou<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Lidé přesto utíkali: od jara 1944 do konce roku 1950 - přes 20,6 tisíce útěků, téměř všechny uprchlíky čekisté zadrželi<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. V roce 1948 kolonizátor zakázal vyhnancům žít blíž než 100 kilometrů od hranice SSSR a přes 6 tisíc lidí znovu přesídlil do nitra Kazachstánu<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1180.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1180.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení sssr zakazoval čečenským a ingušským vyhnancům opouštět obvod osídlení, který někdy tvořilo jen několik ulic. komise ústředního výboru strany to v roce 1953 přiznávala ve zprávě pro předsedu vlády malenkova: „vzdálení zvláštního osídlence bez příslušného povolení za hranice obvodu, který spravuje zvláštní komandatura... se posuzuje jako útěk a má za následek trestní odpovědnost“(citation: массовые беспорядки в ссср при хрущеве и брежневе 2009). ingušská vyhnankyně aza bazorkinová, která v šestnácti letech dostala pas s razítkem „zvláštní osídlenec“, svědčí o tom, jak velitel komandatury nepustil přítele jejího otce vyprovodit zemřelou ženu: „muslimský hřbitov ležel za hranicí města a vyprovodit ženu za tuto hranici mu nedovolil“(citation: так это было: национальные репрессии в ссср 1993). teprve usnesením z 5. července 1954 rada ministrů sssr režim zmírnila: těm, kdo vykonávali společensky prospěšnou práci, dala „právo pobytu v rámci dané oblasti, kraje, republiky“(citation: постановление совета министров ссср № 1439-649с «о снятии некоторых ограничений в правовом положении спецпоселенцев» 1954), ale útěk zůstal trestným činem: za odjezd z osídlení bez povolení soudili podle článku 82 trestního zákoníku rsfsr (útěk z místa povinného osídlení)(citation: массовые беспорядки в ссср при хрущеве и брежневе 2009) a v roce 1956 „bylo z 328 tisíc čečenců v evidenci zvláštních komandatur o něco více než 191,4 tisíce“(citation: история чечни в xix-xx веках 2005). zákaz návratu přežil i dekret z 9. ledna 1957: ministr vnitra sssr dudorov žádal vedení bolševické strany („úv ksss“), aby dovolilo „osoby čečenské a ingušské národnosti, které se vracejí do dřívějšího bydliště bez povolení organizačního výboru, zadržovat, vysazovat z vlaků, parníků a jiných dopravních prostředků a vracet do míst bývalého osídlení“, a 9. dubna 1957 hlásil: za tři dny ve vlacích „bylo odhaleno a zadrženo 2139 osob“(citation: вайнахи и имперская власть 2011). organizační výbor návrat roztáhl na čtyři roky a zpoplatnil ho: navrátilci si stěžovali formální hlavě státu vorošilovovi, že jim zástupcem organizačního výboru němuchinem „byl oznámen postup našeho návratu během let 1957-1960, přičemž veškeré výdaje spojené s přestěhováním šly na účet nás, samotných stěhujících se“(citation: вайнахи и имперская власть 2011); 26. ledna 1957 organizační výbor a byro oblastního výboru strany („grozněnský obkom ksss“) stanovily, že „příjezd k trvalému pobytu na území republiky se může uskutečnit jen s povolením organizačního výboru čiassr [čečensko-ingušské republiky]“, a nařídily policii okupanta přihlašovat příchozí k pobytu jen na základě těchto povolení(citation: вайнахи и имперская власть 2011); rada ministrů rsfsr 5. září 1960 prodloužila lhůtu pro návrat „do roku 1963“(citation: вайнахи и имперская власть 2011). horské čečensko zůstalo zavřené: pět horských okresů - galančožský, čeberlojevský, šarojevský, itum-kalinský a šatojský - dekret z 9. ledna 1957 neobnovil(citation: вайнахи и имперская власть 2011). historici j. z. achmadov a e. ch. chasmagomadov píší, že tam „horalům bylo zakázáno bydlet“ a repatrianty „usazovali v nových sovchozech, dělnických osadách, farmách... zvláště v kozáckých okresech za těrekem, a to v suchých, nezdravých místech vzdálených od okresních středisek a měst“(citation: история чечни в xix-xx веках 2005). titíž historici píší, že ve stanicích se přitom „vytvářely podmínky pro jejich rychlou kulturní a jazykovou asimilaci“: „ve stanicích se vyučovalo jen rusky, vedoucími staničních sovětů, okresů a hospodářství zůstávali výhradně rusové“(citation: история чечни в xix-xx веках 2005). pogrom ze srpna 1958 v grozném, s požadavkem z rezoluce pogromistů „čečensko-ingušskému obyvatelstvu povolit pobyt v grozněnské oblasti v počtu nejvýše 10 % z celkového počtu obyvatelstva“(citation: вайнахи и имперская власть 2011), obrátil sssr proti samotným čečencům. historici píší: „v listopadu 1958 byl v grozném a v grozněnském (venkovském) okrese zaveden zvláštní pasový režim, podle něhož se zde zaváděla vážná omezení přihlašování k pobytu... skutečným cílem této akce bylo vytvořit administrativní překážky v cestě migraci čečenského obyvatelstva do grozného“, a „iniciátorem zavedení zákazu... byly stranické a sovětské orgány čečensko-ingušska“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0017"
+                 data-date="1949-03-01 00:00:00+00:00" data-seen="Březen 1949">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1949–1965</span>
+                <span class="dc-proc-t">
+„Posláni do vyhnanství navěky“: život ve zvláštním osídlení a návrat do obsazené vlasti                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1181/" data-kind="campaign" data-id="C1181">„Posláni do vyhnanství navěky“: život ve zvláštním osídlení a návrat do obsazené vlasti (1949-1965)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0017/" data-kind="tool" data-id="S0017">Tajná policie a tajné služby</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>SSSR zakazoval čečenským a ingušským vyhnancům opouštět obvod osídlení, který někdy tvořilo jen několik ulic. Komise ústředního výboru strany to v roce 1953 přiznávala ve zprávě pro předsedu vlády Malenkova: „vzdálení zvláštního osídlence bez příslušného povolení za hranice obvodu, který spravuje zvláštní komandatura... se posuzuje jako útěk a má za následek trestní odpovědnost“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Козлов В. А. Массовые беспорядки в СССР при Хрущеве и Брежневе. 2009." data-reference="Массовые беспорядки в СССР при Хрущеве и Брежневе 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/267" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Ingušská vyhnankyně Aza Bazorkinová, která v šestnácti letech dostala pas s razítkem „zvláštní osídlenec“, svědčí o tom, jak velitel komandatury nepustil přítele jejího otce vyprovodit zemřelou ženu: „Muslimský hřbitov ležel za hranicí města a vyprovodit ženu za tuto hranici mu nedovolil“<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Алиева С. У. Так это было: национальные репрессии в СССР. 1993." data-reference="Так это было: национальные репрессии в СССР 1993"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/553" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Teprve usnesením z 5. července 1954 Rada ministrů SSSR režim zmírnila: těm, kdo vykonávali společensky prospěšnou práci, dala „právo pobytu v rámci dané oblasti, kraje, republiky“<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Совет Министров СССР. Постановление Совета Министров СССР № 1439-649с «О снятии некоторых ограничений в правовом положении спецпоселенцев». 1954." data-reference="Постановление Совета Министров СССР № 1439-649с «О снятии некоторых ограничений в правовом положении спецпоселенцев» 1954"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/606" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>, ale útěk zůstal trestným činem: za odjezd z osídlení bez povolení soudili podle článku 82 trestního zákoníku RSFSR (útěk z místa povinného osídlení)<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Козлов В. А. Массовые беспорядки в СССР при Хрущеве и Брежневе. 2009." data-reference="Массовые беспорядки в СССР при Хрущеве и Брежневе 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/267" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span> a v roce 1956 „bylo z 328 tisíc Čečenců v evidenci zvláštních komandatur o něco více než 191,4 tisíce“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Zákaz návratu přežil i dekret z 9. ledna 1957: ministr vnitra SSSR Dudorov žádal vedení bolševické strany („ÚV KSSS“), aby dovolilo „osoby čečenské a ingušské národnosti, které se vracejí do dřívějšího bydliště bez povolení Organizačního výboru, zadržovat, vysazovat z vlaků, parníků a jiných dopravních prostředků a vracet do míst bývalého osídlení“, a 9. dubna 1957 hlásil: za tři dny ve vlacích „bylo odhaleno a zadrženo 2139 osob“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Organizační výbor návrat roztáhl na čtyři roky a zpoplatnil ho: navrátilci si stěžovali formální hlavě státu Vorošilovovi, že jim zástupcem Organizačního výboru Němuchinem „byl oznámen postup našeho návratu během let 1957-1960, přičemž veškeré výdaje spojené s přestěhováním šly na účet nás, samotných stěhujících se“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>; 26. ledna 1957 Organizační výbor a byro oblastního výboru strany („Grozněnský obkom KSSS“) stanovily, že „příjezd k trvalému pobytu na území republiky se může uskutečnit jen s povolením Organizačního výboru ČIASSR [Čečensko-ingušské republiky]“, a nařídily policii okupanta přihlašovat příchozí k pobytu jen na základě těchto povolení<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>; Rada ministrů RSFSR 5. září 1960 prodloužila lhůtu pro návrat „do roku 1963“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Horské Čečensko zůstalo zavřené: pět horských okresů - Galančožský, Čeberlojevský, Šarojevský, Itum-Kalinský a Šatojský - dekret z 9. ledna 1957 neobnovil<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Historici J. Z. Achmadov a E. Ch. Chasmagomadov píší, že tam „horalům bylo zakázáno bydlet“ a repatrianty „usazovali v nových sovchozech, dělnických osadách, farmách... zvláště v kozáckých okresech za Těrekem, a to v suchých, nezdravých místech vzdálených od okresních středisek a měst“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Titíž historici píší, že ve stanicích se přitom „vytvářely podmínky pro jejich rychlou kulturní a jazykovou asimilaci“: „Ve stanicích se vyučovalo jen rusky, vedoucími staničních sovětů, okresů a hospodářství zůstávali výhradně Rusové“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Pogrom ze srpna 1958 v Grozném, s požadavkem z rezoluce pogromistů „Čečensko-ingušskému obyvatelstvu povolit pobyt v Grozněnské oblasti v počtu nejvýše 10 % z celkového počtu obyvatelstva“<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/533" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>, obrátil SSSR proti samotným Čečencům. Historici píší: „V listopadu 1958 byl v Grozném a v Grozněnském (venkovském) okrese zaveden zvláštní pasový režim, podle něhož se zde zaváděla vážná omezení přihlašování k pobytu... skutečným cílem této akce bylo vytvořit administrativní překážky v cestě migraci čečenského obyvatelstva do Grozného“, a „Iniciátorem zavedení zákazu... byly stranické a sovětské orgány Čečensko-Ingušska“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1181.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1181.T0142</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0004/">Oslabení obrany</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0123/"><span aria-hidden="true">←</span>Odříznutí od pitné vody</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0164/"><span aria-hidden="true">→</span>Plenění</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/92" target="_blank">
+                        Кушева Е. Н. Кабардино-русские отношения в XVI-XVIII вв. Документы и материалы. Том I. 1957.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/82" target="_blank">
+                        Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/95" target="_blank">
+                        Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/103" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VI, часть вторая (1816-1827). 1875.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/251" target="_blank">
+                        Ибрагимова З. Х. Мир чеченцев. XIX век. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/252" target="_blank">
+                        Ибрагимова З. Х. Царское прошлое чеченцев. Власть и общество. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/267" target="_blank">
+                        Козлов В. А. Массовые беспорядки в СССР при Хрущеве и Брежневе. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/553" target="_blank">
+                        Алиева С. У. Так это было: национальные репрессии в СССР. 1993.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/606" target="_blank">
+                        Совет Министров СССР. Постановление Совета Министров СССР № 1439-649с «О снятии некоторых ограничений в правовом положении спецпоселенцев». 1954.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 18. května 2026</span> <span>verze 1.0</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0142" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0142.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

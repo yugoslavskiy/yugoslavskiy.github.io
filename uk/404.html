@@ -19,16 +19,16 @@
 
         <script>
         /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
-           (localStorage dclst-lang) главнее; прямые ссылки на /en/ и /uk/ не трогаем;
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
            поисковые боты индексируют корень как есть. */
         (function () {
             if ("uk" !== "ru") return;
             /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
                адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
             if (true) return;
-            if (/^\/(en|uk|ce)(\/|$)/.test(window.location.pathname)) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
             if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
-            var supported = ["ru", "en", "uk"];
+            var supported = ["ru", "en", "uk", "pl", "cs"];
             var target = null;
             try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
             if (!target || supported.indexOf(target) === -1) {
@@ -49,6 +49,8 @@
         <link rel="alternate" hreflang="ru" href="https://decolonial.ist/404.html/">
         <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/404.html/">
         <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/404.html/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/404.html/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/404.html/">
         <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/404.html/">
 
         <meta charset='utf-8'>
@@ -98,7 +100,7 @@
         <p class="dc-tag"><span class="dash">– </span>база знань про російський колоніалізм</p>
       </div>
       <button type="button" class="dc-theme" id="theme-toggle" aria-label="Змінити тему"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
-      <nav class="dc-langs" aria-label="Мова"><a href="&#47;uk/404.html/" lang="uk" data-lang-switch="uk" aria-current="true">uk</a><a href="&#47;en/404.html/" lang="en" data-lang-switch="en">en</a><a href="&#47;404.html/" lang="ru" data-lang-switch="ru">ru</a></nav>
+      <nav class="dc-langs" aria-label="Мова"><a href="&#47;uk/404.html/" lang="uk" data-lang-switch="uk" aria-current="true">uk</a><a href="&#47;cs/404.html/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/404.html/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/404.html/" lang="en" data-lang-switch="en">en</a><a href="&#47;404.html/" lang="ru" data-lang-switch="ru">ru</a></nav>
     </div>
     <nav class="dc-nav" aria-label="Розділи"><a href="/uk/matrices/">Матриці</a><a href="/uk/tactics/">Тактики</a><a href="/uk/techniques/">Техніки</a><a href="/uk/procedures/">Процедури</a><a href="/uk/campaigns/">Кампанії</a><a href="/uk/groups/">Актори</a><a href="/uk/software/">Інструменти</a></nav>
     <div class="dc-top-r">
@@ -126,25 +128,35 @@
         <div class="not-found-lang" lang="ru" data-lang="ru">
             <h2 class="dc-h2">Страница не найдена</h2>
             <p>Такого адреса на сайте нет. Возможно, страницу перенесли или в ссылке опечатка.</p>
-            <p><a href="/uk/">На главную</a> &nbsp;·&nbsp; <a href="mailto:contact@decolonial.ist">Написать нам</a></p>
-        </div>
-        <div class="not-found-lang" lang="uk" data-lang="uk">
-            <h2 class="dc-h2">Сторінку не знайдено</h2>
-            <p>Такої адреси на сайті немає. Можливо, сторінку перенесли або в посиланні помилка.</p>
-            <p><a href="/uk/uk/" data-test-ignore="true">На головну</a> &nbsp;·&nbsp; <a href="mailto:contact@decolonial.ist">Написати нам</a></p>
+            <p><a href="&#47;" data-test-ignore="true">На главную</a> &nbsp;·&nbsp; <a href="mailto:contact@decolonial.ist">Написать нам</a></p>
         </div>
         <div class="not-found-lang" lang="en" data-lang="en">
             <h2 class="dc-h2">Page not found</h2>
             <p>There is no such address on this site. The page may have moved, or the link has a typo.</p>
-            <p><a href="/uk/en/" data-test-ignore="true">Home</a> &nbsp;·&nbsp; <a href="mailto:contact@decolonial.ist">Contact us</a></p>
+            <p><a href="&#47;en/" data-test-ignore="true">Home</a> &nbsp;·&nbsp; <a href="mailto:contact@decolonial.ist">Contact us</a></p>
+        </div>
+        <div class="not-found-lang" lang="uk" data-lang="uk">
+            <h2 class="dc-h2">Сторінку не знайдено</h2>
+            <p>Такої адреси на сайті немає. Можливо, сторінку перенесли або в посиланні помилка.</p>
+            <p><a href="&#47;uk/" data-test-ignore="true">На головну</a> &nbsp;·&nbsp; <a href="mailto:contact@decolonial.ist">Написати нам</a></p>
+        </div>
+        <div class="not-found-lang" lang="pl" data-lang="pl">
+            <h2 class="dc-h2">Nie znaleziono strony</h2>
+            <p>Takiego adresu nie ma na tej stronie. Być może stronę przeniesiono albo w linku jest literówka.</p>
+            <p><a href="&#47;pl/" data-test-ignore="true">Strona główna</a> &nbsp;·&nbsp; <a href="mailto:contact@decolonial.ist">Napisz do nas</a></p>
+        </div>
+        <div class="not-found-lang" lang="cs" data-lang="cs">
+            <h2 class="dc-h2">Stránka nenalezena</h2>
+            <p>Taková adresa na webu není. Stránka možná byla přesunuta, nebo je v odkazu překlep.</p>
+            <p><a href="&#47;cs/" data-test-ignore="true">Na hlavní stránku</a> &nbsp;·&nbsp; <a href="mailto:contact@decolonial.ist">Napište nám</a></p>
         </div>
     </div>
 </main>
 <script>
 (function () {
-    var supported = ["ru", "uk", "en"];
+    var supported = ["ru", "en", "uk", "pl", "cs"];
     var lang = null;
-    var m = /^\/(uk|en)(\/|$)/.exec(window.location.pathname);
+    var m = /^\/(en|uk|pl|cs)(\/|$)/.exec(window.location.pathname);
     if (m) lang = m[1];
     if (!lang) { try { lang = localStorage.getItem("dclst-lang"); } catch (e) {} }
     if (!lang || supported.indexOf(lang) === -1) {
@@ -155,7 +167,7 @@
         }
     }
     if (!lang || supported.indexOf(lang) === -1) lang = "ru";
-    /* GitHub Pages отдаёт только корневую 404; языковые сборки кладут свои 404.html в /uk/ и /en/
+    /* GitHub Pages отдаёт только корневую 404; языковые сборки кладут свои 404.html в /<язык>/
        с родной шапкой и баннером — перебрасываем туда. Защита от цикла: не прыгать на самих себя. */
     var own = "/" + lang + "/404.html";
     if (lang !== "uk" && lang !== "ru" && window.location.pathname !== own) {

@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/campaigns/C1165/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/campaigns/C1165/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/campaigns/C1165/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/campaigns/C1165/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/campaigns/C1165/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/campaigns/C1165/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/campaigns/C1165/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie (1840-1846), kampaň C1165 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/campaigns/C1165/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie (1840-1846), kampaň C1165 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/campaigns/C1165/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/campaigns/C1165/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/campaigns/C1165/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/campaigns/C1165/" lang="en" data-lang-switch="en">en</a><a href="&#47;campaigns/C1165/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/" aria-current="page">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/" aria-current="page">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/campaigns/">Kampaně</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie (1840-1846)</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">C1165</span>
+<span>červen 1840 – prosinec 1846</span> <span>Nochčiové (Čečenci)</span> </p>
+<!--stop-indexing-for-search-->
+<p class="dc-meta dc-meta--who">
+<span class="dc-who" id="groups">Aktér: <a href="/cs/groups/G0009/">Ruské impérium</a></span> <span class="dc-who" id="software">Nástroj: <a href="/cs/software/S0010/">Pravidelná armáda</a></span> </p>
+<!--start-indexing-for-search-->
+
+<div class="dc-prose description-body">
+          <p>V letech 1840-1846 impérium svíralo Čečensko ze všech stran najednou: obchodní blokádou a braním rukojmí, tajnou válkou - vraždami na objednávku, sítí agentů a podplácením, - trestnými výpravami a stavbou Sunženské linie pevností s vysídlováním obyvatel. Program pojmenoval generál Golovin, velitel Samostatného kavkazského sboru (hlava imperiálních vojsk a správy na Kavkaze), v hlášení ministru války Černyševovi z 24. února 1841: „takové sevření Čečenska ze všech stran postaví vůdce tohoto lidnatého kmene do postavení pro ně nejnevýhodnějšího... Je velmi pravděpodobné, že Čečenci, zůstanou-li delší dobu v nečinnosti, zkrotnou“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. S čím tato politika počítala, formuluje historik N. I. Pokrovskij podle dokumentů: „Hladové Čečensko se podle kalkulací carismu mělo vzdát, aby obnovilo obchodní styky a získalo obilí“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Vojenskou sílu impérium doplnilo silou tajnou: Černyšev v tajném dopise Golovinovi z 19. července 1842 uvedl vzor - „Angličané dokázali upevnit své panství v Indii politickými prostředky. Touto cestou ušetřili vojska a získali čas při podmaňování země. Neměli bychom tento systém vyzkoušet i my?“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Výsledek šesti let shrnul imperiální důstojník Poltorackij, účastník prosincové výpravy roku 1846: „rovina Malého Čečenska v trojúhelníku mezi pevnostmi Groznaja, Vozdviženskaja a Zakan-Jurt je zcela vyčištěna od obydlí a lesů“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Полторацкий В. А. Воспоминания. 1895." data-reference="Воспоминания 1895"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/122" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+</div>
+
+
+<section class="dc-sec" id="procedures">
+  <h2>Provedené procedury<span class="dc-num" id="entityProcsCount">23</span></h2>
+  <div class="dc-list procedure-list" id="entityProcs" data-count="entityProcsCount">
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v procedurách" aria-label="Hledat v procedurách"></label>
+</div>
+
+    <div class="dc-peoples" data-all="Všechny národy"></div>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="vnucování vlastního obrazu reality na začátku roku 1844, po porážkách imperiální armády v roce 1843, vydal generál nejdgardt, hlava imperiálních vojsk na kavkaze, provolání k horalům, které obraz války převrací: za uchvatitele v něm není vydáván imperiální generál, který přivedl vojska, ale šamil (imám, vůdce odporu horalů dagestánu a čečenska proti ruskému dobývání). provolání líčí šamila jako člověka, „který hlásá rovnost a vyhlazení všech dědičných vládců s jediným cílem zmocnit se dědictví chánů a beků“ a který „naplnil vaše auly nenáviděnými murtozigaty... zatížil vás těžkými daněmi...“ (murtazigatové - jízdní bojovníci stálého vojska imámátu)(citation: кавказские войны и имамат шамиля 2009). výsledek provolání popsal historik n. i. pokrovskij krátce: „ale nářky nepomáhaly“ - nářky nazývá samotné tyto imperiální domluvy(citation: кавказские войны и имамат шамиля 2009)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0007</span>
+                <span class="dc-proc-t">
+Vnucování vlastního obrazu reality                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0007/" data-kind="technique" data-id="T0007">Vnucování vlastního obrazu reality</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na začátku roku 1844, po porážkách imperiální armády v roce 1843, vydal generál Nejdgardt, hlava imperiálních vojsk na Kavkaze, provolání k horalům, které obraz války převrací: za uchvatitele v něm není vydáván imperiální generál, který přivedl vojska, ale Šamil (imám, vůdce odporu horalů Dagestánu a Čečenska proti ruskému dobývání). Provolání líčí Šamila jako člověka, „který hlásá rovnost a vyhlazení všech dědičných vládců s jediným cílem zmocnit se dědictví chánů a beků“ a který „naplnil vaše auly nenáviděnými murtozigaty... zatížil vás těžkými daněmi...“ (murtazigatové - jízdní bojovníci stálého vojska imámátu)<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Výsledek provolání popsal historik N. I. Pokrovskij krátce: „Ale nářky nepomáhaly“ - nářky nazývá samotné tyto imperiální domluvy<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0007/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0007</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vytváření sítě agentů vlivu impérium mělo tajné agenty uvnitř správy imámátu šamila (imáma, vůdce odporu horalů dagestánu a čečenska proti ruskému dobývání). historik n. i. pokrovskij píše podle imperiálních vojenských materiálů: „achverdy-magoma vyměnil velitele stráží mezi argunem a sunžou, mullu-gaziho, který byl tajným agentem carské vlády“ (achverdy-magoma - místodržící imáma v malém čečensku; argun a sunža - řeky v čečensku)(citation: кавказские войны и имамат шамиля 2009). druhý agent - stařešina zaargunských společenství: generál zavadovskij, který dočasně velel vojskům kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), v hlášení generálu nejdgardtovi, hlavě imperiálních vojsk na kavkaze, z 24. února 1845 předal zprávu z levého křídla o informacích získaných „prostřednictvím posla, který k němu přijel od zaargunského stařešiny, jenž má v lidu váhu a je s genpor. gaksfortem v tajném styku“: agent oznamoval, že šamil svolává poradu naibů (místodržících imáma) v dargu, imámově sídle(citation: кавказские войны и имамат шамиля 2009). z přeběhlíků impérium dělalo agenty a průvodce za podmínek, na kterých se s nimi dohodlo. generál labyncev, velitel sunženské linie, v hlášení voroncovovi, místodržícímu na kavkaze, v létě 1846 popsal podmínky čečence topiho: „když slíbil, že bude-li to provedeno, bude nejen zvědem v horách a průvodcem našich vojsk, ale že bude svým příkladem a přesvědčováním působit v náš prospěch a přemlouvat ostatní k podrobení... dovolil jsem rodinám topiho... usadit se mezi přesídlenci, kteří jsou u opevnění“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). agentovi se neplatilo penězi, ale právem rodiny žít u opevnění - pod kontrolou téhož impéria."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0013</span>
+                <span class="dc-proc-t">
+Vytváření sítě agentů vlivu                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0013/" data-kind="technique" data-id="T0013">Vytváření sítě agentů vlivu</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Impérium mělo tajné agenty uvnitř správy imámátu Šamila (imáma, vůdce odporu horalů Dagestánu a Čečenska proti ruskému dobývání). Historik N. I. Pokrovskij píše podle imperiálních vojenských materiálů: „Achverdy-Magoma vyměnil velitele stráží mezi Argunem a Sunžou, Mullu-Gaziho, který byl tajným agentem carské vlády“ (Achverdy-Magoma - místodržící imáma v Malém Čečensku; Argun a Sunža - řeky v Čečensku)<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Druhý agent - stařešina zaargunských společenství: generál Zavadovskij, který dočasně velel vojskům Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), v hlášení generálu Nejdgardtovi, hlavě imperiálních vojsk na Kavkaze, z 24. února 1845 předal zprávu z levého křídla o informacích získaných „prostřednictvím posla, který k němu přijel od zaargunského stařešiny, jenž má v lidu váhu a je s genpor. Gaksfortem v tajném styku“: agent oznamoval, že Šamil svolává poradu naibů (místodržících imáma) v Dargu, imámově sídle<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Z přeběhlíků impérium dělalo agenty a průvodce za podmínek, na kterých se s nimi dohodlo. Generál Labyncev, velitel Sunženské linie, v hlášení Voroncovovi, místodržícímu na Kavkaze, v létě 1846 popsal podmínky Čečence Topiho: „Když slíbil, že bude-li to provedeno, bude nejen zvědem v horách a průvodcem našich vojsk, ale že bude svým příkladem a přesvědčováním působit v náš prospěch a přemlouvat ostatní k podrobení... dovolil jsem rodinám Topiho... usadit se mezi přesídlenci, kteří jsou u opevnění“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Agentovi se neplatilo penězi, ale právem rodiny žít u opevnění - pod kontrolou téhož impéria.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0013/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0013</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="uplácení elit uplácení horalské špičky impérium postavilo na programový základ. ministr války černyšev v tajném dopise generálu golovinovi, veliteli samostatného kavkazského sboru (hlavě imperiálních vojsk a správy na kavkaze), z 19. července 1842 navrhl převzít zkušenost britské indie: „angličané dokázali upevnit své panství v indii politickými prostředky... neměli bychom i my tento systém vyzkoušet?“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). golovin v odpovědi z 28. srpna 1842 sestavil seznam kandidátů na podplacení z okolí šamila (imáma, vůdce odporu horalů dagestánu a čečenska proti ruskému dobývání) a požádal o fond: „získáním některých z výše uvedených osob na naši stranu by se svazek muridství velmi oslabil... pokládám za nutné, aby zdejší hlavní velení mělo k dispozici až 15 tis. červonců v hotovosti“ (červoněc - zlatá mince impéria; muridství - v imperiálním slovníku hnutí odporu horalů)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). 1. února 1844 císař mikuláš i. schválil fond vyšší, než o jaký šlo v žádosti: úředním služebním dopisem černyševa generálu nejdgardtovi, který vystřídal golovina v čele imperiálních vojsk na kavkaze, „o vašich záměrech ohledně tajných styků s horaly“ bylo nařízeno „místo 10 tisíc červonců, o které k tomuto účelu žádáte, přidělit do vaší správy 15 tisíc červonců“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). pro výpravu na dargo roku 1845 (tažení imperiální armády na šamilovo sídlo, aul dargo) zaznamenávají historici j. z. achmadov a e. ch. chasmagomadov zvláštní fond: „na uplácení vlivných osob z řad horalů bylo vyčleněno 45 tisíc rublů ve stříbře“(citation: история чечни в xix-xx веках 2005). na budované sunženské linii (řetězu imperiálních kozáckých stanic a opevnění na řece sunže) si impérium kupovalo loajalitu jednotlivých čečenských staršinů. voroncov, místodržící a vrchní velitel na kavkaze, psal v hlášení z léta 1846 o stařešinovi aulu natchoj-kežu: „věnoval jsem zvláštní pozornost tomu, abych aldumova získal na naši stranu. za ztráty, které utrpěl on a jeho 4 druhové... bych pokládal za spravedlivé určit odměnu“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0015</span>
+                <span class="dc-proc-t">
+Uplácení elit                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0015/" data-kind="technique" data-id="T0015">Uplácení elit</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Uplácení horalské špičky impérium postavilo na programový základ. Ministr války Černyšev v tajném dopise generálu Golovinovi, veliteli Samostatného kavkazského sboru (hlavě imperiálních vojsk a správy na Kavkaze), z 19. července 1842 navrhl převzít zkušenost britské Indie: „Angličané dokázali upevnit své panství v Indii politickými prostředky... Neměli bychom i my tento systém vyzkoušet?“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Golovin v odpovědi z 28. srpna 1842 sestavil seznam kandidátů na podplacení z okolí Šamila (imáma, vůdce odporu horalů Dagestánu a Čečenska proti ruskému dobývání) a požádal o fond: „Získáním některých z výše uvedených osob na naši stranu by se svazek muridství velmi oslabil... pokládám za nutné, aby zdejší hlavní velení mělo k dispozici až 15 tis. červonců v hotovosti“ (červoněc - zlatá mince impéria; muridství - v imperiálním slovníku hnutí odporu horalů)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. 1. února 1844 císař Mikuláš I. schválil fond vyšší, než o jaký šlo v žádosti: úředním služebním dopisem Černyševa generálu Nejdgardtovi, který vystřídal Golovina v čele imperiálních vojsk na Kavkaze, „o vašich záměrech ohledně tajných styků s horaly“ bylo nařízeno „místo 10 tisíc červonců, o které k tomuto účelu žádáte, přidělit do vaší správy 15 tisíc červonců“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Pro výpravu na Dargo roku 1845 (tažení imperiální armády na Šamilovo sídlo, aul Dargo) zaznamenávají historici J. Z. Achmadov a E. Ch. Chasmagomadov zvláštní fond: „na uplácení vlivných osob z řad horalů bylo vyčleněno 45 tisíc rublů ve stříbře“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Na budované Sunženské linii (řetězu imperiálních kozáckých stanic a opevnění na řece Sunže) si impérium kupovalo loajalitu jednotlivých čečenských staršinů. Voroncov, místodržící a vrchní velitel na Kavkaze, psal v hlášení z léta 1846 o stařešinovi aulu Natchoj-Kežu: „věnoval jsem zvláštní pozornost tomu, abych Aldumova získal na naši stranu. Za ztráty, které utrpěl on a jeho 4 druhové... bych pokládal za spravedlivé určit odměnu“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0015/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0015</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vojenská intervence třikrát v letech 1842-1845 vrhlo impérium na čečensko velké armády. 30. května 1842 generál grabbe, velitel vojsk kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), vedl desetitisícový oddíl z pevnosti gerzel do ičkerie (horského jihovýchodního čečenska) - k dargu, sídlu šamila (imáma, vůdce odporu horalů dagestánu a čečenska proti ruskému dobývání); historik n. i. pokrovskij: „v šestidenním boji v hustých ičkerijských lesích utrpěl grabbe rozhodnou porážku“(citation: кавказские войны и имамат шамиля 2009); historici j. z. achmadov a e. ch. chasmagomadov počítají: „celkové ztráty na zabitých, raněných a nezvěstných činily 66 důstojníků a přes 1700 vojáků nižších hodností“(citation: история чечни в xix-xx веках 2005). 14. listopadu 1843 císař mikuláš i. osobně určil nové síly: „posílám ti na jeden rok 2 divize o 24 praporech... dávám ti takové síly, jaké kavkaz neviděl ani ve snu... musíš proniknout do hor, rozdrtit šamila všude, kde se ti postaví, vyhlazovat vše, co se ti bude protivit, ale šetřit vše, co se podrobí bez boje“ - a dodal o uplácení: „rozhazuj peníze a snaž se jimi získat na naši stranu lidi, kteří mají vliv na kmeny“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). v létě 1845 voroncov, místodržící a vrchní velitel na kavkaze, na přímé nařízení mikuláše i. vedl armádu na dargo: pokrovskij počítá oddíl o 9500 mužích, historici j. z. achmadov a e. ch. chasmagomadov - „armádu o 21 tisících vojáků a důstojníků se 42 děly“(citation: кавказские войны и имамат шамиля 2009)(citation: история чечни в xix-xx веках 2005). tažení skončilo katastrofou: „z 9500 mužů, kteří tvořili voroncovův oddíl, bylo vyřazeno z boje 3510 mužů, mezi nimi 3 generálové, 28 štábních důstojníků a 158 nižších důstojníků“(citation: кавказские войны и имамат шамиля 2009). osud samotného darga líčí prameny různě: podle pokrovského vojska našla aul „vyklizený a zapálený samotnými muridy“(citation: кавказские войны и имамат шамиля 2009); podle zápisu hadži-aliho, šamilova společníka a kronikáře, se rusové „po nevýznamné přestřelce zmocnili“ darga a při odchodu spálili asi 700 svých stanů(citation: сказание очевидца о шамиле 1873); historik d. a. chožajev píše, že vesnici vypálila sama carská vojska(citation: чеченцы в русско-кавказской войне 1998)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0019</span>
+                <span class="dc-proc-t">
+Vojenská intervence                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0019/" data-kind="technique" data-id="T0019">Vojenská intervence</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Třikrát v letech 1842-1845 vrhlo impérium na Čečensko velké armády. 30. května 1842 generál Grabbe, velitel vojsk Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), vedl desetitisícový oddíl z pevnosti Gerzel do Ičkerie (horského jihovýchodního Čečenska) - k Dargu, sídlu Šamila (imáma, vůdce odporu horalů Dagestánu a Čečenska proti ruskému dobývání); historik N. I. Pokrovskij: „V šestidenním boji v hustých ičkerijských lesích utrpěl Grabbe rozhodnou porážku“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>; historici J. Z. Achmadov a E. Ch. Chasmagomadov počítají: „Celkové ztráty na zabitých, raněných a nezvěstných činily 66 důstojníků a přes 1700 vojáků nižších hodností“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. 14. listopadu 1843 císař Mikuláš I. osobně určil nové síly: „Posílám ti na jeden rok 2 divize o 24 praporech... dávám ti takové síly, jaké Kavkaz neviděl ani ve snu... Musíš proniknout do hor, rozdrtit Šamila všude, kde se ti postaví, vyhlazovat vše, co se ti bude protivit, ale šetřit vše, co se podrobí bez boje“ - a dodal o uplácení: „Rozhazuj peníze a snaž se jimi získat na naši stranu lidi, kteří mají vliv na kmeny“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. V létě 1845 Voroncov, místodržící a vrchní velitel na Kavkaze, na přímé nařízení Mikuláše I. vedl armádu na Dargo: Pokrovskij počítá oddíl o 9500 mužích, historici J. Z. Achmadov a E. Ch. Chasmagomadov - „armádu o 21 tisících vojáků a důstojníků se 42 děly“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Tažení skončilo katastrofou: „Z 9500 mužů, kteří tvořili Voroncovův oddíl, bylo vyřazeno z boje 3510 mužů, mezi nimi 3 generálové, 28 štábních důstojníků a 158 nižších důstojníků“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Osud samotného Darga líčí prameny různě: podle Pokrovského vojska našla aul „vyklizený a zapálený samotnými muridy“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>; podle zápisu Hadži-Aliho, Šamilova společníka a kronikáře, se Rusové „po nevýznamné přestřelce zmocnili“ Darga a při odchodu spálili asi 700 svých stanů<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Гаджи-Али. Сказание очевидца о Шамиле. 1873." data-reference="Сказание очевидца о Шамиле 1873"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/123" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>; historik D. A. Chožajev píše, že vesnici vypálila sama carská vojska<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/95" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0019/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0019</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="neutralizace opozice 29. ledna 1841 generál golovin, velitel samostatného kavkazského sboru (hlava imperiálních vojsk a správy na kavkaze), nařídil generálu grabbemu, veliteli vojsk kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), zorganizovat vraždu achverdy-magomy, šamilova naiba v malém čečensku (místodržícího imáma, vůdce odporu horalů dagestánu a čečenska proti ruskému dobývání): „lze předpokládat, že se za dobrou odměnu najdou lidé, kteří se odhodlají achverdy-magomu zahubit. není pochyb, že zničením tohoto podnikavého šamilova spolubojovníka bychom se zbavili jednoho z jeho nejnebezpečnějších nástrojů a uklidnění čečenska by pak bylo věcí mnohem méně obtížnou“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). golovin určil rozpočet i vykonavatele: grabbemu bylo přiznáno „právo použít podle vašeho uvážení až dva tisíce rublů ve stříbře z mimořádných částek“ a „provedením této věci je nejvhodnější pověřit genmjr. olševského“, velitele levého křídla linie(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). smrt achverdy-magomy s touto objednávkou nesouvisí: v létě 1843 padl v boji u vesnice šatili na hranici s gruzií - historici j. z. achmadov a e. ch. chasmagomadov píšou: „k uspokojení ruského velení achverdy-magoma padl v létě 1843 ve střetu u chevsurské vesnice šatili“(citation: история чечни в xix-xx веках 2005). účastníky odporu impérium postavilo před vojenské soudy s urychleným trestáním. rozkazy císaře mikuláše i. z 29. prosince 1843 a 14. února 1844, předané vojskům 24. května 1844, nařídily: „důstojníky z řad horalů, kteří se účastnili vzpoury, stejně jako kádí a další hlavní podněcovatele postavit před vojenský soud podle polního trestního zákoníku... rozsudky soudu po mém konečném potvrzení neprodleně vykonávat“ (kádí - muslimský soudce)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). před polní vojenský soud podle této normy nešli vojáci protivníka, ale duchovní a obecní představitelé - „kádí a další hlavní podněcovatelé“."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0021</span>
+                <span class="dc-proc-t">
+Neutralizace opozice                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0021/" data-kind="technique" data-id="T0021">Neutralizace opozice</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>29. ledna 1841 generál Golovin, velitel Samostatného kavkazského sboru (hlava imperiálních vojsk a správy na Kavkaze), nařídil generálu Grabbemu, veliteli vojsk Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), zorganizovat vraždu Achverdy-Magomy, Šamilova naiba v Malém Čečensku (místodržícího imáma, vůdce odporu horalů Dagestánu a Čečenska proti ruskému dobývání): „lze předpokládat, že se za dobrou odměnu najdou lidé, kteří se odhodlají Achverdy-Magomu zahubit. Není pochyb, že zničením tohoto podnikavého Šamilova spolubojovníka bychom se zbavili jednoho z jeho nejnebezpečnějších nástrojů a uklidnění Čečenska by pak bylo věcí mnohem méně obtížnou“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Golovin určil rozpočet i vykonavatele: Grabbemu bylo přiznáno „právo použít podle vašeho uvážení až dva tisíce rublů ve stříbře z mimořádných částek“ a „provedením této věci je nejvhodnější pověřit genmjr. Olševského“, velitele levého křídla linie<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Smrt Achverdy-Magomy s touto objednávkou nesouvisí: v létě 1843 padl v boji u vesnice Šatili na hranici s Gruzií - historici J. Z. Achmadov a E. Ch. Chasmagomadov píšou: „K uspokojení ruského velení Achverdy-Magoma padl v létě 1843 ve střetu u chevsurské vesnice Šatili“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Účastníky odporu impérium postavilo před vojenské soudy s urychleným trestáním. Rozkazy císaře Mikuláše I. z 29. prosince 1843 a 14. února 1844, předané vojskům 24. května 1844, nařídily: „Důstojníky z řad horalů, kteří se účastnili vzpoury, stejně jako kádí a další hlavní podněcovatele postavit před vojenský soud podle polního trestního zákoníku... Rozsudky soudu po mém konečném potvrzení neprodleně vykonávat“ (kádí - muslimský soudce)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Před polní vojenský soud podle této normy nešli vojáci protivníka, ale duchovní a obecní představitelé - „kádí a další hlavní podněcovatelé“.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0021/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0021</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="teror generál nejdgardt, hlava imperiálních vojsk na kavkaze, v pokynu veliteli nazraňského oddílu z 5. dubna 1844 předepsal strach jako cíl činnosti vojsk: „aby se současným objevením a akcemi oddílů z různých stran, po celé délce dějišť vzpoury, rozšířil strach na veškeré obyvatelstvo a aby se čečencům, drženým v jejich domech, zabránilo poskytnout pomoc lezginským kmenům“ (lezginské kmeny - v imperiálním slovníku horalé dagestánu)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). strach obyvatelstva tu není vedlejším účinkem vojenských akcí, ale jejich vyhlášeným cílem, stanoveným vojskům písemným rozkazem."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0022</span>
+                <span class="dc-proc-t">
+Teror                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0022/" data-kind="technique" data-id="T0022">Teror</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Generál Nejdgardt, hlava imperiálních vojsk na Kavkaze, v pokynu veliteli Nazraňského oddílu z 5. dubna 1844 předepsal strach jako cíl činnosti vojsk: „aby se současným objevením a akcemi oddílů z různých stran, po celé délce dějišť vzpoury, rozšířil strach na veškeré obyvatelstvo a aby se Čečencům, drženým v jejich domech, zabránilo poskytnout pomoc lezginským kmenům“ (lezginské kmeny - v imperiálním slovníku horalé Dagestánu)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Strach obyvatelstva tu není vedlejším účinkem vojenských akcí, ale jejich vyhlášeným cílem, stanoveným vojskům písemným rozkazem.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0022/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0022</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="kontrola nad ekonomikou povolený obchod s čečenskem impérium zahnalo pod vlastní kontrolu - do státních směnných dvorů (míst výměny zboží pod dohledem úředníků). historici j. z. achmadov a e. ch. chasmagomadov píšou: „volný obchod rusů s horaly na pohraniční linii, včetně obchodu s čečenci, byl zakázán. všechny obchodní operace musely probíhat pod kontrolou státních úředníků, kteří dohlíželi na to, aby se k horalům - ‚za hranici‘, nedostávalo zboží vojenské povahy. kromě toho se zaváděla řada omezení prodeje železa, soli, zlata a dalšího zboží“(citation: история чечни в xix-xx веках 2005). síť kontrolovaných míst se rozšiřovala: ve druhé polovině 40. let 19. století byl počet směnných dvorů zvýšen na 11; za rok 1846 horalé přivezli na všechny směnné dvory zboží za 231 tisíc rublů(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0038</span>
+                <span class="dc-proc-t">
+Kontrola nad ekonomikou                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0038/" data-kind="technique" data-id="T0038">Kontrola nad ekonomikou</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Povolený obchod s Čečenskem impérium zahnalo pod vlastní kontrolu - do státních směnných dvorů (míst výměny zboží pod dohledem úředníků). Historici J. Z. Achmadov a E. Ch. Chasmagomadov píšou: „Volný obchod Rusů s horaly na pohraniční linii, včetně obchodu s Čečenci, byl zakázán. Všechny obchodní operace musely probíhat pod kontrolou státních úředníků, kteří dohlíželi na to, aby se k horalům - ‚za hranici‘, nedostávalo zboží vojenské povahy. Kromě toho se zaváděla řada omezení prodeje železa, soli, zlata a dalšího zboží“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Síť kontrolovaných míst se rozšiřovala: ve druhé polovině 40. let 19. století byl počet směnných dvorů zvýšen na 11; za rok 1846 horalé přivezli na všechny směnné dvory zboží za 231 tisíc rublů<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0038/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0038</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="usazování úředníků a vojáků v čečenských vesnicích impérium ubytovávalo vojska. „deník vojenských událostí na levém křídle kavkazské linie“ za 23. května - 6. června 1846 zaznamenává: po útěku většiny obyvatel aulu akbulat-jurt na těreku „k ochraně zbylých obyvatel akbulat-jurtu a aby bylo možné využívat přímé spojení s kumyckou rovinou přes tento aul, rozmístil tam genmjr. kozlovskij jednu rotu pěchoty s jedním dělem a zřídil tam stanoviště 25 jízdních kumyků“ (kumykové - sousední turkický národ, ze kterého impérium verbovalo jízdní stráž)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). posádka v aulu - to je dozor zevnitř: život vesnice probíhal pod každodenním dohledem roty s dělem."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0041</span>
+                <span class="dc-proc-t">
+Usazování úředníků a vojáků                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0041/" data-kind="technique" data-id="T0041">Usazování úředníků a vojáků</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>V čečenských vesnicích impérium ubytovávalo vojska. „Deník vojenských událostí na levém křídle Kavkazské linie“ za 23. května - 6. června 1846 zaznamenává: po útěku většiny obyvatel aulu Akbulat-Jurt na Těreku „k ochraně zbylých obyvatel Akbulat-Jurtu a aby bylo možné využívat přímé spojení s Kumyckou rovinou přes tento aul, rozmístil tam genmjr. Kozlovskij jednu rotu pěchoty s jedním dělem a zřídil tam stanoviště 25 jízdních Kumyků“ (Kumykové - sousední turkický národ, ze kterého impérium verbovalo jízdní stráž)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Posádka v aulu - to je dozor zevnitř: život vesnice probíhal pod každodenním dohledem roty s dělem.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0041/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0041</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="zábor zdrojů po útěku obyvatel dvanácti vesnic nad těrekem (čečenských vesnic levého břehu těreku) k povstalcům v červnu 1840 dalo impérium jejich majetek kozákům. „zpráva kanceláře pro správu pokojných horalů“, sepsaná nejdříve v červenci 1841, vyjmenovává vesnice - staryj naur, novyj naur, emingulovskaja, murdarova, bojan-jurt, kačerman-jurt, nagaj mirza-jurt, miži-jurt, kožachi, kalauzova, mamakaj-jurt a guneški - a zaznamenává režim: „obilí, které jim zůstalo na polích, bylo liniovým kozákům dovoleno... sklidit ve svůj prospěch, domy, které zůstaly na místě, rozebrat a převézt do stanic“ (linioví kozáci - kozácká vojska imperiální pohraniční linie)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). táž zpráva zaznamenává dělení kořisti: 800 beranů, které podplukovník bekovič-čerkasskij (z kabardského vládnoucího rodu, v ruských službách) ukořistil při pronásledování uprchlých obyvatel miži-jurtu a kožachů, „bylo přikázáno rozdat jako odměnu těm obyvatelům uvedených dvou vesnic, kteří nám zůstali oddáni“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). zemi odebranou vyhnaným impérium předalo kozáckému vojsku. historici j. z. achmadov a e. ch. chasmagomadov zaznamenávají: „kozákům byly v malém čečensku dány ‚odvěké‘ země obyvatel karabulaku a galašek“ (malé čečensko - rovinná a podhorská západní část čečenska; galašky - vajnašské společenství v údolí assy)(citation: история чечни в xix-xx веках 2005). slovo „odvěké“ pochází přímo z imperiálních listin: nerozdávala se pustina, ale země, na které lidé žili po generace."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0052</span>
+                <span class="dc-proc-t">
+Zábor zdrojů                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0052/" data-kind="technique" data-id="T0052">Zábor zdrojů</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Po útěku obyvatel dvanácti vesnic nad Těrekem (čečenských vesnic levého břehu Těreku) k povstalcům v červnu 1840 dalo impérium jejich majetek kozákům. „Zpráva kanceláře pro správu pokojných horalů“, sepsaná nejdříve v červenci 1841, vyjmenovává vesnice - Staryj Naur, Novyj Naur, Emingulovskaja, Murdarova, Bojan-Jurt, Kačerman-Jurt, Nagaj Mirza-Jurt, Miži-Jurt, Kožachi, Kalauzova, Mamakaj-Jurt a Guneški - a zaznamenává režim: „obilí, které jim zůstalo na polích, bylo liniovým kozákům dovoleno... sklidit ve svůj prospěch, domy, které zůstaly na místě, rozebrat a převézt do stanic“ (linioví kozáci - kozácká vojska imperiální pohraniční linie)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Táž zpráva zaznamenává dělení kořisti: 800 beranů, které podplukovník Bekovič-Čerkasskij (z kabardského vládnoucího rodu, v ruských službách) ukořistil při pronásledování uprchlých obyvatel Miži-Jurtu a Kožachů, „bylo přikázáno rozdat jako odměnu těm obyvatelům uvedených dvou vesnic, kteří nám zůstali oddáni“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Zemi odebranou vyhnaným impérium předalo kozáckému vojsku. Historici J. Z. Achmadov a E. Ch. Chasmagomadov zaznamenávají: „kozákům byly v Malém Čečensku dány ‚odvěké‘ země obyvatel Karabulaku a Galašek“ (Malé Čečensko - rovinná a podhorská západní část Čečenska; Galašky - vajnašské společenství v údolí Assy)<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Slovo „odvěké“ pochází přímo z imperiálních listin: nerozdávala se pustina, ale země, na které lidé žili po generace.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0052/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0052</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="trestné výpravy v letech 1841-1846 se trestné výpady imperiálních vojsk proti čečensku konaly každý rok. v červnu 1841 generál grabbe, velitel vojsk kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), vstoupil do auchu (čečenské oblasti na severovýchodě): historik n. i. pokrovskij píše - „6. června obsadil jaryksu, 7. - kišeň, který byl tři dny pustošen“(citation: кавказские войны и имамат шамиля 2009). na konci září 1841 oddíly grabbeho a podplukovníka nestěrova prošly horním tokem řeky assy - tažení bylo podle pokrovského „provázeno vyhlazováním aulů“(citation: кавказские войны и имамат шамиля 2009); od 15. do 30. října prošla grabbeho výprava velkým a malým čečenskem (rovinnou východní a západní částí čečenska). cíl těchto tažení formuluje pokrovskij takto: „výpravami zastrašit čečence“(citation: кавказские войны и имамат шамиля 2009). na jaře 1844 nařídil nájezdy generál nejdgardt, hlava imperiálních vojsk na kavkaze: shromáždit vojska v pevnosti groznaja „k provádění krátkých a náhlých nájezdů na nejbližší auly velkého čečenska“ a postupovat „nejen k pohrůžce, ale i k potrestání nepodrobených aulů“ (pokyn veliteli nazraňského oddílu z 5. dubna 1844)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). „začistku“ malého čečenska (rovinné a podhorské západní části čečenska) v prosinci 1846 prováděla zvlášť určená kolona. imperiální důstojník poltorackij, účastník výpravy, zapsal rozkaz ze 14. prosince 1846: „na zítřejší den... byla kolona o třech praporech [mysliveckého pluku knížete voroncova], osmi dělech a jezdeckém pluku pod velením plukovníka meller-zakomelského určena jít vypalovat nepřátelské auly“(citation: воспоминания 1895). úkol „jít vypalovat“ auly je rozkazem zadán jako rutinní určení na zítřek."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0077</span>
+                <span class="dc-proc-t">
+Trestné výpravy                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0077/" data-kind="technique" data-id="T0077">Trestné výpravy</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>V letech 1841-1846 se trestné výpady imperiálních vojsk proti Čečensku konaly každý rok. V červnu 1841 generál Grabbe, velitel vojsk Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), vstoupil do Auchu (čečenské oblasti na severovýchodě): historik N. I. Pokrovskij píše - „6. června obsadil Jaryksu, 7. - Kišeň, který byl tři dny pustošen“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Na konci září 1841 oddíly Grabbeho a podplukovníka Nestěrova prošly horním tokem řeky Assy - tažení bylo podle Pokrovského „provázeno vyhlazováním aulů“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>; od 15. do 30. října prošla Grabbeho výprava Velkým a Malým Čečenskem (rovinnou východní a západní částí Čečenska). Cíl těchto tažení formuluje Pokrovskij takto: „výpravami zastrašit Čečence“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Na jaře 1844 nařídil nájezdy generál Nejdgardt, hlava imperiálních vojsk na Kavkaze: shromáždit vojska v pevnosti Groznaja „k provádění krátkých a náhlých nájezdů na nejbližší auly Velkého Čečenska“ a postupovat „nejen k pohrůžce, ale i k potrestání nepodrobených aulů“ (pokyn veliteli Nazraňského oddílu z 5. dubna 1844)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. „Začistku“ Malého Čečenska (rovinné a podhorské západní části Čečenska) v prosinci 1846 prováděla zvlášť určená kolona. Imperiální důstojník Poltorackij, účastník výpravy, zapsal rozkaz ze 14. prosince 1846: „na zítřejší den... byla kolona o třech praporech [Mysliveckého pluku knížete Voroncova], osmi dělech a jezdeckém pluku pod velením plukovníka Meller-Zakomelského určena jít vypalovat nepřátelské auly“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Полторацкий В. А. Воспоминания. 1895." data-reference="Воспоминания 1895"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/122" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Úkol „jít vypalovat“ auly je rozkazem zadán jako rutinní určení na zítřek.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0077/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0077</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="braní rukojmí rukojmí nebrali za trest za povstání, ale na základě podezření - dřív, než aul cokoli udělal. 9. ledna 1842 velitel sunženské linie v hlášení generálu olševskému, veliteli levého křídla kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), informoval o nařízení pro kumyckou rovinu (nížinu severovýchodně od čečenska): „nařídil jsem plk. frejtagovi... bude-li podezření, že některá vesnice chce uprchnout, ihned z ní vzít velký počet amanátů s tím, aby je živili sami obyvatelé“ (amanát - člověk, kterého impérium bralo z komunity jako rukojmí; hrozba odvety vůči rukojmímu držela příbuzné i celý aul v podřízenosti)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). totéž hlášení přiznává, čím impérium lidi drží: „zima a amanáti je v současné době zdržují od útěku do čečenska“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). rukojmí z vajnašských společenství brala i civilní správa impéria v gruzii - na pouhou zprávu o přechodu k odporu. 26. května 1841 gruzínsko-imeretský civilní gubernátor oznámil brajkovi, správci civilních záležitostí v zakavkazském kraji, že po zprávě o přechodu kistů (vajnašského společenství na hranici s gruzií) na stranu šamila (imáma, vůdce odporu horalů dagestánu a čečenska proti ruskému dobývání) gubernský tajemník limmerman nařídil újezdním přísedícím (úředníkům újezdní správy) „zadržet zde pod věrohodnou záminkou všechny kisty, kteří zimovali v tušsku a na alvanském poli“ (tušsko a alvanské pole - horská oblast a rovina na severovýchodě gruzie)(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). nezadržovali účastníky přechodu, ale ty, kdo přišli přezimovat; záminku pro zadržení nazývá „věrohodnou“ sám dokument."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0099</span>
+                <span class="dc-proc-t">
+Braní rukojmí                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0099/" data-kind="technique" data-id="T0099">Braní rukojmí</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Rukojmí nebrali za trest za povstání, ale na základě podezření - dřív, než aul cokoli udělal. 9. ledna 1842 velitel Sunženské linie v hlášení generálu Olševskému, veliteli levého křídla Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), informoval o nařízení pro Kumyckou rovinu (nížinu severovýchodně od Čečenska): „nařídil jsem plk. Frejtagovi... bude-li podezření, že některá vesnice chce uprchnout, ihned z ní vzít velký počet amanátů s tím, aby je živili sami obyvatelé“ (amanát - člověk, kterého impérium bralo z komunity jako rukojmí; hrozba odvety vůči rukojmímu držela příbuzné i celý aul v podřízenosti)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Totéž hlášení přiznává, čím impérium lidi drží: „Zima a amanáti je v současné době zdržují od útěku do Čečenska“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Rukojmí z vajnašských společenství brala i civilní správa impéria v Gruzii - na pouhou zprávu o přechodu k odporu. 26. května 1841 gruzínsko-imeretský civilní gubernátor oznámil Brajkovi, správci civilních záležitostí v Zakavkazském kraji, že po zprávě o přechodu Kistů (vajnašského společenství na hranici s Gruzií) na stranu Šamila (imáma, vůdce odporu horalů Dagestánu a Čečenska proti ruskému dobývání) gubernský tajemník Limmerman nařídil újezdním přísedícím (úředníkům újezdní správy) „zadržet zde pod věrohodnou záminkou všechny Kisty, kteří zimovali v Tušsku a na Alvanském poli“ (Tušsko a Alvanské pole - horská oblast a rovina na severovýchodě Gruzie)<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Nezadržovali účastníky přechodu, ale ty, kdo přišli přezimovat; záminku pro zadržení nazývá „věrohodnou“ sám dokument.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0099/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0099</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="totální ničení infrastruktury v letech 1841-1846 výpravy vymazávaly čečenské vesnice z povrchu země po desítkách. auchovskou vesnici kišeň ničila vojska generála grabbeho, velitele vojsk kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), tři dny: imperiální historik jurov zapsal - „k večeru vesnice ani její sady neexistovaly; z hromady ohořelých trosek se tyčily jen dvě mešity a dvě sakle... ušetřené na prosbu dukaj-kádího“ (sakle - dům horala; kádí - muslimský soudce)(citation: 1840, 1841 и 1842-й годы на кавказе 1886). při tažení k řece asse na konci září 1841 oddíl podle jurova „dobyl bojem a zbořil 8 aulů“ - mezi nimi gapurgoj-jurt, adilgeri-jurt, ša-jurt, - a „zásoby kukuřice a sena byly spáleny“(citation: 1840, 1841 и 1842-й годы на кавказе 1886). při říjnové výpravě 15.-30. října 1841 byly vypáleny pchan-kiču, šalaži, magoma-irzau, magoma-jurt, terga-jurt, šuaib-chutor a auly u gojty; 16. října byl zničen nurikoj-jurt - jurov ho nazývá „nejlidnatější a nejbohatší čečenský aul“(citation: 1840, 1841 и 1842-й годы на кавказе 1886). v prosinci 1846 vojska vypálila aldinské chutory a auly malého čečenska (rovinné a podhorské západní části čečenska). imperiální důstojník poltorackij, účastník výpravy, zapsal 15. prosince 1846: „na rozkaz velitele kolony vzplály všechny sakle kolem nás“ (sakle - dům horala)(citation: воспоминания 1895). výsledek „začistky“ shrnul on sám takto: „cíle výpravy v malém čečensku bylo plně dosaženo... rovina malého čečenska v trojúhelníku mezi pevnostmi groznaja, vozdviženskaja a zakan-jurt je zcela vyčištěna od obydlí a lesů“(citation: воспоминания 1895)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0105</span>
+                <span class="dc-proc-t">
+Totální ničení infrastruktury                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0105/" data-kind="technique" data-id="T0105">Totální ničení infrastruktury</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>V letech 1841-1846 výpravy vymazávaly čečenské vesnice z povrchu země po desítkách. Auchovskou vesnici Kišeň ničila vojska generála Grabbeho, velitele vojsk Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), tři dny: imperiální historik Jurov zapsal - „k večeru vesnice ani její sady neexistovaly; z hromady ohořelých trosek se tyčily jen dvě mešity a dvě sakle... ušetřené na prosbu Dukaj-kádího“ (sakle - dům horala; kádí - muslimský soudce)<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886." data-reference="1840, 1841 и 1842-й годы на Кавказе 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/134" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Při tažení k řece Asse na konci září 1841 oddíl podle Jurova „dobyl bojem a zbořil 8 aulů“ - mezi nimi Gapurgoj-Jurt, Adilgeri-Jurt, Ša-Jurt, - a „zásoby kukuřice a sena byly spáleny“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886." data-reference="1840, 1841 и 1842-й годы на Кавказе 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/134" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Při říjnové výpravě 15.-30. října 1841 byly vypáleny Pchan-Kiču, Šalaži, Magoma-Irzau, Magoma-Jurt, Terga-Jurt, Šuaib-chutor a auly u Gojty; 16. října byl zničen Nurikoj-Jurt - Jurov ho nazývá „nejlidnatější a nejbohatší čečenský aul“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886." data-reference="1840, 1841 и 1842-й годы на Кавказе 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/134" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. V prosinci 1846 vojska vypálila Aldinské chutory a auly Malého Čečenska (rovinné a podhorské západní části Čečenska). Imperiální důstojník Poltorackij, účastník výpravy, zapsal 15. prosince 1846: „na rozkaz velitele kolony vzplály všechny sakle kolem nás“ (sakle - dům horala)<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Полторацкий В. А. Воспоминания. 1895." data-reference="Воспоминания 1895"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/122" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Výsledek „začistky“ shrnul on sám takto: „Cíle výpravy v Malém Čečensku bylo plně dosaženo... rovina Malého Čečenska v trojúhelníku mezi pevnostmi Groznaja, Vozdviženskaja a Zakan-Jurt je zcela vyčištěna od obydlí a lesů“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Полторацкий В. А. Воспоминания. 1895." data-reference="Воспоминания 1895"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/122" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0105/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0105</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="ekonomická blokáda v letech 1841-1846 impérium drželo nepodrobené čečensko v obchodní blokádě. 7. května 1841 generál grabbe, velitel vojsk kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), rozeslal šesti velitelům úseků linie nařízení „přijmout nejpřísnější opatření, aby nepodrobeným horalům nebyl předáván střelný prach, síra, olovo ani jakékoli jiné zásoby, a z naší strany nad plněním tohoto vést neochabující a stálý dohled“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). účinek blokády přiznalo imperiální memorandum „o politickém stavu čečenska“ přiložené k hlášení generála nejdgardta, hlavy imperiálních vojsk na kavkaze, z 20. listopadu 1843: čečencům chybějí látky, železo a sůl a „příčinu toho je třeba hledat v přerušení obchodních styků s rusy, a nikoli v nedostatku potravin“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). historici j. z. achmadov a e. ch. chasmagomadov píší, že čečenská náibství (oblasti imámátu spravované místodržiteli imáma - náiby) se stala jeho ekonomickou základnou: obilí a další zemědělské produkty čečenských rolníků daly „imámátu možnost žít téměř dvě desetiletí v podmínkách úplné ekonomické blokády“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0108</span>
+                <span class="dc-proc-t">
+Ekonomická blokáda                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0108/" data-kind="technique" data-id="T0108">Ekonomická blokáda</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>V letech 1841-1846 impérium drželo nepodrobené Čečensko v obchodní blokádě. 7. května 1841 generál Grabbe, velitel vojsk Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), rozeslal šesti velitelům úseků linie nařízení „přijmout nejpřísnější opatření, aby nepodrobeným horalům nebyl předáván střelný prach, síra, olovo ani jakékoli jiné zásoby, a z naší strany nad plněním tohoto vést neochabující a stálý dohled“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Účinek blokády přiznalo imperiální memorandum „O politickém stavu Čečenska“ přiložené k hlášení generála Nejdgardta, hlavy imperiálních vojsk na Kavkaze, z 20. listopadu 1843: Čečencům chybějí látky, železo a sůl a „příčinu toho je třeba hledat v přerušení obchodních styků s Rusy, a nikoli v nedostatku potravin“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Historici J. Z. Achmadov a E. Ch. Chasmagomadov píší, že čečenská náibství (oblasti imámátu spravované místodržiteli imáma - náiby) se stala jeho ekonomickou základnou: obilí a další zemědělské produkty čečenských rolníků daly „imámátu možnost žít téměř dvě desetiletí v podmínkách úplné ekonomické blokády“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0108/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0108</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="migrační nahrazování na místo vyhnaných čečenců a karabulaků (vajnašského společenství mezi čečenskem a ingušskem) impérium usazovalo kozáky - ve stanicích na místě aulů. historici j. z. achmadov a e. ch. chasmagomadov vypočítávají: „v roce 1845 byla na místě čečenského (karabulackého) aulu obarg-jurt zřízena stanice trojickaja, v témže roce se na místě čečenského aulu dibir-jurt objevuje stanice sunženskaja (slepcovskaja)“; „na místě aulu enachiška (společenství karabulak)... byla založena stanice michajlovskaja (dnešní sernovodskaja)“(citation: история чечни в xix-xx веках 2005). titíž historici zaznamenávají: „v letech 1845-46 byla vytvořena sunženská vojenská linie a ve stanicích postavených na zemích karabulaků byli usazeni kozáci 1. sunženského pluku“(citation: история чечни в xix-xx веках 2005). mechaniku nahrazování zpětně formuloval plukovník de-saže (1854), kterého citují titíž historici: „každý útočný krok odřezával horalům nenávratně kus jejich rodné země. tak byly podrobeny malé čečensko a galašky. na všech těchto místech jsou usazeni kozáci, zřízena opevnění se štáby pluků...“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0117.001</span>
+                <span class="dc-proc-t">
+Migrační nahrazování                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0117/001/" data-kind="technique" data-id="T0117.001">Migrační nahrazování</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na místo vyhnaných Čečenců a Karabulaků (vajnašského společenství mezi Čečenskem a Ingušskem) impérium usazovalo kozáky - ve stanicích na místě aulů. Historici J. Z. Achmadov a E. Ch. Chasmagomadov vypočítávají: „v roce 1845 byla na místě čečenského (karabulackého) aulu Obarg-Jurt zřízena stanice Trojickaja, v témže roce se na místě čečenského aulu Dibir-Jurt objevuje stanice Sunženskaja (Slepcovskaja)“; „Na místě aulu Enachiška (společenství Karabulak)... byla založena stanice Michajlovskaja (dnešní Sernovodskaja)“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Titíž historici zaznamenávají: „V letech 1845-46 byla vytvořena Sunženská vojenská linie a ve stanicích postavených na zemích Karabulaků byli usazeni kozáci 1. sunženského pluku“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Mechaniku nahrazování zpětně formuloval plukovník De-Saže (1854), kterého citují titíž historici: „Každý útočný krok odřezával horalům nenávratně kus jejich rodné země. Tak byly podrobeny Malé Čečensko a Galašky. Na všech těchto místech jsou usazeni kozáci, zřízena opevnění se štáby pluků...“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0117.001/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0117.001</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="deportace po zpustošení auchu (čečenské oblasti na severovýchodě) v létě 1841 impérium přesídlilo auchovské rodiny, které mu byly loajální, z jejich země. imperiální historik jurov zapsal: „k 21. červnu se ve vsích aktaš a jurt-auch shromáždilo 180 rodin; jako záruku podrobení vydaly za amanáty nejváženější osoby a svá stáda poslaly na pastvu do salatau“ (amanát - člověk, kterého impérium bralo z komunity jako rukojmí)(citation: 1840, 1841 и 1842-й годы на кавказе 1886). při odchodu vojsk v září rodiny odvedli z rodné země: historik n. i. pokrovskij - „carismu věrní auchovci byli usazeni v kumyckých aulech, kde se rychle dostali pod těžkou ruku kumyckých knížat“(citation: кавказские войны и имамат шамиля 2009). tlak na rodiny byl oboustranný: podle jurova hrozila auchovcům, kteří přešli k impériu, odveta imámátu, „zbývalo jim jediné - pevně se držet rusů“(citation: 1840, 1841 и 1842-й годы на кавказе 1886) - volba mezi dvěma hrozbami skončila ztrátou domova a podřízením cizím vládcům. sunženská linie vznikala vyháněním lidí, kteří na ní žili. historici j. z. achmadov a e. ch. chasmagomadov píší: po rozhodnutí vytvořit linii kozáckých stanic „začalo plánovité vyhánění čečenců. nakonec největší společenství malého čečenska - karabulak - úplně přišlo o své země“ (karabulaci - vajnašské společenství mezi čečenskem a ingušskem)(citation: история чечни в xix-xx веках 2005). „začistka“ z prosince 1846 vytlačovala obyvatele z roviny fyzicky: imperiální důstojník poltorackij, účastník výpravy, zapsal - „krajina kolem aldinských chutorů se stále vylidňovala: auly byly vypalovány a jejich obyvatelé zatlačováni dál do lesů“(citation: воспоминания 1895)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0127</span>
+                <span class="dc-proc-t">
+Deportace                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0127/" data-kind="technique" data-id="T0127">Deportace</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Po zpustošení Auchu (čečenské oblasti na severovýchodě) v létě 1841 impérium přesídlilo auchovské rodiny, které mu byly loajální, z jejich země. Imperiální historik Jurov zapsal: „K 21. červnu se ve vsích Aktaš a Jurt-Auch shromáždilo 180 rodin; jako záruku podrobení vydaly za amanáty nejváženější osoby a svá stáda poslaly na pastvu do Salatau“ (amanát - člověk, kterého impérium bralo z komunity jako rukojmí)<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886." data-reference="1840, 1841 и 1842-й годы на Кавказе 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/134" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Při odchodu vojsk v září rodiny odvedli z rodné země: historik N. I. Pokrovskij - „carismu věrní Auchovci byli usazeni v kumyckých aulech, kde se rychle dostali pod těžkou ruku kumyckých knížat“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Tlak na rodiny byl oboustranný: podle Jurova hrozila Auchovcům, kteří přešli k impériu, odveta imámátu, „zbývalo jim jediné - pevně se držet Rusů“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886." data-reference="1840, 1841 и 1842-й годы на Кавказе 1886"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/134" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span> - volba mezi dvěma hrozbami skončila ztrátou domova a podřízením cizím vládcům. Sunženská linie vznikala vyháněním lidí, kteří na ní žili. Historici J. Z. Achmadov a E. Ch. Chasmagomadov píší: po rozhodnutí vytvořit linii kozáckých stanic „začalo plánovité vyhánění Čečenců. Nakonec největší společenství Malého Čečenska - Karabulak - úplně přišlo o své země“ (Karabulaci - vajnašské společenství mezi Čečenskem a Ingušskem)<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. „Začistka“ z prosince 1846 vytlačovala obyvatele z roviny fyzicky: imperiální důstojník Poltorackij, účastník výpravy, zapsal - „krajina kolem Aldinských chutorů se stále vylidňovala: auly byly vypalovány a jejich obyvatelé zatlačováni dál do lesů“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Полторацкий В. А. Воспоминания. 1895." data-reference="Воспоминания 1895"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/122" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0127/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0127</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="budování pevností v letech 1841-1846 impérium zastavělo čečenské roviny řetězem opevnění. historik n. i. pokrovskij píše o roce 1841: „v létě a na podzim ruské velení horečně opevňuje sunženskou linii: v červenci - srpnu staví opevnění zakan jurt a v srpnu - říjnu - opevnění kazach kiču“(citation: кавказские войны и имамат шамиля 2009); historici j. z. achmadov a e. ch. chasmagomadov zaznamenávají funkci: „stavba dvou nových opevnění - kazachkiču a zakan-jurtovského, umožnila úplně vyloučit přesuny velkých čečenských oddílů za sunžu a ještě víc izolovala kraj podél těreku od zbytku čečenska“(citation: история чечни в xix-xx веках 2005). v roce 1844 - „stavba vozdviženského opevnění na podzim 1844 na místě zbořeného aulu čachkeri (čachkar-atagi), na začátku argunské soutěsky“(citation: история чечни в xix-xx веках 2005); pokrovskij uvádí účel: „vozdviženskoje se teď mělo stát základnou pro časté nájezdy na čečenské auly, pro zimní kácení lesa v rovinném čečensku“(citation: кавказские войны и имамат шамиля 2009). v roce 1846 byl na řece fortanga postaven fort ačchoj. funkci ačchoje pojmenovalo imperiální hlášení takto: „zřízení opevnění na fortanze, téměř v srdci malého čečenska, uprostřed rovin-obilnic, nemůže nemít vliv na jeho podrobení“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). invazi do auchu (čečenské oblasti na severovýchodě) v červnu 1841 vojska generála grabbeho, velitele vojsk kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), zajistila opevněním na zabrané zemi: 16.-17. června bylo postaveno dočasné opevnění v aktaš-auchu. opevnění stálo jedno léto: historik n. i. pokrovskij píše - „21. září bylo opevnění srovnáno se zemí, oddíl odešel“(citation: кавказские войны и имамат шамиля 2009). u tohoto opevnění impérium shromažďovalo auchovské rodiny, které mu byly „věrné“, před přesídlením pod moc kumyckých vládců."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0139</span>
+                <span class="dc-proc-t">
+Budování pevností                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0139/" data-kind="technique" data-id="T0139">Budování pevností</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>V letech 1841-1846 impérium zastavělo čečenské roviny řetězem opevnění. Historik N. I. Pokrovskij píše o roce 1841: „v létě a na podzim ruské velení horečně opevňuje Sunženskou linii: v červenci - srpnu staví opevnění Zakan Jurt a v srpnu - říjnu - opevnění Kazach Kiču“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>; historici J. Z. Achmadov a E. Ch. Chasmagomadov zaznamenávají funkci: „Stavba dvou nových opevnění - Kazachkiču a Zakan-Jurtovského, umožnila úplně vyloučit přesuny velkých čečenských oddílů za Sunžu a ještě víc izolovala kraj podél Těreku od zbytku Čečenska“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. V roce 1844 - „stavba Vozdviženského opevnění na podzim 1844 na místě zbořeného aulu Čachkeri (Čachkar-Atagi), na začátku Argunské soutěsky“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>; Pokrovskij uvádí účel: „Vozdviženskoje se teď mělo stát základnou pro časté nájezdy na čečenské auly, pro zimní kácení lesa v rovinném Čečensku“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. V roce 1846 byl na řece Fortanga postaven fort Ačchoj. Funkci Ačchoje pojmenovalo imperiální hlášení takto: „Zřízení opevnění na Fortanze, téměř v srdci Malého Čečenska, uprostřed rovin-obilnic, nemůže nemít vliv na jeho podrobení“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Invazi do Auchu (čečenské oblasti na severovýchodě) v červnu 1841 vojska generála Grabbeho, velitele vojsk Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), zajistila opevněním na zabrané zemi: 16.-17. června bylo postaveno dočasné opevnění v Aktaš-Auchu. Opevnění stálo jedno léto: historik N. I. Pokrovskij píše - „21. září bylo opevnění srovnáno se zemí, oddíl odešel“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. U tohoto opevnění impérium shromažďovalo auchovské rodiny, které mu byly „věrné“, před přesídlením pod moc kumyckých vládců.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0139/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0139</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="devastace přírodní krajiny v zimě 1845-1846 impérium přešlo od kácení jednotlivých průseků k ničení čečenských lesů - životního prostředí a ochrany čečenských společenství. historik n. i. pokrovskij uvádí imperiální přehled kapitána nikolai: „od konce roku 1845 začala naše zimní tažení v malém čečensku“, - a popisuje činy: „od 4. do 24. prosince 1845 kácel expediční oddíl generála r. k. frejtaga velký průsek gojtinským lesem, jedním z nejhustších v malém čečensku. průsek spojil řeku gojtu s urus-martanem“; „v lednu 1846, od 18. do 29., kácely už spojené oddíly r. k. frejtaga a p. p. něstěrova. tentokrát byl předmětem vyhlazení gechinský les a průsek vytvořil spojení mezi řekami gechinkou a valerikem“(citation: кавказские войны и имамат шамиля 2009). historici j. z. achmadov a e. ch. chasmagomadov zaznamenávají eskalaci: „od začátku roku 1846 vojska přešla od kácení jednotlivých průseků k doslovnému vyhlazení hlubokých čečenských lesů“(citation: история чечни в xix-xx веках 2005). cíl formuloval voroncov, místodržitel na kavkaze: zničit vliv šamila (imáma, vůdce odporu horalů dagestánu a čečenska proti ruskému dobývání) a „odtrhnout od něj čečence“, bez nichž nebude nic znamenat(citation: кавказские войны и имамат шамиля 2009)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0140</span>
+                <span class="dc-proc-t">
+Devastace přírodní krajiny                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0140/" data-kind="technique" data-id="T0140">Devastace přírodní krajiny</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>V zimě 1845-1846 impérium přešlo od kácení jednotlivých průseků k ničení čečenských lesů - životního prostředí a ochrany čečenských společenství. Historik N. I. Pokrovskij uvádí imperiální přehled kapitána Nikolai: „Od konce roku 1845 začala naše zimní tažení v Malém Čečensku“, - a popisuje činy: „od 4. do 24. prosince 1845 kácel expediční oddíl generála R. K. Frejtaga velký průsek Gojtinským lesem, jedním z nejhustších v Malém Čečensku. Průsek spojil řeku Gojtu s Urus-Martanem“; „V lednu 1846, od 18. do 29., kácely už spojené oddíly R. K. Frejtaga a P. P. Něstěrova. Tentokrát byl předmětem vyhlazení Gechinský les a průsek vytvořil spojení mezi řekami Gechinkou a Valerikem“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Historici J. Z. Achmadov a E. Ch. Chasmagomadov zaznamenávají eskalaci: „od začátku roku 1846 vojska přešla od kácení jednotlivých průseků k doslovnému vyhlazení hlubokých čečenských lesů“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Cíl formuloval Voroncov, místodržitel na Kavkaze: zničit vliv Šamila (imáma, vůdce odporu horalů Dagestánu a Čečenska proti ruskému dobývání) a „odtrhnout od něj Čečence“, bez nichž nebude nic znamenat<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0140/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0140</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="omezování oblastí osídlení nadtěrečné čečence (obyvatele levého břehu těreku), kteří uprchli k povstalcům, impérium navždy zbavilo práva vrátit se domů. „zpráva kanceláře pro správu pokojných horalů“ (ne dříve než v červenci 1841) zaznamenává nařízení: „uprchlým čečencům oznámit, že navždy pozbyli práva usazovat se na místech, která před útěkem obývali“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959); podplukovníku bekoviči-čerkasskému (z kabardského vládnoucího rodu, v ruských službách, přidělenému k nadtěrečným aulům) „bylo nařízeno nepřijímat bez povolení čečence vracející se z útěku“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). domy dvanácti vesnic byly v té době už rozebrány a odvezeny do kozáckých stanic - vrátit se nebylo kam a bylo to zakázáno. program dobytí čečenska, schválený císařem mikulášem i. v roce 1843, předepsal, kde a jak smějí čečenci žít. ministr války černyšev ve zprávě císaři z 16. listopadu 1843 zaznamenal vůli mikuláše i.: povolit čečencům znovu se usadit na pravém břehu sunži poblíž imperiálních opevnění „ne jinak než ve velkých aulech, aby je bylo možné uzpůsobit k poněkud samostatné obraně a snáze udržet obyvatele v poslušnosti, přičemž je třeba mít na zřeteli, že budou časem převedeni do kozáckého stavu. levý břeh sunži a prostor až k těreku jsou pak určeny k zakládání kozáckých stanic a k jejich zaopatření půdou“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). norma zakotvila dvojí vyvlastnění: žít u svých řek směli čečenci jen ve velkých aulech pod děly opevnění a levý břeh sunži až k těreku byl připsán kozákům. přeživší obyvatele malého čečenska impérium sestěhovávalo na rovinu pod děla budovaných opevnění. voroncov, místodržitel a vrchní velitel na kavkaze, v hlášení z léta 1846 zaznamenal postup i váznutí této politiky: „přesídlování obyvatel malého čečenska na rovinu poblíž budovaného opevnění zatím nemá náležitý úspěch“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). u fortu ačchoj žili v srpnu 1846 už přesídlenci - právě mezi nimi se směly usadit rodiny čečence topiho, který slíbil sloužit impériu jako tajný zvěd v horách a průvodce vojsk(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). volba místa k životu byla nahrazena přidělením: žít - u opevnění, na očích posádky."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0142</span>
+                <span class="dc-proc-t">
+Omezování oblastí osídlení                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0142/" data-kind="technique" data-id="T0142">Omezování oblastí osídlení</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Nadtěrečné Čečence (obyvatele levého břehu Těreku), kteří uprchli k povstalcům, impérium navždy zbavilo práva vrátit se domů. „Zpráva kanceláře pro správu pokojných horalů“ (ne dříve než v červenci 1841) zaznamenává nařízení: „uprchlým Čečencům oznámit, že navždy pozbyli práva usazovat se na místech, která před útěkem obývali“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>; podplukovníku Bekoviči-Čerkasskému (z kabardského vládnoucího rodu, v ruských službách, přidělenému k nadtěrečným aulům) „bylo nařízeno nepřijímat bez povolení Čečence vracející se z útěku“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Domy dvanácti vesnic byly v té době už rozebrány a odvezeny do kozáckých stanic - vrátit se nebylo kam a bylo to zakázáno. Program dobytí Čečenska, schválený císařem Mikulášem I. v roce 1843, předepsal, kde a jak smějí Čečenci žít. Ministr války Černyšev ve zprávě císaři z 16. listopadu 1843 zaznamenal vůli Mikuláše I.: povolit Čečencům znovu se usadit na pravém břehu Sunži poblíž imperiálních opevnění „ne jinak než ve velkých aulech, aby je bylo možné uzpůsobit k poněkud samostatné obraně a snáze udržet obyvatele v poslušnosti, přičemž je třeba mít na zřeteli, že budou časem převedeni do kozáckého stavu. Levý břeh Sunži a prostor až k Těreku jsou pak určeny k zakládání kozáckých stanic a k jejich zaopatření půdou“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Norma zakotvila dvojí vyvlastnění: žít u svých řek směli Čečenci jen ve velkých aulech pod děly opevnění a levý břeh Sunži až k Těreku byl připsán kozákům. Přeživší obyvatele Malého Čečenska impérium sestěhovávalo na rovinu pod děla budovaných opevnění. Voroncov, místodržitel a vrchní velitel na Kavkaze, v hlášení z léta 1846 zaznamenal postup i váznutí této politiky: „Přesídlování obyvatel Malého Čečenska na rovinu poblíž budovaného opevnění zatím nemá náležitý úspěch“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. U fortu Ačchoj žili v srpnu 1846 už přesídlenci - právě mezi nimi se směly usadit rodiny Čečence Topiho, který slíbil sloužit impériu jako tajný zvěd v horách a průvodce vojsk<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Volba místa k životu byla nahrazena přidělením: žít - u opevnění, na očích posádky.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0142/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0142</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="štvaní sousedních národů proti sobě proti čečensku impérium mobilizovalo další národy kavkazu, které si podmanilo. v armádě voroncova, místodržitele na kavkaze, při darginském tažení 1845 počítají historici j. z. achmadov a e. ch. chasmagomadov „1 tisíc mužů gruzínské milice, 16 setnin kozáků a horalské milice (kabardské a osetské)“ (milice - ozbrojené oddíly horalů a gruzínů ve službách impéria)(citation: история чечни в xix-xx веках 2005). kolonizované národy impérium stavělo do šiku proti sousedům - aby kavkazané bojovali s kavkazany za imperiální dobývání."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0152</span>
+                <span class="dc-proc-t">
+Štvaní sousedních národů proti sobě                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0152/" data-kind="technique" data-id="T0152">Štvaní sousedních národů proti sobě</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Proti Čečensku impérium mobilizovalo další národy Kavkazu, které si podmanilo. V armádě Voroncova, místodržitele na Kavkaze, při Darginském tažení 1845 počítají historici J. Z. Achmadov a E. Ch. Chasmagomadov „1 tisíc mužů gruzínské milice, 16 setnin kozáků a horalské milice (kabardské a osetské)“ (milice - ozbrojené oddíly horalů a Gruzínů ve službách impéria)<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Kolonizované národy impérium stavělo do šiku proti sousedům - aby Kavkazané bojovali s Kavkazany za imperiální dobývání.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0152/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0152</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="vytváření loutkových náboženských institucí proti náboženské autoritě imámátu (státu horalů dagestánu a čečenska v čele s imámem šamilem, vůdcem odporu proti ruskému dobývání) impérium nasazovalo islámské duchovní, kteří mu byli loajální. 13. března 1845 voroncov, místodržitel a vrchní velitel na kavkaze, oznámil v memorandu císaři mikuláši i. vyslání krymského muslimského soudce (kádího) do čečenska: „kádí esker seid chalil efendi ke mně přišel a oznámil svůj úmysl a přání osobně napomáhat naší spravedlivé věci v kavkazských horách tím, že bude kmenům domlouvat jménem samotné mohamedánské víry... dal jsem mu na výdaje... celkem 400 rublů ve stříbře a cestovné na čtyři koně do pevnosti groznaja a tento výdaj jsem připsal na vrub mimořádné sumy“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). za službu impérium zaplatilo i vyznamenáním: historici j. z. achmadov a e. ch. chasmagomadov píší - „v roce 1845 byl do pevnosti groznaja vyslán krymskotatarský kádí kadiasker seid-chalil efendi, jehož úsilí bylo brzy oceněno vysokým vyznamenáním - řádem svaté anny iii. stupně“(citation: история чечни в xix-xx веках 2005)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0153</span>
+                <span class="dc-proc-t">
+Vytváření loutkových náboženských institucí                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0153/" data-kind="technique" data-id="T0153">Vytváření loutkových náboženských institucí</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Proti náboženské autoritě imámátu (státu horalů Dagestánu a Čečenska v čele s imámem Šamilem, vůdcem odporu proti ruskému dobývání) impérium nasazovalo islámské duchovní, kteří mu byli loajální. 13. března 1845 Voroncov, místodržitel a vrchní velitel na Kavkaze, oznámil v memorandu císaři Mikuláši I. vyslání krymského muslimského soudce (kádího) do Čečenska: „Kádí Esker Seid Chalil Efendi ke mně přišel a oznámil svůj úmysl a přání osobně napomáhat naší spravedlivé věci v kavkazských horách tím, že bude kmenům domlouvat jménem samotné mohamedánské víry... dal jsem mu na výdaje... celkem 400 rublů ve stříbře a cestovné na čtyři koně do pevnosti Groznaja a tento výdaj jsem připsal na vrub mimořádné sumy“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Za službu impérium zaplatilo i vyznamenáním: historici J. Z. Achmadov a E. Ch. Chasmagomadov píší - „V roce 1845 byl do pevnosti Groznaja vyslán krymskotatarský kádí Kadiasker Seid-Chalil Efendi, jehož úsilí bylo brzy oceněno vysokým vyznamenáním - Řádem svaté Anny III. stupně“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0153/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0153</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="nucené vydávání uprchlých a povstalců impérium od čečenských společenství požadovalo, aby vydávala vojáky, kteří k nim uprchli z imperiální armády, a cenou za vydání určilo sůl. ministr války černyšev oficiálním služebním dopisem (přípisem) z 6. září 1842 předal generálu golovinovi, veliteli samostatného kavkazského sboru (hlavě imperiálních vojsk a správy na kavkaze), příkaz císaře mikuláše i.: aby místní velení „požadovalo návrat vojenských osob, které se skryly u horalů, kteří se nám podrobili“, a u nepodrobených společenství „se snažilo přimět nepodrobené k vydávání dezertérů za sůl“(citation: движение горцев северо-восточного кавказа в 20-50 гг. xix века: сборник документов 1959). vykupovat zběhy penězi císař výslovně zakázal: platbou za vydané lidi se stával přístup k soli, kterou impérium drželo pod zákazem."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0156</span>
+                <span class="dc-proc-t">
+Nucené vydávání uprchlých a povstalců                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0156/" data-kind="technique" data-id="T0156">Nucené vydávání uprchlých a povstalců</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Impérium od čečenských společenství požadovalo, aby vydávala vojáky, kteří k nim uprchli z imperiální armády, a cenou za vydání určilo sůl. Ministr války Černyšev oficiálním služebním dopisem (přípisem) z 6. září 1842 předal generálu Golovinovi, veliteli Samostatného kavkazského sboru (hlavě imperiálních vojsk a správy na Kavkaze), příkaz císaře Mikuláše I.: aby místní velení „požadovalo návrat vojenských osob, které se skryly u horalů, kteří se nám podrobili“, a u nepodrobených společenství „se snažilo přimět nepodrobené k vydávání dezertérů za sůl“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/126" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>. Vykupovat zběhy penězi císař výslovně zakázal: platbou za vydané lidi se stával přístup k soli, kterou impérium drželo pod zákazem.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0156/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0156</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="mučení a týrání při říjnové výpravě 1841 po čečensku vojska generála grabbeho, velitele vojsk kavkazské linie (řetězu imperiálních opevnění na zemi nochčiů), umučila zajatce k smrti. historik n. i. pokrovskij uvádí tuto epizodu podle rukopisu očitého svědka - důstojníka čajkovského „kavkaz v roce 1841“: odzbrojeného zajatého čečence, který odmítl jít, „vlekli celý pochod na provaze přivázaném k dělu. rozdrásaný vlečením po kamenité cestě zemřel druhý den“; druhého zajatce ubodali bajonety(citation: кавказские войны и имамат шамиля 2009)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0162.004</span>
+                <span class="dc-proc-t">
+Mučení a týrání                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0162/004/" data-kind="technique" data-id="T0162.004">Mučení a týrání</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Při říjnové výpravě 1841 po Čečensku vojska generála Grabbeho, velitele vojsk Kavkazské linie (řetězu imperiálních opevnění na zemi Nochčiů), umučila zajatce k smrti. Historik N. I. Pokrovskij uvádí tuto epizodu podle rukopisu očitého svědka - důstojníka Čajkovského „Kavkaz v roce 1841“: odzbrojeného zajatého Čečence, který odmítl jít, „vlekli celý pochod na provaze přivázaném k dělu. Rozdrásaný vlečením po kamenité cestě zemřel druhý den“; druhého zajatce ubodali bajonety<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0162.004/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0162.004</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="plenění z vykácených průseků a nových opevnění imperiální oddíly přepadaly čečenské auly, plenily je a vypalovaly. historik n. i. pokrovskij popisuje praxi roku 1846: „ruská vojska systematicky kácejí lesy, aby vedla široké strategické cesty... a carské oddíly čas od času přepadají auly, plení je a pálí“(citation: кавказские войны и имамат шамиля 2009). plenění tu není exces, ale pravidelný režim působení vojsk z linie."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0009"
+                 data-tools="S0010"
+                 data-date="1840-06-01 00:00:00+00:00" data-seen="Červen 1840">
+            <summary>
+                <span class="dc-key dc-proc-y">T0164</span>
+                <span class="dc-proc-t">
+Plenění                </span>
+                <span class="dc-proc-p"></span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/techniques/T0164/" data-kind="technique" data-id="T0164">Plenění</a></span> <span><a href="/cs/groups/G0009/" data-kind="group" data-id="G0009">Ruské impérium</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Z vykácených průseků a nových opevnění imperiální oddíly přepadaly čečenské auly, plenily je a vypalovaly. Historik N. I. Pokrovskij popisuje praxi roku 1846: „ruská vojska systematicky kácejí lesy, aby vedla široké strategické cesty... a carské oddíly čas od času přepadají auly, plení je a pálí“<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/129" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Plenění tu není exces, ale pravidelný režim působení vojsk z linie.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1165.T0164/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1165.T0164</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label">Nochčiové (Čečenci)</p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/campaigns/C1164/"><span aria-hidden="true">←</span>Nucení Čečenska k podřízení po rozdrcení Achulga a potlačení všeobecného povstání roku 1840 (1838-1840)</a><a class="dc-nb dc-nb--next" href="/cs/campaigns/C1173/"><span aria-hidden="true">→</span>Koloniální ropa: zábor grozněnského nerostného bohatství a renta kozáckého vojska (1845-1917)</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+<!--stop-indexing-for-search-->
+<details class="dc-layers">
+  <summary id="dropdownMenuButton">Vrstvy Navigátoru<svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+  <ul>
+    <li>Vrstva russia-colonialism      <a href="/cs/campaigns/C1165/C1165-russia-colonialism-layer.json" download target="_blank">stáhnout</a>
+<a href="https://decolonial.ist/navigator/en/#layerURL=https%3A%2F%2Fdecolonial.ist%2Fcs%2Fcampaigns%2FC1165%2FC1165-russia-colonialism-layer.json" target="_blank">otevřít</a></li>
+  </ul>
+</details>
+<!--start-indexing-for-search-->
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/129" target="_blank">
+                        Покровский Н. И. Кавказские войны и имамат Шамиля. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/122" target="_blank">
+                        Полторацкий В. А. Воспоминания. 1895.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/123" target="_blank">
+                        Гаджи-Али. Сказание очевидца о Шамиле. 1873.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/95" target="_blank">
+                        Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/134" target="_blank">
+                        Юров А. 1840, 1841 и 1842-й годы на Кавказе. 1886.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 5. září 2026</span> <span>verze 1.1</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/C1165" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/campaigns/C1165/C1165.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-relationships.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

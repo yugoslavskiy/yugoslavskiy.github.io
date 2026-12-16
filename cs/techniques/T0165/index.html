@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/techniques/T0165/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/techniques/T0165/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/techniques/T0165/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/techniques/T0165/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/techniques/T0165/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/techniques/T0165/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/techniques/T0165/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Nerozlišující útoky, technika T0165 | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/techniques/T0165/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Nerozlišující útoky, technika T0165 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/techniques/T0165/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/techniques/T0165/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/techniques/T0165/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/techniques/T0165/" lang="en" data-lang-switch="en">en</a><a href="&#47;techniques/T0165/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/" aria-current="page">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/tactics/">Taktiky</a><span aria-hidden="true">›</span><a href="/cs/tactics/TA0004/">Oslabení obrany</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Nerozlišující útoky</h1>
+
+
+<p class="dc-meta">
+  <span class="dc-id" id="card-id">T0165</span>
+<span id="card-tactics"><a href="/cs/tactics/TA0004/">Oslabení obrany</a></span> <span id="card-platforms">Nochčiové (Čečenci)</span> </p>
+
+<div class="dc-prose description-body">
+          <p>Agresoři mohou vést nerozlišující útoky na místa, kde žijí lidé: útočit na město nebo vesnici jako na jediný cíl, zasypávat obytné čtvrti údery, které nemíří na konkrétní vojenský objekt, používat zbraně, které nelze zamířit nebo jejichž účinky nelze omezit - od plošného bombardování po kazetovou a termobarickou munici. Tato technika popisuje samotný úder - jeho cíl, zbraň a počet lidí, které zabil; masakry lidí jako takových a celkový výsledek vyhlazování obyvatelstva popisuje technika „Masové vraždění civilistů“. Dodatkový protokol I zakazuje útoky, „které nejsou zaměřeny na konkrétní vojenský objekt“, způsoby nebo prostředky, „které nemohou být zaměřeny na konkrétní vojenský objekt“ nebo „jejichž účinky nemohou být omezeny“ (článek 51; pravidla č. 11-13 studie Mezinárodního výboru Červeného kříže o obyčejovém právu); už Haagský řád zakazoval „jakýmkoli způsobem napadat nebo bombardovat nehájená města, vesnice, obydlí“ (článek 25) a Římský statut kriminalizuje útoky na nehájená sídla a vědomě nepřiměřený úder (články 8(2)(b)(v) a 8(2)(b)(iv)). Evropský soud pro lidská práva shledal, že použití těžkých neřízených bomb v obydlené oblasti je neslučitelné s náležitou opatrností a porušuje právo na život (Isayeva proti Rusku, 2005, § 191).</p>
+
+</div>
+
+
+<section class="dc-sec" id="examples">
+  <h2>Provedené procedury<span class="dc-num" id="techProcsCount">2</span></h2>
+  <!--search-skip-start-->
+<div class="dc-list procedure-list" id="techProcs" data-count="techProcsCount" data-people-paths='{"Noch\u010diov\u00e9 (\u010ce\u010denci)": "russia/nokhchi", "Ukrajinci": "russia/ukrainians"}'>
+
+    <div class="dc-procs">
+        <details class="dc-proc procedure-row" data-row                 data-search="nerozlišující útoky cílem dělostřelectva a letectva často nebyly vojenské objekty, ale celá obydlená sídla: instrukce ze 4. srpna 1925, kterou schválili velitel severokavkazského vojenského okruhu uborevič, člen revoluční vojenské rady okruhu volodin a zplnomocněný představitel ogpu (politické policie, předchůdkyně dnešní fsb) pro kraj jevdokimov, předepisovala - „jestliže obyvatelstvo aulu ve stanovené lhůtě nesplní požadavek odevzdat zbraně úplně nebo ho splní částečně, zahájí velení oddílu jako hrozbu dělostřeleckou palbu (a není-li dělostřelectvo, kulometnou) po dobu 10 minut na vysoké rozprasky a polozásahy“, a dodávala: „podle situace může být výstražná palba jako prostředek působení zahájena i několikrát“(citation: о подготовке к операции по разоружению и борьбе с бандитизмом в чечне 2022); vojenský objekt ani cíl uvnitř vesnice dokument nejmenuje vůbec. z 242 odzbrojených obcí se 101 dostalo pod palbu z pušek, kulometů a děl, 16 - pod údery ze vzduchu(citation: история чечни в xix-xx веках 2005); podle výpočtu historičky j. f. župikovové „na 16 aulů, kde se skrývali vůdci povstalců, bylo svrženo 104 pudových bomb [asi 1,7 tuny]“(citation: к вопросу о разоружении чечни в 1920-1925 годах 1998). pudová letecká bomba - to je asi 16 kilogramů, váha miny dnešního 120mm minometu; na jeden aul připadlo v průměru šest až sedm takových bomb. letectvu velel náčelník vojenského letectva okruhu petrožickij a historička t. u. elbuzdukajevová vyjmenovává cíle jmenovitě: „během operace letouny 3. a od 6. září — i 5. leteckého oddílu prováděly letecké údery na auly zumsoj, daj, tagir choj, akki bougi, ošni, chimoj, niželoj, ragechoj, urus-martan a nožaj-jurt“(citation: хроника первого разоружения чечни 2015). jak vypadala „výstražná palba“ v jednom aulu, je vidět z hlášení o ačchoj-martanu z 25. srpna 1925: „na aul bylo vypáleno 15 šrapnelů nejprve čtyři na vysoký rozprask potom na zásah. poté, co byly zraněny dvě čečenky, začali obyvatelé odevzdávat zbraně“(citation: из архива дахо джанхотова: ведомость приема-передачи уголовных дел как исторический документ 2021). historik a. j. laškov píše o úderu na aul daj: „zpočátku byla kvůli husté mlze leteckému úderu omylem vystavena sousední obec čubachkimeroj“(citation: 1925 год: спецоперация красной армии 2000)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0010"
+                 data-tools="S0010"
+                 data-date="1925-07-31 00:00:00+00:00" data-seen="Červenec 1925">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1925</span>
+                <span class="dc-proc-t">
+Odzbrojení Čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1177/" data-kind="campaign" data-id="C1177">Odzbrojení Čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů (1925)</a></span> <span><a href="/cs/groups/G0010/" data-kind="group" data-id="G0010">SSSR</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Cílem dělostřelectva a letectva často nebyly vojenské objekty, ale celá obydlená sídla: instrukce ze 4. srpna 1925, kterou schválili velitel Severokavkazského vojenského okruhu Uborevič, člen Revoluční vojenské rady okruhu Volodin a zplnomocněný představitel OGPU (politické policie, předchůdkyně dnešní FSB) pro kraj Jevdokimov, předepisovala - „Jestliže obyvatelstvo aulu ve stanovené lhůtě nesplní požadavek odevzdat zbraně úplně nebo ho splní částečně, zahájí velení oddílu jako hrozbu dělostřeleckou palbu (a není-li dělostřelectvo, kulometnou) po dobu 10 minut na vysoké rozprasky a polozásahy“, a dodávala: „podle situace může být výstražná palba jako prostředek působení zahájena i několikrát“<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Орсаханов А. Р., Садаев С. В. О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне. 2022." data-reference="О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/479" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>; vojenský objekt ani cíl uvnitř vesnice dokument nejmenuje vůbec. Z 242 odzbrojených obcí se 101 dostalo pod palbu z pušek, kulometů a děl, 16 - pod údery ze vzduchu<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/125" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>; podle výpočtu historičky J. F. Župikovové „Na 16 aulů, kde se skrývali vůdci povstalců, bylo svrženo 104 pudových bomb [asi 1,7 tuny]“<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998." data-reference="К вопросу о разоружении Чечни в 1920-1925 годах 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/257" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Pudová letecká bomba - to je asi 16 kilogramů, váha miny dnešního 120mm minometu; na jeden aul připadlo v průměru šest až sedm takových bomb. Letectvu velel náčelník vojenského letectva okruhu Petrožickij a historička T. U. Elbuzdukajevová vyjmenovává cíle jmenovitě: „Během operace letouny 3. a od 6. září — i 5. leteckého oddílu prováděly letecké údery na auly Zumsoj, Daj, Tagir Choj, Akki Bougi, Ošni, Chimoj, Niželoj, Ragechoj, Urus-Martan a Nožaj-Jurt“<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Эльбуздукаева Т. У. Хроника первого разоружения Чечни. 2015." data-reference="Хроника первого разоружения Чечни 2015"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/259" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span>. Jak vypadala „výstražná palba“ v jednom aulu, je vidět z hlášení o Ačchoj-Martanu z 25. srpna 1925: „na aul bylo vypáleno 15 šrapnelů nejprve čtyři na vysoký rozprask potom na zásah. Poté, co byly zraněny dvě Čečenky, začali obyvatelé odevzdávat zbraně“<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Дахо А. А. Из архива Дахо Джанхотова: ведомость приема-передачи уголовных дел как исторический документ. 2021." data-reference="Из архива Дахо Джанхотова: ведомость приема-передачи уголовных дел как исторический документ 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/481" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Historik A. J. Laškov píše o úderu na aul Daj: „Zpočátku byla kvůli husté mlze leteckému úderu omylem vystavena sousední obec Čubachkimeroj“<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Лашков А. Ю. 1925 год: спецоперация Красной армии. 2000." data-reference="1925 год: спецоперация Красной армии 2000"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/477" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1177.T0165/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1177.T0165</span></p>
+            </div>
+        </details>
+        <details class="dc-proc procedure-row" data-row                 data-search="nerozlišující útoky na podzim 1994 rusko napadlo čečenskou republiku ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. ruská vojska bombardovala a ostřelovala města ičkerie a nerozlišovala přitom obytné domy od vojenských cílů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+ruské letectvo shazovalo na ičkerii neřízené bomby a kazetové bomby s kuličkami nebo jehlami(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). posádky ruských vrtulníků střílely na města a vesnice neřízenými raketami(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). okupační vojska ostřelovala obytné čtvrti z hlavňového dělostřelectva, minometů a salvových raketometů „grad“ a „uragan“, které nemohou vést mířenou palbu(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). v grozném, hlavním městě ičkerie, shazovali ruští vojáci na obytné domy s lidmi hlubinné bomby, jakými se potápějí ponorky. taková bomba prorazí desítku betonových stropů a vybuchne uvnitř domu(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+okupanti ostřelovali tržiště a nemocnice(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). ruská vojska bombardovala vesnice před útokem, po zabrání i během „příměří“ s ičkerií (více: „falešné příměří“)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+ruští letci bombardovali a dělostřelci ostřelovali města a vesnice ičkerie po celou válku, od září 1994 do srpna 1996. 2. září 1994 ruští letci zasáhli raketami tři vesnice dvacet kilometrů od grozného(citation: russia confronts chechnya: roots of a separatist conflict 1998)(citation: daily report: central eurasia (fbis-sov-94-172) 1994). 23. listopadu letci ostřelovali drůbežárnu v šali a zranili sedm čečenských civilistů(citation: daily report: central eurasia (fbis-sov-94-227) 1994). 25. listopadu letci udeřili na letiště v grozném a na obytné domy vedle něj a podle různých údajů zabili tři nebo šest lidí(citation: фсб взрывает россию 2002)(citation: chechnya - airport attacked 1994). 26. listopadu, když ruští tankisté útočili na groznyj, letci město ostřelovali. podle údajů agentury čečenpress zabili tankisté a letci 25 až 39 civilistů(citation: daily report: central eurasia (fbis-sov-94-228) 1994)(citation: покушение на джохара дудаева 1994)(citation: daily report: central eurasia (fbis-sov-94-197) 1994). 29. listopadu letci ostřelovali raketami letiště a centrum grozného a podle údajů departementu státní bezpečnosti ičkerie zabili 14 lidí(citation: daily report: central eurasia (fbis-sov-94-230) 1994)(citation: daily report: central eurasia (fbis-sov-94-229) 1994). 30. listopadu ruské letectvo dvakrát bombardovalo groznyj a podle slov poradce prezidenta ičkerie zabilo až 80 lidí(citation: фсб взрывает россию 2002)(citation: daily report: central eurasia (fbis-sov-94-231) 1994). 3. prosince 1994 ruský letec shodil bombu na pětipodlažní obytný dům v argunu, městě východně od grozného, ale bomba prorazila zeď a nevybuchla(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). 12. prosince ruští letci z vrtulníků a letadel bombardovali obytné čtvrti dolinského, osady severozápadně od grozného(citation: хроника первой российской войны в чечне 2026)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 13. prosince letci ostřelovali čtyři auta s uprchlíky u vesnice novyj šaroj na západě ičkerie a zabili tři uprchlíky(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996).
+
+od 18. prosince 1994 ruské letectvo bombardovalo groznyj a od 19. prosince do útoku 31. prosince - každý den(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). velitel ruského vojenského letectva dějněkin 21. března 1995 řekl v rozhovoru pro deník moskovskij komsomolec, že do 29. prosince letci kvůli špatnému počasí nemohli nad městem používat bomby a rakety s laserovým nebo televizním naváděním. ruští letci shazovali na město neřízené bomby skrz mraky z výšky pěti až sedmi kilometrů, kdy podle velitelových slov „zem není vůbec vidět“(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). v lednu a únoru 1995 ruská vojska ostřelovala obytné čtvrti grozného z hlavňového dělostřelectva a salvových raketometů a letci město bombardovali. andrej mironov, ruský ochránce lidských práv, který v grozném prožil tři měsíce, v únoru 1996 v moskvě vyprávěl veřejnému tribunálu ruské nadace glasnosť: „a pak ostřelování skončí, vyjdeš z domu a vidíš: tady mrtvoly, tam mrtvoly. leží tam staří lidé. vedle sáňky, na sáňkách konev s vodou“. o jehlách, kterými okupanti plnili granáty a bomby, řekl ochránce lidských práv tribunálu: „byl jimi zasypaný celý groznyj. tyto prvky se hodí jen k zasažení nechráněných lidí“(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). ochránci lidských práv z memorialu píší, že ruští letci vědomě bombardovali groznyj bez míření a že takové údery nevyhnutelně zabíjely mnoho obyvatel města. podle odhadu pozorovatelské mise ruských lidskoprávních organizací zabili okupanti od prosince 1994 do března 1995 ve městě 25-29 tisíc civilistů (více: „masové vraždění civilistů“)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+v noci na 21. prosince 1994 ruští dělostřelci zasáhli granátem dům v novoarťomovu, vesnici u grozného, a zabili pět dětí. další dvě čečenské dívky z tohoto domu zemřely na následky zranění v nemocnici(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 24. prosince leželo v márnici ústřední republikové nemocnice v grozném 19 neidentifikovaných těl obyvatel města, které zabili ruští letci(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). od 26. do 28. prosince 1994 ruské letectvo bombardovalo asi 40 vesnic(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 29. prosince přivezli do márnice ústřední republikové nemocnice těla dvou dětí, dvou žen a dalších čtyř lidí, které ruští dělostřelci zabili při ostřelování okrajů grozného(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+3. ledna 1995 ruští letci ostřelovali autobusovou zastávku u vesnice staryje atagi jižně od grozného a zabili tam řidiče nákladního auta, které stálo vedle, a několik dalších lidí(citation: russia: three months of war in chechnya 1995). téhož dne ruské letectvo shodilo kazetové bomby na bazar, nemocnici a trh s auty v šali(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). podle výpočtů ochránce lidských práv andreje mironova zabili letci jedinou bombou na trhu s auty 130 až 160 lidí(citation: война в чечне: международный трибунал: материалы опроса свидетелей: первая сессия 1996). 31. ledna dělostřelci ostřelovali samašky a v čapajevově ulici zabili čtyři lidi. 2. února dělostřelci zasáhli z minometu jeden dvůr v této ulici a ráno zabili ženu a 14letou dívku a odpoledne - tři lidi na pohřbu(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). 11. nebo 12. března 1995 letci bombardovali mozdockou ulici v šali a zničili v ní 68 domů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 22.-23. března posádka ruského vrtulníku ostřelovala nákladní auto s uprchlíky u vesnice mesker-jurt nedaleko šali a zabila řidiče a spolujezdce(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 26. března posádky šesti ruských vrtulníků ostřelovaly raketami samašky a těžce zranily čtyři lidi(citation: всеми имеющимися средствами… результаты независимого расследования наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в чечне 1995). 6. dubna dělostřelci ostřelovali z „gradu“ a raketami niki-chitu, horskou vesnici na jihovýchodě ičkerie, a zabili dvě čečenské děti(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: extrajudicial, summary or arbitrary executions. report by the special rapporteur, bacre waly ndiaye (e/cn.4/1996/4) 1996). 24. dubna 1995 letci bombardovali nožaj-jurt, vesnici na jihovýchodě republiky, kde nebyli bojovníci armády ičkerie, a zabili čtyři čečence(citation: extrajudicial, summary or arbitrary executions. report by the special rapporteur, bacre waly ndiaye (e/cn.4/1996/4) 1996)(citation: russia: partisan war in chechnya on the eve of the world war ii commemoration 1995). podle údajů mezinárodní organizace lékaři bez hranic přivezli za 15 dní před 27. květnem 1995 do nemocnice v šatoji, horské vesnici na jihu ičkerie, 74 lidí, které zranili ruští letci(citation: war crimes and politics of terror in chechnya 1994-2004. msf speaks out 2014). 8. října 1995 ruští letci bombardovali rošni-ču, vesnici jihozápadně od grozného, a podle slov vesničanů zabili 28 lidí - čečenských civilistů a bojovníků armády ičkerie(citation: daily report: central eurasia (fbis-sov-95-199) 1995)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). od 14. do 20. prosince 1995 ruská vojska ostřelovala a bombardovala obytné čtvrti, nemocnice a mešitu v gudermesu, druhém největším městě ičkerie(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). velitel okupačních vojsk škirko uvedl 267 civilistů zabitých v gudermesu(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: caught in the crossfire: civilians in gudermes and pervomayskoye 1996).
+
+od 11. do 20. února 1996 ruská vojska ostřelovala novogrozněnskij, osadu na východě ičkerie, a podle údajů agentury agence france-presse zabila nejméně 50 čečenských civilistů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). jaromír štětina, zpravodaj české agentury epicentrum, se na tiskové konferenci zeptal velitele okupační armády tichomirova, zda generál ví o civilistech v osadě. velitel novináři odpověděl: „nemůžeme určit rozdíl mezi ozbrojencem [tak rusové nazývali bojovníky ozbrojených sil ičkerie] a civilním obyvatelem“(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). do prvních březnových dnů roku 1996 dělostřelci ničili vesnice alleroj a centoroj, kam byli obránci osady nuceni ustoupit, a v ostřelování pokračovali i poté, co odtud obránci odešli. dělostřelci v těchto vesnicích zabili čečenské civilisty(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). od 3. do 9. března dělostřelci ostřelovali sernovodsk, vesnici na západě ičkerie, a zabili nejméně 45 civilistů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). od 6. do 8. března, kdy ozbrojené síly ičkerie osvobodily větší část grozného, ruská vojska ostřelovala obytné čtvrti města a po odchodu obránců ještě několik dní - jeho jižní čtvrti. podle údajů ruské vojenské prokuratury zahynulo v grozném ve dnech 6.-11. března 250 civilistů(citation: the war in chechnya 1999)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+v noci na 14. března 1996 ruská vojska obklíčila samašky, vesnici na západě ičkerie, kde žilo asi 12 000 lidí. 15. března dali ruští vojáci čečencům ve vesnici dvě hodiny na odchod před útokem a asi polovina z nich odejít nestihla (více: „falešný koridor“). v 10:16 začala ruská vojska ostřelovat samašky z obrněných transportérů, tanků, hlavňového dělostřelectva a minometů, z vrtulníků a letadel a čečenci, kteří ve vesnici zůstali, se schovávali ve sklepech(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). viktor kuročkin, poslanec ruského parlamentu, 24. dubna 1996 v moskvě vyprávěl tribunálu glasnosti: „pracovalo tam osm nebo deset ‚uraganů‘ [salvových raketometů] — a to je ta nejstrašnější zbraň pro obydlená místa“(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). ochránce lidských práv andrej mironov byl 17. března ve slepcovské, stanici v ingušsku ovládaném ruskem, a 20. dubna tribunálu vyprávěl: „počítal jsem výbuchy. nejdřív to byl jeden výbuch za sekundu, potom víc. vesnice byla ostřelována asi šest dní. z toho zhruba pět dní — jeden výbuch za sekundu nebo o něco častěji (1-2 výbuchy za sekundu), tedy nejméně 70 tisíc granátů za den“(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). do 19. března, kdy ruská vojska otevřela cestu z obklíčení, zničili okupanti v samaškách téměř všechny domy(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). zdroje se rozcházejí v počtu čečenských civilistů, které okupanti ve vesnici během útoku zabili: 35 podle seznamu vesničanů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010), nebo asi 600 podle slov lékařky, která v samaškách léčila lidi(citation: the war in chechnya 1999)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+28. března 1996 ruský letec shodil dvě bomby na katyr-jurt, vesnici jihozápadně od grozného, a zabil devět lidí z rodiny chažgirijevových, mezi nimi dvě těhotné ženy a čtyři děti(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 3. a 4. dubna 1996 letci bombardovali šalaži, vesnici jihozápadně od grozného, a zabili tři čečence(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997). 25. dubna 1996 letci bombardovali šali obklíčené ruskými vojsky, kde zůstávalo asi 50 tisíc civilistů(citation: chechen republic - russian federation: civilians under russian bombardment - continued fear for safety of civilians in shali (eur 46/24/96) 1996). letci zabili čečenské civilisty a zranili, jak řekl přednosta šalinského okresu agentuře interfax, 29 lidí(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). téhož dne ruské letectvo bombardovalo čiški, horskou vesnici jižně od grozného, a zabilo jednu čečenku(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 7. května posádky pěti ruských vrtulníků udeřily na urus-martan, město jihozápadně od grozného, a zabily na tržišti pět čečenců(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: rfe/rl newsline, 9 may 1996 1996). 10. a 12. května posádky vrtulníků město znovu ostřelovaly a pokaždé zabily jednoho člověka(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: материалы опроса свидетелей. вторая сессия. москва, 20-24 апреля 1996 года. дополнительные слушания. третья сессия. прага, 24-26 мая 1996 года 1997).
+
+v červenci 1996 ruská vojska ostřelovala a bombardovala gechi, vesnici jihozápadně od grozného, a podle údajů deníku izvestija zabila 19 čečenských civilistů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: daily report: central eurasia (fbis-sov-96-139) 1996). dělostřelci ostřelovali z „gradu“ a „uraganu“ machkety, horskou vesnici vedenského okresu na jihovýchodě ičkerie, a do 15. července tam zabili 25 čečenských civilistů(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: the war in chechnya 1999)(citation: daily report: central eurasia (fbis-sov-96-139) 1996). 15. července posádky sedmi ruských vrtulníků zničily raketami šest domů ve vesnici staryje atagi (více: „kolektivní tresty“)(citation: the war in chechnya 1999)(citation: daily report: central eurasia (fbis-sov-96-137) 1996). v červenci 1996 ruská vojska při ostřelování darga, belgatoje, vedena a dalších vesnic vedenského okresu zabila nejméně 30 čečenců(citation: the war in chechnya 1999). od 20. července do prvních srpnových dnů roku 1996 ruští letci nepřetržitě bombardovali vesnice pěti okresů na jihu republiky(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+v srpnu 1996, když armáda ičkerie zaútočila na okupanty v grozném, ruští letci město bombardovali, přestože jim nízká oblačnost nedovolovala mířit(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). podle odhadu novinářů zabili okupanti v grozném od 6. do 22. srpna 1996 asi 2000 civilních obyvatel města. ochránci lidských práv z memorialu píší, že přesné počty nikdo nevedl(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 7. srpna letci zničili chirurgické oddělení 4. městské nemocnice a zabili sedm zdravotníků(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 14. srpna posádka ruského vrtulníku pět kilometrů od grozného ostřelovala osobní auta s civilisty a zabila nejméně čtyři lidi, mezi nimi dvě děti(citation: russian federation - chechen republic: civilians trapped in grozny (extra 127/96, eur 46/36/96) 1996). téhož dne ruští letci bombardovali komsomolskoje, vesnici severovýchodně od grozného, a zabili devět čečenců(citation: russian federation - chechen republic: civilians under bombardment in komsomolskoye (eur 46/37/96) 1996). 17. srpna 1996 vojáci 101. brigády vnitřních vojsk ministerstva vnitra ruska (předchůdci dnešní rosgvardie) stříleli ze samopalů, kulometů obrněných vozidel a minometů na obytné domy u „15. městečka“, své základny v grozném, a zabili čtyři lidi(citation: за спинами мирных жителей. захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками россии в ходе вооруженного конфликта в чечне 1996). od 19. do 21. srpna ruští dělostřelci ostřelovali v grozném černorečje, jižní část města(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010), gribojedovovu ulici(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010) a náměstí minutka(citation: the war in chechnya 1999) a 20. srpna vypálili na město 60 raket „gradu“(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)(citation: the war in chechnya 1999). v černorečji 19. srpna dělostřelci zabili starší ženu(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 21. srpna letci shodili z velké výšky zápalné bomby na pětipodlažní domy v ulicích sajchanovově a uljanovově, kde nebyli bojovníci armády ičkerie(citation: the war in chechnya 1999)(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). domy uvnitř vyhořely a lidé, kteří se schovávali ve sklepech, přežili(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010).
+
+ochránci lidských práv z memorialu píší, že střelba bez rozlišování cílů byla po celou válku jedním z hlavních rysů počínání ruských vojáků a že bombardováním a ostřelováním nejvíc trpěli civilisté(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010). 25. ledna 1996 zvláštní zpravodaj osn pro mimosoudní popravy napsal ve zprávě pro komisi osn pro lidská práva, že ruští vojáci zabili tisíce občanů ičkerie, mimo jiné když úmyslně a bez rozlišování ostřelovali obytné čtvrti z těžkých zbraní a bombardovali je(citation: extrajudicial, summary or arbitrary executions. report by the special rapporteur, bacre waly ndiaye (e/cn.4/1996/4) 1996). není známo, kolik takových zločinů spáchala okupační vojska od září 1994 do srpna 1996.
+
+v srpnu 1996 ozbrojené síly ičkerie osvobodily groznyj od okupantů a donutily rusko zasednout k jednacímu stolu(citation: the war in chechnya 1999). 31. srpna 1996 byly v chasavjurtu podepsány mírové dohody (více: „fiktivní smlouvy“)(citation: хасавюртовские соглашения 1996). 31. prosince 1996 odešla z republiky poslední ruská vojska(citation: россия - чечня - цепь ошибок и преступлений. 1994—1996 2010)."
+                 data-people="Nochčiové (Čečenci)"
+                 data-groups="G0011"
+                 data-tools="S0010"
+                 data-date="1994-09-02 00:00:00+00:00" data-seen="Září 1994">
+            <summary>
+                <span class="dc-key dc-proc-y" data-people="Nochčiové (Čečenci)">1994–1996</span>
+                <span class="dc-proc-t">
+První rusko-čečenská válka                </span>
+                <span class="dc-proc-p">Nochčiové (Čečenci)</span>
+                <svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="dc-proc-body">
+                <p class="dc-proc-who">
+<span><a href="/cs/campaigns/C1193/" data-kind="campaign" data-id="C1193">První rusko-čečenská válka (1994–1996)</a></span> <span><a href="/cs/groups/G0011/" data-kind="group" data-id="G0011">Ruská federace</a></span> <span><a href="/cs/software/S0010/" data-kind="tool" data-id="S0010">Pravidelná armáda</a></span>                 </p>
+                <div class="proc-desc">
+                        <p>Na podzim 1994 Rusko napadlo Čečenskou republiku Ičkerii pod hlavičkou loutkové opozice a 11. prosince 1994 ruská armáda do republiky otevřeně vtrhla. Ruská vojska bombardovala a ostřelovala města Ičkerie a nerozlišovala přitom obytné domy od vojenských cílů<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p><p>Ruské letectvo shazovalo na Ičkerii neřízené bomby a kazetové bomby s kuličkami nebo jehlami<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Posádky ruských vrtulníků střílely na města a vesnice neřízenými raketami<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Okupační vojska ostřelovala obytné čtvrti z hlavňového dělostřelectva, minometů a salvových raketometů „Grad“ a „Uragan“, které nemohou vést mířenou palbu<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. V Grozném, hlavním městě Ičkerie, shazovali ruští vojáci na obytné domy s lidmi hlubinné bomby, jakými se potápějí ponorky. Taková bomba prorazí desítku betonových stropů a vybuchne uvnitř domu<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p><p>Okupanti ostřelovali tržiště a nemocnice<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Ruská vojska bombardovala vesnice před útokem, po zabrání i během „příměří“ s Ičkerií (více: „Falešné příměří“)<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p><p>Ruští letci bombardovali a dělostřelci ostřelovali města a vesnice Ičkerie po celou válku, od září 1994 do srpna 1996. 2. září 1994 ruští letci zasáhli raketami tři vesnice dvacet kilometrů od Grozného<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Dunlop J. B. Russia Confronts Chechnya: Roots of a Separatist Conflict. 1998." data-reference="Russia Confronts Chechnya: Roots of a Separatist Conflict 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/710" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-172). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-172) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1338" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. 23. listopadu letci ostřelovali drůbežárnu v Šali a zranili sedm čečenských civilistů<span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-227). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-227) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1339" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. 25. listopadu letci udeřili na letiště v Grozném a na obytné domy vedle něj a podle různých údajů zabili tři nebo šest lidí<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Литвиненко А., Фельштинский Ю. ФСБ взрывает Россию. 2002." data-reference="ФСБ взрывает Россию 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1087" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="AP Television News. Chechnya - Airport Attacked. 1994." data-reference="Chechnya - Airport Attacked 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1059" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. 26. listopadu, když ruští tankisté útočili na Groznyj, letci město ostřelovali. Podle údajů agentury Čečenpress zabili tankisté a letci 25 až 39 civilistů<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-228). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-228) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1158" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span><span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Игорев М. Покушение на Джохара Дудаева. 1994." data-reference="Покушение на Джохара Дудаева 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1424" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span><span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-197). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-197) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/2375" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. 29. listopadu letci ostřelovali raketami letiště a centrum Grozného a podle údajů Departementu státní bezpečnosti Ičkerie zabili 14 lidí<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-230). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-230) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1340" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span><span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-229). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-229) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1159" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>. 30. listopadu ruské letectvo dvakrát bombardovalo Groznyj a podle slov poradce prezidenta Ičkerie zabilo až 80 lidí<span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Литвиненко А., Фельштинский Ю. ФСБ взрывает Россию. 2002." data-reference="ФСБ взрывает Россию 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1087" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-231). 1994." data-reference="Daily Report: Central Eurasia (FBIS-SOV-94-231) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1415" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. 3. prosince 1994 ruský letec shodil bombu na pětipodlažní obytný dům v Argunu, městě východně od Grozného, ale bomba prorazila zeď a nevybuchla<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. 12. prosince ruští letci z vrtulníků a letadel bombardovali obytné čtvrti Dolinského, osady severozápadně od Grozného<span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Beda Media. Хроника первой российской войны в Чечне. 2026." data-reference="Хроника первой российской войны в Чечне 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/26" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 13. prosince letci ostřelovali čtyři auta s uprchlíky u vesnice Novyj Šaroj na západě Ičkerie a zabili tři uprchlíky<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>.</p><p>Od 18. prosince 1994 ruské letectvo bombardovalo Groznyj a od 19. prosince do útoku 31. prosince - každý den<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Velitel ruského vojenského letectva Dějněkin 21. března 1995 řekl v rozhovoru pro deník Moskovskij komsomolec, že do 29. prosince letci kvůli špatnému počasí nemohli nad městem používat bomby a rakety s laserovým nebo televizním naváděním. Ruští letci shazovali na město neřízené bomby skrz mraky z výšky pěti až sedmi kilometrů, kdy podle velitelových slov „zem není vůbec vidět“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. V lednu a únoru 1995 ruská vojska ostřelovala obytné čtvrti Grozného z hlavňového dělostřelectva a salvových raketometů a letci město bombardovali. Andrej Mironov, ruský ochránce lidských práv, který v Grozném prožil tři měsíce, v únoru 1996 v Moskvě vyprávěl veřejnému tribunálu ruské nadace Glasnosť: „A pak ostřelování skončí, vyjdeš z domu a vidíš: tady mrtvoly, tam mrtvoly. Leží tam staří lidé. Vedle sáňky, na sáňkách konev s vodou“. O jehlách, kterými okupanti plnili granáty a bomby, řekl ochránce lidských práv tribunálu: „Byl jimi zasypaný celý Groznyj. Tyto prvky se hodí jen k zasažení nechráněných lidí“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Ochránci lidských práv z Memorialu píší, že ruští letci vědomě bombardovali Groznyj bez míření a že takové údery nevyhnutelně zabíjely mnoho obyvatel města. Podle odhadu Pozorovatelské mise ruských lidskoprávních organizací zabili okupanti od prosince 1994 do března 1995 ve městě 25-29 tisíc civilistů (více: „Masové vraždění civilistů“)<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p><p>V noci na 21. prosince 1994 ruští dělostřelci zasáhli granátem dům v Novoarťomovu, vesnici u Grozného, a zabili pět dětí. Další dvě čečenské dívky z tohoto domu zemřely na následky zranění v nemocnici<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 24. prosince leželo v márnici Ústřední republikové nemocnice v Grozném 19 neidentifikovaných těl obyvatel města, které zabili ruští letci<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Od 26. do 28. prosince 1994 ruské letectvo bombardovalo asi 40 vesnic<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 29. prosince přivezli do márnice Ústřední republikové nemocnice těla dvou dětí, dvou žen a dalších čtyř lidí, které ruští dělostřelci zabili při ostřelování okrajů Grozného<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p><p>3. ledna 1995 ruští letci ostřelovali autobusovou zastávku u vesnice Staryje Atagi jižně od Grozného a zabili tam řidiče nákladního auta, které stálo vedle, a několik dalších lidí<span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia: Three Months of War in Chechnya. 1995." data-reference="Russia: Three Months of War in Chechnya 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/654" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. Téhož dne ruské letectvo shodilo kazetové bomby na bazar, nemocnici a trh s auty v Šali<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. Podle výpočtů ochránce lidských práv Andreje Mironova zabili letci jedinou bombou na trhu s auty 130 až 160 lidí<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996." data-reference="Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/986" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. 31. ledna dělostřelci ostřelovali Samašky a v Čapajevově ulici zabili čtyři lidi. 2. února dělostřelci zasáhli z minometu jeden dvůr v této ulici a ráno zabili ženu a 14letou dívku a odpoledne - tři lidi na pohřbu<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>. 11. nebo 12. března 1995 letci bombardovali Mozdockou ulici v Šali a zničili v ní 68 domů<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 22.-23. března posádka ruského vrtulníku ostřelovala nákladní auto s uprchlíky u vesnice Mesker-Jurt nedaleko Šali a zabila řidiče a spolujezdce<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 26. března posádky šesti ruských vrtulníků ostřelovaly raketami Samašky a těžce zranily čtyři lidi<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995." data-reference="Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/662" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>. 6. dubna dělostřelci ostřelovali z „Gradu“ a raketami Niki-Chitu, horskou vesnici na jihovýchodě Ičkerie, a zabili dvě čečenské děti<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Комиссия ООН по правам человека. Extrajudicial, summary or arbitrary executions. Report by the Special Rapporteur, Bacre Waly Ndiaye (E/CN.4/1996/4). 1996." data-reference="Extrajudicial, summary or arbitrary executions. Report by the Special Rapporteur, Bacre Waly Ndiaye (E/CN.4/1996/4) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/739" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span>. 24. dubna 1995 letci bombardovali Nožaj-Jurt, vesnici na jihovýchodě republiky, kde nebyli bojovníci armády Ičkerie, a zabili čtyři Čečence<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Комиссия ООН по правам человека. Extrajudicial, summary or arbitrary executions. Report by the Special Rapporteur, Bacre Waly Ndiaye (E/CN.4/1996/4). 1996." data-reference="Extrajudicial, summary or arbitrary executions. Report by the Special Rapporteur, Bacre Waly Ndiaye (E/CN.4/1996/4) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/739" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span><span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration. 1995." data-reference="Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/655" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>. Podle údajů mezinárodní organizace Lékaři bez hranic přivezli za 15 dní před 27. květnem 1995 do nemocnice v Šatoji, horské vesnici na jihu Ičkerie, 74 lidí, které zranili ruští letci<span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Binet L. War Crimes and Politics of Terror in Chechnya 1994-2004. MSF Speaks Out. 2014." data-reference="War Crimes and Politics of Terror in Chechnya 1994-2004. MSF Speaks Out 2014"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1381" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>. 8. října 1995 ruští letci bombardovali Rošni-Ču, vesnici jihozápadně od Grozného, a podle slov vesničanů zabili 28 lidí - čečenských civilistů a bojovníků armády Ičkerie<span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-95-199). 1995." data-reference="Daily Report: Central Eurasia (FBIS-SOV-95-199) 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1435" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Od 14. do 20. prosince 1995 ruská vojska ostřelovala a bombardovala obytné čtvrti, nemocnice a mešitu v Gudermesu, druhém největším městě Ičkerie<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Velitel okupačních vojsk Škirko uvedl 267 civilistů zabitých v Gudermesu<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/656" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span>.</p><p>Od 11. do 20. února 1996 ruská vojska ostřelovala Novogrozněnskij, osadu na východě Ičkerie, a podle údajů agentury Agence France-Presse zabila nejméně 50 čečenských civilistů<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Jaromír Štětina, zpravodaj české agentury Epicentrum, se na tiskové konferenci zeptal velitele okupační armády Tichomirova, zda generál ví o civilistech v osadě. Velitel novináři odpověděl: „Nemůžeme určit rozdíl mezi ozbrojencem [tak Rusové nazývali bojovníky Ozbrojených sil Ičkerie] a civilním obyvatelem“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Do prvních březnových dnů roku 1996 dělostřelci ničili vesnice Alleroj a Centoroj, kam byli obránci osady nuceni ustoupit, a v ostřelování pokračovali i poté, co odtud obránci odešli. Dělostřelci v těchto vesnicích zabili čečenské civilisty<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Od 3. do 9. března dělostřelci ostřelovali Sernovodsk, vesnici na západě Ičkerie, a zabili nejméně 45 civilistů<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Od 6. do 8. března, kdy Ozbrojené síly Ičkerie osvobodily větší část Grozného, ruská vojska ostřelovala obytné čtvrti města a po odchodu obránců ještě několik dní - jeho jižní čtvrti. Podle údajů ruské vojenské prokuratury zahynulo v Grozném ve dnech 6.-11. března 250 civilistů<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p><p>V noci na 14. března 1996 ruská vojska obklíčila Samašky, vesnici na západě Ičkerie, kde žilo asi 12 000 lidí. 15. března dali ruští vojáci Čečencům ve vesnici dvě hodiny na odchod před útokem a asi polovina z nich odejít nestihla (více: „Falešný koridor“). V 10:16 začala ruská vojska ostřelovat Samašky z obrněných transportérů, tanků, hlavňového dělostřelectva a minometů, z vrtulníků a letadel a Čečenci, kteří ve vesnici zůstali, se schovávali ve sklepech<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Viktor Kuročkin, poslanec ruského parlamentu, 24. dubna 1996 v Moskvě vyprávěl tribunálu Glasnosti: „Pracovalo tam osm nebo deset ‚Uraganů‘ [salvových raketometů] — a to je ta nejstrašnější zbraň pro obydlená místa“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Ochránce lidských práv Andrej Mironov byl 17. března ve Slepcovské, stanici v Ingušsku ovládaném Ruskem, a 20. dubna tribunálu vyprávěl: „Počítal jsem výbuchy. Nejdřív to byl jeden výbuch za sekundu, potom víc. Vesnice byla ostřelována asi šest dní. Z toho zhruba pět dní — jeden výbuch za sekundu nebo o něco častěji (1-2 výbuchy za sekundu), tedy nejméně 70 tisíc granátů za den“<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Do 19. března, kdy ruská vojska otevřela cestu z obklíčení, zničili okupanti v Samaškách téměř všechny domy<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Zdroje se rozcházejí v počtu čečenských civilistů, které okupanti ve vesnici během útoku zabili: 35 podle seznamu vesničanů<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>, nebo asi 600 podle slov lékařky, která v Samaškách léčila lidi<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p><p>28. března 1996 ruský letec shodil dvě bomby na Katyr-Jurt, vesnici jihozápadně od Grozného, a zabil devět lidí z rodiny Chažgirijevových, mezi nimi dvě těhotné ženy a čtyři děti<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. 3. a 4. dubna 1996 letci bombardovali Šalaži, vesnici jihozápadně od Grozného, a zabili tři Čečence<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. 25. dubna 1996 letci bombardovali Šali obklíčené ruskými vojsky, kde zůstávalo asi 50 tisíc civilistů<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Amnesty International. CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians under Russian bombardment - continued fear for safety of civilians in Shali (EUR 46/24/96). 1996." data-reference="CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians under Russian bombardment - continued fear for safety of civilians in Shali (EUR 46/24/96) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1395" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>. Letci zabili čečenské civilisty a zranili, jak řekl přednosta Šalinského okresu agentuře Interfax, 29 lidí<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Téhož dne ruské letectvo bombardovalo Čiški, horskou vesnici jižně od Grozného, a zabilo jednu Čečenku<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 7. května posádky pěti ruských vrtulníků udeřily na Urus-Martan, město jihozápadně od Grozného, a zabily na tržišti pět Čečenců<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-31') id="scite-ref-31-a" class="scite-citeref-number" title="RFE/RL Newsline. RFE/RL Newsline, 9 May 1996. 1996." data-reference="RFE/RL Newsline, 9 May 1996 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1278" target="_blank" data-hasqtip="30" aria-describedby="qtip-30">[31]</a></sup></span>. 10. a 12. května posádky vrtulníků město znovu ostřelovaly a pokaždé zabily jednoho člověka<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997." data-reference="Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/988" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>.</p><p>V červenci 1996 ruská vojska ostřelovala a bombardovala Gechi, vesnici jihozápadně od Grozného, a podle údajů deníku Izvestija zabila 19 čečenských civilistů<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-139). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-139) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1364" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Dělostřelci ostřelovali z „Gradu“ a „Uraganu“ Machkety, horskou vesnici Vedenského okresu na jihovýchodě Ičkerie, a do 15. července tam zabili 25 čečenských civilistů<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-139). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-139) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1364" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. 15. července posádky sedmi ruských vrtulníků zničily raketami šest domů ve vesnici Staryje Atagi (více: „Kolektivní tresty“)<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-33') id="scite-ref-33-a" class="scite-citeref-number" title="Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-137). 1996." data-reference="Daily Report: Central Eurasia (FBIS-SOV-96-137) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1363" target="_blank" data-hasqtip="32" aria-describedby="qtip-32">[33]</a></sup></span>. V červenci 1996 ruská vojska při ostřelování Darga, Belgatoje, Vedena a dalších vesnic Vedenského okresu zabila nejméně 30 Čečenců<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. Od 20. července do prvních srpnových dnů roku 1996 ruští letci nepřetržitě bombardovali vesnice pěti okresů na jihu republiky<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p><p>V srpnu 1996, když armáda Ičkerie zaútočila na okupanty v Grozném, ruští letci město bombardovali, přestože jim nízká oblačnost nedovolovala mířit<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Podle odhadu novinářů zabili okupanti v Grozném od 6. do 22. srpna 1996 asi 2000 civilních obyvatel města. Ochránci lidských práv z Memorialu píší, že přesné počty nikdo nevedl<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 7. srpna letci zničili chirurgické oddělení 4. městské nemocnice a zabili sedm zdravotníků<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 14. srpna posádka ruského vrtulníku pět kilometrů od Grozného ostřelovala osobní auta s civilisty a zabila nejméně čtyři lidi, mezi nimi dvě děti<span onclick=scrollToRef('scite-34') id="scite-ref-34-a" class="scite-citeref-number" title="Amnesty International. RUSSIAN FEDERATION - CHECHEN REPUBLIC: Civilians trapped in Grozny (EXTRA 127/96, EUR 46/36/96). 1996." data-reference="RUSSIAN FEDERATION - CHECHEN REPUBLIC: Civilians trapped in Grozny (EXTRA 127/96, EUR 46/36/96) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1273" target="_blank" data-hasqtip="33" aria-describedby="qtip-33">[34]</a></sup></span>. Téhož dne ruští letci bombardovali Komsomolskoje, vesnici severovýchodně od Grozného, a zabili devět Čečenců<span onclick=scrollToRef('scite-35') id="scite-ref-35-a" class="scite-citeref-number" title="Amnesty International. RUSSIAN FEDERATION - CHECHEN REPUBLIC: Civilians under bombardment in Komsomolskoye (EUR 46/37/96). 1996." data-reference="RUSSIAN FEDERATION - CHECHEN REPUBLIC: Civilians under bombardment in Komsomolskoye (EUR 46/37/96) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1274" target="_blank" data-hasqtip="34" aria-describedby="qtip-34">[35]</a></sup></span>. 17. srpna 1996 vojáci 101. brigády vnitřních vojsk ministerstva vnitra Ruska (předchůdci dnešní Rosgvardie) stříleli ze samopalů, kulometů obrněných vozidel a minometů na obytné domy u „15. městečka“, své základny v Grozném, a zabili čtyři lidi<span onclick=scrollToRef('scite-36') id="scite-ref-36-a" class="scite-citeref-number" title="Правозащитный центр «Мемориал». За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне. 1996." data-reference="За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/921" target="_blank" data-hasqtip="35" aria-describedby="qtip-35">[36]</a></sup></span>. Od 19. do 21. srpna ruští dělostřelci ostřelovali v Grozném Černorečje, jižní část města<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>, Gribojedovovu ulici<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span> a náměstí Minutka<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span> a 20. srpna vypálili na město 60 raket „Gradu“<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. V Černorečji 19. srpna dělostřelci zabili starší ženu<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 21. srpna letci shodili z velké výšky zápalné bomby na pětipodlažní domy v ulicích Sajchanovově a Uljanovově, kde nebyli bojovníci armády Ičkerie<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Domy uvnitř vyhořely a lidé, kteří se schovávali ve sklepech, přežili<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p><p>Ochránci lidských práv z Memorialu píší, že střelba bez rozlišování cílů byla po celou válku jedním z hlavních rysů počínání ruských vojáků a že bombardováním a ostřelováním nejvíc trpěli civilisté<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. 25. ledna 1996 zvláštní zpravodaj OSN pro mimosoudní popravy napsal ve zprávě pro Komisi OSN pro lidská práva, že ruští vojáci zabili tisíce občanů Ičkerie, mimo jiné když úmyslně a bez rozlišování ostřelovali obytné čtvrti z těžkých zbraní a bombardovali je<span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Комиссия ООН по правам человека. Extrajudicial, summary or arbitrary executions. Report by the Special Rapporteur, Bacre Waly Ndiaye (E/CN.4/1996/4). 1996." data-reference="Extrajudicial, summary or arbitrary executions. Report by the Special Rapporteur, Bacre Waly Ndiaye (E/CN.4/1996/4) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/739" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span>. Není známo, kolik takových zločinů spáchala okupační vojska od září 1994 do srpna 1996.</p><p>V srpnu 1996 Ozbrojené síly Ičkerie osvobodily Groznyj od okupantů a donutily Rusko zasednout k jednacímu stolu<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Knezys S., Sedlickas R. The War in Chechnya. 1999." data-reference="The War in Chechnya 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/1127" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. 31. srpna 1996 byly v Chasavjurtu podepsány mírové dohody (více: „Fiktivní smlouvy“)<span onclick=scrollToRef('scite-37') id="scite-ref-37-a" class="scite-citeref-number" title="Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996." data-reference="Хасавюртовские соглашения 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/661" target="_blank" data-hasqtip="36" aria-describedby="qtip-36">[37]</a></sup></span>. 31. prosince 1996 odešla z republiky poslední ruská vojska<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/en/27" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>.</p>
+
+                </div>
+                <p class="dc-proc-more proc-addr"><a href="/cs/procedures/C1193.T0165/">Stránka procedury<span aria-hidden="true"> →</span></a><span class="dc-id">C1193.T0165</span></p>
+            </div>
+        </details>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+</div>
+<!--search-skip-end-->
+
+</section>
+
+  <!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sousední stránky">
+  <p class="dc-next-label"><a href="/cs/tactics/TA0004/">Oslabení obrany</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/cs/techniques/T0104/"><span aria-hidden="true">←</span>Masové vraždění civilistů</a><a class="dc-nb dc-nb--next" href="/cs/techniques/T0021/"><span aria-hidden="true">→</span>Neutralizace opozice</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+        <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/en/479" target="_blank">
+                        Орсаханов А. Р., Садаев С. В. О подготовке к операции по разоружению и борьбе с бандитизмом в Чечне. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/en/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/en/257" target="_blank">
+                        Жупикова Е. Ф. К вопросу о разоружении Чечни в 1920-1925 годах. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/en/259" target="_blank">
+                        Эльбуздукаева Т. У. Хроника первого разоружения Чечни. 2015.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/en/481" target="_blank">
+                        Дахо А. А. Из архива Дахо Джанхотова: ведомость приема-передачи уголовных дел как исторический документ. 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/en/477" target="_blank">
+                        Лашков А. Ю. 1925 год: спецоперация Красной армии. 2000.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/en/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/en/986" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Война в Чечне: Международный трибунал: Материалы опроса свидетелей: Первая сессия. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/en/988" target="_blank">
+                        Международный неправительственный трибунал по делу о преступлениях против человечности и военных преступлениях в Чеченской Республике. Комитет обвинителей. Материалы опроса свидетелей. Вторая сессия. Москва, 20-24 апреля 1996 года. Дополнительные слушания. Третья сессия. Прага, 24-26 мая 1996 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/en/710" target="_blank">
+                        Dunlop J. B. Russia Confronts Chechnya: Roots of a Separatist Conflict. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/en/1338" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-172). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/en/1339" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-227). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/en/1087" target="_blank">
+                        Литвиненко А., Фельштинский Ю. ФСБ взрывает Россию. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/en/1059" target="_blank">
+                        AP Television News. Chechnya - Airport Attacked. 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/en/1158" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-228). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/en/1424" target="_blank">
+                        Игорев М. Покушение на Джохара Дудаева. 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/en/2375" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-197). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/en/1340" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-230). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/en/1159" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-229). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/en/1415" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-94-231). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/en/26" target="_blank">
+                        Beda Media. Хроника первой российской войны в Чечне. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/en/654" target="_blank">
+                        Human Rights Watch/Helsinki. Russia: Three Months of War in Chechnya. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/en/662" target="_blank">
+                        Блинушов А., Гурьянов А., Орлов О. П., Рачинский Я., Соколов А. Всеми имеющимися средствами… Результаты независимого расследования Наблюдательной миссии правозащитных общественных организаций в зоне вооруженного конфликта в Чечне. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/en/739" target="_blank">
+                        Комиссия ООН по правам человека. Extrajudicial, summary or arbitrary executions. Report by the Special Rapporteur, Bacre Waly Ndiaye (E/CN.4/1996/4). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/en/655" target="_blank">
+                        Human Rights Watch/Helsinki. Russia: Partisan War in Chechnya on the Eve of the World War II Commemoration. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/en/1381" target="_blank">
+                        Binet L. War Crimes and Politics of Terror in Chechnya 1994-2004. MSF Speaks Out. 2014.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/en/1435" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-95-199). 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-28" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-28" href="https://archive.decolonial.ist/en/656" target="_blank">
+                        Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-29" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-29" href="https://archive.decolonial.ist/en/1127" target="_blank">
+                        Knezys S., Sedlickas R. The War in Chechnya. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-30" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-30" href="https://archive.decolonial.ist/en/1395" target="_blank">
+                        Amnesty International. CHECHEN REPUBLIC - RUSSIAN FEDERATION: Civilians under Russian bombardment - continued fear for safety of civilians in Shali (EUR 46/24/96). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-31" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-31" href="https://archive.decolonial.ist/en/1278" target="_blank">
+                        RFE/RL Newsline. RFE/RL Newsline, 9 May 1996. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-32" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-32" href="https://archive.decolonial.ist/en/1364" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-139). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-33" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-33" href="https://archive.decolonial.ist/en/1363" target="_blank">
+                        Foreign Broadcast Information Service. Daily Report: Central Eurasia (FBIS-SOV-96-137). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-34" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-34" href="https://archive.decolonial.ist/en/1273" target="_blank">
+                        Amnesty International. RUSSIAN FEDERATION - CHECHEN REPUBLIC: Civilians trapped in Grozny (EXTRA 127/96, EUR 46/36/96). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-35" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-35" href="https://archive.decolonial.ist/en/1274" target="_blank">
+                        Amnesty International. RUSSIAN FEDERATION - CHECHEN REPUBLIC: Civilians under bombardment in Komsomolskoye (EUR 46/37/96). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-36" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-36" href="https://archive.decolonial.ist/en/921" target="_blank">
+                        Правозащитный центр «Мемориал». За спинами мирных жителей. Захват заложников и использование гражданского населения в качестве «живого щита» федеральными войсками России в ходе вооруженного конфликта в Чечне. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-37" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-37" href="https://archive.decolonial.ist/en/661" target="_blank">
+                        Совместное заявление и Принципы определения основ взаимоотношений между Российской Федерацией и Чеченской Республикой. Хасавюртовские соглашения. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 24. září 2026</span> <span>verze 1.1</span> <span>Přispěvatelé: decolonial.ist project</span>   <a href="&#47;en/go/tg/T0165" data-test-ignore="true">Diskutovat na Telegramu</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/techniques/T0165.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<!--SCRIPTS-->
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-techniques.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

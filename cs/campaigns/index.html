@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/campaigns/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/campaigns/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/campaigns/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/campaigns/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/campaigns/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/campaigns/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/campaigns/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Kampaně | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/campaigns/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Kampaně | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/campaigns/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/campaigns/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/campaigns/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/campaigns/" lang="en" data-lang-switch="en">en</a><a href="&#47;campaigns/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/" aria-current="page">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/matrices/">Matice</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/" aria-current="page">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v listopadu 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+<h1>Kampaně<span class="dc-num" id="campListCount">178</span></h1>
+<p class="dc-lead">Kampaň spojuje konkrétního aktéra, nástroje a techniky, které používal proti konkrétnímu původnímu národu v určitém historickém období. Níže jsou kampaně vypsány s možností filtrování podle národů postižených ruskou agresí.</p>
+
+<section class="dc-top-list">
+  <div class="dc-list" data-count="campListCount">
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Hledat v seznamu" aria-label="Hledat v seznamu"></label>
+  <button type="button" class="dc-sort" data-oldest="od nejstarších" data-newest="od nejnovějších"><span class="dc-sort-l">Řazení:</span> <span class="dc-sort-v">od nejstarších</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+    <div class="dc-peoples" data-all="Všechny národy"></div>
+    <div class="dc-rows">
+      <a class="dc-row" href="/cs/campaigns/C1104/" data-row
+         data-search="náboženské pomezí a fabrikace historického práva (1550–1721) c1104"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1550-01-01 00:00:00+00:00" data-end="1721-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1550–1721</span><span class="dc-row-t">Náboženské pomezí a fabrikace historického práva</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1105/" data-row
+         data-search="založení prvního předmostí na řece sunže (1567) c1105"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1567-01-01 00:00:00+00:00" data-end="1567-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1567</span><span class="dc-row-t">Založení prvního předmostí na řece Sunže</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1109/" data-row
+         data-search="cyklická obnova a likvidace opevnění na řece sunže (1571–1653) c1109"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1571-01-01 00:00:00+00:00" data-end="1653-01-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1571–1653</span><span class="dc-row-t">Cyklická obnova a likvidace opevnění na řece Sunže</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1112/" data-row
+         data-search="začátek politického podřizování nochčiů (1588–1591) c1112"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1588-01-01 00:00:00+00:00" data-end="1591-01-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1588–1591</span><span class="dc-row-t">Začátek politického podřizování Nochčiů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1110/" data-row
+         data-search="založení a opevnění těrského města (1588–1623) c1110"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1588-01-01 00:00:00+00:00" data-end="1623-01-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1588–1623</span><span class="dc-row-t">Založení a opevnění Těrského města</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1114/" data-row
+         data-search="zbavení nochčiů subjektivity a zavedení cizí správy (1614–1616) c1114"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1614-01-01 00:00:00+00:00" data-end="1616-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1614–1616</span><span class="dc-row-t">Zbavení Nochčiů subjektivity a zavedení cizí správy</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1120/" data-row
+         data-search="trestná výprava a zpustošení horských společenství nochčiů (1617–1618) c1120"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1617-01-01 00:00:00+00:00" data-end="1618-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1617–1618</span><span class="dc-row-t">Trestná výprava a zpustošení horských společenství Nochčiů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1115/" data-row
+         data-search="hospodářské vykořisťování a vytváření závislosti nochčiů (1617–1622) c1115"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1617-01-01 00:00:00+00:00" data-end="1622-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1617–1622</span><span class="dc-row-t">Hospodářské vykořisťování a vytváření závislosti Nochčiů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1116/" data-row
+         data-search="využívání nochčiů ve vojenských výpravách, intervence a uvalení jasaku (1626–1628) c1116"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1626-01-01 00:00:00+00:00" data-end="1628-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1626–1628</span><span class="dc-row-t">Využívání Nochčiů ve vojenských výpravách, intervence a uvalení jasaku</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1117/" data-row
+         data-search="policejní evidence a omezení usídlování (1631–1640) c1117"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1631-01-01 00:00:00+00:00" data-end="1640-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1631–1640</span><span class="dc-row-t">Policejní evidence a omezení usídlování</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1107/" data-row
+         data-search="podplácení elit, nucení k poddanství a braní amanátů (1645–1658) c1107"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1645-01-01 00:00:00+00:00" data-end="1658-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1645–1658</span><span class="dc-row-t">Podplácení elit, nucení k poddanství a braní amanátů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0001/" data-row
+         data-search="perejaslavská rada (1654) c0001"
+         data-people="Ukrajinci"
+         data-date="1654-01-01 00:00:00+00:00" data-end="1654-01-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1654</span><span class="dc-row-t">Perejaslavská rada</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0002/" data-row
+         data-search="vilenské příměří (1656) c0002"
+         data-people="Ukrajinci"
+         data-date="1656-10-01 00:00:00+00:00" data-end="1656-11-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1656</span><span class="dc-row-t">Vilenské příměří</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1119/" data-row
+         data-search="komplexní průzkum území a pokus o nucení k poddanství (1658–1660) c1119"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1658-01-01 00:00:00+00:00" data-end="1660-01-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1658–1660</span><span class="dc-row-t">Komplexní průzkum území a pokus o nucení k poddanství</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0003/" data-row
+         data-search="moskevsko-ukrajinská válka (1658–1659) c0003"
+         data-people="Ukrajinci"
+         data-date="1658-09-01 00:00:00+00:00" data-end="1659-10-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1658–1659</span><span class="dc-row-t">Moskevsko-ukrajinská válka</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0004/" data-row
+         data-search="perejaslavské články (1659) c0004"
+         data-people="Ukrajinci"
+         data-date="1659-10-01 00:00:00+00:00" data-end="1659-10-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1659</span><span class="dc-row-t">Perejaslavské články</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1122/" data-row
+         data-search="zavedení cizí správy a mobilizace nochčiů do krymských tažení (1661–1676) c1122"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1661-01-01 00:00:00+00:00" data-end="1676-01-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1661–1676</span><span class="dc-row-t">Zavedení cizí správy a mobilizace Nochčiů do krymských tažení</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0023/" data-row
+         data-search="zřízení maloruského prikazu (1663) c0023"
+         data-people="Ukrajinci"
+         data-date="1663-01-01 00:00:00+00:00" data-end="1663-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1663</span><span class="dc-row-t">Zřízení Maloruského prikazu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0024/" data-row
+         data-search="moskevské články ivana brjuchoveckého (1665) c0024"
+         data-people="Ukrajinci"
+         data-date="1665-09-01 00:00:00+00:00" data-end="1665-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1665</span><span class="dc-row-t">Moskevské články Ivana Brjuchoveckého</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0005/" data-row
+         data-search="andrušovské příměří (1667) c0005"
+         data-people="Ukrajinci"
+         data-date="1667-01-01 00:00:00+00:00" data-end="1667-01-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1667</span><span class="dc-row-t">Andrušovské příměří</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0025/" data-row
+         data-search="konotopské články ivana samojlovyče (1672) c0025"
+         data-people="Ukrajinci"
+         data-date="1672-06-01 00:00:00+00:00" data-end="1672-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1672</span><span class="dc-row-t">Konotopské články Ivana Samojlovyče</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0006/" data-row
+         data-search="vydání „synopsis“ (1674) c0006"
+         data-people="Ukrajinci"
+         data-date="1674-01-01 00:00:00+00:00" data-end="1674-01-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1674</span><span class="dc-row-t">Vydání „Synopsis“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1123/" data-row
+         data-search="nucená mobilizace nochčiů do rusko-turecké války (1677–1679) c1123"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1677-01-01 00:00:00+00:00" data-end="1679-01-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1677–1679</span><span class="dc-row-t">Nucená mobilizace Nochčiů do rusko-turecké války</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0008/" data-row
+         data-search="anexe kyjevské metropolie moskevským patriarchátem (1685–1690) c0008"
+         data-people="Ukrajinci"
+         data-date="1685-01-01 00:00:00+00:00" data-end="1686-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1685–1690</span><span class="dc-row-t">Anexe Kyjevské metropolie Moskevským patriarchátem</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0009/" data-row
+         data-search="„věčný mír“ s polskem (1686) c0009"
+         data-people="Ukrajinci"
+         data-date="1686-01-01 00:00:00+00:00" data-end="1686-05-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1686</span><span class="dc-row-t">„Věčný mír“ s Polskem</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0007/" data-row
+         data-search="kolomacké články (1687) c0007"
+         data-people="Ukrajinci"
+         data-date="1687-01-01 00:00:00+00:00" data-end="1687-01-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1687</span><span class="dc-row-t">Kolomacké články</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1124/" data-row
+         data-search="trestné nájezdy a hospodářské škrcení nochčiů (1691–1700) c1124"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1691-01-01 00:00:00+00:00" data-end="1700-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1691–1700</span><span class="dc-row-t">Trestné nájezdy a hospodářské škrcení Nochčiů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0010/" data-row
+         data-search="azovská tažení a stavba pevností (1695–1700) c0010"
+         data-people="Ukrajinci"
+         data-date="1695-01-01 00:00:00+00:00" data-end="1700-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1695–1700</span><span class="dc-row-t">Azovská tažení a stavba pevností</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0026/" data-row
+         data-search="likvidace kozáctva v pravobřežní ukrajině (1699) c0026"
+         data-people="Ukrajinci"
+         data-date="1699-01-01 00:00:00+00:00" data-end="1699-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1699</span><span class="dc-row-t">Likvidace kozáctva v Pravobřežní Ukrajině</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0011/" data-row
+         data-search="integrační reformy petra i. a severní válka (1700–1708) c0011"
+         data-people="Ukrajinci"
+         data-date="1700-01-01 00:00:00+00:00" data-end="1708-10-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1700–1708</span><span class="dc-row-t">Integrační reformy Petra I. a severní válka</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0017/" data-row
+         data-search="nucená práce na imperiálních stavbách: ladožský kanál (1704–1725) c0017"
+         data-people="Ukrajinci"
+         data-date="1704-01-01 00:00:00+00:00" data-end="1725-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1704–1725</span><span class="dc-row-t">Nucená práce na imperiálních stavbách: Ladožský kanál</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1126/" data-row
+         data-search="potlačení povstání murata kučukova a teror proti původnímu obyvatelstvu (1708) c1126"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1708-01-01 00:00:00+00:00" data-end="1708-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1708</span><span class="dc-row-t">Potlačení povstání Murata Kučukova a teror proti původnímu obyvatelstvu</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0012/" data-row
+         data-search="přechod mazepy na stranu švédska a baturynský masakr (1708) c0012"
+         data-people="Ukrajinci"
+         data-date="1708-10-01 00:00:00+00:00" data-end="1708-11-02 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1708</span><span class="dc-row-t">Přechod Mazepy na stranu Švédska a baturynský masakr</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0013/" data-row
+         data-search="lebedynské popravy (1708–1709) c0013"
+         data-people="Ukrajinci"
+         data-date="1708-11-01 00:00:00+00:00" data-end="1709-01-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1708–1709</span><span class="dc-row-t">Lebedynské popravy</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0014/" data-row
+         data-search="likvidace záporožské siče (1709) c0014"
+         data-people="Ukrajinci"
+         data-date="1709-01-01 00:00:00+00:00" data-end="1709-05-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1709</span><span class="dc-row-t">Likvidace Záporožské Siče</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0015/" data-row
+         data-search="bitva u poltavy a konečné rozdrcení hetmanátu (1709) c0015"
+         data-people="Ukrajinci"
+         data-date="1709-06-01 00:00:00+00:00" data-end="1709-07-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1709</span><span class="dc-row-t">Bitva u Poltavy a konečné rozdrcení Hetmanátu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0016/" data-row
+         data-search="rešetylivské články (1709) c0016"
+         data-people="Ukrajinci"
+         data-date="1709-07-01 00:00:00+00:00" data-end="1709-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1709</span><span class="dc-row-t">Rešetylivské články</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0027/" data-row
+         data-search="tažení pylypa orlyka na pravobřeží (1711) c0027"
+         data-people="Ukrajinci"
+         data-date="1711-01-01 00:00:00+00:00" data-end="1711-05-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1711</span><span class="dc-row-t">Tažení Pylypa Orlyka na Pravobřeží</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1127/" data-row
+         data-search="posílení pohraniční linie a průzkum zdrojů (1711–1717) c1127"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1711-01-01 00:00:00+00:00" data-end="1717-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1711–1717</span><span class="dc-row-t">Posílení pohraniční linie a průzkum zdrojů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0042/" data-row
+         data-search="zničení archivů kyjevskopečerské lávry (1718) c0042"
+         data-people="Ukrajinci"
+         data-date="1718-01-01 00:00:00+00:00" data-end="1718-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1718</span><span class="dc-row-t">Zničení archivů Kyjevskopečerské lávry</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1128/" data-row
+         data-search="loupežné výpravy kozáků a spojeneckých knížat (1718–1721) c1128"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1718-01-01 00:00:00+00:00" data-end="1721-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1718–1721</span><span class="dc-row-t">Loupežné výpravy kozáků a spojeneckých knížat</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0043/" data-row
+         data-search="zákaz ukrajinského knihtisku (1720) c0043"
+         data-people="Ukrajinci"
+         data-date="1720-01-01 00:00:00+00:00" data-end="1720-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1720</span><span class="dc-row-t">Zákaz ukrajinského knihtisku</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1108/" data-row
+         data-search="vnucování obrazu zaostalosti a „civilizační“ mise (1721 – první desetiletí 19. století) c1108"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1721-01-01 00:00:00+00:00" data-end="1799-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1721</span><span class="dc-row-t">Vnucování obrazu zaostalosti a „civilizační“ mise</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1129/" data-row
+         data-search="potlačení povstání, vojenská intervence a nucené stvrzení poddanství (1722) c1129"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1722-01-01 00:00:00+00:00" data-end="1722-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1722</span><span class="dc-row-t">Potlačení povstání, vojenská intervence a nucené stvrzení poddanství</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0018/" data-row
+         data-search="případ pavla polubotka (1723) c0018"
+         data-people="Ukrajinci"
+         data-date="1722-01-01 00:00:00+00:00" data-end="1724-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1723</span><span class="dc-row-t">Případ Pavla Polubotka</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1130/" data-row
+         data-search="stavba pevnosti svatého kříže a nucené přesídlení (1722–1724) c1130"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1722-09-01 00:00:00+00:00" data-end="1724-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1722–1724</span><span class="dc-row-t">Stavba pevnosti Svatého Kříže a nucené přesídlení</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1131/" data-row
+         data-search="hospodářská diskriminace a průzkum území (1726–1728) c1131"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1726-01-01 00:00:00+00:00" data-end="1728-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1726–1728</span><span class="dc-row-t">Hospodářská diskriminace a průzkum území</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0028/" data-row
+         data-search="rozhodné body (1728) c0028"
+         data-people="Ukrajinci"
+         data-date="1728-01-01 00:00:00+00:00" data-end="1728-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1728</span><span class="dc-row-t">Rozhodné body</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1132/" data-row
+         data-search="ozbrojené povstání na rovině, výprava generála douglase a rozdrcení trestného oddílu plukovníka kocha (1732) c1132"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1732-01-01 00:00:00+00:00" data-end="1732-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1732</span><span class="dc-row-t">Ozbrojené povstání na rovině, výprava generála Douglase a rozdrcení trestného oddílu plukovníka Kocha</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0029/" data-row
+         data-search="správa hetmanské vlády a lubenská smlouva (1734–1750) c0029"
+         data-people="Ukrajinci"
+         data-date="1734-01-01 00:00:00+00:00" data-end="1750-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1734–1750</span><span class="dc-row-t">Správa hetmanské vlády a lubenská smlouva</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1133/" data-row
+         data-search="podplácení šlechty a institucionalizace systému rukojmí (1735) c1133"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1735-01-01 00:00:00+00:00" data-end="1735-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1735</span><span class="dc-row-t">Podplácení šlechty a institucionalizace systému rukojmí</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1134/" data-row
+         data-search="stavba opevněných stanic, usazování kozáků na hranicích a držení rukojmí (1736–1740) c1134"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1736-01-01 00:00:00+00:00" data-end="1740-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1736–1740</span><span class="dc-row-t">Stavba opevněných stanic, usazování kozáků na hranicích a držení rukojmí</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1135/" data-row
+         data-search="rozšíření systému podplácení a nucení horských společenství k poddanství (1741–1748) c1135"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1741-01-01 00:00:00+00:00" data-end="1748-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1741–1748</span><span class="dc-row-t">Rozšíření systému podplácení a nucení horských společenství k poddanství</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0030/" data-row
+         data-search="likvidace instituce hetmanství a druhé maloruské kolegium (1764) c0030"
+         data-people="Ukrajinci"
+         data-date="1764-11-10 00:00:00+00:00" data-end="1764-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1764</span><span class="dc-row-t">Likvidace instituce hetmanství a druhé Maloruské kolegium</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0031/" data-row
+         data-search="zrušení kozáckého zřízení ve slobodské ukrajině (1765) c0031"
+         data-people="Ukrajinci"
+         data-date="1765-01-01 00:00:00+00:00" data-end="1765-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1765</span><span class="dc-row-t">Zrušení kozáckého zřízení ve Slobodské Ukrajině</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0032/" data-row
+         data-search="rusko-turecká válka a kučuk-kajnardžská smlouva (1768–1774) c0032"
+         data-people="Ukrajinci"
+         data-date="1768-01-01 00:00:00+00:00" data-end="1774-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1768–1774</span><span class="dc-row-t">Rusko-turecká válka a kučuk-kajnardžská smlouva</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0044/" data-row
+         data-search="rusifikace vzdělávání a náboženství (1769–1786) c0044"
+         data-people="Ukrajinci"
+         data-date="1769-01-01 00:00:00+00:00" data-end="1786-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1769–1786</span><span class="dc-row-t">Rusifikace vzdělávání a náboženství</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0033/" data-row
+         data-search="vojenská likvidace záporožské siče (1775) c0033"
+         data-people="Ukrajinci"
+         data-date="1775-05-04 00:00:00+00:00" data-end="1775-08-14 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1775</span><span class="dc-row-t">Vojenská likvidace Záporožské Siče</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0034/" data-row
+         data-search="administrativní demontáž a znevolnění levobřeží (1781–1786) c0034"
+         data-people="Ukrajinci"
+         data-date="1781-01-01 00:00:00+00:00" data-end="1786-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1781–1786</span><span class="dc-row-t">Administrativní demontáž a znevolnění Levobřeží</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0035/" data-row
+         data-search="vojenská anexe krymského chanátu (1783) c0035"
+         data-people="Ukrajinci"
+         data-date="1783-04-08 00:00:00+00:00" data-end="1783-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1783</span><span class="dc-row-t">Vojenská anexe Krymského chanátu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0036/" data-row
+         data-search="zřízení „pásma osídlení“ (1791) c0036"
+         data-people="Ukrajinci"
+         data-date="1791-01-01 00:00:00+00:00" data-end="1791-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1791</span><span class="dc-row-t">Zřízení „pásma osídlení“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0037/" data-row
+         data-search="druhé a třetí dělení republiky obou národů (1793–1795) c0037"
+         data-people="Ukrajinci"
+         data-date="1793-01-01 00:00:00+00:00" data-end="1795-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1793–1795</span><span class="dc-row-t">Druhé a třetí dělení Republiky obou národů</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1106/" data-row
+         data-search="propagandistická inverze rolí a dehumanizace (1800–1864) c1106"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1800-01-01 00:00:00+00:00" data-end="1864-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1800–1864</span><span class="dc-row-t">Propagandistická inverze rolí a dehumanizace</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0038/" data-row
+         data-search="zřízení maloruské generální gubernie (1801–1811) c0038"
+         data-people="Ukrajinci"
+         data-date="1801-01-01 00:00:00+00:00" data-end="1811-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1801–1811</span><span class="dc-row-t">Zřízení Maloruské generální gubernie</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1139/" data-row
+         data-search="neúspěšný pokus o podplacení staršinů nochčiů hospodářskými sliby výměnou za poddanství (1806) c1139"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1806-01-01 00:00:00+00:00" data-end="1806-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1806</span><span class="dc-row-t">Neúspěšný pokus o podplacení staršinů Nochčiů hospodářskými sliby výměnou za poddanství</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0039/" data-row
+         data-search="rusko-turecká válka a anexe besarábie (1806–1812) c0039"
+         data-people="Ukrajinci"
+         data-date="1806-01-01 00:00:00+00:00" data-end="1812-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1806–1812</span><span class="dc-row-t">Rusko-turecká válka a anexe Besarábie</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1140/" data-row
+         data-search="trestná výprava bulgakova: zpustošení čečenských vesnic a nucení k poddanství (1807) c1140"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1807-01-01 00:00:00+00:00" data-end="1807-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1807</span><span class="dc-row-t">Trestná výprava Bulgakova: zpustošení čečenských vesnic a nucení k poddanství</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1141/" data-row
+         data-search="uchycení se v čečensku: podplácení staršinů, hospodářská kontrola a štvaní sousedů proti sobě (1809-1811) c1141"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1809-01-01 00:00:00+00:00" data-end="1811-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1809–1811</span><span class="dc-row-t">Uchycení se v Čečensku: podplácení staršinů, hospodářská kontrola a štvaní sousedů proti sobě</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0040/" data-row
+         data-search="válka s napoleonem: nucená mobilizace a podvod (1812) c0040"
+         data-people="Ukrajinci"
+         data-date="1812-01-01 00:00:00+00:00" data-end="1812-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1812</span><span class="dc-row-t">Válka s Napoleonem: nucená mobilizace a podvod</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1142/" data-row
+         data-search="trestné zpustošení vesnic nochčiů na sunže a štvaní sousedních národů proti nim za rtiščeva (1813-1816) c1142"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1813-01-01 00:00:00+00:00" data-end="1816-03-11 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1813–1816</span><span class="dc-row-t">Trestné zpustošení vesnic Nochčiů na Sunže a štvaní sousedních národů proti nim za Rtiščeva</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0058/" data-row
+         data-search="potlačení hajdamáckého povstání ustyma karmaljuka (do roku 1835) c0058"
+         data-people="Ukrajinci"
+         data-date="1813-01-01 00:00:00+00:00" data-end="1835-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1835</span><span class="dc-row-t">Potlačení hajdamáckého povstání Ustyma Karmaljuka</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1021/" data-row
+         data-search="zničení vesnic nochčiů na sunže a stavba pevnosti groznaja na jejich místě (1817–1818) c1021"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1817-01-01 00:00:00+00:00" data-end="1818-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1817–1818</span><span class="dc-row-t">Zničení vesnic Nochčiů na Sunže a stavba pevnosti Groznaja na jejich místě</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0041/" data-row
+         data-search="zavedení vojenských osad a likvidace zadunajské siče (1817–1828) c0041"
+         data-people="Ukrajinci"
+         data-date="1817-01-01 00:00:00+00:00" data-end="1828-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1817–1828</span><span class="dc-row-t">Zavedení vojenských osad a likvidace Zadunajské Siče</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1136/" data-row
+         data-search="vykořisťování vesnice solža (sunženskaja) jako základny zdrojů a její trestné zpustošení za ozbrojený odpor nochčiů (1818) c1136"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1818-09-01 00:00:00+00:00" data-end="1818-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1818</span><span class="dc-row-t">Vykořisťování vesnice Solža (Sunženskaja) jako základny zdrojů a její trestné zpustošení za ozbrojený odpor Nochčiů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1143/" data-row
+         data-search="exemplární zničení aulu dadi-jurt a stavba pevnosti vnězapnaja k vytlačení nochčiů z kumycké roviny (1819) c1143"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1819-07-18 00:00:00+00:00" data-end="1819-09-15 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1819</span><span class="dc-row-t">Exemplární zničení aulu Dadi-Jurt a stavba pevnosti Vnězapnaja k vytlačení Nochčiů z Kumycké roviny</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1144/" data-row
+         data-search="zpustošení kačkalykských vesnic nochčiů a vytlačení obyvatel za hory po dadi-jurtském teroru (1819) c1144"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1819-09-30 00:00:00+00:00" data-end="1819-10-05 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1819</span><span class="dc-row-t">Zpustošení kačkalykských vesnic Nochčiů a vytlačení obyvatel za hory po dadi-jurtském teroru</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1145/" data-row
+         data-search="noční útok na aul topli, vypálení germenčuku a nucení nochčiů ke kácení vlastních lesů (1820) c1145"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1820-03-06 00:00:00+00:00" data-end="1820-09-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1820</span><span class="dc-row-t">Noční útok na aul Topli, vypálení Germenčuku a nucení Nochčiů ke kácení vlastních lesů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1146/" data-row
+         data-search="potlačení povstání nochčiů: zpustošení vesnic a nucené kácení lesů grekovem (1821-1822) c1146"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1821-03-01 00:00:00+00:00" data-end="1822-02-04 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1821–1822</span><span class="dc-row-t">Potlačení povstání Nochčiů: zpustošení vesnic a nucené kácení lesů Grekovem</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1147/" data-row
+         data-search="masová vražda staršinů svolaných k exemplárnímu potrestání v gerzel-aulu (1825) c1147"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1825-07-18 00:00:00+00:00" data-end="1825-07-18 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1825</span><span class="dc-row-t">Masová vražda staršinů svolaných k exemplárnímu potrestání v Gerzel-aulu</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1149/" data-row
+         data-search="zničení aulu uprchlíků uzeni-jurt, vymáhání rukojmí od geldigenu a zajetí obyvatel samašek při žních (1826-1827) c1149"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1826-01-01 00:00:00+00:00" data-end="1827-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1826–1827</span><span class="dc-row-t">Zničení aulu uprchlíků Uzeni-Jurt, vymáhání rukojmí od Geldigenu a zajetí obyvatel Samašek při žních</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1148/" data-row
+         data-search="zpustošení rovinných vesnic nochčiů při trestné výpravě jermolova (1826) c1148"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1826-01-26 00:00:00+00:00" data-end="1826-05-18 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1826</span><span class="dc-row-t">Zpustošení rovinných vesnic Nochčiů při trestné výpravě Jermolova</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1150/" data-row
+         data-search="oklamání a násilné zadržování bejbulata tajmijeva paskevičem, rozštěpení čečenska na frakce a nucení k přísaze (1828-1829) c1150"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1828-01-01 00:00:00+00:00" data-end="1829-11-21 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1828–1829</span><span class="dc-row-t">Oklamání a násilné zadržování Bejbulata Tajmijeva Paskevičem, rozštěpení Čečenska na frakce a nucení k přísaze</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0056/" data-row
+         data-search="potlačení šebelynského povstání (1829) c0056"
+         data-people="Ukrajinci"
+         data-date="1829-01-01 00:00:00+00:00" data-end="1829-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1829</span><span class="dc-row-t">Potlačení šebelynského povstání</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1151/" data-row
+         data-search="instrumentalizace živelní pohromy kolonizátory: paskevič a rozen prohlašují zemětřesení za „boží trest pro národ nochčiů za neposlušnost vůči impériu“ (1830) c1151"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1830-01-01 00:00:00+00:00" data-end="1830-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1830</span><span class="dc-row-t">Instrumentalizace živelní pohromy kolonizátory: Paskevič a Rozen prohlašují zemětřesení za „Boží trest pro národ Nochčiů za neposlušnost vůči impériu“</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0057/" data-row
+         data-search="potlačení listopadového povstání (1830–1831) c0057"
+         data-people="Ukrajinci"
+         data-date="1830-01-01 00:00:00+00:00" data-end="1831-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1830–1831</span><span class="dc-row-t">Potlačení listopadového povstání</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1152/" data-row
+         data-search="vypalování rovinného čečenska výpravou veljaminova: bourání vesnic od sunže po mairtup, zajetí rodiny astemira, kolektivní postihy čečenských vesnic, posekání prchajících obyvatel dzulgaj-jurtu a zničení zimních zásob (1830-1831) c1152"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1830-09-01 00:00:00+00:00" data-end="1831-01-26 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1830–1831</span><span class="dc-row-t">Vypalování rovinného Čečenska výpravou Veljaminova: bourání vesnic od Sunže po Mairtup, zajetí rodiny Astemira, kolektivní postihy čečenských vesnic, posekání prchajících obyvatel Dzulgaj-Jurtu a zničení zimních zásob</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0045/" data-row
+         data-search="zrušení magdeburského práva (1831) c0045"
+         data-people="Ukrajinci"
+         data-date="1831-01-01 00:00:00+00:00" data-end="1831-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1831</span><span class="dc-row-t">Zrušení magdeburského práva</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1153/" data-row
+         data-search="vražda vůdce čečenského odporu bejbulata tajmijeva, připravená imperiálním velením (1831) c1153"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1831-07-14 00:00:00+00:00" data-end="1831-07-14 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1831</span><span class="dc-row-t">Vražda vůdce čečenského odporu Bejbulata Tajmijeva, připravená imperiálním velením</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1154/" data-row
+         data-search="zimní nájezdy veljaminova na čečenské chutory a vesnice podél sunže: zajetí žen a zpustošení usedlostí (1831-1832) c1154"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1831-12-23 00:00:00+00:00" data-end="1832-02-29 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1831–1832</span><span class="dc-row-t">Zimní nájezdy Veljaminova na čečenské chutory a vesnice podél Sunže: zajetí žen a zpustošení usedlostí</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1155/" data-row
+         data-search="vyhlazení 61 vesnic rovinného čečenska a horské ičkerie rozenovými vojsky, upálení obránců germenčuku zaživa a vymáhání rukojmí od 80 vesnic (1832) c1155"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1832-08-22 00:00:00+00:00" data-end="1832-09-27 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1832</span><span class="dc-row-t">Vyhlazení 61 vesnic rovinného Čečenska a horské Ičkerie Rozenovými vojsky, upálení obránců Germenčuku zaživa a vymáhání rukojmí od 80 vesnic</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1156/" data-row
+         data-search="tajný průzkum čečenska rozenovými topografy a zpustošení zandaku pullovým oddílem: zajetí 31 obyvatel a odehnání dobytka (1835-1836) c1156"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1835-01-01 00:00:00+00:00" data-end="1836-08-23 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1835–1836</span><span class="dc-row-t">Tajný průzkum Čečenska Rozenovými topografy a zpustošení Zandaku Pullovým oddílem: zajetí 31 obyvatel a odehnání dobytka</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1157/" data-row
+         data-search="nucení zpustošeného zandaku k podřízení a dani plukovníkem pullem (1836) c1157"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1836-08-27 00:00:00+00:00" data-end="1836-08-27 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1836</span><span class="dc-row-t">Nucení zpustošeného Zandaku k podřízení a dani plukovníkem Pullem</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1163/" data-row
+         data-search="systém amanátů a daní plukovníka pulla v zabraných aulech čečenska (1836-1840) c1163"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1836-09-01 00:00:00+00:00" data-end="1840-02-29 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1836–1840</span><span class="dc-row-t">Systém amanátů a daní plukovníka Pulla v zabraných aulech Čečenska</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1159/" data-row
+         data-search="neúspěšný pokus o náboženské podřízení horalů impériu najmutím kazatele tadž ad-dina mustafina (1836-1841) c1159"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1836-09-01 00:00:00+00:00" data-end="1841-11-13 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1836–1841</span><span class="dc-row-t">Neúspěšný pokus o náboženské podřízení horalů impériu najmutím kazatele Tadž ad-Dina Mustafina</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1158/" data-row
+         data-search="vyvraždění obyvatel kiškeroj-jurtu pullovým oddílem: 76 zabitých, 40 zajatých, vypálení vesnice i se zásobami (prosinec 1836) c1158"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1836-12-27 00:00:00+00:00" data-end="1836-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1836</span><span class="dc-row-t">Vyvraždění obyvatel Kiškeroj-Jurtu Pullovým oddílem: 76 zabitých, 40 zajatých, vypálení vesnice i se zásobami</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1160/" data-row
+         data-search="vyhlazení malého čečenska výpravou fezeho: 92 zajatých, více než tisíc vypálených saklí (leden 1837) c1160"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1837-01-23 00:00:00+00:00" data-end="1837-01-29 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1837</span><span class="dc-row-t">Vyhlazení Malého Čečenska výpravou Fezeho: 92 zajatých, více než tisíc vypálených saklí</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1161/" data-row
+         data-search="nucení čečenska k přísaze při jarní objížďce fezeho: amanáti od společenství donucených k přísaze, zničení aulů podél džalky, pokuta v dobytku (únor-duben 1837) c1161"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1837-02-04 00:00:00+00:00" data-end="1837-04-30 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1837</span><span class="dc-row-t">Nucení Čečenska k přísaze při jarní objížďce Fezeho: amanáti od společenství donucených k přísaze, zničení aulů podél Džalky, pokuta v dobytku</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1162/" data-row
+         data-search="pokus o podplacení šamila slibem moci nad dagestánem, aby se dostavil k mikuláši i. do tiflisu, a předvolání čečenského imáma tašu-hadžiho (1837) c1162"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1837-09-13 00:00:00+00:00" data-end="1837-09-28 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1837</span><span class="dc-row-t">Pokus o podplacení Šamila slibem moci nad Dagestánem, aby se dostavil k Mikuláši I. do Tiflisu, a předvolání čečenského imáma Tašu-Hadžiho</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1164/" data-row
+         data-search="nucení čečenska k podřízení po rozdrcení achulga a potlačení všeobecného povstání roku 1840 (1838-1840) c1164"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1838-11-17 00:00:00+00:00" data-end="1840-11-18 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1838–1840</span><span class="dc-row-t">Nucení Čečenska k podřízení po rozdrcení Achulga a potlačení všeobecného povstání roku 1840</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0059/" data-row
+         data-search="likvidace řeckokatolické církve (1839) c0059"
+         data-people="Ukrajinci"
+         data-date="1839-01-01 00:00:00+00:00" data-end="1839-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1839</span><span class="dc-row-t">Likvidace řeckokatolické církve</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1165/" data-row
+         data-search="„sevření čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a sunženská linie (1840-1846) c1165"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1840-06-01 00:00:00+00:00" data-end="1846-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1840–1846</span><span class="dc-row-t">„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1173/" data-row
+         data-search="koloniální ropa: zábor grozněnského nerostného bohatství a renta kozáckého vojska (1845-1917) c1173"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1845-02-16 00:00:00+00:00" data-end="1917-03-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1845–1917</span><span class="dc-row-t">Koloniální ropa: zábor grozněnského nerostného bohatství a renta kozáckého vojska</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0060/" data-row
+         data-search="rozdrcení cyrilometodějského bratrstva (1847) c0060"
+         data-people="Ukrajinci"
+         data-date="1847-01-01 00:00:00+00:00" data-end="1847-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1847</span><span class="dc-row-t">Rozdrcení Cyrilometodějského bratrstva</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1166/" data-row
+         data-search="„rozsudek smrti“ nad malým čečenskem: masakr v dubově chutoru, průseky, pevnosti, vyvraždění obyvatelstva a stanice na místě vypálených aulů (1847-1851) c1166"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1847-01-05 00:00:00+00:00" data-end="1851-11-16 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1847–1851</span><span class="dc-row-t">„Rozsudek smrti“ nad Malým Čečenskem: masakr v Dubově chutoru, průseky, pevnosti, vyvraždění obyvatelstva a stanice na místě vypálených aulů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1167/" data-row
+         data-search="„ani orat, ani sít“: pogrom čečenska, organizovaný hlad, kupování elit a instituce podřízení (1852-1857) c1167"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1852-01-04 00:00:00+00:00" data-end="1857-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1852–1857</span><span class="dc-row-t">„Ani orat, ani sít“: pogrom Čečenska, organizovaný hlad, kupování elit a instituce podřízení</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0061/" data-row
+         data-search="krymská válka a potlačení „kyjevské kozáčiny“ (1853–1856) c0061"
+         data-people="Ukrajinci"
+         data-date="1853-01-01 00:00:00+00:00" data-end="1856-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1853–1856</span><span class="dc-row-t">Krymská válka a potlačení „kyjevské kozáčiny“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1168/" data-row
+         data-search="průseky a hlad: podmanění čečenska jevdokimovem (1857-1859) c1168"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1857-01-15 00:00:00+00:00" data-end="1859-08-19 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1857–1859</span><span class="dc-row-t">Průseky a hlad: podmanění Čečenska Jevdokimovem</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1022/" data-row
+         data-search="muhadžirství: vysídlení čečenců do osmanské říše, zákaz návratu a nahrazení obyvatelstva (1858-1872) c1022"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1858-01-01 00:00:00+00:00" data-end="1872-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1858–1872</span><span class="dc-row-t">Muhadžirství: vysídlení Čečenců do Osmanské říše, zákaz návratu a nahrazení obyvatelstva</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1170/" data-row
+         data-search="„vojensko-lidová správa“: koloniální režim těrské oblasti (1858-1917) c1170"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1858-04-01 00:00:00+00:00" data-end="1917-03-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1858–1917</span><span class="dc-row-t">„Vojensko-lidová správa“: koloniální režim Těrské oblasti</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1171/" data-row
+         data-search="pozemková loupež: koloniální přerozdělení půdy, nedostatek půdy a kozácká kolonizace těrské oblasti (1860-1917) c1171"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1860-01-01 00:00:00+00:00" data-end="1917-03-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1860–1917</span><span class="dc-row-t">Pozemková loupež: koloniální přerozdělení půdy, nedostatek půdy a kozácká kolonizace Těrské oblasti</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1169/" data-row
+         data-search="potlačení povstání z let 1860-1861, poprava bajsangura a postřílení zikristů u šali (1860-1864) c1169"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1860-06-01 00:00:00+00:00" data-end="1864-02-29 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1860–1864</span><span class="dc-row-t">Potlačení povstání z let 1860-1861, poprava Bajsangura a postřílení zikristů u Šali</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0046/" data-row
+         data-search="valujevův oběžník: zákaz jazyka a škol (1862–1869) c0046"
+         data-people="Ukrajinci"
+         data-date="1862-01-01 00:00:00+00:00" data-end="1869-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1862–1869</span><span class="dc-row-t">Valujevův oběžník: zákaz jazyka a škol</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0062/" data-row
+         data-search="potlačení lednového povstání (1863–1864) c0062"
+         data-people="Ukrajinci"
+         data-date="1863-01-01 00:00:00+00:00" data-end="1864-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1863–1864</span><span class="dc-row-t">Potlačení lednového povstání</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0063/" data-row
+         data-search="formování ideologie velmocenského šovinismu (1864–1876) c0063"
+         data-people="Ukrajinci"
+         data-date="1864-01-01 00:00:00+00:00" data-end="1876-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1864–1876</span><span class="dc-row-t">Formování ideologie velmocenského šovinismu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0047/" data-row
+         data-search="emský ukaz a totální cenzura (1876–1887) c0047"
+         data-people="Ukrajinci"
+         data-date="1876-01-01 00:00:00+00:00" data-end="1887-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1876–1887</span><span class="dc-row-t">Emský ukaz a totální cenzura</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0064/" data-row
+         data-search="rusko-turecká válka a panslavismus (1877–1878) c0064"
+         data-people="Ukrajinci"
+         data-date="1877-01-01 00:00:00+00:00" data-end="1878-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1877–1878</span><span class="dc-row-t">Rusko-turecká válka a panslavismus</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1172/" data-row
+         data-search="„koste všechno, bijte a věšte bez milosti“: potlačení povstání roku 1877 a popravy v grozném (1877-1878) c1172"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1877-04-13 00:00:00+00:00" data-end="1878-05-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1877–1878</span><span class="dc-row-t">„Koste všechno, bijte a věšte bez milosti“: potlačení povstání roku 1877 a popravy v Grozném</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0065/" data-row
+         data-search="pomník bohdana chmelnického (1888) c0065"
+         data-people="Ukrajinci"
+         data-date="1888-01-01 00:00:00+00:00" data-end="1888-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1888</span><span class="dc-row-t">Pomník Bohdana Chmelnického</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0066/" data-row
+         data-search="průmyslová kolonizace a vykořisťování zdrojů jihu (1890) c0066"
+         data-people="Ukrajinci"
+         data-date="1890-01-01 00:00:00+00:00" data-end="1900-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1890</span><span class="dc-row-t">Průmyslová kolonizace a vykořisťování zdrojů Jihu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0049/" data-row
+         data-search="zákaz jazyka v knihách a veřejných vystoupeních (1892–1905) c0049"
+         data-people="Ukrajinci"
+         data-date="1892-01-01 00:00:00+00:00" data-end="1905-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1892–1905</span><span class="dc-row-t">Zákaz jazyka v knihách a veřejných vystoupeních</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0067/" data-row
+         data-search="všeruské sčítání lidu a vymazávání identity (1897) c0067"
+         data-people="Ukrajinci"
+         data-date="1897-01-01 00:00:00+00:00" data-end="1897-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1897</span><span class="dc-row-t">Všeruské sčítání lidu a vymazávání identity</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0068/" data-row
+         data-search="černosotněnský teror a pogromy (1905–1907) c0068"
+         data-people="Ukrajinci"
+         data-date="1905-01-01 00:00:00+00:00" data-end="1907-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1905–1907</span><span class="dc-row-t">Černosotněnský teror a pogromy</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1175/" data-row
+         data-search="kolektivní tresty v éře abreků: pokuty, ubytování vojsk a posílání do vyhnanství za zelimchana (1905-1913) c1175"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1905-10-10 00:00:00+00:00" data-end="1913-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1905–1913</span><span class="dc-row-t">Kolektivní tresty v éře abreků: pokuty, ubytování vojsk a posílání do vyhnanství za Zelimchana</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0050/" data-row
+         data-search="zničení ukrajinských spolků a segregace (1906–1910) c0050"
+         data-people="Ukrajinci"
+         data-date="1906-01-01 00:00:00+00:00" data-end="1910-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1906–1910</span><span class="dc-row-t">Zničení ukrajinských spolků a segregace</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0069/" data-row
+         data-search="stolypinské represe a masové vysídlení (1906–1914) c0069"
+         data-people="Ukrajinci"
+         data-date="1906-01-01 00:00:00+00:00" data-end="1914-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1906–1914</span><span class="dc-row-t">Stolypinské represe a masové vysídlení</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0109/" data-row
+         data-search="„historická cesta“ (1909–1911) c0109"
+         data-people="Ukrajinci"
+         data-date="1909-05-01 00:00:00+00:00" data-end="1911-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1909–1911</span><span class="dc-row-t">„Historická cesta“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0110/" data-row
+         data-search="pomník alexandra ii. v kyjevě (1911) c0110"
+         data-people="Ukrajinci"
+         data-date="1911-01-01 00:00:00+00:00" data-end="1911-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1911</span><span class="dc-row-t">Pomník Alexandra II. v Kyjevě</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0051/" data-row
+         data-search="zákaz kultury a tisku před první světovou válkou (1913–1914) c0051"
+         data-people="Ukrajinci"
+         data-date="1913-01-01 00:00:00+00:00" data-end="1914-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1913–1914</span><span class="dc-row-t">Zákaz kultury a tisku před první světovou válkou</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0070/" data-row
+         data-search="první světová válka a okupace haliče (1914–1917) c0070"
+         data-people="Ukrajinci"
+         data-date="1914-08-01 00:00:00+00:00" data-end="1917-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1914–1917</span><span class="dc-row-t">První světová válka a okupace Haliče</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1189/" data-row
+         data-search="první světová válka v čečensku: odvoz „nespolehlivého živlu“ do „divoké divize“, mimořádná ochrana a mobilizace stávkujících (1914-1917) c1189"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1914-08-13 00:00:00+00:00" data-end="1917-03-02 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1914–1917</span><span class="dc-row-t">První světová válka v Čečensku: odvoz „nespolehlivého živlu“ do „Divoké divize“, mimořádná ochrana a mobilizace stávkujících</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0071/" data-row
+         data-search="nezdar politického uchvácení ukrajinské lidové republiky v kyjevě (listopad – prosinec 1917) c0071"
+         data-people="Ukrajinci"
+         data-date="1917-11-01 00:00:00+00:00" data-end="1917-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1917</span><span class="dc-row-t">Nezdar politického uchvácení Ukrajinské lidové republiky v Kyjevě</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0072/" data-row
+         data-search="sovětsko-ukrajinská válka: první invaze a loutková vláda (prosinec 1917 - duben 1918) c0072"
+         data-people="Ukrajinci"
+         data-date="1917-12-01 00:00:00+00:00" data-end="1918-04-30 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1917–1918</span><span class="dc-row-t">Sovětsko-ukrajinská válka: první invaze a loutková vláda</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0019/" data-row
+         data-search="boj u krut a postřílení zajatců (leden 1918) c0019"
+         data-people="Ukrajinci"
+         data-date="1917-12-27 00:00:00+00:00" data-end="1918-01-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1918</span><span class="dc-row-t">Boj u Krut a postřílení zajatců</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0073/" data-row
+         data-search="umělý separatismus a rozčlenění území (leden – březen 1918) c0073"
+         data-people="Ukrajinci"
+         data-date="1918-01-01 00:00:00+00:00" data-end="1918-03-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1918</span><span class="dc-row-t">Umělý separatismus a rozčlenění území</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0074/" data-row
+         data-search="sovětsko-ukrajinská válka: druhá invaze a vyčerpání zdrojů (1919) c0074"
+         data-people="Ukrajinci"
+         data-date="1919-01-01 00:00:00+00:00" data-end="1919-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1919</span><span class="dc-row-t">Sovětsko-ukrajinská válka: druhá invaze a vyčerpání zdrojů</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1174/" data-row
+         data-search="děnikinský teror v čečensku: zbořené auly a 15 tisíc mrtvých (1919) c1174"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1919-02-19 00:00:00+00:00" data-end="1919-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1919</span><span class="dc-row-t">Děnikinský teror v Čečensku: zbořené auly a 15 tisíc mrtvých</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0075/" data-row
+         data-search="institucionální pohlcení prostřednictvím „vojensko-politického svazu“ (1919–1921) c0075"
+         data-people="Ukrajinci"
+         data-date="1919-06-01 00:00:00+00:00" data-end="1921-03-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1919–1921</span><span class="dc-row-t">Institucionální pohlcení prostřednictvím „vojensko-politického svazu“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0104/" data-row
+         data-search="sovětsko-ukrajinská válka: třetí invaze a konečná sovětská okupace (prosinec 1919 - listopad 1921) c0104"
+         data-people="Ukrajinci"
+         data-date="1919-12-06 00:00:00+00:00" data-end="1921-11-30 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1919–1921</span><span class="dc-row-t">Sovětsko-ukrajinská válka: třetí invaze a konečná sovětská okupace</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1176/" data-row
+         data-search="sovětizace čečenska: revoluční výbory místo sovětů, trestné operace a popravy čeky (1920-1924) c1176"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1920-04-03 00:00:00+00:00" data-end="1924-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1920–1924</span><span class="dc-row-t">Sovětizace Čečenska: revoluční výbory místo sovětů, trestné operace a popravy Čeky</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0052/" data-row
+         data-search="stalinský teror a konec ukrajinizace (1922–1939) c0052"
+         data-people="Ukrajinci"
+         data-date="1922-01-01 00:00:00+00:00" data-end="1939-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1922–1939</span><span class="dc-row-t">Stalinský teror a konec ukrajinizace</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0076/" data-row
+         data-search="právní pohlcení vytvořením sssr (1922–1924) c0076"
+         data-people="Ukrajinci"
+         data-date="1922-12-30 00:00:00+00:00" data-end="1924-01-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1922–1924</span><span class="dc-row-t">Právní pohlcení vytvořením SSSR</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1177/" data-row
+         data-search="odzbrojení čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů (1925) c1177"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1925-07-31 00:00:00+00:00" data-end="1925-10-15 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1925</span><span class="dc-row-t">Odzbrojení Čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1178/" data-row
+         data-search="kolektivizace čečenska (1927-1936) c1178"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1927-01-01 00:00:00+00:00" data-end="1936-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1927–1936</span><span class="dc-row-t">Kolektivizace Čečenska</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0077/" data-row
+         data-search="násilná kolektivizace a rozkulačování (1928–1932) c0077"
+         data-people="Ukrajinci"
+         data-date="1928-01-01 00:00:00+00:00" data-end="1932-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1928–1932</span><span class="dc-row-t">Násilná kolektivizace a rozkulačování</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0078/" data-row
+         data-search="teror hladem: holodomor (1932–1933) c0078"
+         data-people="Ukrajinci"
+         data-date="1932-08-01 00:00:00+00:00" data-end="1933-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1932–1933</span><span class="dc-row-t">Teror hladem: Holodomor</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0079/" data-row
+         data-search="kulturní teror a „rozstřílené obrození“ (1933–1938) c0079"
+         data-people="Ukrajinci"
+         data-date="1933-01-01 00:00:00+00:00" data-end="1938-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1933–1938</span><span class="dc-row-t">Kulturní teror a „rozstřílené obrození“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1179/" data-row
+         data-search="velký teror v čečensko-ingušsku (1937-1940) c1179"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1937-07-02 00:00:00+00:00" data-end="1940-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1937–1940</span><span class="dc-row-t">Velký teror v Čečensko-Ingušsku</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0080/" data-row
+         data-search="národnostní operace nkvd a institucionální rusifikace (1937–1939) c0080"
+         data-people="Ukrajinci"
+         data-date="1937-08-01 00:00:00+00:00" data-end="1939-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1937–1939</span><span class="dc-row-t">Národnostní operace NKVD a institucionální rusifikace</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0081/" data-row
+         data-search="anexe a sovětizace západní ukrajiny (1939–1941) c0081"
+         data-people="Ukrajinci"
+         data-date="1939-09-17 00:00:00+00:00" data-end="1941-06-22 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1939–1941</span><span class="dc-row-t">Anexe a sovětizace západní Ukrajiny</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0082/" data-row
+         data-search="taktika „spálené země“ a zločinná mobilizace (1941–1945) c0082"
+         data-people="Ukrajinci"
+         data-date="1941-06-22 00:00:00+00:00" data-end="1945-05-09 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1941–1945</span><span class="dc-row-t">Taktika „spálené země“ a zločinná mobilizace</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1190/" data-row
+         data-search="„bomby se snesly na auly“: represe a letecké údery na horské čečensko v předvečer deportace (1941-1942) c1190"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1941-09-01 00:00:00+00:00" data-end="1942-08-04 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1941–1942</span><span class="dc-row-t">„Bomby se snesly na auly“: represe a letecké údery na horské Čečensko v předvečer deportace</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1180/" data-row
+         data-search="operace „čečevica“: totální deportace čečenského národa a režim zvláštního osídlení (1943-1949) c1180"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1943-02-11 00:00:00+00:00" data-end="1949-02-28 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1943–1949</span><span class="dc-row-t">Operace „Čečevica“: totální deportace čečenského národa a režim zvláštního osídlení</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0084/" data-row
+         data-search="potlačení odporu upa a operace „visla“ (1944–1951) c0084"
+         data-people="Ukrajinci"
+         data-date="1944-01-01 00:00:00+00:00" data-end="1951-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1944–1951</span><span class="dc-row-t">Potlačení odporu UPA a operace „Visla“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0085/" data-row
+         data-search="poválečný ideologický teror („ždanovština“) (1946–1953) c0085"
+         data-people="Ukrajinci"
+         data-date="1946-08-01 00:00:00+00:00" data-end="1953-03-05 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1946–1953</span><span class="dc-row-t">Poválečný ideologický teror („ždanovština“)</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1181/" data-row
+         data-search="„posláni do vyhnanství navěky“: život ve zvláštním osídlení a návrat do obsazené vlasti (1949-1965) c1181"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1949-03-01 00:00:00+00:00" data-end="1965-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1949–1965</span><span class="dc-row-t">„Posláni do vyhnanství navěky“: život ve zvláštním osídlení a návrat do obsazené vlasti</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0086/" data-row
+         data-search="potlačení povstání v gulagu (1953–1954) c0086"
+         data-people="Ukrajinci"
+         data-date="1953-05-01 00:00:00+00:00" data-end="1954-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1953–1954</span><span class="dc-row-t">Potlačení povstání v Gulagu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0087/" data-row
+         data-search="ideologická kampaň „300. výročí znovusjednocení“ a předání krymu (1954) c0087"
+         data-people="Ukrajinci"
+         data-date="1954-01-01 00:00:00+00:00" data-end="1954-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1954</span><span class="dc-row-t">Ideologická kampaň „300. výročí znovusjednocení“ a předání Krymu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0053/" data-row
+         data-search="vytvoření jednotného „sovětského lidu“ (1958–1970) c0053"
+         data-people="Ukrajinci"
+         data-date="1958-01-01 00:00:00+00:00" data-end="1970-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1958–1970</span><span class="dc-row-t">Vytvoření jednotného „sovětského lidu“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1182/" data-row
+         data-search="„jen omilostněni“: cizí moc a potlačování národního života čečenců a ingušů (1965-1989) c1182"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1965-01-01 00:00:00+00:00" data-end="1989-07-01 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1965–1989</span><span class="dc-row-t">„Jen omilostněni“: cizí moc a potlačování národního života Čečenců a Ingušů</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0088/" data-row
+         data-search="první vlna represí proti „šedesátníkům“ (1965–1968) c0088"
+         data-people="Ukrajinci"
+         data-date="1965-08-01 00:00:00+00:00" data-end="1968-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1965–1968</span><span class="dc-row-t">První vlna represí proti „šedesátníkům“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0089/" data-row
+         data-search="„generální pogrom“ obránců lidských práv a represivní psychiatrie (1972–1985) c0089"
+         data-people="Ukrajinci"
+         data-date="1972-01-01 00:00:00+00:00" data-end="1985-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1972–1985</span><span class="dc-row-t">„Generální pogrom“ obránců lidských práv a represivní psychiatrie</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0054/" data-row
+         data-search="finanční rusifikace škol (1978–1983) c0054"
+         data-people="Ukrajinci"
+         data-date="1978-01-01 00:00:00+00:00" data-end="1983-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1978–1983</span><span class="dc-row-t">Finanční rusifikace škol</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0090/" data-row
+         data-search="informační blokáda kolem černobylské katastrofy (1986) c0090"
+         data-people="Ukrajinci"
+         data-date="1986-04-26 00:00:00+00:00" data-end="1986-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1986</span><span class="dc-row-t">Informační blokáda kolem černobylské katastrofy</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0091/" data-row
+         data-search="brzdění demokratických reforem a působení proti lidovému hnutí ukrajiny (1989–1990) c0091"
+         data-people="Ukrajinci"
+         data-date="1989-09-01 00:00:00+00:00" data-end="1990-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1989–1990</span><span class="dc-row-t">Brzdění demokratických reforem a působení proti Lidovému hnutí Ukrajiny</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0093/" data-row
+         data-search="manipulativní referendum o zachování sssr (březen 1991) c0093"
+         data-people="Ukrajinci"
+         data-date="1991-03-17 00:00:00+00:00" data-end="1991-03-17 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1991</span><span class="dc-row-t">Manipulativní referendum o zachování SSSR</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0094/" data-row
+         data-search="diplomatické vydírání (projev „kyjevský kotlet“, srpen 1991) c0094"
+         data-people="Ukrajinci"
+         data-date="1991-08-01 00:00:00+00:00" data-end="1991-08-01 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1991</span><span class="dc-row-t">Diplomatické vydírání</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0095/" data-row
+         data-search="pokus o státní převrat gkčp (srpen 1991) c0095"
+         data-people="Ukrajinci"
+         data-date="1991-08-18 00:00:00+00:00" data-end="1991-08-21 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">1991</span><span class="dc-row-t">Pokus o státní převrat GKČP</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1183/" data-row
+         data-search="neuznání a pokus o vojenskou invazi: odpověď moskvy na nezávislost čečenské republiky (září-listopad 1991) c1183"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1991-09-10 00:00:00+00:00" data-end="1991-11-11 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1991</span><span class="dc-row-t">Neuznání a pokus o vojenskou invazi: odpověď Moskvy na nezávislost Čečenské republiky</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C1193/" data-row
+         data-search="první rusko-čečenská válka (1994–1996) c1193"
+         data-people="Nochčiové (Čečenci)"
+         data-date="1994-09-02 00:00:00+00:00" data-end="1996-12-31 00:00:00+00:00"><span class="dc-key" data-people="Nochčiové (Čečenci)">1994–1996</span><span class="dc-row-t">První rusko-čečenská válka</span><span class="dc-row-p">Nochčiové (Čečenci)</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0096/" data-row
+         data-search="vměšování do voleb a působení proti „oranžové revoluci“ (2004) c0096"
+         data-people="Ukrajinci"
+         data-date="2004-09-01 00:00:00+00:00" data-end="2004-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2004</span><span class="dc-row-t">Vměšování do voleb a působení proti „oranžové revoluci“</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0097/" data-row
+         data-search="plynové války a energetické vydírání (2006–2009) c0097"
+         data-people="Ukrajinci"
+         data-date="2006-01-01 00:00:00+00:00" data-end="2009-01-18 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2006–2009</span><span class="dc-row-t">Plynové války a energetické vydírání</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0098/" data-row
+         data-search="diplomatický útok proti rozšíření nato (2008) c0098"
+         data-people="Ukrajinci"
+         data-date="2008-04-01 00:00:00+00:00" data-end="2008-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2008</span><span class="dc-row-t">Diplomatický útok proti rozšíření NATO</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0055/" data-row
+         data-search="zákon kivalova-kolesničenka (2012) c0055"
+         data-people="Ukrajinci"
+         data-date="2012-01-01 00:00:00+00:00" data-end="2012-12-31 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2012</span><span class="dc-row-t">Zákon Kivalova-Kolesničenka</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0099/" data-row
+         data-search="zmaření přidružení k eu (2013–2014) c0099"
+         data-people="Ukrajinci"
+         data-date="2013-10-01 00:00:00+00:00" data-end="2014-02-22 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2013–2014</span><span class="dc-row-t">Zmaření přidružení k EU</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0100/" data-row
+         data-search="začátek rusko-ukrajinské války: ozbrojená invaze a okupace krymu (2014) c0100"
+         data-people="Ukrajinci"
+         data-date="2014-02-20 00:00:00+00:00" data-end="2014-03-18 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2014</span><span class="dc-row-t">Začátek rusko-ukrajinské války: ozbrojená invaze a okupace Krymu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0101/" data-row
+         data-search="pokračování rusko-ukrajinské války: ozbrojená agrese na donbasu (2014–2015) c0101"
+         data-people="Ukrajinci"
+         data-date="2014-04-12 00:00:00+00:00" data-end="2015-02-28 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2014–2015</span><span class="dc-row-t">Pokračování rusko-ukrajinské války: ozbrojená agrese na Donbasu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0102/" data-row
+         data-search="ideologická příprava na invazi v plném rozsahu (2020–2021) c0102"
+         data-people="Ukrajinci"
+         data-date="2020-01-01 00:00:00+00:00" data-end="2022-02-23 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2020–2021</span><span class="dc-row-t">Ideologická příprava na invazi v plném rozsahu</span><span class="dc-row-p">Ukrajinci</span></a>
+      <a class="dc-row" href="/cs/campaigns/C0103/" data-row
+         data-search="invaze v plném rozsahu (od 24. února 2022) c0103"
+         data-people="Ukrajinci"
+         data-date="2022-02-24 00:00:00+00:00" data-end="2026-05-13 00:00:00+00:00"><span class="dc-key" data-people="Ukrajinci">2022</span><span class="dc-row-t">Invaze v plném rozsahu</span><span class="dc-row-p">Ukrajinci</span></a>
+    </div>
+    <p class="dc-empty" hidden>Nic nenalezeno</p>
+  </div>
+</section>
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

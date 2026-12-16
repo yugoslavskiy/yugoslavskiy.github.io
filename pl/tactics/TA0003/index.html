@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang='pl'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("pl" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/pl/tactics/TA0003/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/tactics/TA0003/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/tactics/TA0003/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/tactics/TA0003/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/tactics/TA0003/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/tactics/TA0003/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/tactics/TA0003/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/pl/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/pl/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Zagarnięcie władzy, taktyka TA0003 | DECOLONIAL.IST">
+        <meta property="og:description" content="Baza wiedzy o rosyjskim kolonializmie: taktyki, techniki i procedury kolonizacji narodów.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pl_PL">
+        <meta property="og:url" content="https://decolonial.ist/pl/tactics/TA0003/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Zagarnięcie władzy, taktyka TA0003 | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/pl/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/pl/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/pl/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/pl/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/pl/theme/style-dc.css"/>
+
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/pl/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>baza wiedzy o rosyjskim kolonializmie</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Zmień motyw"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Język"><a href="&#47;uk/tactics/TA0003/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/tactics/TA0003/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/tactics/TA0003/" lang="pl" data-lang-switch="pl" aria-current="true">pl</a><a href="&#47;en/tactics/TA0003/" lang="en" data-lang-switch="en">en</a><a href="&#47;tactics/TA0003/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/" aria-current="page">Taktyki</a><a href="/pl/techniques/">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Szukaj"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Szukaj</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zamknij</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekcje"><a href="/pl/matrices/">Macierze</a><a href="/pl/tactics/" aria-current="page">Taktyki</a><a href="/pl/techniques/">Techniki</a><a href="/pl/procedures/">Procedury</a><a href="/pl/campaigns/">Kampanie</a><a href="/pl/groups/">Aktorzy</a><a href="/pl/software/">Narzędzia</a></nav>
+          <nav class="dc-menu-more"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Strona jest w budowie. Premiera jest planowana na listopad 2026 roku. Chcesz pomóc projektowi - <a href="/pl/resources/contribute/">wnieś swój wkład</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc" id="v-tabContent">
+
+<!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Ścieżka">
+<a href="/pl/tactics/">Taktyki</a></nav>
+<!--start-indexing-for-search-->
+
+
+<h1>Zagarnięcie władzy</h1>
+
+
+<p class="dc-meta"><span class="dc-id" id="card-id">TA0003</span></p>
+
+<div class="dc-prose description-body">
+          <p>Ustanowienie kontroli nad instytucjami politycznymi kolonizowanego narodu: od interwencji zbrojnej i aneksji po marionetkowe administracje i fikcyjne traktaty. Cel - zastąpić podmiotowość narodu rządami z zewnątrz, w razie potrzeby z zachowaniem dekoracyjnych form lokalnych.</p>
+
+</div>
+
+<section class="dc-sec" id="techniques">
+  <h2>Techniki<span class="dc-num" id="tacticTechsCount">19</span></h2>
+  <div class="dc-list" data-count="tacticTechsCount">
+    <div class="dc-filter">
+  <label class="dc-find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Szukaj na liście" aria-label="Szukaj na liście"></label>
+</div>
+
+    <div class="dc-rows">
+  <a class="dc-row" href="/pl/techniques/T0118/" data-row data-search="eksterminacja według kryterium terytorialnego t0118"><span class="dc-key">T0118</span><span class="dc-row-t">Eksterminacja według kryterium terytorialnego</span><span class="dc-row-d">Agresorzy mogą fizycznie unicestwiać ludność nie według poglądów politycznych czy przynależności etnicznej ofiar, lecz bez wyjątku - wyłącznie dlatego, że znajdują się one na określonym terytorium. Aby zetrzeć ogniska oporu z powierzchni ziemi, mogą być stosowane bombardowania dywanowe dzielnic mieszkalnych, umyślne masowe rozstrzeliwania mieszkańców i in.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0088/" data-row data-search="fikcyjne traktaty t0088"><span class="dc-key">T0088</span><span class="dc-row-t">Fikcyjne traktaty</span><span class="dc-row-d">Agresorzy mogą wykorzystywać porozumienia dyplomatyczne jako narzędzie pułapki prawnej na rdzenny naród. Zawierając traktat o protektoracie lub sojuszu, kolonizator od początku odmawia przyjęcia symetrycznych zobowiązań, wykorzystując tekst porozumienia wyłącznie do uszczuplania praw miejscowej ludności. Tworzy to podstawę prawną do późniejszej jednostronnej ingerencji i demontażu niezależnych instytucji bez formalnego wypowiedzenia wojny.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0154/" data-row data-search="hodowanie elity kolaborantów t0154"><span class="dc-key">T0154</span><span class="dc-row-t">Hodowanie elity kolaborantów</span><span class="dc-row-d">Agresorzy mogą hodować wewnątrz kolonizowanego społeczeństwa warstwę kolaborantów, dając jej władzę nad rodakami i przywileje: urzędy, pensje, ziemię, odznaczenia i ochronę agresora. Warstwę tę się tworzy, a nie kupuje: agresor ustanawia urzędy i „tradycyjne” władze tam, gdzie ich nie było, sam wyznacza wykonawców i przywiązuje ich przywilejami do siebie, a nie do ich własnego narodu. Społeczeństwo pęka na pośredników agresora i tych, którymi oni rządzą; codzienny przymus stosuje się rękami samych skolonizowanych, a odpowiadają oni tylko przed agresorem. W badaniach nad kolonializmem mechanizm ten opisano dokładnie: historyk Ronald Robinson pokazał, że kolonizator mógł „wytworzyć małą nowoczesną elitę kolaborantów i powierzyć jej podporządkowaną władzę”; badacz kolonializmu Mahmood Mamdani nazwał taką konstrukcję „zdecentralizowanym despotyzmem” - wyznaczeni przez kolonizatora „tradycyjni” naczelnicy dostają nieograniczoną władzę nad swoimi, odpowiadając tylko przed kolonizatorem.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0132/" data-row data-search="infiltracja lokalnych struktur politycznych t0132"><span class="dc-key">T0132</span><span class="dc-row-t">Infiltracja lokalnych struktur politycznych</span><span class="dc-row-d">Agresor celowo wprowadza swoich agentów i lojalistów do już istniejących, prawowitych organów przedstawicielskich, partii lub zjazdów ofiary. Pozwala to przejąć kontrolę nad strukturą od środka, sabotować jej pracę lub zmusić ją do podejmowania decyzji w interesie agresora.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0019/" data-row data-search="interwencja zbrojna t0019"><span class="dc-key">T0019</span><span class="dc-row-t">Interwencja zbrojna</span><span class="dc-row-d">Agresorzy mogą sięgać po bezpośrednie i otwarte użycie sił zbrojnych do inwazji na terytorium innego państwa lub regionu. Wprowadzenie armii służy do obalenia legalnego rządu, zmiany reżimu politycznego albo fizycznego ustanowienia kontroli nad kluczowymi ośrodkami infrastruktury i administracji.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0104/" data-row data-search="masowe zabójstwa cywilów t0104"><span class="dc-key">T0104</span><span class="dc-row-t">Masowe zabójstwa cywilów</span><span class="dc-row-d">Agresorzy mogą masowo zabijać cywilów. Bezpośrednio: rozstrzeliwać ludzi, o których widzą, że są nieuzbrojeni - kolumny uchodźców, mieszkańców w domach i piwnicach, tych, którzy zbiegli się na pomoc rannym - albo zwabiać ich w pułapkę i uderzać w skupisko ludzi. Przez uderzenia w miejscowości: kiedy powtarzają bombardowania i ostrzały tego samego miejsca, dobierają broń przeciw skupiskom ludzi, nie oszczędzają cywilów, a suma uderzeń staje się eksterminacją ludności. Ta forma terroru jest stosowana do fizycznej likwidacji oporu (osłabiania obrony) i zagarnięcia władzy przez strach i paraliż woli obrony. IV Konwencja genewska (artykuł 147) i wspólny artykuł 3 zakazują umyślnego zabójstwa; Protokoły dodatkowe I (artykuł 51(2)) i II (artykuł 13(2)) zakazują czynić ludność cywilną celem ataków i ją terroryzować; Statut rzymski kryminalizuje zabójstwo i eksterminację jako zbrodnie przeciwko ludzkości (artykuł 7(1)(a)-(b); Elementy Definicji Zbrodni Międzynarodowego Trybunału Karnego: zabójstwo „jako część masowego zabójstwa osób należących do ludności cywilnej”) oraz zamierzone kierowanie ataków przeciwko ludności cywilnej jako takiej (artykuły 8(2)(b)(i) i 8(2)(e)(i)); Międzynarodowy Trybunał Karny dla byłej Jugosławii wnioskuje o ataku na cywilów z tego, że broń razi bez rozróżnienia, i z powtarzania uderzeń (sprawy Galić, apelacja 2006, § 132; Martić, 2007, § 472; Kupreškić, 2000, § 526).</span></a>
+  <a class="dc-row" href="/pl/techniques/T0151/" data-row data-search="narzucanie obcych rządów t0151"><span class="dc-key">T0151</span><span class="dc-row-t">Narzucanie obcych rządów</span><span class="dc-row-d">Administracja okupacyjna sztucznie pozbawia podporządkowane społeczeństwa prawa do samorządu, wyznaczając nad nimi lojalnych przedstawicieli elit innych ludów. W odróżnieniu od tworzenia rządów marionetkowych (T0037) ta technika nie ma na celu pozorowania konfliktu wewnętrznego ani stwarzania pozorów prawowitej władzy miejscowej. Metropolia posługuje się obcymi nadzorcami, by otwarcie dominować, niszczyć tradycyjne więzi społeczne rdzennego narodu i bez przerw mobilizować zasoby.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0020/" data-row data-search="organizowanie zamachu stanu t0020"><span class="dc-key">T0020</span><span class="dc-row-t">Organizowanie zamachu stanu</span><span class="dc-row-d">Agresorzy mogą inicjować, sponsorować i potajemnie koordynować siłową zmianę władzy w kolonizowanym społeczeństwie. Obalając prawowity rząd siłami wewnętrznej opozycji, grup radykalnych albo zwerbowanych wojskowych, kolonizator sztucznie wywołuje kryzys polityczny. Pozwala mu to szybko ustanowić reżim marionetkowy bez konieczności rozpoczynania otwartej pełnoskalowej interwencji zbrojnej.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0008/" data-row data-search="pozbawianie podmiotowości t0008"><span class="dc-key">T0008</span><span class="dc-row-t">Pozbawianie podmiotowości</span><span class="dc-row-d">Agresorzy mogą celowo odmawiać rdzennemu narodowi prawa do samodzielnego istnienia politycznego, prawnego i historycznego. Na poziomie ideologicznym przejawia się to w rozpowszechnianiu narracji o niesamodzielności kolonizowanego społeczeństwa, co służy legitymizacji dominacji. Na poziomie dyplomatycznym i administracyjnym technikę realizuje się przez jednostronne zniesienie suwerenności, unieważnienie lub przepisanie wcześniej zawartych traktatów międzynarodowych i zamianę stosunków równoprawnych na bezpośredni dyktat, co zapewnia instytucjonalne zagarnięcie władzy i prawne utrwalenie okupacji.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0100/" data-row data-search="przejmowanie instytucji religijnych t0100"><span class="dc-key">T0100</span><span class="dc-row-t">Przejmowanie instytucji religijnych</span><span class="dc-row-d">Agresorzy mogą ustanawiać bezpośrednią siłową i administracyjną kontrolę nad miejscowymi instytucjami religijnymi, pozbawiając je kanonicznej niezależności i podporządkowując własnym ośrodkom duchowym. Likwidacja niezależnej jurysdykcji pozwala usunąć cieszące się autorytetem instytucje narodowe (zagarnięcie władzy) i wykorzystywać aparat religijny do długotrwałego narzucania lojalności i ideologicznego utrwalania okupacji.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0015/" data-row data-search="przekupywanie elit t0015"><span class="dc-key">T0015</span><span class="dc-row-t">Przekupywanie elit</span><span class="dc-row-d">Agresorzy mogą używać systemowej korupcji, rozdawania przywilejów, tytułów i dużych pieniędzy, żeby przeciągać na swoją stronę przedstawicieli najwyższego kierownictwa, inteligencji i kadry wojskowej państwa obranego za cel. Ta technika przenika wszystkie etapy kolonizacji: od przygotowania do zagarnięcia (werbowanie agentury wpływu) po zagarnięcie władzy (sabotaż podczas obrony) i instytucjonalne utrwalenie (kupowanie lojalności rządu marionetkowego). Podsycając osobiste ambicje elity kosztem interesów narodowych, kolonizator niszczy zdolność miejscowej ludności do zorganizowanego oporu.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0037/" data-row data-search="rząd marionetkowy t0037"><span class="dc-key">T0037</span><span class="dc-row-t">Rząd marionetkowy</span><span class="dc-row-d">Agresorzy mogą sztucznie tworzyć i ustanawiać na okupowanych terytoriach całkowicie kontrolowane przez siebie organy władzy. Utworzenie rządu marionetkowego pozwala agresorowi pozorować wojnę domową dla początkowego zagarnięcia władzy, a potem rządzić regionem cudzymi rękami dla długotrwałego instytucjonalnego utrwalenia.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0105/" data-row data-search="totalne niszczenie infrastruktury t0105"><span class="dc-key">T0105</span><span class="dc-row-t">Totalne niszczenie infrastruktury</span><span class="dc-row-d">Agresorzy mogą rozmyślnie i na masową skalę burzyć miejscowości rdzennego narodu - domy mieszkalne, szpitale, szkoły, budynki sakralne, systemy niezbędne do życia - aż do całkowitego zniszczenia. Naród zostaje pozbawiony mieszkań, gospodarstw i fizycznego środowiska życia na swojej ziemi.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0169/" data-row data-search="tworzenie instytucji-sobowtórów t0169"><span class="dc-key">T0169</span><span class="dc-row-t">Tworzenie instytucji-sobowtórów</span><span class="dc-row-d">Agresorzy mogą podmieniać instytucje rdzennego narodu własnymi sobowtórami: zamykać jego niezależne media, organy przedstawicielskie i organizacje społeczne, a na ich miejscu tworzyć kontrolowane: z „narodowym” szyldem, w jego języku, pod starą nazwą i logo. W ten sposób kolonizator mówi do narodu jego własnym głosem i przedstawia swoją propagandę i swoich ludzi jako sam naród.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0153/" data-row data-search="tworzenie marionetkowych instytucji religijnych t0153"><span class="dc-key">T0153</span><span class="dc-row-t">Tworzenie marionetkowych instytucji religijnych</span><span class="dc-row-d">Agresorzy mogą ustanawiać dla kolonizowanego społeczeństwa własne, w pełni kontrolowane urzędy i struktury religijne oraz obsadzać je wynajętymi lub zwerbowanymi duchownymi. Zamiast przejmowania istniejących instytucji tworzy się równoległy, lojalny wobec imperium autorytet religijny, przez który kolonizator próbuje odebrać przywódcom oporu duchową legitymację i skierować kazania na podporządkowanie narodu. W odróżnieniu od przejmowania instytucji religijnych (T0100) istniejących instytucji się nie podporządkowuje, lecz zastępuje nominatem; w odróżnieniu od asymilacji religijnej (T0116) praca toczy się wewnątrz religii kolonizowanego narodu, a nie przez nawracanie go na wyznanie metropolii.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0018/" data-row data-search="wojna zastępcza t0018"><span class="dc-key">T0018</span><span class="dc-row-t">Wojna zastępcza</span><span class="dc-row-d">Agresorzy mogą skrycie wszczynać i prowadzić działania bojowe na terytorium regionu obranego za cel rękami marionetkowych formacji zbrojnych, grup radykalnych albo najemników. Tę technikę stosuje się do siłowego zagarnięcia władzy bez formalnego wypowiedzenia wojny. Sponsorowanie, zbrojenie i koordynowanie nielegalnych oddziałów pozwala kolonizatorowi sztucznie stworzyć iluzję wojny domowej, zniszczyć instytucje państwowe miejscowej ludności i ustanowić wojskową kontrolę nad terytorium, formalnie zaprzeczając swojemu bezpośredniemu udziałowi.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0147/" data-row data-search="wymuszanie poddaństwa t0147"><span class="dc-key">T0147</span><span class="dc-row-t">Wymuszanie poddaństwa</span><span class="dc-row-d">Agresorzy zmuszają przywódców kolonizowanych społeczeństw do oficjalnego, prawnego utrwalenia własnego podporządkowanego statusu. Proces ten odbywa się pod presją gospodarczą lub wojskową, a warunki przygotowanych z góry umów nie podlegają dyskusji. Aby zapewnić sobie legitymację w oczach miejscowej ludności, kolonizator często żąda złożenia przysięgi wierności według obyczajów religijnych samych podbijanych narodów. Historycznym przykładem takiej praktyki jest szert - przysięga na wierność, której prawnemu utrwaleniu nierzadko towarzyszyło wydanie zakładników spośród krewnych lub miejscowych możnych. W niektórych przypadkach obywatelstwo metropolii jest koniecznym warunkiem swobody poruszania się, możliwości zwracania się do sądu albo tego, by nie zostać wypędzonym za nielegalny pobyt na terytorium anektowanym przez kolonizatora.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0133/" data-row data-search="zagarnięcie władzy przez manipulowanie wyborami t0133"><span class="dc-key">T0133</span><span class="dc-row-t">Zagarnięcie władzy przez manipulowanie wyborami</span><span class="dc-row-d">Agresor używa prawowitych mechanizmów demokratycznych (wyborów, zjazdów, procedur parlamentarnych) państwa-ofiary, by przejąć władzę od środka. W odróżnieniu od przeprowadzania fałszywych referendów na już okupowanych terytoriach tę technikę stosuje się wobec jeszcze suwerennych, niezależnych instytucji. Wprowadzając agenturę, fałszując kwoty reprezentacji, podrabiając mandaty i przekupując delegatów, agresor sztucznie tworzy większość. Celem jest zmuszenie prawowitego organu władzy, by formalnie zgodnie z prawem zagłosował za zrzeczeniem się suwerenności lub przekazaniem uprawnień siłom kontrolowanym przez metropolię.</span></a>
+  <a class="dc-row" href="/pl/techniques/T0039/" data-row data-search="zmowa ze stroną trzecią za plecami narodu t0039"><span class="dc-key">T0039</span><span class="dc-row-t">Zmowa ze stroną trzecią za plecami narodu</span><span class="dc-row-d">Agresorzy mogą zawierać tajne albo jawne porozumienia dyplomatyczne z innymi graczami geopolitycznymi o podziale stref wpływów, całkowicie ignorując suwerenność i interesy rdzennego narodu. Tę technikę stosuje się do dyplomatycznego przygotowania do zagarnięcia i do późniejszego zagarnięcia władzy. Układy zawierane za plecami kolonizowanego społeczeństwa pozwalają agresorowi pozbawić je potencjalnych sojuszników międzynarodowych, zalegitymizować okupację na poziomie polityki zagranicznej i bez przeszkód rozczłonkować terytoria miejscowej ludności.</span></a>
+</div>
+
+    <p class="dc-empty" hidden>Nic nie znaleziono</p>
+  </div>
+</section>
+
+<!--stop-indexing-for-search-->
+<nav class="dc-next" aria-label="Sąsiednie strony">
+  <p class="dc-next-label"><a href="/pl/tactics/">Taktyki</a></p>
+  <div class="dc-next-row">
+<a class="dc-nb dc-nb--prev" href="/pl/tactics/TA0002/"><span aria-hidden="true">←</span>Przygotowanie do zagarnięcia</a><a class="dc-nb dc-nb--next" href="/pl/tactics/TA0004/"><span aria-hidden="true">→</span>Osłabianie obrony</a>  </div>
+  
+</nav>
+<!--start-indexing-for-search-->
+
+
+
+<!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Zmieniono 12 lipca 2026</span>   <a href="&#47;en/go/tg/TA0003" data-test-ignore="true">Dyskutuj na Telegramie</a>
+<a href="https://github.com/decolonial-ist/knowledge-base/edit/main/tactics/TA0003.yml" target="_blank" rel="noopener">Zaproponuj poprawkę na GitHubie</a></p>
+<!--start-indexing-for-search-->
+
+
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Szukaj" aria-label="Szukaj">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nie znaleziono">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">pokaż więcej</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/pl/resources/faq/">Pytania i odpowiedzi</a><a href="/pl/resources/contribute/">Współtwórz</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez plików cookie i śledzenia, statystyki &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; treści dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; silnik &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+    <!--SCRIPTS-->
+    <script src="/pl/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/pl/theme/scripts/popper.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/pl/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/pl/theme/scripts/site.js"></script>
+    <script src="/pl/theme/scripts/settings.js"></script>
+    <script src="/pl/theme/scripts/search_bundle.js"></script>
+    <script src="/pl/theme/scripts/lang-switch.js"></script>
+    <script src="/pl/theme/scripts/theme-switch.js"></script>
+    <script src="/pl/theme/scripts/dc.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>
