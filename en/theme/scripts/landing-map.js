@@ -27,7 +27,7 @@
         var legend = root.querySelectorAll('.emp-legend li'), text = root.querySelector('.emp-text');
         var more = root.querySelector('.emp-more'), play = root.querySelector('.emp-play'), strip = root.querySelector('.emp-years');
         var lang = root.getAttribute('data-lang') || 'ru';
-        // язык карты (ru, en, uk): у страницы на другом языке - английский; тексты шагов без своего языка берутся на нём
+        // язык страницы карты: свой, а если у карты его нет - английский
         var mapLang = root.getAttribute('data-map-lang') || lang;
         // месяцы и вид даты: дату шага на языке без текстов в файле карты скрипт пишет сам из поля d
         var months = (root.getAttribute('data-months') || '').split(' '), dateFormat = root.getAttribute('data-date-format') || '';
@@ -106,7 +106,7 @@
         }
 
         // ---------- свежие шаги с сайта карты ----------
-        function local(texts) { return (texts && (texts[lang] || texts[mapLang] || texts.ru)) || ''; }
+        function local(texts) { return (texts && (texts[lang] || (months.length === 12 && texts.en) || texts.ru)) || ''; }
 
         // дата шага: из файла карты на языке страницы, иначе - из поля d по месяцам и виду даты сайта
         function stepDate(s) {
