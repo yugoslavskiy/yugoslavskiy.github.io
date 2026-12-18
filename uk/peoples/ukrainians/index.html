@@ -1,0 +1,1640 @@
+
+<!DOCTYPE html>
+<html lang='uk'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("uk" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/uk/peoples/ukrainians/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/peoples/ukrainians/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/peoples/ukrainians/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/peoples/ukrainians/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/peoples/ukrainians/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/peoples/ukrainians/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/peoples/ukrainians/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/uk/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/uk/theme/apple-touch-icon.png">
+
+        <meta name="description" content="База знань про російський колоніалізм: тактики, техніки та процедури колонізації народів.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Українці | DECOLONIAL.IST">
+        <meta property="og:description" content="База знань про російський колоніалізм: тактики, техніки та процедури колонізації народів.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="uk_UA">
+        <meta property="og:url" content="https://decolonial.ist/uk/peoples/ukrainians/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Українці | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/uk/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/uk/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/uk/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/uk/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/uk/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/uk/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/uk/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/uk/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/uk/theme/style-dc.css"/>
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/uk/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>база знань про російський колоніалізм</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Змінити тему"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Мова"><a href="&#47;uk/peoples/ukrainians/" lang="uk" data-lang-switch="uk" aria-current="true">uk</a><a href="&#47;cs/peoples/ukrainians/" lang="cs" data-lang-switch="cs">cs</a><a href="&#47;pl/peoples/ukrainians/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/peoples/ukrainians/" lang="en" data-lang-switch="en">en</a><a href="&#47;peoples/ukrainians/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Розділи"><a href="/uk/peoples/" aria-current="page">Народи</a><a href="/uk/tactics/">Тактики</a><a href="/uk/techniques/">Техніки</a><a href="/uk/procedures/">Процедури</a><a href="/uk/campaigns/">Кампанії</a><a href="/uk/groups/">Актори</a><a href="/uk/software/">Інструменти</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Пошук"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Пошук</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Меню</span><span class="dc-menu-close">Закрити</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Розділи"><a href="/uk/peoples/" aria-current="page">Народи</a><a href="/uk/tactics/">Тактики</a><a href="/uk/techniques/">Техніки</a><a href="/uk/procedures/">Процедури</a><a href="/uk/campaigns/">Кампанії</a><a href="/uk/groups/">Актори</a><a href="/uk/software/">Інструменти</a></nav>
+          <nav class="dc-menu-more"><a href="/uk/resources/faq/">Питання та відповіді</a><a href="/uk/resources/contribute/">Зробити внесок</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Сайт перебуває в розробці. Реліз очікується в грудні 2026 року. Хочете допомогти проєкту – <a href="/uk/resources/contribute/">зробіть внесок</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc dc-wide" id="v-tabContent">
+<div class="dc-col">
+  <!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Шлях">
+<a href="/uk/peoples/">Народи</a></nav>
+<!--start-indexing-for-search-->
+
+  <h1>Українці</h1>
+</div>
+
+<!--stop-indexing-for-search-->
+<div class="pp-map"><iframe src="https://map.decolonial.ist/uk/?embed=ukrainians&d=2026-12-18" title="Карта російського колоніалізму" allowfullscreen></iframe></div>
+<!--start-indexing-for-search-->
+
+<div class="dc-col pp-two">
+  <div class="pp-left">
+    <div class="dc-prose description-body">
+              <p>Українці - народ, чия земля лежить від Карпатських гір до Чорного й Азовського морів, їхні предки живуть на ній із середини I тисячоліття нашої ери<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 1. 2018." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 1 2018"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4061" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. В усьому світі на 2019 рік їх близько 46 мільйонів<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Близько XII століття їхні предки стали звати себе русинами, за іменем Русі, держави IX-XIII століть зі столицею в Києві<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/196" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span><span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 4. 2007." data-reference="Енциклопедія історії України: Т. 4 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/192" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. <a href="/uk/groups/G0008/">Московське царство</a> привласнило ім'я Русі, звідси слово «Росія»<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/196" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>, а українців із XVII століття звало «малоросійським народом»<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 10. 2013." data-reference="Енциклопедія історії України: Т. 10 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/334" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Слово «українці» стало спільним іменем народу в XIX - на початку XX століття<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. У цьому тексті українцями названо і їхніх предків, які звали себе інакше<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p><p>У 1648 році українці повстали проти Речі Посполитої й створили свою державу, Гетьманщину, на чолі з виборним правителем, гетьманом<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 6. 2009." data-reference="Енциклопедія історії України: Т. 6 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/194" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Алексей Михайлович. Жалованная грамота царя Алексея Михайловича Войску Запорожскому. 1654." data-reference="Жалованная грамота царя Алексея Михайловича Войску Запорожскому 1654"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/142" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. У 1654 році Московське царство уклало з Гетьманщиною <a href="/uk/campaigns/C0001/">союз</a> для війни проти Речі Посполитої й поставило в Києві свій військовий гарнізон<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 4. 2007." data-reference="Енциклопедія історії України: Т. 4 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/192" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span><span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/196" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Через три роки Московське царство зажадало погоджувати з ним вибір гетьмана, хоча в договорі про союз цього не було<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Українські козаки обрали правителя самі, і в 1658 році царські війська вперше <a href="/uk/procedures/C0003.T0019/">напали на Гетьманщину</a><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 5. 2008." data-reference="Енциклопедія історії України: Т. 5 2008"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/193" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span>. Через дев'ять років Московське царство закінчило війну проти Речі Посполитої перемир'ям і <a href="/uk/procedures/C0005.T0039/">поділило з нею землю Гетьманщини</a> по річці Дніпро, порушивши договір про союз з українцями<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/185" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. У 1707 році, у війні проти Швеції, Московське царство відмовилося захищати Гетьманщину, хоча зобов'язалося це робити, і наказало палити її села, щоб вони не дісталися шведам<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/3" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011." data-reference="Иван Мазепа и Российская империя. История «предательства» 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span>. Тому в 1708 році гетьман Іван Мазепа <a href="/uk/campaigns/C0012/">перейшов на бік Швеції</a><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/3" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 6. 2009." data-reference="Енциклопедія історії України: Т. 6 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/194" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Царська армія <a href="/uk/procedures/C0012.T0118/">спалила столицю Гетьманщини, Батурин</a>, і вбила в ньому близько 15 тисяч людей: захисників і всіх містян, із жінками й дітьми<span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Таирова-Яковлева Т. Г. Мазепа. 2007." data-reference="Мазепа 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/3" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span><span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/185" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Наступного року царська армія <a href="/uk/campaigns/C0015/">розбила козаків Івана Мазепи</a> та шведські війська<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 6. 2009." data-reference="Енциклопедія історії України: Т. 6 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/194" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Але за пів століття воєн проти українців, від 1658 року, Московське царство не змогло захопити землю українського народу<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 5. 2008." data-reference="Енциклопедія історії України: Т. 5 2008"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/193" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Костомаров Н. И. Мазепинцы. 1885." data-reference="Мазепинцы 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/156" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span><span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/185" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Царські військові гарнізони стояли тільки в Києві та в містах на схід від Дніпра<span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 5. 2008." data-reference="Енциклопедія історії України: Т. 5 2008"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/193" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Костомаров Н. И. Мазепинцы. 1885." data-reference="Мазепинцы 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/156" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span><span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/185" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>.</p><p>У 1764 році <a href="/uk/groups/G0009/">Російська імперія</a> <a href="/uk/campaigns/C0030/">усунула гетьмана</a>, не дала обрати нового і прислала замість нього свого ставленика<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Екатерина II. Указ об учреждении Малороссийской коллегии. 1764." data-reference="Указ об учреждении Малороссийской коллегии 1764"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/145" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Екатерина II. Наставление Екатерины II князю Вяземскому. 1764." data-reference="Наставление Екатерины II князю Вяземскому 1764"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/144" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Через вісім років Австрія окупувала захід нинішньої України, Галичину<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. До 1795 року Російська імперія <a href="/uk/procedures/C0037.T0017/">захопила землі нинішньої України</a> на захід від Дніпра<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Лише тоді, більш ніж через 130 років після першого нападу Московського царства, імперія змогла захопити більшу частину землі українського народу в межах нинішньої України<span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011." data-reference="Енциклопедія історії України: Т. 8 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/195" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p><p>Російська імперія витісняла мову українців і <a href="/uk/procedures/C0066.T0102/">експлуатувала ресурси</a> їхньої землі, зокрема зерно та вугілля<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Валуев П. А. Валуевский циркуляр. 1863." data-reference="Валуевский циркуляр 1863"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/151" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span><span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/196" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span><span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 3. 2005." data-reference="Енциклопедія історії України: Т. 3 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/189" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>. У 1863 році міністр внутрішніх справ імперії Валуєв <a href="/uk/procedures/C0046.T0113.001/">заборонив друкувати українською мовою</a> підручники та книжки для народу<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Валуев П. А. Валуевский циркуляр. 1863." data-reference="Валуевский циркуляр 1863"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/151" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Міністр написав цензорам, що української мови <a href="/uk/procedures/C0046.T0010/">«не було, нема і бути не може»</a>, і приписав ці слова більшості українців<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Валуев П. А. Валуевский циркуляр. 1863." data-reference="Валуевский циркуляр 1863"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/151" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. До 1913 року понад 40% зерна, яке імперія продавала в інші країни, йшло із земель нинішньої України<span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012." data-reference="Енциклопедія історії України: Т. 9 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/196" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>, а понад 70% вугілля імперія видобувала на її сході, на Донбасі<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 3. 2005." data-reference="Енциклопедія історії України: Т. 3 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/189" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span>.</p><p>У 1917 році в столиці Російської імперії повалили імператора Миколу II, а через вісім місяців партія більшовиків повалила уряд, який його змінив<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Українці не визнали уряду більшовиків і створили свою державу, Українську Народну Республіку<span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 10. 2013." data-reference="Енциклопедія історії України: Т. 10 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/334" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. <a href="/uk/groups/G0013/">Радянська Росія</a>, держава більшовиків, того ж року <a href="/uk/campaigns/C0072/">напала на неї</a><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Наступного року, коли розпадалася Австро-Угорщина, українці на заході нинішньої України створили свою державу, Західноукраїнську Народну Республіку<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. У 1919 році обидві українські республіки оголосили про об'єднання<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Того ж року Польща у війні проти українців захопила захід нинішньої України<span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Якубова Л. Д., Головченко В., Аркуша О. та ін. Національне питання в Україні ХХ – початку ХХІ ст. 2012." data-reference="Національне питання в Україні ХХ – початку ХХІ ст. 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/197" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Три роки українці воювали за свободу, і лише в 1920 році Радянська Росія змогла <a href="/uk/procedures/C0104.T0019/">захопити більшу частину нинішньої України</a><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/22" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span><span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/25" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>.</p><p>Радянська Росія та <a href="/uk/groups/G0010/">СРСР</a> тричі морили народ голодом, відбираючи зерно і продаючи його в інші країни<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Сталин И., Молотов В. М. Директива ЦК ВКП(б) и СНК СССР № 65/ш. 1933." data-reference="Директива ЦК ВКП(б) и СНК СССР № 65/ш 1933"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/235" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021." data-reference="Україна й українці в постімперську добу (1917—1939) 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/25" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span><span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Пиріг Р. Я. Голодомор 1932-1933 років в Україні: документи і матеріали. 2007." data-reference="Голодомор 1932-1933 років в Україні: документи і матеріали 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4124" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. У 1921-1923 роках, у посуху, Радянська Росія відбирала в українських селян зерно, і від голоду померли до 350 тисяч людей<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. З урожаю 1931 року Радянський Союз забрав в українських сіл стільки зерна, що наступного року Україна знову голодувала<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/22" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. З кінця 1932 року СРСР під час обшуків <a href="/uk/procedures/C0078.T0121/">відбирав у селян усю їжу</a><span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Апеляційний суд міста Києва. Ruling in the criminal proceedings over genocide in Ukraine in 1932-1933. 2010." data-reference="Ruling in the criminal proceedings over genocide in Ukraine in 1932-1933 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4125" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/22" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. Щоб змусити села віддати зерно, Радянський Союз <a href="/uk/procedures/C0078.T0108/">перестав завозити туди продукти</a><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Пиріг Р. Я. Голодомор 1932-1933 років в Україні: документи і матеріали. 2007." data-reference="Голодомор 1932-1933 років в Україні: документи і матеріали 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4124" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/22" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span>. СРСР заборонив жити в містах без паспорта, не видав паспортів селянам, а тих, хто виїжджав із сіл, які голодували, <a href="/uk/procedures/C0078.T0107/">затримував і під конвоєм повертав додому</a><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/22" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Сталин И., Молотов В. М. Директива ЦК ВКП(б) и СНК СССР № 65/ш. 1933." data-reference="Директива ЦК ВКП(б) и СНК СССР № 65/ш 1933"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/235" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span>. Через цей штучний голод, <a href="/uk/campaigns/C0078/">Голодомор 1932-1933 років</a>, померли від 3,5 до понад 7 мільйонів людей<span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013." data-reference="Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.) 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/22" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Апеляційний суд міста Києва. Ruling in the criminal proceedings over genocide in Ukraine in 1932-1933. 2010." data-reference="Ruling in the criminal proceedings over genocide in Ukraine in 1932-1933 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4125" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span><span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Еспресо. Українські вчені назвали реальну кількість загиблих під час Голодомору. 2018." data-reference="Українські вчені назвали реальну кількість загиблих під час Голодомору 2018"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4127" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span>. У 1946-1947 роках Радянський Союз утретє морив народ голодом<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>, і померли від 1 до 2,8 мільйона людей<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Веселова О. М. Післявоєнна трагедія: голод 1946-1947 рр. в Україні. 2006." data-reference="Післявоєнна трагедія: голод 1946-1947 рр. в Україні 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4123" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span>.</p><p>У 1939 році Радянський Союз <a href="/uk/procedures/C0081.T0039/">у змові з нацистською Німеччиною</a> напав на Польщу й <a href="/uk/procedures/C0081.T0019/">окупував захід нинішньої України</a><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Через два роки Німеччина окупувала Україну, а в 1944 році СРСР знову захопив її<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. <a href="/uk/campaigns/C0084/">Українська повстанська армія</a> та збройне підпілля ще 16 років воювали за незалежність<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. СРСР звав їх «бандерівцями»<span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Вовк О. Літопис УПА. Нова серія. Т. 3: Боротьба проти УПА і націоналістичного підпілля: директивні документи ЦК Компартії України 1943-1959. 2001." data-reference="Літопис УПА. Нова серія. Т. 3: Боротьба проти УПА і націоналістичного підпілля: директивні документи ЦК Компартії України 1943-1959 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4122" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span>. З 1944 по 1952 рік Радянський Союз <a href="/uk/procedures/C0084.T0127/">виселив із заходу України</a> понад 200 тисяч людей<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Бажан О. Г., Стасюк О. Й. Депортація. 2007." data-reference="Депортація 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/191" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span> на Урал, до Сибіру та на територію нинішнього Казахстану<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003." data-reference="По решению Правительства Союза ССР 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/620" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. Вісім із десяти виселених були з родин борців за незалежність і тих, кого СРСР оголосив їхніми прихильниками<span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Бажан О. Г., Стасюк О. Й. Депортація. 2007." data-reference="Депортація 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/191" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003." data-reference="По решению Правительства Союза ССР 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/620" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. СРСР <a href="/uk/procedures/C0084.T0057/">змушував виселених</a> валити ліс, добувати вугілля, працювати в колгоспах<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Царевская-Дякина Т. В. История сталинского Гулага. Конец 1920-х — первая половина 1950-х годов. Том 5. Спецпереселенцы в СССР. 2004." data-reference="История сталинского Гулага. Конец 1920-х — первая половина 1950-х годов. Том 5. Спецпереселенцы в СССР 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/605" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003." data-reference="По решению Правительства Союза ССР 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/620" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>. Понад чверть відправлених до Сибіру загинули від хвороб і тяжких умов життя<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003." data-reference="По решению Правительства Союза ССР 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/620" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004." data-reference="Енциклопедія історії України: Т. 2 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/186" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Радянський Союз заборонив виселеним їхати додому, але понад 45 тисяч людей повернулися<span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003." data-reference="По решению Правительства Союза ССР 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/620" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span>.</p><p>СРСР фальсифікував історію українців<span onclick=scrollToRef('scite-31') id="scite-ref-31-a" class="scite-citeref-number" title="Брайчевський М. Ю. Приєднання чи возз&#x27;єднання? 1972." data-reference="Приєднання чи возз'єднання? 1972"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/171" target="_blank" data-hasqtip="30" aria-describedby="qtip-30">[31]</a></sup></span><span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Додатковий том. 2021." data-reference="Енциклопедія історії України: Додатковий том 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/213" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. До 300-річчя військового союзу 1654 року СРСР зобов'язав істориків називати його <a href="/uk/procedures/C0087.T0004/">«возз'єднанням України з Росією»</a><span onclick=scrollToRef('scite-31') id="scite-ref-31-a" class="scite-citeref-number" title="Брайчевський М. Ю. Приєднання чи возз&#x27;єднання? 1972." data-reference="Приєднання чи возз'єднання? 1972"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/171" target="_blank" data-hasqtip="30" aria-describedby="qtip-30">[31]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Понад пів століття Радянський Союз заперечував Голодомор, а потім списав його на посуху<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Додатковий том. 2021." data-reference="Енциклопедія історії України: Додатковий том 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/213" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. У 2022 році Європейський парламент визнав Голодомор геноцидом, який СРСР вчинив проти українського народу<span onclick=scrollToRef('scite-33') id="scite-ref-33-a" class="scite-citeref-number" title="Европейский парламент. European Parliament resolution of 15 December 2022 on 90 years after the Holodomor: recognising the mass killing through starvation as genocide. 2022." data-reference="European Parliament resolution of 15 December 2022 on 90 years after the Holodomor: recognising the mass killing through starvation as genocide 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4143" target="_blank" data-hasqtip="32" aria-describedby="qtip-32">[33]</a></sup></span>.</p><p>У 1991 році, коли розпадався СРСР, парламент України проголосив незалежність, і на референдумі її підтримали понад 90% учасників<span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003." data-reference="Енциклопедія історії України: Т. 1 2003"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/185" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span>. Через рік <a href="/uk/groups/G0011/">Росія</a> таємно і без згоди України вивезла частину її ядерної зброї, а в 1994 році змусила Україну віддати решту, третій у світі арсенал<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-34') id="scite-ref-34-a" class="scite-citeref-number" title="Pifer S. The Trilateral Process: The United States, Ukraine, Russia and Nuclear Weapons. 2011." data-reference="The Trilateral Process: The United States, Ukraine, Russia and Nuclear Weapons 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4126" target="_blank" data-hasqtip="33" aria-describedby="qtip-33">[34]</a></sup></span>. За це Росія разом із США та Великою Британією зобов'язалася в Будапештському меморандумі не застосовувати силу проти України<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Через три роки Росія забрала в рахунок боргів України частину її кораблів і літаків<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-35') id="scite-ref-35-a" class="scite-citeref-number" title="Тимчасова слідча комісія Верховної Ради України. Інформація про обставини втрати Україною управління над Чорноморським флотом колишнього СРСР, обставини його поділу між Україною та РФ та факти, що свідчать про наявність ознак розкрадання військового майна флоту. 2019." data-reference="Інформація про обставини втрати Україною управління над Чорноморським флотом колишнього СРСР, обставини його поділу між Україною та РФ та факти, що свідчать про наявність ознак розкрадання військового майна флоту 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4128" target="_blank" data-hasqtip="34" aria-describedby="qtip-34">[35]</a></sup></span> та орендувала бази для свого флоту в Криму<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-36') id="scite-ref-36-a" class="scite-citeref-number" title="European Court of Human Rights. Ukraine v. Russia (re Crimea) (Applications nos. 20958/14 and 38334/18), Decision on admissibility, Grand Chamber, 16 December 2020. 2020." data-reference="Ukraine v. Russia (re Crimea) (Applications nos. 20958/14 and 38334/18), Decision on admissibility, Grand Chamber, 16 December 2020 2020"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2338" target="_blank" data-hasqtip="35" aria-describedby="qtip-35">[36]</a></sup></span>. У 1999 році Росія за борг за газ забрала в України 11 стратегічних бомбардувальників і понад 500 крилатих ракет, а з 2022 року використовує цю зброю для обстрілу українських міст<span onclick=scrollToRef('scite-37') id="scite-ref-37-a" class="scite-citeref-number" title="Крым.Реалии. «Схемы»: РФ использует стратегические бомбардировщики Ту-160, которые Украина отдала ей 25 лет назад. 2024." data-reference="«Схемы»: РФ использует стратегические бомбардировщики Ту-160, которые Украина отдала ей 25 лет назад 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4133" target="_blank" data-hasqtip="36" aria-describedby="qtip-36">[37]</a></sup></span><span onclick=scrollToRef('scite-38') id="scite-ref-38-a" class="scite-citeref-number" title="Данилов О. Тепер офіційно: частина ракет Х-55, якими Росія обстрілює Україну, були українськими. 2023." data-reference="Тепер офіційно: частина ракет Х-55, якими Росія обстрілює Україну, були українськими 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4131" target="_blank" data-hasqtip="37" aria-describedby="qtip-37">[38]</a></sup></span><span onclick=scrollToRef('scite-39') id="scite-ref-39-a" class="scite-citeref-number" title="Bashynskyi P. From the most powerful fleet to “disarmament for gas” - how Ukraine lost its strategic aviation. 2026." data-reference="From the most powerful fleet to “disarmament for gas” - how Ukraine lost its strategic aviation 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4138" target="_blank" data-hasqtip="38" aria-describedby="qtip-38">[39]</a></sup></span><span onclick=scrollToRef('scite-40') id="scite-ref-40-a" class="scite-citeref-number" title="Newdick T. Ukraine Once Had The World’s Largest Tu-160 Blackjack Bomber Fleet. 2021." data-reference="Ukraine Once Had The World’s Largest Tu-160 Blackjack Bomber Fleet 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4130" target="_blank" data-hasqtip="39" aria-describedby="qtip-39">[40]</a></sup></span><span onclick=scrollToRef('scite-41') id="scite-ref-41-a" class="scite-citeref-number" title="Ступак І. Сага про українські ракетоносці. 2025." data-reference="Сага про українські ракетоносці 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4134" target="_blank" data-hasqtip="40" aria-describedby="qtip-40">[41]</a></sup></span>. У 2013 році проросійський президент Янукович відмовився підписати угоду про асоціацію з Європейським Союзом, і українці почали Революцію гідності<span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Додатковий том. 2021." data-reference="Енциклопедія історії України: Додатковий том 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/213" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. У 2014 році вони змусили Януковича втекти з країни, і Україна підписала угоду<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Додатковий том. 2021." data-reference="Енциклопедія історії України: Додатковий том 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/213" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span>. Росія військами з орендованих баз флоту захопила український Крим<span onclick=scrollToRef('scite-42') id="scite-ref-42-a" class="scite-citeref-number" title="United Nations General Assembly. Territorial integrity of Ukraine (A/RES/68/262). 2014." data-reference="Territorial integrity of Ukraine (A/RES/68/262) 2014"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/202" target="_blank" data-hasqtip="41" aria-describedby="qtip-41">[42]</a></sup></span><span onclick=scrollToRef('scite-36') id="scite-ref-36-a" class="scite-citeref-number" title="European Court of Human Rights. Ukraine v. Russia (re Crimea) (Applications nos. 20958/14 and 38334/18), Decision on admissibility, Grand Chamber, 16 December 2020. 2020." data-reference="Ukraine v. Russia (re Crimea) (Applications nos. 20958/14 and 38334/18), Decision on admissibility, Grand Chamber, 16 December 2020 2020"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2338" target="_blank" data-hasqtip="35" aria-describedby="qtip-35">[36]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>, всупереч Будапештському меморандуму<span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019." data-reference="Енциклопедія історії України: Том «Україна — українці». Кн. 2 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4067" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Росія напала на Донбас на сході України під іменем двох маріонеткових «народних республік», а потім вторглася туди своєю армією<span onclick=scrollToRef('scite-43') id="scite-ref-43-a" class="scite-citeref-number" title="European Court of Human Rights. Case of Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14, 28525/20 and 11055/22), Judgment, Grand Chamber. 2025." data-reference="Case of Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14, 28525/20 and 11055/22), Judgment, Grand Chamber 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2329" target="_blank" data-hasqtip="42" aria-describedby="qtip-42">[43]</a></sup></span><span onclick=scrollToRef('scite-44') id="scite-ref-44-a" class="scite-citeref-number" title="European Court of Human Rights. Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14 and 28525/20), Decision on admissibility, Grand Chamber, 30 November 2022. 2022." data-reference="Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14 and 28525/20), Decision on admissibility, Grand Chamber, 30 November 2022 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2333" target="_blank" data-hasqtip="43" aria-describedby="qtip-43">[44]</a></sup></span>. Щоб виправдати війну, Росія заявляє, ніби в Україні правлять «неонацисти»<span onclick=scrollToRef('scite-45') id="scite-ref-45-a" class="scite-citeref-number" title="Путин В. В. Обращение Президента Российской Федерации 18 марта 2014 года. 2014." data-reference="Обращение Президента Российской Федерации 18 марта 2014 года 2014"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/3273" target="_blank" data-hasqtip="44" aria-describedby="qtip-44">[45]</a></sup></span><span onclick=scrollToRef('scite-46') id="scite-ref-46-a" class="scite-citeref-number" title="Путин В. В. Обращение Президента Российской Федерации 24 февраля 2022 года. 2022." data-reference="Обращение Президента Российской Федерации 24 февраля 2022 года 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2416" target="_blank" data-hasqtip="45" aria-describedby="qtip-45">[46]</a></sup></span>, а росіяни й українці - <a href="/uk/procedures/C0102.T0004/">«один народ»</a><span onclick=scrollToRef('scite-47') id="scite-ref-47-a" class="scite-citeref-number" title="Путин В. В. Статья Владимира Путина «Об историческом единстве русских и украинцев». 2021." data-reference="Статья Владимира Путина «Об историческом единстве русских и украинцев» 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/245" target="_blank" data-hasqtip="46" aria-describedby="qtip-46">[47]</a></sup></span>. У 2022 році російська армія відкрито вторглася в Україну<span onclick=scrollToRef('scite-48') id="scite-ref-48-a" class="scite-citeref-number" title="Незалежна міжнародна комісія ООН з розслідування подій в Україні. Report of the Independent International Commission of Inquiry on Ukraine (A/HRC/52/62). 2023." data-reference="Report of the Independent International Commission of Inquiry on Ukraine (A/HRC/52/62) 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/221" target="_blank" data-hasqtip="47" aria-describedby="qtip-47">[48]</a></sup></span><span onclick=scrollToRef('scite-43') id="scite-ref-43-a" class="scite-citeref-number" title="European Court of Human Rights. Case of Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14, 28525/20 and 11055/22), Judgment, Grand Chamber. 2025." data-reference="Case of Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14, 28525/20 and 11055/22), Judgment, Grand Chamber 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2329" target="_blank" data-hasqtip="42" aria-describedby="qtip-42">[43]</a></sup></span>, і війна стала найбільшою в Європі з часів Другої світової<span onclick=scrollToRef('scite-49') id="scite-ref-49-a" class="scite-citeref-number" title="Якубова Л. Д. Рашизм: Звір з безодні. 2023." data-reference="Рашизм: Звір з безодні 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2" target="_blank" data-hasqtip="48" aria-describedby="qtip-48">[49]</a></sup></span><span onclick=scrollToRef('scite-50') id="scite-ref-50-a" class="scite-citeref-number" title="Pillai A. Harvard prof. Serhii Plokhii traces historical path to Ukraine War. 2023." data-reference="Harvard prof. Serhii Plokhii traces historical path to Ukraine War 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4174" target="_blank" data-hasqtip="49" aria-describedby="qtip-49">[50]</a></sup></span><span onclick=scrollToRef('scite-51') id="scite-ref-51-a" class="scite-citeref-number" title="Religious Freedom Initiative. Continued War Against Faith: Religious Genocide in the Occupied Territories of Ukraine, 2022-2025. 2025." data-reference="Continued War Against Faith: Religious Genocide in the Occupied Territories of Ukraine, 2022-2025 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2719" target="_blank" data-hasqtip="50" aria-describedby="qtip-50">[51]</a></sup></span>. Збройні сили України не дали Росії захопити країну<span onclick=scrollToRef('scite-52') id="scite-ref-52-a" class="scite-citeref-number" title="Суспільне Новини. Новини за 2 квітня 2022. 2022." data-reference="Новини за 2 квітня 2022 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/3196" target="_blank" data-hasqtip="51" aria-describedby="qtip-51">[52]</a></sup></span><span onclick=scrollToRef('scite-53') id="scite-ref-53-a" class="scite-citeref-number" title="Russia Matters. The Russia-Ukraine War Report Card, May 13, 2026. 2026." data-reference="The Russia-Ukraine War Report Card, May 13, 2026 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/473" target="_blank" data-hasqtip="52" aria-describedby="qtip-52">[53]</a></sup></span>. Російські війська зруйнували щонайменше 32 міста й села, у яких жили понад 240 тисяч людей<span onclick=scrollToRef('scite-54') id="scite-ref-54-a" class="scite-citeref-number" title="Державна служба статистики України. Чисельність наявного населення України на 1 січня 2022 року. 2022." data-reference="Чисельність наявного населення України на 1 січня 2022 року 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4180" target="_blank" data-hasqtip="53" aria-describedby="qtip-53">[54]</a></sup></span><span onclick=scrollToRef('scite-55') id="scite-ref-55-a" class="scite-citeref-number" title="Bellingcat Investigation Team. How Russia’s Invasion Flattened a Ukrainian Border City. 2024." data-reference="How Russia’s Invasion Flattened a Ukrainian Border City 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/3156" target="_blank" data-hasqtip="54" aria-describedby="qtip-54">[55]</a></sup></span><span onclick=scrollToRef('scite-56') id="scite-ref-56-a" class="scite-citeref-number" title="Исак А. Донбасс – безводный регион. Недостаток воды в оккупации. 2023." data-reference="Донбасс – безводный регион. Недостаток воды в оккупации 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2710" target="_blank" data-hasqtip="55" aria-describedby="qtip-55">[56]</a></sup></span><span onclick=scrollToRef('scite-57') id="scite-ref-57-a" class="scite-citeref-number" title="Главред. Міста, яких більше немає. 2026." data-reference="Міста, яких більше немає 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4175" target="_blank" data-hasqtip="56" aria-describedby="qtip-56">[57]</a></sup></span><span onclick=scrollToRef('scite-58') id="scite-ref-58-a" class="scite-citeref-number" title="Kuzmenko S., Schreck C. The Ukrainian Cities Obliterated In Russia&#x27;s Self-Proclaimed &#x27;Liberation&#x27;. 2023." data-reference="The Ukrainian Cities Obliterated In Russia's Self-Proclaimed 'Liberation' 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4176" target="_blank" data-hasqtip="57" aria-describedby="qtip-57">[58]</a></sup></span><span onclick=scrollToRef('scite-59') id="scite-ref-59-a" class="scite-citeref-number" title="Іщенко М. Залишилася лише точка на карті: як виглядають знищені Росією міста України. 2025." data-reference="Залишилася лише точка на карті: як виглядають знищені Росією міста України 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4177" target="_blank" data-hasqtip="58" aria-describedby="qtip-58">[59]</a></sup></span><span onclick=scrollToRef('scite-60') id="scite-ref-60-a" class="scite-citeref-number" title="Александров А. Россия признала &quot;непригодными&quot; для жизни 25 городов и поселков Донбасса. Что это значит для экономики и остающихся там людей? 2026." data-reference="Россия признала "непригодными" для жизни 25 городов и поселков Донбасса. Что это значит для экономики и остающихся там людей? 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4181" target="_blank" data-hasqtip="59" aria-describedby="qtip-59">[60]</a></sup></span><span onclick=scrollToRef('scite-61') id="scite-ref-61-a" class="scite-citeref-number" title="Луганский информационный центр. Перечень населенных пунктов прифронтовых муниципальных образований ЛНР, относящихся (из-за боевых действий) к категориям: «непригодные для проживания» и «недоступные для посещения». 2026." data-reference="Перечень населенных пунктов прифронтовых муниципальных образований ЛНР, относящихся (из-за боевых действий) к категориям: «непригодные для проживания» и «недоступные для посещения» 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4182" target="_blank" data-hasqtip="60" aria-describedby="qtip-60">[61]</a></sup></span>. Росія відібрала в України найбільшу в Європі Запорізьку атомну електростанцію і віддала її своїй державній корпорації «Росатом»<span onclick=scrollToRef('scite-62') id="scite-ref-62-a" class="scite-citeref-number" title="Independent International Commission of Inquiry on Ukraine. Conference room paper of the Independent International Commission of Inquiry on Ukraine (A/HRC/52/CRP.4). 2023." data-reference="Conference room paper of the Independent International Commission of Inquiry on Ukraine (A/HRC/52/CRP.4) 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2208" target="_blank" data-hasqtip="61" aria-describedby="qtip-61">[62]</a></sup></span><span onclick=scrollToRef('scite-63') id="scite-ref-63-a" class="scite-citeref-number" title="Office of the United Nations High Commissioner for Human Rights (HRMMU). Human rights situation during the Russian occupation of territory of Ukraine and its aftermath, 24 February 2022 to 31 December 2023. 2023." data-reference="Human rights situation during the Russian occupation of territory of Ukraine and its aftermath, 24 February 2022 to 31 December 2023 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2239" target="_blank" data-hasqtip="62" aria-describedby="qtip-62">[63]</a></sup></span><span onclick=scrollToRef('scite-64') id="scite-ref-64-a" class="scite-citeref-number" title="Радіо Свобода. «Росатом» перетворив окуповану ЗАЕС на катівню, одного співробітника вбили – Truth Hounds. 2023." data-reference="«Росатом» перетворив окуповану ЗАЕС на катівню, одного співробітника вбили – Truth Hounds 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/3372" target="_blank" data-hasqtip="63" aria-describedby="qtip-63">[64]</a></sup></span>.</p><p>З 2014 року Росія вбила понад 100 тисяч українців<span onclick=scrollToRef('scite-65') id="scite-ref-65-a" class="scite-citeref-number" title="Радіо Свобода. ООН підрахувала кількість жертв бойових дій на Донбасі. 2021." data-reference="ООН підрахувала кількість жертв бойових дій на Донбасі 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4129" target="_blank" data-hasqtip="64" aria-describedby="qtip-64">[65]</a></sup></span><span onclick=scrollToRef('scite-66') id="scite-ref-66-a" class="scite-citeref-number" title="Jones S. G., McCabe R. Russian Blood and Treasure: The Ballooning Costs of Putin’s War. 2026." data-reference="Russian Blood and Treasure: The Ballooning Costs of Putin’s War 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4140" target="_blank" data-hasqtip="65" aria-describedby="qtip-65">[66]</a></sup></span><span onclick=scrollToRef('scite-67') id="scite-ref-67-a" class="scite-citeref-number" title="UALosses. Ukraine&#x27;s losses in the war. 2026." data-reference="Ukraine's losses in the war 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4142" target="_blank" data-hasqtip="66" aria-describedby="qtip-66">[67]</a></sup></span><span onclick=scrollToRef('scite-68') id="scite-ref-68-a" class="scite-citeref-number" title="Diakonov I. UN: Russia killed at least 372 civilians in Ukraine in October – 95% more than last year. 2026." data-reference="UN: Russia killed at least 372 civilians in Ukraine in October – 95% more than last year 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4141" target="_blank" data-hasqtip="67" aria-describedby="qtip-67">[68]</a></sup></span>. Російська армія атакує міста України ракетами, дронами, авіабомбами та руйнує будинки й лікарні<span onclick=scrollToRef('scite-69') id="scite-ref-69-a" class="scite-citeref-number" title="Independent International Commission of Inquiry on Ukraine. Independent International Commission of Inquiry on Ukraine, Note by the Secretary-General (A/79/549). 2024." data-reference="Independent International Commission of Inquiry on Ukraine, Note by the Secretary-General (A/79/549) 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2211" target="_blank" data-hasqtip="68" aria-describedby="qtip-68">[69]</a></sup></span><span onclick=scrollToRef('scite-70') id="scite-ref-70-a" class="scite-citeref-number" title="Управление Верховного комиссара ООН по правам человека. 2025 deadliest year for civilians in Ukraine since 2022, UN human rights monitors find. 2026." data-reference="2025 deadliest year for civilians in Ukraine since 2022, UN human rights monitors find 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/358" target="_blank" data-hasqtip="69" aria-describedby="qtip-69">[70]</a></sup></span><span onclick=scrollToRef('scite-71') id="scite-ref-71-a" class="scite-citeref-number" title="Office of the United Nations High Commissioner for Human Rights (HRMMU). Report on the Human Rights Situation in Ukraine, 1 June – 30 November 2025. 2025." data-reference="Report on the Human Rights Situation in Ukraine, 1 June – 30 November 2025 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2243" target="_blank" data-hasqtip="70" aria-describedby="qtip-70">[71]</a></sup></span>. У грудні 2026 року Росія запускає по Україні понад 1700 ударних дронів на тиждень<span onclick=scrollToRef('scite-72') id="scite-ref-72-a" class="scite-citeref-number" title="Слово і Діло. Зеленський назвав кількість дронів та ракет, якими рф атакувала Україну за тиждень. 2026." data-reference="Зеленський назвав кількість дронів та ракет, якими рф атакувала Україну за тиждень 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4183" target="_blank" data-hasqtip="71" aria-describedby="qtip-71">[72]</a></sup></span><span onclick=scrollToRef('scite-73') id="scite-ref-73-a" class="scite-citeref-number" title="Капустянська І. Зеленський: за тиждень Росія випустила по Україні майже 1500 авіабомб і понад 80 ракет. 2026." data-reference="Зеленський: за тиждень Росія випустила по Україні майже 1500 авіабомб і понад 80 ракет 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4184" target="_blank" data-hasqtip="72" aria-describedby="qtip-72">[73]</a></sup></span>. Росія обстрілює українські електростанції, через що по всій країні аварійно відключаються електроенергія та опалення<span onclick=scrollToRef('scite-74') id="scite-ref-74-a" class="scite-citeref-number" title="Office of the United Nations High Commissioner for Human Rights (HRMMU). Attacks against Ukraine’s energy infrastructure and update on the human rights situation in Ukraine, 1 December 2025 – 31 May 2026. 2026." data-reference="Attacks against Ukraine’s energy infrastructure and update on the human rights situation in Ukraine, 1 December 2025 – 31 May 2026 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2230" target="_blank" data-hasqtip="73" aria-describedby="qtip-73">[74]</a></sup></span><span onclick=scrollToRef('scite-48') id="scite-ref-48-a" class="scite-citeref-number" title="Незалежна міжнародна комісія ООН з розслідування подій в Україні. Report of the Independent International Commission of Inquiry on Ukraine (A/HRC/52/62). 2023." data-reference="Report of the Independent International Commission of Inquiry on Ukraine (A/HRC/52/62) 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/221" target="_blank" data-hasqtip="47" aria-describedby="qtip-47">[48]</a></sup></span><span onclick=scrollToRef('scite-70') id="scite-ref-70-a" class="scite-citeref-number" title="Управление Верховного комиссара ООН по правам человека. 2025 deadliest year for civilians in Ukraine since 2022, UN human rights monitors find. 2026." data-reference="2025 deadliest year for civilians in Ukraine since 2022, UN human rights monitors find 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/358" target="_blank" data-hasqtip="69" aria-describedby="qtip-69">[70]</a></sup></span>. У 2022 році парламент України засудив ці удари як енергетичний тероризм, а Європейський парламент визнав їх спробою Росії заморозити українців насмерть<span onclick=scrollToRef('scite-75') id="scite-ref-75-a" class="scite-citeref-number" title="Верховна Рада України. Draft Resolution “On the Statement of the Verkhovna Rada of Ukraine on Energy Terrorism of the russian federation” (Reg. No. 8230) was registered in the Parliament. 2022." data-reference="Draft Resolution “On the Statement of the Verkhovna Rada of Ukraine on Energy Terrorism of the russian federation” (Reg. No. 8230) was registered in the Parliament 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4185" target="_blank" data-hasqtip="74" aria-describedby="qtip-74">[75]</a></sup></span><span onclick=scrollToRef('scite-76') id="scite-ref-76-a" class="scite-citeref-number" title="Interfax-Ukraine. Rada calls on international community to condemn Russia&#x27;s energy terrorism. 2022." data-reference="Rada calls on international community to condemn Russia's energy terrorism 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4186" target="_blank" data-hasqtip="75" aria-describedby="qtip-75">[76]</a></sup></span><span onclick=scrollToRef('scite-33') id="scite-ref-33-a" class="scite-citeref-number" title="Европейский парламент. European Parliament resolution of 15 December 2022 on 90 years after the Holodomor: recognising the mass killing through starvation as genocide. 2022." data-reference="European Parliament resolution of 15 December 2022 on 90 years after the Holodomor: recognising the mass killing through starvation as genocide 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4143" target="_blank" data-hasqtip="32" aria-describedby="qtip-32">[33]</a></sup></span>. На захопленій землі Росія розстрілює<span onclick=scrollToRef('scite-77') id="scite-ref-77-a" class="scite-citeref-number" title="Human Rights Watch. Ukraine: Russian Forces’ Trail of Death in Bucha. 2022." data-reference="Ukraine: Russian Forces’ Trail of Death in Bucha 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2349" target="_blank" data-hasqtip="76" aria-describedby="qtip-76">[77]</a></sup></span><span onclick=scrollToRef('scite-78') id="scite-ref-78-a" class="scite-citeref-number" title="Малыхин В., Морозова Н., Орлов О. П., при участии А. Черкасова. Украина: военные преступления российских агрессоров. Доклад миссии российских правозащитников. Часть I. 2025." data-reference="Украина: военные преступления российских агрессоров. Доклад миссии российских правозащитников. Часть I 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/1596" target="_blank" data-hasqtip="77" aria-describedby="qtip-77">[78]</a></sup></span>, викрадає й катує українців<span onclick=scrollToRef('scite-79') id="scite-ref-79-a" class="scite-citeref-number" title="Совет ООН по правам человека. Доклад Независимой международной комиссии по расследованию событий на Украине. 2025." data-reference="Доклад Независимой международной комиссии по расследованию событий на Украине 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/1592" target="_blank" data-hasqtip="78" aria-describedby="qtip-78">[79]</a></sup></span><span onclick=scrollToRef('scite-69') id="scite-ref-69-a" class="scite-citeref-number" title="Independent International Commission of Inquiry on Ukraine. Independent International Commission of Inquiry on Ukraine, Note by the Secretary-General (A/79/549). 2024." data-reference="Independent International Commission of Inquiry on Ukraine, Note by the Secretary-General (A/79/549) 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2211" target="_blank" data-hasqtip="68" aria-describedby="qtip-68">[69]</a></sup></span>. Комісія ООН визнала викрадення й катування злочинами проти людяності<span onclick=scrollToRef('scite-79') id="scite-ref-79-a" class="scite-citeref-number" title="Совет ООН по правам человека. Доклад Независимой международной комиссии по расследованию событий на Украине. 2025." data-reference="Доклад Независимой международной комиссии по расследованию событий на Украине 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/1592" target="_blank" data-hasqtip="78" aria-describedby="qtip-78">[79]</a></sup></span>. Росія силою забирає до своєї армії громадян України на окупованих землях і змушує їх воювати проти рідної країни<span onclick=scrollToRef('scite-80') id="scite-ref-80-a" class="scite-citeref-number" title="Office of the United Nations High Commissioner for Human Rights (HRMMU). Ten Years of Occupation by the Russian Federation: Human Rights in the Autonomous Republic of Crimea and the City of Sevastopol, Ukraine. 2024." data-reference="Ten Years of Occupation by the Russian Federation: Human Rights in the Autonomous Republic of Crimea and the City of Sevastopol, Ukraine 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2281" target="_blank" data-hasqtip="79" aria-describedby="qtip-79">[80]</a></sup></span><span onclick=scrollToRef('scite-81') id="scite-ref-81-a" class="scite-citeref-number" title="OSCE Office for Democratic Institutions and Human Rights. Eighth Interim Report on reported violations of international humanitarian law and international human rights law in Ukraine (16 December 2025). 2025." data-reference="Eighth Interim Report on reported violations of international humanitarian law and international human rights law in Ukraine (16 December 2025) 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2306" target="_blank" data-hasqtip="80" aria-describedby="qtip-80">[81]</a></sup></span><span onclick=scrollToRef('scite-82') id="scite-ref-82-a" class="scite-citeref-number" title="Office of the United Nations High Commissioner for Human Rights (HRMMU). Treatment of prisoners of war and persons hors de combat in the context of the armed attack by the Russian Federation against Ukraine, 24 February 2022 – 23 February 2023. 2023." data-reference="Treatment of prisoners of war and persons hors de combat in the context of the armed attack by the Russian Federation against Ukraine, 24 February 2022 – 23 February 2023 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2286" target="_blank" data-hasqtip="81" aria-describedby="qtip-81">[82]</a></sup></span><span onclick=scrollToRef('scite-83') id="scite-ref-83-a" class="scite-citeref-number" title="OSCE ODIHR, Moscow Mechanism mission of experts. Report on Violations and Abuses of International Humanitarian, Human Rights and Criminal Law related to Militarization and Indoctrination of Ukrainian Children by the Russian Federation (ODIHR.GAL/34/26/Corr.1*, with note verbale 201/2026). 2026." data-reference="Report on Violations and Abuses of International Humanitarian, Human Rights and Criminal Law related to Militarization and Indoctrination of Ukrainian Children by the Russian Federation (ODIHR.GAL/34/26/Corr.1*, with note verbale 201/2026) 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2298" target="_blank" data-hasqtip="82" aria-describedby="qtip-82">[83]</a></sup></span>. У захоплених містах і селах Росія зобов'язала українських школярів слухати на уроках її пропаганду та вчитися стріляти, а за відмову погрожує відібрати їх у батьків<span onclick=scrollToRef('scite-83') id="scite-ref-83-a" class="scite-citeref-number" title="OSCE ODIHR, Moscow Mechanism mission of experts. Report on Violations and Abuses of International Humanitarian, Human Rights and Criminal Law related to Militarization and Indoctrination of Ukrainian Children by the Russian Federation (ODIHR.GAL/34/26/Corr.1*, with note verbale 201/2026). 2026." data-reference="Report on Violations and Abuses of International Humanitarian, Human Rights and Criminal Law related to Militarization and Indoctrination of Ukrainian Children by the Russian Federation (ODIHR.GAL/34/26/Corr.1*, with note verbale 201/2026) 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2298" target="_blank" data-hasqtip="82" aria-describedby="qtip-82">[83]</a></sup></span><span onclick=scrollToRef('scite-84') id="scite-ref-84-a" class="scite-citeref-number" title="UN News. Occupied Ukraine: Russia used schools to erode children’s identity, UN inquiry finds. 2026." data-reference="Occupied Ukraine: Russia used schools to erode children’s identity, UN inquiry finds 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4146" target="_blank" data-hasqtip="83" aria-describedby="qtip-83">[84]</a></sup></span>. З 2022 року Росія викрала понад 20 тисяч українських дітей<span onclick=scrollToRef('scite-85') id="scite-ref-85-a" class="scite-citeref-number" title="Міністерство з питань реінтеграції тимчасово окупованих територій України. Діти війни: зведені дані про дітей, які постраждали внаслідок війни Росії проти України. 2026." data-reference="Діти війни: зведені дані про дітей, які постраждали внаслідок війни Росії проти України 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4139" target="_blank" data-hasqtip="84" aria-describedby="qtip-84">[85]</a></sup></span>. Україна змогла повернути додому менше ніж 3 тисячі з них<span onclick=scrollToRef('scite-85') id="scite-ref-85-a" class="scite-citeref-number" title="Міністерство з питань реінтеграції тимчасово окупованих територій України. Діти війни: зведені дані про дітей, які постраждали внаслідок війни Росії проти України. 2026." data-reference="Діти війни: зведені дані про дітей, які постраждали внаслідок війни Росії проти України 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4139" target="_blank" data-hasqtip="84" aria-describedby="qtip-84">[85]</a></sup></span>, бо Росія не повідомляє рідним, куди вивезла інших, і віддає їх у російські родини<span onclick=scrollToRef('scite-86') id="scite-ref-86-a" class="scite-citeref-number" title="Independent International Commission of Inquiry on Ukraine. Report of the Independent International Commission of Inquiry on Ukraine (A/HRC/61/61). 2026." data-reference="Report of the Independent International Commission of Inquiry on Ukraine (A/HRC/61/61) 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2213" target="_blank" data-hasqtip="85" aria-describedby="qtip-85">[86]</a></sup></span>. У 2026 році Росія окупує близько п'ятої частини України<span onclick=scrollToRef('scite-53') id="scite-ref-53-a" class="scite-citeref-number" title="Russia Matters. The Russia-Ukraine War Report Card, May 13, 2026. 2026." data-reference="The Russia-Ukraine War Report Card, May 13, 2026 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/473" target="_blank" data-hasqtip="52" aria-describedby="qtip-52">[53]</a></sup></span><span onclick=scrollToRef('scite-87') id="scite-ref-87-a" class="scite-citeref-number" title="Oliynyk T. Russia occupied more than 4,000 sq km of Ukrainian territory in 2025 – military analysts. 2026." data-reference="Russia occupied more than 4,000 sq km of Ukrainian territory in 2025 – military analysts 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4135" target="_blank" data-hasqtip="86" aria-describedby="qtip-86">[87]</a></sup></span> і вивозить звідти зерно, вугілля, залізну руду<span onclick=scrollToRef('scite-88') id="scite-ref-88-a" class="scite-citeref-number" title="Polityuk P. Russia boosts grain exports with crops from parts of Ukraine it controls. 2025." data-reference="Russia boosts grain exports with crops from parts of Ukraine it controls 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/609" target="_blank" data-hasqtip="87" aria-describedby="qtip-87">[88]</a></sup></span><span onclick=scrollToRef('scite-89') id="scite-ref-89-a" class="scite-citeref-number" title="Укрінформ. Russia exported $400M worth of grain from occupied territories in 2025 – intelligence. 2026." data-reference="Russia exported $400M worth of grain from occupied territories in 2025 – intelligence 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4145" target="_blank" data-hasqtip="88" aria-describedby="qtip-88">[89]</a></sup></span><span onclick=scrollToRef('scite-90') id="scite-ref-90-a" class="scite-citeref-number" title="Yurchenko A. Investigation: The hidden journey of Ukrainian coal stolen by Russia — and who profits from it. 2025." data-reference="Investigation: The hidden journey of Ukrainian coal stolen by Russia — and who profits from it 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4144" target="_blank" data-hasqtip="89" aria-describedby="qtip-89">[90]</a></sup></span>. Збройні сили України тримають фронт завдовжки понад 1200 кілометрів<span onclick=scrollToRef('scite-91') id="scite-ref-91-a" class="scite-citeref-number" title="Радіо Свобода. Сирський: зараз лінія фронту становить 1218 кілометрів, за останній місяць вона зменшилася. 2025." data-reference="Сирський: зараз лінія фронту становить 1218 кілометрів, за останній місяць вона зменшилася 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4178" target="_blank" data-hasqtip="90" aria-describedby="qtip-90">[91]</a></sup></span><span onclick=scrollToRef('scite-92') id="scite-ref-92-a" class="scite-citeref-number" title="Rozgon O. Russia plans to increase the length of the front - Syrskyi. 2026." data-reference="Russia plans to increase the length of the front - Syrskyi 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/4179" target="_blank" data-hasqtip="91" aria-describedby="qtip-91">[92]</a></sup></span>. Українці продовжують воювати за свою незалежність<span onclick=scrollToRef('scite-43') id="scite-ref-43-a" class="scite-citeref-number" title="European Court of Human Rights. Case of Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14, 28525/20 and 11055/22), Judgment, Grand Chamber. 2025." data-reference="Case of Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14, 28525/20 and 11055/22), Judgment, Grand Chamber 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/uk/2329" target="_blank" data-hasqtip="42" aria-describedby="qtip-42">[43]</a></sup></span>.</p>
+
+    </div>
+    <div class="pp-cover">
+              <p>У базі знань на цей момент описано історію колонізації українців Росією з 1654 року, але не всю. На сайті ще немає докладних текстів про українців, яких Російська імперія з 1792 року переселяла на землю ногайців та адигів (черкесів) біля річки Кубань. Немає текстів про те, як Радянська Росія та СРСР морили українців голодом у 1921-1923 та 1946-1947 роках. Немає текстів про те, як у 1946 році Радянський Союз заборонив Українську греко-католицьку церкву. Майже немає текстів про 1992-2003 роки, немає про 2005 рік і про час із лютого 2009 по 2011 рік, майже немає про війну Росії проти України на Донбасі з березня 2015 по 2019 рік.</p>
+
+    </div>
+  </div>
+  <!--stop-indexing-for-search-->
+  <section class="dc-sec" id="campaigns">
+    <h2>Кампанії<span class="dc-num">100</span></h2>
+    <div class="dc-rows">
+      <details class="pp-g">
+        <summary><span class="dc-key">2004–2026</span><span class="dc-row-t">Російська Федерація</span><span class="dc-num">9</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/uk/campaigns/C0103/"><span class="dc-key">2022–2026</span><span class="dc-row-t">Повномасштабне вторгнення</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0102/"><span class="dc-key">2020–2021</span><span class="dc-row-t">Ідеологічна підготовка до повномасштабного вторгнення</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0101/"><span class="dc-key">2014–2015</span><span class="dc-row-t">Продовження російсько-української війни: Збройна агресія на Донбасі</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0100/"><span class="dc-key">2014</span><span class="dc-row-t">Початок російсько-української війни: Збройне вторгнення та окупація Криму</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0099/"><span class="dc-key">2013–2014</span><span class="dc-row-t">Зрив асоціації з ЄС</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0055/"><span class="dc-key">2012</span><span class="dc-row-t">Закон Ківалова-Колесніченка</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0098/"><span class="dc-key">2008</span><span class="dc-row-t">Дипломатична атака проти розширення НАТО</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0097/"><span class="dc-key">2006–2009</span><span class="dc-row-t">Газові війни та енергетичний шантаж</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0096/"><span class="dc-key">2004</span><span class="dc-row-t">Втручання у вибори та протидія «Помаранчевій революції»</span></a>
+        </div>
+      </details>
+      <details class="pp-g">
+        <summary><span class="dc-key">1922–1991</span><span class="dc-row-t">СРСР</span><span class="dc-num">21</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/uk/campaigns/C0095/"><span class="dc-key">1991</span><span class="dc-row-t">Спроба державного перевороту ГКЧП</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0094/"><span class="dc-key">1991</span><span class="dc-row-t">Дипломатичний шантаж</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0093/"><span class="dc-key">1991</span><span class="dc-row-t">Маніпулятивний референдум про збереження СРСР</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0091/"><span class="dc-key">1989–1990</span><span class="dc-row-t">Гальмування демократичних реформ і протидія Народному Руху</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0090/"><span class="dc-key">1986</span><span class="dc-row-t">Інформаційна блокада навколо Чорнобильської катастрофи</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0054/"><span class="dc-key">1978–1983</span><span class="dc-row-t">Фінансова русифікація шкіл</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0089/"><span class="dc-key">1972–1985</span><span class="dc-row-t">«Генеральний погром» правозахисників і каральна психіатрія</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0088/"><span class="dc-key">1965–1968</span><span class="dc-row-t">Перша хвиля репресій проти «шістдесятників»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0053/"><span class="dc-key">1958–1970</span><span class="dc-row-t">Створення єдиного «радянського народу»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0087/"><span class="dc-key">1954</span><span class="dc-row-t">Ідеологічна кампанія «300-річчя возз'єднання» та передача Криму</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0086/"><span class="dc-key">1953–1954</span><span class="dc-row-t">Придушення повстань у ГУЛАГу</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0085/"><span class="dc-key">1946–1953</span><span class="dc-row-t">Повоєнний ідеологічний терор («Жданівщина»)</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0084/"><span class="dc-key">1944–1951</span><span class="dc-row-t">Придушення опору УПА та операція «Вісла»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0082/"><span class="dc-key">1941–1945</span><span class="dc-row-t">Тактика «випаленої землі» та злочинна мобілізація</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0081/"><span class="dc-key">1939–1941</span><span class="dc-row-t">Анексія та радянізація Західної України</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0080/"><span class="dc-key">1937–1939</span><span class="dc-row-t">Національні операції НКВС та інституційна русифікація</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0079/"><span class="dc-key">1933–1938</span><span class="dc-row-t">Культурний терор і «Розстріляне відродження»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0078/"><span class="dc-key">1932–1933</span><span class="dc-row-t">Терор голодом: Голодомор</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0077/"><span class="dc-key">1928–1932</span><span class="dc-row-t">Насильницька колективізація та розкуркулення</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0076/"><span class="dc-key">1922–1924</span><span class="dc-row-t">Юридичне поглинання через створення СРСР</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0052/"><span class="dc-key">1922–1939</span><span class="dc-row-t">Сталінський терор і кінець українізації</span></a>
+        </div>
+      </details>
+      <details class="pp-g">
+        <summary><span class="dc-key">1917–1921</span><span class="dc-row-t">Радянська Росія і білі</span><span class="dc-num">7</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/uk/campaigns/C0104/"><span class="dc-key">1919–1921</span><span class="dc-row-t">Радянсько-Українська війна: третє вторгнення і остаточна радянська окупація</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0075/"><span class="dc-key">1919–1921</span><span class="dc-row-t">Інституційне поглинання через «військово-політичний союз»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0074/"><span class="dc-key">1919</span><span class="dc-row-t">Радянсько-Українська війна: друге вторгнення і ресурсне виснаження</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0073/"><span class="dc-key">1918</span><span class="dc-row-t">Штучний сепаратизм і розчленування територій</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0019/"><span class="dc-key">1918</span><span class="dc-row-t">Бій під Крутами і розстріл полонених</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0072/"><span class="dc-key">1917–1918</span><span class="dc-row-t">Радянсько-Українська війна: перше вторгнення і маріонетковий уряд</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0071/"><span class="dc-key">1917</span><span class="dc-row-t">Провал політичного захоплення УНР у Києві</span></a>
+        </div>
+      </details>
+      <details class="pp-g">
+        <summary><span class="dc-key">1722–1917</span><span class="dc-row-t">Російська імперія</span><span class="dc-num">39</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/uk/campaigns/C0070/"><span class="dc-key">1914–1917</span><span class="dc-row-t">Перша світова війна та окупація Галичини</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0051/"><span class="dc-key">1913–1914</span><span class="dc-row-t">Заборона культури та преси напередодні Першої світової війни</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0110/"><span class="dc-key">1911</span><span class="dc-row-t">Пам'ятник Олександрові II у Києві</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0109/"><span class="dc-key">1909–1911</span><span class="dc-row-t">«Історичний шлях»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0069/"><span class="dc-key">1906–1914</span><span class="dc-row-t">Столипінські репресії та масове виселення</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0050/"><span class="dc-key">1906–1910</span><span class="dc-row-t">Знищення українських товариств і сегрегація</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0068/"><span class="dc-key">1905–1907</span><span class="dc-row-t">Чорносотенний терор і погроми</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0067/"><span class="dc-key">1897</span><span class="dc-row-t">Всеросійський перепис і стирання ідентичності</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0049/"><span class="dc-key">1892–1905</span><span class="dc-row-t">Заборона мови в книжках і публічних виступах</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0066/"><span class="dc-key">1890</span><span class="dc-row-t">Промислова колонізація та ресурсна експлуатація Півдня</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0065/"><span class="dc-key">1888</span><span class="dc-row-t">Пам'ятник Богданові Хмельницькому</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0064/"><span class="dc-key">1877–1878</span><span class="dc-row-t">Російсько-турецька війна та панславізм</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0047/"><span class="dc-key">1876–1887</span><span class="dc-row-t">Емський указ і тотальна цензура</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0063/"><span class="dc-key">1864–1876</span><span class="dc-row-t">Формування ідеології великодержавного шовінізму</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0062/"><span class="dc-key">1863–1864</span><span class="dc-row-t">Придушення Січневого повстання</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0046/"><span class="dc-key">1862–1869</span><span class="dc-row-t">Валуєвський циркуляр: заборона мови та шкіл</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0061/"><span class="dc-key">1853–1856</span><span class="dc-row-t">Кримська війна та придушення «Київської козаччини»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0060/"><span class="dc-key">1847</span><span class="dc-row-t">Розгром Кирило-Мефодіївського товариства</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0059/"><span class="dc-key">1839</span><span class="dc-row-t">Ліквідація греко-католицької церкви</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0045/"><span class="dc-key">1831</span><span class="dc-row-t">Скасування Магдебурзького права</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0057/"><span class="dc-key">1830–1831</span><span class="dc-row-t">Придушення Листопадового повстання</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0056/"><span class="dc-key">1829</span><span class="dc-row-t">Придушення Шебелинського повстання</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0041/"><span class="dc-key">1817–1828</span><span class="dc-row-t">Запровадження військових поселень і ліквідація Задунайської Січі</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0058/"><span class="dc-key">1835</span><span class="dc-row-t">Придушення гайдамацького повстання Устима Кармалюка</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0040/"><span class="dc-key">1812</span><span class="dc-row-t">Війна з Наполеоном: примусова мобілізація та обман</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0039/"><span class="dc-key">1806–1812</span><span class="dc-row-t">Російсько-турецька війна та анексія Бессарабії</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0038/"><span class="dc-key">1801–1811</span><span class="dc-row-t">Створення Малоросійського генерал-губернаторства</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0037/"><span class="dc-key">1793–1795</span><span class="dc-row-t">Другий і третій поділи Речі Посполитої</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0036/"><span class="dc-key">1791</span><span class="dc-row-t">Запровадження «Смуги осілості»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0035/"><span class="dc-key">1783</span><span class="dc-row-t">Військова анексія Кримського ханства</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0034/"><span class="dc-key">1781–1786</span><span class="dc-row-t">Адміністративний демонтаж і закріпачення Лівобережжя</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0033/"><span class="dc-key">1775</span><span class="dc-row-t">Військова ліквідація Запорозької Січі</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0044/"><span class="dc-key">1769–1786</span><span class="dc-row-t">Русифікація освіти та релігії</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0032/"><span class="dc-key">1768–1774</span><span class="dc-row-t">Російсько-турецька війна та Кючук-Кайнарджійський договір</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0031/"><span class="dc-key">1765</span><span class="dc-row-t">Скасування козацького устрою в Слобідській Україні</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0030/"><span class="dc-key">1764</span><span class="dc-row-t">Ліквідація інституту гетьманства та Друга Малоросійська колегія</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0029/"><span class="dc-key">1734–1750</span><span class="dc-row-t">Правління гетьманського уряду та Лубенський договір</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0028/"><span class="dc-key">1728</span><span class="dc-row-t">Рішительні пункти</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0018/"><span class="dc-key">1723</span><span class="dc-row-t">Справа Павла Полуботка</span></a>
+        </div>
+      </details>
+      <details class="pp-g">
+        <summary><span class="dc-key">1654–1725</span><span class="dc-row-t">Московське царство</span><span class="dc-num">24</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/uk/campaigns/C0043/"><span class="dc-key">1720</span><span class="dc-row-t">Заборона українського книгодрукування</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0042/"><span class="dc-key">1718</span><span class="dc-row-t">Знищення архівів Києво-Печерської лаври</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0027/"><span class="dc-key">1711</span><span class="dc-row-t">Похід Пилипа Орлика на Правобережжя</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0016/"><span class="dc-key">1709</span><span class="dc-row-t">Решетилівські статті</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0015/"><span class="dc-key">1709</span><span class="dc-row-t">Полтавська битва та остаточний розгром Гетьманщини</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0014/"><span class="dc-key">1709</span><span class="dc-row-t">Ліквідація Запорозької Січі</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0013/"><span class="dc-key">1708–1709</span><span class="dc-row-t">Лебединські страти</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0012/"><span class="dc-key">1708</span><span class="dc-row-t">Перехід Мазепи на бік Швеції та Батуринська різанина</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0017/"><span class="dc-key">1704–1725</span><span class="dc-row-t">Примусова праця на імперських будовах: Ладозький канал</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0011/"><span class="dc-key">1700–1708</span><span class="dc-row-t">Інтеграційні реформи Петра I та Північна війна</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0026/"><span class="dc-key">1699</span><span class="dc-row-t">Ліквідація козацтва на Правобережній Україні</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0010/"><span class="dc-key">1695–1700</span><span class="dc-row-t">Азовські походи та будівництво фортець</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0007/"><span class="dc-key">1687</span><span class="dc-row-t">Коломацькі статті</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0009/"><span class="dc-key">1686</span><span class="dc-row-t">«Вічний мир» з Польщею</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0008/"><span class="dc-key">1685–1690</span><span class="dc-row-t">Анексія Київської митрополії Московським патріархатом</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0006/"><span class="dc-key">1674</span><span class="dc-row-t">Видання «Синопсиса»</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0025/"><span class="dc-key">1672</span><span class="dc-row-t">Конотопські статті Івана Самойловича</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0005/"><span class="dc-key">1667</span><span class="dc-row-t">Андрусівське перемир'я</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0024/"><span class="dc-key">1665</span><span class="dc-row-t">Московські статті Івана Брюховецького</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0023/"><span class="dc-key">1663</span><span class="dc-row-t">Створення Малоросійського приказу</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0004/"><span class="dc-key">1659</span><span class="dc-row-t">Переяславські статті</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0003/"><span class="dc-key">1658–1659</span><span class="dc-row-t">Московсько-українська війна</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0002/"><span class="dc-key">1656</span><span class="dc-row-t">Віленське перемир'я</span></a>
+          <a class="dc-row" href="/uk/campaigns/C0001/"><span class="dc-key">1654</span><span class="dc-row-t">Переяславська рада</span></a>
+        </div>
+      </details>
+    </div>
+  </section>
+  <!--start-indexing-for-search-->
+</div>
+
+<section class="pp-mxh" id="matrix">
+  <div class="pp-mxh-in">
+    <h2 class="dc-h2">Матриця колонізації Українців</h2>
+    <p class="pp-mxh-links"><button type="button" class="dc-mx-help" onclick="start_tour()" hidden>допомога</button><a id="matrix-navigator-link" href="https://decolonial.ist/navigator/uk/#platforms=%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%86%D1%96" target="_blank">Відкрити в Навігаторі</a></p>
+  </div>
+</section>
+<div id="tour-matrix-container" class="dc-mx-wrap">
+    <div class="dc-mx-pair" style="--dc-mx-n: 6">
+        <div class="dc-mx-hd"><div class="dc-mx-hd-in"><div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0001">Легітимізація домінування</a><span class="dc-mx-count"><span class="dc-num">10</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0002">Підготовка до захоплення</a><span class="dc-mx-count"><span class="dc-num">11</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0003">Захоплення управління</a><span class="dc-mx-count"><span class="dc-num">15</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0004">Ослаблення захисту</a><span class="dc-mx-count"><span class="dc-num">27</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0005">Закріплення</a><span class="dc-mx-count"><span class="dc-num">36</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0006">Отримання вигоди</a><span class="dc-mx-count"><span class="dc-num">9</span></span></div></div></div>
+        <div class="dc-mx-box">
+            <div class="dc-mx">
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0001">Легітимізація домінування</a><span class="dc-mx-count"><span class="dc-num">10</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Легітимізація домінування">
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0024">Виправдання через релігію</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0006">Дегуманізація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0137">Дезінформація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0003">Культивування логіки вищості</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0158">Маркування території імперськими символами</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0007">Нав'язування власної картини реальності</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0010">Невизнання самостійної ідентичності</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0004">Переписування історії</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0008">Позбавлення суб'єктності</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0005">Привласнення статусу жертви агресором</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0002">Підготовка до захоплення</a><span class="dc-mx-count"><span class="dc-num">11</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Підготовка до захоплення">
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0132">Впровадження своїх людей у місцеві політичні структури</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0108">Економічна блокада</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0039">Змова з третьою стороною за спиною народу</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0136">Кібероперації</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0015">Підкуп еліт</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0131">Підтримка підконтрольної опозиції</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0012">Підтримка сепаратизму</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0014">Спонсорування внутрішніх радикальних угруповань</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0013">Створення агентури впливу</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0107">Транспортна блокада</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0088">Фіктивні договори</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0003">Захоплення управління</a><span class="dc-mx-count"><span class="dc-num">15</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Захоплення управління">
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0118">Винищення за територіальною ознакою</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0019">Воєнна інтервенція</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0132">Впровадження своїх людей у місцеві політичні структури</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0133">Захоплення влади через маніпуляцію виборами</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0100">Захоплення релігійних інститутів</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0039">Змова з третьою стороною за спиною народу</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0037">Маріонетковий уряд</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0104">Масові вбивства цивільних</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0020">Організація перевороту</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0008">Позбавлення суб'єктності</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0147">Примусове оформлення підданства</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0018">Проксі-війна</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0015">Підкуп еліт</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0105">Тотальне знищення інфраструктури</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0088">Фіктивні договори</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0004">Ослаблення захисту</a><span class="dc-mx-count"><span class="dc-num">27</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Ослаблення захисту">
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0134">Використання як гарматного м'яса</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0053">Викрадення людей</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0120">Винищення за ознакою ідентичності</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0118">Винищення за територіальною ознакою</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0137">Дезінформація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0127">Депортація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0108">Економічна блокада</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0057">Експлуатація праці</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0099">Захоплення заручників</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0139">Зведення фортець</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0135">Каральна психіатрія</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0077">Каральні експедиції</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0159">Колективні покарання</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0128">Ліквідація національних громадських організацій</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0104">Масові вбивства цивільних</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0021">Нейтралізація опозиції</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0124">Позбавлення електрики та опалення</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0049">Примусова мобілізація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0155">Примусове роззброєння</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/uk/techniques/T0162">Розправи над полоненими й затриманими</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-1" aria-label="Підтехніки: Розправи над полоненими й затриманими" data-show="показати підтехніки" data-hide="приховати підтехніки" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-1">
+<li><a href="/uk/techniques/T0162/002">Вбивство тих, хто здається</a></li><li><a href="/uk/techniques/T0162/003">Вбивство полонених і затриманих</a></li><li><a href="/uk/techniques/T0162/004">Катування та знущання</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0141">Створення економічної безвиході</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0022">Терор</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0105">Тотальне знищення інфраструктури</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0107">Транспортна блокада</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0101">Цензура</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0121">Штучний голод</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0025">Інформаційна ізоляція</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0005">Закріплення</a><span class="dc-mx-count"><span class="dc-num">36</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Закріплення">
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0030">Адміністративно-територіальний поділ</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0017">Анексія територій</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0053">Викрадення людей</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0120">Винищення за ознакою ідентичності</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0036">Встановлення нової системи управління</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/uk/techniques/T0117">Демографічна асиміляція</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-2" aria-label="Підтехніки: Демографічна асиміляція" data-show="показати підтехніки" data-hide="приховати підтехніки" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-2">
+<li><a href="/uk/techniques/T0117/001">Міграційне заміщення</a></li><li><a href="/uk/techniques/T0117/002">Заохочення змішаних шлюбів</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0127">Депортація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0038">Економічний контроль</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0099">Захоплення заручників</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0100">Захоплення релігійних інститутів</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0139">Зведення фортець</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0044">Знищення локальних систем знань</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0045">Знищення історичної пам'яті</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0159">Колективні покарання</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/uk/techniques/T0115">Культурна асиміляція</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-3" aria-label="Підтехніки: Культурна асиміляція" data-show="показати підтехніки" data-hide="приховати підтехніки" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-3">
+<li><a href="/uk/techniques/T0115/001">Зміна абетки рідної мови</a></li><li><a href="/uk/techniques/T0115/003">Культурний шовінізм</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0128">Ліквідація національних громадських організацій</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/uk/techniques/T0113">Лінгвістична асиміляція</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-4" aria-label="Підтехніки: Лінгвістична асиміляція" data-show="показати підтехніки" data-hide="приховати підтехніки" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-4">
+<li><a href="/uk/techniques/T0113/001">Законодавча заборона рідної мови</a></li><li><a href="/uk/techniques/T0113/002">Виключення рідної мови з діловодства</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0158">Маркування території імперськими символами</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0037">Маріонетковий уряд</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0031">Обмеження суверенітету</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/uk/techniques/T0114">Освітня асиміляція</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-5" aria-label="Підтехніки: Освітня асиміляція" data-show="показати підтехніки" data-hide="приховати підтехніки" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-5">
+<li><a href="/uk/techniques/T0114/001">Нав'язування асиметричної двомовності та факультативності</a></li><li><a href="/uk/techniques/T0114/002">Фінансова дискримінація педагогів</a></li><li><a href="/uk/techniques/T0114/003">Переведення шкіл на мову метрополії</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0008">Позбавлення суб'єктності</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0032">Правова сегрегація населення</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0035">Примусова паспортизація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0147">Примусове оформлення підданства</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0155">Примусове роззброєння</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0015">Підкуп еліт</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0041">Підселення чиновників і військових</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/uk/techniques/T0116">Релігійна асиміляція</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-6" aria-label="Підтехніки: Релігійна асиміляція" data-show="показати підтехніки" data-hide="приховати підтехніки" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-6">
+<li><a href="/uk/techniques/T0116/001">Насильницьке навернення до релігії метрополії</a></li><li><a href="/uk/techniques/T0116/003">Заборона богослужінь рідною мовою</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0141">Створення економічної безвиході</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0043">Стирання та перейменування топонімів</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0022">Терор</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0130">Фінансове стимулювання асиміляторів</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0101">Цензура</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0121">Штучний голод</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0109">Імітація народного волевиявлення</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/uk/tactics/TA0006">Отримання вигоди</a><span class="dc-mx-count"><span class="dc-num">9</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Отримання вигоди">
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0134">Використання як гарматного м'яса</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0052">Вилучення ресурсів</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0038">Економічний контроль</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0057">Експлуатація праці</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0112">Крадіжка культурних цінностей</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0056">Оподаткування</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0049">Примусова мобілізація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0102">Ресурсна експлуатація</a></li>
+                        <li><a class="dc-mx-t" href="/uk/techniques/T0141">Створення економічної безвиході</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="dc-col">
+          <section class="dc-sec" id="references">
+        <h2>Джерела</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/uk/4061" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 1. 2018.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/uk/4067" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Том «Україна — українці». Кн. 2. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/uk/196" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 9. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/uk/192" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 4. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/uk/334" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 10. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/uk/194" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 6. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/uk/186" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 2. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/uk/142" target="_blank">
+                        Алексей Михайлович. Жалованная грамота царя Алексея Михайловича Войску Запорожскому. 1654.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/uk/193" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 5. 2008.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/uk/185" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 1. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/uk/3" target="_blank">
+                        Таирова-Яковлева Т. Г. Мазепа. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/uk/4" target="_blank">
+                        Таирова-Яковлева Т. Г. Иван Мазепа и Российская империя. История «предательства». 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/uk/156" target="_blank">
+                        Костомаров Н. И. Мазепинцы. 1885.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/uk/145" target="_blank">
+                        Екатерина II. Указ об учреждении Малороссийской коллегии. 1764.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/uk/144" target="_blank">
+                        Екатерина II. Наставление Екатерины II князю Вяземскому. 1764.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/uk/195" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 8. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/uk/151" target="_blank">
+                        Валуев П. А. Валуевский циркуляр. 1863.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/uk/189" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Т. 3. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/uk/197" target="_blank">
+                        Якубова Л. Д., Головченко В., Аркуша О. та ін. Національне питання в Україні ХХ – початку ХХІ ст. 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/uk/22" target="_blank">
+                        Якубова Л. Д. Відносини держави, суспільства і особи під час створення радянського ладу в Україні (1917 – 1938 рр.). 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/uk/25" target="_blank">
+                        Єфіменко Г. Г., Кульчицький С. В., Пиріг Р. Я., Скальський В. В., Якубова Л. Д. Україна й українці в постімперську добу (1917—1939). 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/uk/235" target="_blank">
+                        Сталин И., Молотов В. М. Директива ЦК ВКП(б) и СНК СССР № 65/ш. 1933.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/uk/4124" target="_blank">
+                        Пиріг Р. Я. Голодомор 1932-1933 років в Україні: документи і матеріали. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/uk/4125" target="_blank">
+                        Апеляційний суд міста Києва. Ruling in the criminal proceedings over genocide in Ukraine in 1932-1933. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/uk/4127" target="_blank">
+                        Еспресо. Українські вчені назвали реальну кількість загиблих під час Голодомору. 2018.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/uk/4123" target="_blank">
+                        Веселова О. М. Післявоєнна трагедія: голод 1946-1947 рр. в Україні. 2006.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/uk/4122" target="_blank">
+                        Вовк О. Літопис УПА. Нова серія. Т. 3: Боротьба проти УПА і націоналістичного підпілля: директивні документи ЦК Компартії України 1943-1959. 2001.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-28" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-28" href="https://archive.decolonial.ist/uk/191" target="_blank">
+                        Бажан О. Г., Стасюк О. Й. Депортація. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-29" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-29" href="https://archive.decolonial.ist/uk/620" target="_blank">
+                        Бугай Н. Ф., Гонов А. М. По решению Правительства Союза ССР. 2003.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-30" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-30" href="https://archive.decolonial.ist/uk/605" target="_blank">
+                        Царевская-Дякина Т. В. История сталинского Гулага. Конец 1920-х — первая половина 1950-х годов. Том 5. Спецпереселенцы в СССР. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-31" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-31" href="https://archive.decolonial.ist/uk/171" target="_blank">
+                        Брайчевський М. Ю. Приєднання чи возз'єднання? 1972.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-32" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-32" href="https://archive.decolonial.ist/uk/213" target="_blank">
+                        Інститут історії України НАН України. Енциклопедія історії України: Додатковий том. 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-33" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-33" href="https://archive.decolonial.ist/uk/4143" target="_blank">
+                        Европейский парламент. European Parliament resolution of 15 December 2022 on 90 years after the Holodomor: recognising the mass killing through starvation as genocide. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-34" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-34" href="https://archive.decolonial.ist/uk/4126" target="_blank">
+                        Pifer S. The Trilateral Process: The United States, Ukraine, Russia and Nuclear Weapons. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-35" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-35" href="https://archive.decolonial.ist/uk/4128" target="_blank">
+                        Тимчасова слідча комісія Верховної Ради України. Інформація про обставини втрати Україною управління над Чорноморським флотом колишнього СРСР, обставини його поділу між Україною та РФ та факти, що свідчать про наявність ознак розкрадання військового майна флоту. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-36" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-36" href="https://archive.decolonial.ist/uk/2338" target="_blank">
+                        European Court of Human Rights. Ukraine v. Russia (re Crimea) (Applications nos. 20958/14 and 38334/18), Decision on admissibility, Grand Chamber, 16 December 2020. 2020.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-37" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-37" href="https://archive.decolonial.ist/uk/4133" target="_blank">
+                        Крым.Реалии. «Схемы»: РФ использует стратегические бомбардировщики Ту-160, которые Украина отдала ей 25 лет назад. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-38" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-38" href="https://archive.decolonial.ist/uk/4131" target="_blank">
+                        Данилов О. Тепер офіційно: частина ракет Х-55, якими Росія обстрілює Україну, були українськими. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-39" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-39" href="https://archive.decolonial.ist/uk/4138" target="_blank">
+                        Bashynskyi P. From the most powerful fleet to “disarmament for gas” - how Ukraine lost its strategic aviation. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-40" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-40" href="https://archive.decolonial.ist/uk/4130" target="_blank">
+                        Newdick T. Ukraine Once Had The World’s Largest Tu-160 Blackjack Bomber Fleet. 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-41" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-41" href="https://archive.decolonial.ist/uk/4134" target="_blank">
+                        Ступак І. Сага про українські ракетоносці. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-42" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-42" href="https://archive.decolonial.ist/uk/202" target="_blank">
+                        United Nations General Assembly. Territorial integrity of Ukraine (A/RES/68/262). 2014.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-43" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-43" href="https://archive.decolonial.ist/uk/2329" target="_blank">
+                        European Court of Human Rights. Case of Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14, 28525/20 and 11055/22), Judgment, Grand Chamber. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-44" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-44" href="https://archive.decolonial.ist/uk/2333" target="_blank">
+                        European Court of Human Rights. Ukraine and the Netherlands v. Russia (Applications nos. 8019/16, 43800/14 and 28525/20), Decision on admissibility, Grand Chamber, 30 November 2022. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-45" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-45" href="https://archive.decolonial.ist/uk/3273" target="_blank">
+                        Путин В. В. Обращение Президента Российской Федерации 18 марта 2014 года. 2014.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-46" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-46" href="https://archive.decolonial.ist/uk/2416" target="_blank">
+                        Путин В. В. Обращение Президента Российской Федерации 24 февраля 2022 года. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-47" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-47" href="https://archive.decolonial.ist/uk/245" target="_blank">
+                        Путин В. В. Статья Владимира Путина «Об историческом единстве русских и украинцев». 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-48" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-48" href="https://archive.decolonial.ist/uk/221" target="_blank">
+                        Незалежна міжнародна комісія ООН з розслідування подій в Україні. Report of the Independent International Commission of Inquiry on Ukraine (A/HRC/52/62). 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-49" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-49" href="https://archive.decolonial.ist/uk/2" target="_blank">
+                        Якубова Л. Д. Рашизм: Звір з безодні. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-50" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-50" href="https://archive.decolonial.ist/uk/4174" target="_blank">
+                        Pillai A. Harvard prof. Serhii Plokhii traces historical path to Ukraine War. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-51" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-51" href="https://archive.decolonial.ist/uk/2719" target="_blank">
+                        Religious Freedom Initiative. Continued War Against Faith: Religious Genocide in the Occupied Territories of Ukraine, 2022-2025. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-52" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-52" href="https://archive.decolonial.ist/uk/3196" target="_blank">
+                        Суспільне Новини. Новини за 2 квітня 2022. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-53" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-53" href="https://archive.decolonial.ist/uk/473" target="_blank">
+                        Russia Matters. The Russia-Ukraine War Report Card, May 13, 2026. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-54" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-54" href="https://archive.decolonial.ist/uk/4180" target="_blank">
+                        Державна служба статистики України. Чисельність наявного населення України на 1 січня 2022 року. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-55" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-55" href="https://archive.decolonial.ist/uk/3156" target="_blank">
+                        Bellingcat Investigation Team. How Russia’s Invasion Flattened a Ukrainian Border City. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-56" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-56" href="https://archive.decolonial.ist/uk/2710" target="_blank">
+                        Исак А. Донбасс – безводный регион. Недостаток воды в оккупации. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-57" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-57" href="https://archive.decolonial.ist/uk/4175" target="_blank">
+                        Главред. Міста, яких більше немає. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-58" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-58" href="https://archive.decolonial.ist/uk/4176" target="_blank">
+                        Kuzmenko S., Schreck C. The Ukrainian Cities Obliterated In Russia's Self-Proclaimed 'Liberation'. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-59" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-59" href="https://archive.decolonial.ist/uk/4177" target="_blank">
+                        Іщенко М. Залишилася лише точка на карті: як виглядають знищені Росією міста України. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-60" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-60" href="https://archive.decolonial.ist/uk/4181" target="_blank">
+                        Александров А. Россия признала "непригодными" для жизни 25 городов и поселков Донбасса. Что это значит для экономики и остающихся там людей? 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-61" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-61" href="https://archive.decolonial.ist/uk/4182" target="_blank">
+                        Луганский информационный центр. Перечень населенных пунктов прифронтовых муниципальных образований ЛНР, относящихся (из-за боевых действий) к категориям: «непригодные для проживания» и «недоступные для посещения». 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-62" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-62" href="https://archive.decolonial.ist/uk/2208" target="_blank">
+                        Independent International Commission of Inquiry on Ukraine. Conference room paper of the Independent International Commission of Inquiry on Ukraine (A/HRC/52/CRP.4). 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-63" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-63" href="https://archive.decolonial.ist/uk/2239" target="_blank">
+                        Office of the United Nations High Commissioner for Human Rights (HRMMU). Human rights situation during the Russian occupation of territory of Ukraine and its aftermath, 24 February 2022 to 31 December 2023. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-64" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-64" href="https://archive.decolonial.ist/uk/3372" target="_blank">
+                        Радіо Свобода. «Росатом» перетворив окуповану ЗАЕС на катівню, одного співробітника вбили – Truth Hounds. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-65" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-65" href="https://archive.decolonial.ist/uk/4129" target="_blank">
+                        Радіо Свобода. ООН підрахувала кількість жертв бойових дій на Донбасі. 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-66" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-66" href="https://archive.decolonial.ist/uk/4140" target="_blank">
+                        Jones S. G., McCabe R. Russian Blood and Treasure: The Ballooning Costs of Putin’s War. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-67" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-67" href="https://archive.decolonial.ist/uk/4142" target="_blank">
+                        UALosses. Ukraine's losses in the war. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-68" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-68" href="https://archive.decolonial.ist/uk/4141" target="_blank">
+                        Diakonov I. UN: Russia killed at least 372 civilians in Ukraine in October – 95% more than last year. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-69" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-69" href="https://archive.decolonial.ist/uk/2211" target="_blank">
+                        Independent International Commission of Inquiry on Ukraine. Independent International Commission of Inquiry on Ukraine, Note by the Secretary-General (A/79/549). 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-70" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-70" href="https://archive.decolonial.ist/uk/358" target="_blank">
+                        Управление Верховного комиссара ООН по правам человека. 2025 deadliest year for civilians in Ukraine since 2022, UN human rights monitors find. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-71" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-71" href="https://archive.decolonial.ist/uk/2243" target="_blank">
+                        Office of the United Nations High Commissioner for Human Rights (HRMMU). Report on the Human Rights Situation in Ukraine, 1 June – 30 November 2025. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-72" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-72" href="https://archive.decolonial.ist/uk/4183" target="_blank">
+                        Слово і Діло. Зеленський назвав кількість дронів та ракет, якими рф атакувала Україну за тиждень. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-73" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-73" href="https://archive.decolonial.ist/uk/4184" target="_blank">
+                        Капустянська І. Зеленський: за тиждень Росія випустила по Україні майже 1500 авіабомб і понад 80 ракет. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-74" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-74" href="https://archive.decolonial.ist/uk/2230" target="_blank">
+                        Office of the United Nations High Commissioner for Human Rights (HRMMU). Attacks against Ukraine’s energy infrastructure and update on the human rights situation in Ukraine, 1 December 2025 – 31 May 2026. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-75" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-75" href="https://archive.decolonial.ist/uk/4185" target="_blank">
+                        Верховна Рада України. Draft Resolution “On the Statement of the Verkhovna Rada of Ukraine on Energy Terrorism of the russian federation” (Reg. No. 8230) was registered in the Parliament. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-76" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-76" href="https://archive.decolonial.ist/uk/4186" target="_blank">
+                        Interfax-Ukraine. Rada calls on international community to condemn Russia's energy terrorism. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-77" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-77" href="https://archive.decolonial.ist/uk/2349" target="_blank">
+                        Human Rights Watch. Ukraine: Russian Forces’ Trail of Death in Bucha. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-78" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-78" href="https://archive.decolonial.ist/uk/1596" target="_blank">
+                        Малыхин В., Морозова Н., Орлов О. П., при участии А. Черкасова. Украина: военные преступления российских агрессоров. Доклад миссии российских правозащитников. Часть I. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-79" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-79" href="https://archive.decolonial.ist/uk/1592" target="_blank">
+                        Совет ООН по правам человека. Доклад Независимой международной комиссии по расследованию событий на Украине. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-80" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-80" href="https://archive.decolonial.ist/uk/2281" target="_blank">
+                        Office of the United Nations High Commissioner for Human Rights (HRMMU). Ten Years of Occupation by the Russian Federation: Human Rights in the Autonomous Republic of Crimea and the City of Sevastopol, Ukraine. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-81" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-81" href="https://archive.decolonial.ist/uk/2306" target="_blank">
+                        OSCE Office for Democratic Institutions and Human Rights. Eighth Interim Report on reported violations of international humanitarian law and international human rights law in Ukraine (16 December 2025). 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-82" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-82" href="https://archive.decolonial.ist/uk/2286" target="_blank">
+                        Office of the United Nations High Commissioner for Human Rights (HRMMU). Treatment of prisoners of war and persons hors de combat in the context of the armed attack by the Russian Federation against Ukraine, 24 February 2022 – 23 February 2023. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-83" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-83" href="https://archive.decolonial.ist/uk/2298" target="_blank">
+                        OSCE ODIHR, Moscow Mechanism mission of experts. Report on Violations and Abuses of International Humanitarian, Human Rights and Criminal Law related to Militarization and Indoctrination of Ukrainian Children by the Russian Federation (ODIHR.GAL/34/26/Corr.1*, with note verbale 201/2026). 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-84" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-84" href="https://archive.decolonial.ist/uk/4146" target="_blank">
+                        UN News. Occupied Ukraine: Russia used schools to erode children’s identity, UN inquiry finds. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-85" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-85" href="https://archive.decolonial.ist/uk/4139" target="_blank">
+                        Міністерство з питань реінтеграції тимчасово окупованих територій України. Діти війни: зведені дані про дітей, які постраждали внаслідок війни Росії проти України. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-86" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-86" href="https://archive.decolonial.ist/uk/2213" target="_blank">
+                        Independent International Commission of Inquiry on Ukraine. Report of the Independent International Commission of Inquiry on Ukraine (A/HRC/61/61). 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-87" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-87" href="https://archive.decolonial.ist/uk/4135" target="_blank">
+                        Oliynyk T. Russia occupied more than 4,000 sq km of Ukrainian territory in 2025 – military analysts. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-88" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-88" href="https://archive.decolonial.ist/uk/609" target="_blank">
+                        Polityuk P. Russia boosts grain exports with crops from parts of Ukraine it controls. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-89" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-89" href="https://archive.decolonial.ist/uk/4145" target="_blank">
+                        Укрінформ. Russia exported $400M worth of grain from occupied territories in 2025 – intelligence. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-90" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-90" href="https://archive.decolonial.ist/uk/4144" target="_blank">
+                        Yurchenko A. Investigation: The hidden journey of Ukrainian coal stolen by Russia — and who profits from it. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-91" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-91" href="https://archive.decolonial.ist/uk/4178" target="_blank">
+                        Радіо Свобода. Сирський: зараз лінія фронту становить 1218 кілометрів, за останній місяць вона зменшилася. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-92" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-92" href="https://archive.decolonial.ist/uk/4179" target="_blank">
+                        Rozgon O. Russia plans to increase the length of the front - Syrskyi. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+  <!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Змінено 17 грудня 2026</span> <span>версія 1.0</span> <a href="https://github.com/decolonial-ist/knowledge-base/edit/main/peoples/ukrainians.yml" target="_blank" rel="noopener">Запропонувати правку в GitHub</a></p>
+<!--start-indexing-for-search-->
+
+</div>
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Пошук" aria-label="Пошук">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Нічого не знайдено">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">показати ще</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/uk/resources/faq/">Питання та відповіді</a><a href="/uk/resources/contribute/">Зробити внесок</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; без кукі та трекінгу, статистика &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; контент доступний за ліцензією <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; рушій &mdash; форк <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+<!--SCRIPTS-->
+    <!--SCRIPTS-->
+    <script src="/uk/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/uk/theme/scripts/popper.min.js"></script>
+    <script src="/uk/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/uk/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/uk/theme/scripts/site.js"></script>
+    <script src="/uk/theme/scripts/settings.js"></script>
+    <script src="/uk/theme/scripts/search_bundle.js"></script>
+    <script src="/uk/theme/scripts/lang-switch.js"></script>
+    <script src="/uk/theme/scripts/theme-switch.js"></script>
+    <script src="/uk/theme/scripts/dc.js"></script>
+
+<script src="/uk/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/uk/theme/scripts/tour/tour-matrices.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>

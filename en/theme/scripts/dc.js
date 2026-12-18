@@ -84,15 +84,6 @@
                     buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dcName === name ? 'true' : 'false'); });
                     apply();
                 };
-                // пришли с матрицы народа - сразу показываем его
-                var paths = null;
-                try { paths = JSON.parse(root.getAttribute('data-people-paths') || 'null'); } catch (e) {}
-                if (paths) {
-                    var ref = document.referrer || '';
-                    Object.keys(paths).forEach(function (name) {
-                        if (ref.indexOf('/matrices/' + paths[name]) >= 0 && names.indexOf(name) >= 0) choose(name);
-                    });
-                }
             }
         }
 
@@ -120,9 +111,8 @@
     // с таблицей. Её сдвиг привязывает к прокрутке таблицы сам браузер (style-dc.css, scroll-driven animation).
     // Где браузер этого не умеет, полосу двигает этот скрипт: она может запаздывать на кадр.
     var mxNative = !!(window.CSS && CSS.supports && CSS.supports('timeline-scope', '--a') && CSS.supports('animation-timeline', '--a'));
+    Array.prototype.forEach.call(document.querySelectorAll('.dc-mx-help'), function (b) { b.hidden = false; });
     Array.prototype.forEach.call(document.querySelectorAll('.dc-mx-wrap'), function (wrap) {
-        var tools = wrap.querySelector('.dc-mx-tools');
-        if (tools) tools.hidden = false;
         if (mxNative) return;
         Array.prototype.forEach.call(wrap.querySelectorAll('.dc-mx-pair'), function (pair) {
             var box = pair.querySelector('.dc-mx-box');

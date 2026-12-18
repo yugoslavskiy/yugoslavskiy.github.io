@@ -1,0 +1,1717 @@
+
+<!DOCTYPE html>
+<html lang='cs'>
+
+<head>
+    <script>
+    /* Анти-мигание: явный выбор темы (localStorage dclst-theme) применяется ДО
+       загрузки CSS. Без сохранённого выбора атрибут не ставится — тему решает
+       prefers-color-scheme в самом CSS. Никаких кук, как и у выбора языка. */
+    (function () {
+        try {
+            var t = localStorage.getItem("dclst-theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    })();
+    </script>
+        <!-- GoatCounter: приватная аналитика, без кук и персональных данных -->
+        <script data-goatcounter="https://decolonialist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+        <script>
+        /* Авторедирект С КОРНЯ (ru) на язык браузера. Явный выбор из переключалки
+           (localStorage dclst-lang) главнее; прямые ссылки на /en/, /uk/ и другие языки не трогаем;
+           поисковые боты индексируют корень как есть. */
+        (function () {
+            if ("cs" !== "ru") return;
+            /* Страница 404 у GitHub Pages одна (русская) и отдаётся по ЛЮБОМУ несуществующему
+               адресу: редирект с неё дописывал «/uk» к пути в цикле (/uk/uk/uk/…, мерцание). */
+            if (false) return;
+            if (/^\/(en|uk|pl|cs)(\/|$)/.test(window.location.pathname)) return;
+            if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+            var supported = ["ru", "en", "uk", "pl", "cs"];
+            var target = null;
+            try { target = localStorage.getItem("dclst-lang"); } catch (e) {}
+            if (!target || supported.indexOf(target) === -1) {
+                target = null;
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).slice(0, 2).toLowerCase();
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target && target !== "ru") {
+                window.location.replace("/" + target + window.location.pathname + window.location.search + window.location.hash);
+            }
+        })();
+        </script>
+
+        <link rel="canonical" href="https://decolonial.ist/cs/peoples/nokhchi/">
+        <link rel="alternate" hreflang="ru" href="https://decolonial.ist/peoples/nokhchi/">
+        <link rel="alternate" hreflang="en" href="https://decolonial.ist/en/peoples/nokhchi/">
+        <link rel="alternate" hreflang="uk" href="https://decolonial.ist/uk/peoples/nokhchi/">
+        <link rel="alternate" hreflang="pl" href="https://decolonial.ist/pl/peoples/nokhchi/">
+        <link rel="alternate" hreflang="cs" href="https://decolonial.ist/cs/peoples/nokhchi/">
+        <link rel="alternate" hreflang="x-default" href="https://decolonial.ist/peoples/nokhchi/">
+
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no'>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="referrer" content="no-referrer">
+        <link rel='shortcut icon' href="/cs/theme/favicon.ico" type='image/x-icon'>
+        <link rel='apple-touch-icon' sizes='180x180' href="/cs/theme/apple-touch-icon.png">
+
+        <meta name="description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:site_name" content="DECOLONIAL.IST">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Nochčiové (Čečenci) | DECOLONIAL.IST">
+        <meta property="og:description" content="Znalostní báze o ruském kolonialismu: taktiky, techniky a procedury kolonizace národů.">
+        <meta property="og:image" content="https://decolonial.ist/theme/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="https://decolonial.ist/cs/peoples/nokhchi/">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <title>Nochčiové (Čečenci) | DECOLONIAL.IST</title>
+        <!-- USWDS CSS -->
+        <!-- Bootstrap CSS -->
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap.min.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-tourist.css" />
+        <link rel='stylesheet' href="/cs/theme/style/vendors/bootstrap-select.min.css" />
+        <!-- Fontawesome CSS -->
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/fontawesome.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/brands.min.css"/>
+        <link rel="stylesheet" href="/cs/theme/style/vendors/fontawesome-6.5.1/css/solid.min.css"/>
+            <link rel="stylesheet" href="/cs/theme/style-user.css"/>
+        <!-- decolonial.ist mark -->
+        <link rel="stylesheet" href="/cs/theme/style-dclst.css"/>
+        <!-- каркас сайта: шапка, колонка, списки -->
+        <link rel="stylesheet" href="/cs/theme/style-dc.css"/>
+
+</head>
+
+<body class="dc">
+
+    <header class="dc-top">
+  <div class="dc-top-in">
+    <div class="dc-top-l">
+      <div class="dc-brand">
+        <a class="dc-logo" href="/cs/" aria-label="DECOLONIAL.IST"><span class="dclst-line">decolonial<span class="dclst-copy">.</span><span class="dot" aria-hidden="true"></span>ist</span></a>
+        <p class="dc-tag"><span class="dash">– </span>znalostní báze o ruském kolonialismu</p>
+      </div>
+      <button type="button" class="dc-theme" id="theme-toggle" aria-label="Přepnout motiv"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <nav class="dc-langs" aria-label="Jazyk"><a href="&#47;uk/peoples/nokhchi/" lang="uk" data-lang-switch="uk">uk</a><a href="&#47;cs/peoples/nokhchi/" lang="cs" data-lang-switch="cs" aria-current="true">cs</a><a href="&#47;pl/peoples/nokhchi/" lang="pl" data-lang-switch="pl">pl</a><a href="&#47;en/peoples/nokhchi/" lang="en" data-lang-switch="en">en</a><a href="&#47;peoples/nokhchi/" lang="ru" data-lang-switch="ru">ru</a></nav>
+    </div>
+    <nav class="dc-nav" aria-label="Sekce"><a href="/cs/peoples/" aria-current="page">Národy</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+    <div class="dc-top-r">
+      <button type="button" class="dc-search" id="search-button" aria-label="Hledat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Hledat</span><i id="search-icon" hidden></i></button>
+      <details class="dc-menu">
+        <summary><span class="dc-menu-open">Menu</span><span class="dc-menu-close">Zavřít</span></summary>
+        <div class="dc-menu-panel">
+          <nav class="dc-menu-nav" aria-label="Sekce"><a href="/cs/peoples/" aria-current="page">Národy</a><a href="/cs/tactics/">Taktiky</a><a href="/cs/techniques/">Techniky</a><a href="/cs/procedures/">Procedury</a><a href="/cs/campaigns/">Kampaně</a><a href="/cs/groups/">Aktéři</a><a href="/cs/software/">Nástroje</a></nav>
+          <nav class="dc-menu-more"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a></nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+    <!-- don't edit or remove the line below even though it's commented out, it gets parsed and replaced by the versioning feature -->
+    <!-- !versions banner! -->
+    <p class="dc-banner banner-message">Web je ve vývoji. Spuštění se očekává v prosinci 2026. Chcete projektu pomoci - <a href="/cs/resources/contribute/">přispějte</a>.</p>
+    <div class="dc-main">
+    <!--start-indexing-for-search-->
+<main class="dc-doc dc-wide" id="v-tabContent">
+<div class="dc-col">
+  <!--stop-indexing-for-search-->
+<nav class="dc-crumbs" aria-label="Cesta">
+<a href="/cs/peoples/">Národy</a></nav>
+<!--start-indexing-for-search-->
+
+  <h1>Nochčiové (Čečenci)</h1>
+</div>
+
+<!--stop-indexing-for-search-->
+<div class="pp-map"><iframe src="https://map.decolonial.ist/cs/?embed=nokhchi&d=2026-12-18" title="Mapa ruského kolonialismu" allowfullscreen></iframe></div>
+<!--start-indexing-for-search-->
+
+<div class="dc-col pp-two">
+  <div class="pp-left">
+    <div class="dc-prose description-body">
+              <p>Nochčiové jsou původní národ Kavkazu, jehož země leží na severovýchodních svazích hor a na rovinách na jejich úpatí, a jejich předkové na ní žijí od 3. tisíciletí před naším letopočtem<span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002." data-reference="Чечня и Ингушетия в XVIII - начале XIX века 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/66" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Музаев Т. М. Чеченская Республика Ичкерия. Общий обзор. 1997." data-reference="Чеченская Республика Ичкерия. Общий обзор 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1299" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-3') id="scite-ref-3-a" class="scite-citeref-number" title="Ghalichi A. и др. The rise and transformation of Bronze Age pastoralists in the Caucasus. 2024." data-reference="The rise and transformation of Bronze Age pastoralists in the Caucasus 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4147" target="_blank" data-hasqtip="2" aria-describedby="qtip-2">[3]</a></sup></span>. Na celém světě žije k roku 2025 asi 2,5 milionu Nochčiů<span onclick=scrollToRef('scite-4') id="scite-ref-4-a" class="scite-citeref-number" title="Закаев А. Разговор с Карпенко. Ахмед Закаев указал на ошибки. 2025." data-reference="Разговор с Карпенко. Ахмед Закаев указал на ошибки 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4148" target="_blank" data-hasqtip="3" aria-describedby="qtip-3">[4]</a></sup></span><span onclick=scrollToRef('scite-5') id="scite-ref-5-a" class="scite-citeref-number" title="Закаев А. Ахмед Закаев о главном на украинском канале. 2025." data-reference="Ахмед Закаев о главном на украинском канале 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4149" target="_blank" data-hasqtip="4" aria-describedby="qtip-4">[5]</a></sup></span>. Rusko je od 17. století nazývá Čečenci, podle názvu vesnice Čečen-Aul<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/94" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002." data-reference="Чечня и Ингушетия в XVIII - начале XIX века 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/66" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span>.</p><p>V roce 1556 se <a href="/cs/groups/G0008/">Moskevské carství</a> zmocnilo Astrachaně u Kaspického moře a <a href="/cs/campaigns/C1105/">vydalo se dál na jih, ke Kavkazu</a><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/82" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Кушева Е. Н. Народы Северного Кавказа и их связи с Россией (вторая половина XVI - 30-е годы XVII вв). 1963." data-reference="Народы Северного Кавказа и их связи с Россией (вторая половина XVI - 30-е годы XVII вв) 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/83" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span><span onclick=scrollToRef('scite-10') id="scite-ref-10-a" class="scite-citeref-number" title="Khodarkovsky M. Of Christianity, Enlightenment, and Colonialism: Russia in the North Caucasus, 1550–1800. 1999." data-reference="Of Christianity, Enlightenment, and Colonialism: Russia in the North Caucasus, 1550–1800 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/71" target="_blank" data-hasqtip="9" aria-describedby="qtip-9">[10]</a></sup></span><span onclick=scrollToRef('scite-11') id="scite-ref-11-a" class="scite-citeref-number" title="Khodarkovsky M. Russia&#x27;s Steppe Frontier: The Making of a Colonial Empire 1500-1800. 2002." data-reference="Russia's Steppe Frontier: The Making of a Colonial Empire 1500-1800 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/70" target="_blank" data-hasqtip="10" aria-describedby="qtip-10">[11]</a></sup></span>. Carští vojevodové <a href="/cs/procedures/C1110.T0139/">stavěli pevnosti</a> u země Nochčiů, <a href="/cs/procedures/C1107.T0099/">brali od nich rukojmí</a> a <a href="/cs/procedures/C1116.T0056/">nutili je odvádět tribut</a><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Кушева Е. Н. Народы Северного Кавказа и их связи с Россией (вторая половина XVI - 30-е годы XVII вв). 1963." data-reference="Народы Северного Кавказа и их связи с Россией (вторая половина XVI - 30-е годы XVII вв) 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/83" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span><span onclick=scrollToRef('scite-12') id="scite-ref-12-a" class="scite-citeref-number" title="Yaşar M. The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605. 2022." data-reference="The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/72" target="_blank" data-hasqtip="11" aria-describedby="qtip-11">[12]</a></sup></span><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/82" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span>. V 19. století jim <a href="/cs/groups/G0009/">Ruské impérium</a> odebralo všechny lesy a <a href="/cs/procedures/C1171.T0052/">třetinu země</a> na rovinách a v podhůří <a href="/cs/procedures/C1171.T0117.001/">osídlilo kozáky</a> - svými ozbrojenými osadníky od řek Don a Volha a ze zemí dnešní Ukrajiny<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/251" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Vojska impéria <a href="/cs/procedures/C1021.T0105/">vypalovala vesnice Nochčiů</a> a na jejich místě <a href="/cs/procedures/C1166.T0139/">stavěla svá opevněná sídla</a><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/251" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Ruské impérium <a href="/cs/procedures/C1173.T0052/">odebralo národu většinu ropných studní</a><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/251" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Za 157 let, do roku 1990, Ruské impérium a <a href="/cs/groups/G0010/">SSSR</a> <a href="/cs/procedures/C1173.T0102/">vytěžily na zemi Nochčiů</a> a na sousední ingušské zemi 410 milionů tun ropy<span onclick=scrollToRef('scite-15') id="scite-ref-15-a" class="scite-citeref-number" title="Istratov I. V. Chechnya sees potential for &#x27;nontraditional&#x27; deposits. 2004." data-reference="Chechnya sees potential for 'nontraditional' deposits 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4150" target="_blank" data-hasqtip="14" aria-describedby="qtip-14">[15]</a></sup></span><span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Правительство Чеченской Республики. Тернистый путь к свободе. Правительственные документы Чеченской Республики, статьи, интервью. 1993." data-reference="Тернистый путь к свободе. Правительственные документы Чеченской Республики, статьи, интервью 1993"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/711" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. V roce 1917 pocházelo z jejich země 22 % veškeré ropy, kterou Rusko těžilo<span onclick=scrollToRef('scite-17') id="scite-ref-17-a" class="scite-citeref-number" title="Сулумов З. Х. Становление и развитие нефтяной промышленности Чечни (ХIХ-ХХ вв.): монография. 2021." data-reference="Становление и развитие нефтяной промышленности Чечни (ХIХ-ХХ вв.): монография 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4151" target="_blank" data-hasqtip="16" aria-describedby="qtip-16">[17]</a></sup></span>. Za druhé světové války SSSR tankoval téměř všechny své stíhačky benzínem z Grozného<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. V roce 2000 <a href="/cs/groups/G0011/">Ruská federace</a> předala těžbu ropy na jejich okupované zemi své státní společnosti Rosněfť<span onclick=scrollToRef('scite-18') id="scite-ref-18-a" class="scite-citeref-number" title="Билалов М. Куда уходит чеченская нефть? 2019." data-reference="Куда уходит чеченская нефть? 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4152" target="_blank" data-hasqtip="17" aria-describedby="qtip-17">[18]</a></sup></span><span onclick=scrollToRef('scite-19') id="scite-ref-19-a" class="scite-citeref-number" title="Пыльнова Д., Шкрылев Д. Война за чеченскую нефть. Остросюжетный сериал. Премьера. 2009." data-reference="Война за чеченскую нефть. Остросюжетный сериал. Премьера 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1490" target="_blank" data-hasqtip="18" aria-describedby="qtip-18">[19]</a></sup></span>.</p><p>Nochčiové bojovali za nezávislost proti každému, kdo je napadl<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/82" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-9') id="scite-ref-9-a" class="scite-citeref-number" title="Кушева Е. Н. Народы Северного Кавказа и их связи с Россией (вторая половина XVI - 30-е годы XVII вв). 1963." data-reference="Народы Северного Кавказа и их связи с Россией (вторая половина XVI - 30-е годы XVII вв) 1963"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/83" target="_blank" data-hasqtip="8" aria-describedby="qtip-8">[9]</a></sup></span><span onclick=scrollToRef('scite-20') id="scite-ref-20-a" class="scite-citeref-number" title="Тхамокова И. Х. Терское казачество в этнокультурном пространстве Северного Кавказа. 2017." data-reference="Терское казачество в этнокультурном пространстве Северного Кавказа 2017"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/85" target="_blank" data-hasqtip="19" aria-describedby="qtip-19">[20]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/94" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002." data-reference="Чечня и Ингушетия в XVIII - начале XIX века 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/66" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span><span onclick=scrollToRef('scite-21') id="scite-ref-21-a" class="scite-citeref-number" title="Бутков П. Г. Материалы для новой истории Кавказа с 1722 по 1803 год. Часть вторая (с пятью планами). 1869." data-reference="Материалы для новой истории Кавказа с 1722 по 1803 год. Часть вторая (с пятью планами) 1869"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/827" target="_blank" data-hasqtip="20" aria-describedby="qtip-20">[21]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Ермолов А. П. Записки А.П. Ермолова. 1798-1826 гг. 1991." data-reference="Записки А.П. Ермолова. 1798-1826 гг. 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/96" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/126" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/251" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span><span onclick=scrollToRef('scite-24') id="scite-ref-24-a" class="scite-citeref-number" title="Ошаев Х. Д. Очерк начала революционного движения в Чечне. 1928." data-reference="Очерк начала революционного движения в Чечне 1928"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/368" target="_blank" data-hasqtip="23" aria-describedby="qtip-23">[24]</a></sup></span><span onclick=scrollToRef('scite-25') id="scite-ref-25-a" class="scite-citeref-number" title="Жупикова Е. Ф. Повстанческое движение на Северном Кавказе в 1920-1925 годах. 2013." data-reference="Повстанческое движение на Северном Кавказе в 1920-1925 годах 2013"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/256" target="_blank" data-hasqtip="24" aria-describedby="qtip-24">[25]</a></sup></span><span onclick=scrollToRef('scite-26') id="scite-ref-26-a" class="scite-citeref-number" title="Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019." data-reference="Политические репрессии в Чечне 1920-1930-х годов 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/544" target="_blank" data-hasqtip="25" aria-describedby="qtip-25">[26]</a></sup></span><span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Эльбуздукаева Т. У. Хроника первого разоружения Чечни. 2015." data-reference="Хроника первого разоружения Чечни 2015"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/259" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span><span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/369" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/533" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/27" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>. Moskevské carství se za <a href="/cs/campaigns/C1120/">109 let výprav</a>, do roku 1721, nedokázalo zmocnit jejich země<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/82" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/94" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>. Ruské impérium <a href="/cs/campaigns/C1129/">proti nim válčilo</a> 137 let a <a href="/cs/campaigns/C1168/">dokázalo se této země plně zmocnit</a> teprve v roce 1859<span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/94" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>. Po rozpadu Ruského impéria vytvořili Nochčiové spolu se sousedními národy v roce 1918 svůj stát, <a href="/cs/campaigns/C1174/">Horskou republiku</a>, a o rok později - ještě jeden, Severokavkazský emirát<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/533" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/369" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Музаев Т. М. Чеченская Республика Ичкерия. Общий обзор. 1997." data-reference="Чеченская Республика Ичкерия. Общий обзор 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1299" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Sedm let bojovali za svobodu a teprve v roce 1925 se SSSR <a href="/cs/campaigns/C1177/">dokázal plně zmocnit jejich země</a><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-27') id="scite-ref-27-a" class="scite-citeref-number" title="Эльбуздукаева Т. У. Хроника первого разоружения Чечни. 2015." data-reference="Хроника первого разоружения Чечни 2015"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/259" target="_blank" data-hasqtip="26" aria-describedby="qtip-26">[27]</a></sup></span>. V roce 1990, kdy se rozpadal SSSR, přijal sjezd čečenského národa deklaraci nezávislosti a o rok později Nochčiové <a href="/cs/campaigns/C1183/">zvolili parlament a prezidenta</a> Džochara Dudajeva<span onclick=scrollToRef('scite-31') id="scite-ref-31-a" class="scite-citeref-number" title="Яндарбиев З. Чечения - битва за свободу. 1996." data-reference="Чечения - битва за свободу 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/713" target="_blank" data-hasqtip="30" aria-describedby="qtip-30">[31]</a></sup></span><span onclick=scrollToRef('scite-32') id="scite-ref-32-a" class="scite-citeref-number" title="ИНИОН РАН. Чечня 1990-1991: хроника и документы. 2007." data-reference="Чечня 1990-1991: хроника и документы 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/707" target="_blank" data-hasqtip="31" aria-describedby="qtip-31">[32]</a></sup></span><span onclick=scrollToRef('scite-33') id="scite-ref-33-a" class="scite-citeref-number" title="Парламент Чеченской Республики. Постановление Парламента Чеченской Республики № 25 О незаконности Указа Президента РСФСР о введении чрезвычайного положения на территории Чеченской Республики. 1991." data-reference="Постановление Парламента Чеченской Республики № 25 О незаконности Указа Президента РСФСР о введении чрезвычайного положения на территории Чеченской Республики 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/627" target="_blank" data-hasqtip="32" aria-describedby="qtip-32">[33]</a></sup></span>. V roce 1994 Rusko <a href="/cs/campaigns/C1193/">napadlo jejich nezávislý stát</a>, Čečenskou republiku Ičkerii, a v následujícím roce <a href="/cs/procedures/C1193.T0019/">se zmocnilo jeho hlavního města</a> Grozného<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/27" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>. O rok a půl později Ozbrojené síly Ičkerie osvobodily Groznyj od okupantů a <a href="/cs/procedures/C1193.T0088/">donutily Rusko stáhnout vojska</a><span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/27" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>. V roce 1997 Rusko podepsalo s republikou mírovou smlouvu a o dva roky později ji porušilo a napadlo republiku znovu<span onclick=scrollToRef('scite-34') id="scite-ref-34-a" class="scite-citeref-number" title="Российская Федерация; Чеченская Республика Ичкерия. Договор о мире и принципах взаимоотношений между Российской Федерацией и Чеченской Республикой Ичкерия от 12 мая 1997 года. 1997." data-reference="Договор о мире и принципах взаимоотношений между Российской Федерацией и Чеченской Республикой Ичкерия от 12 мая 1997 года 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/667" target="_blank" data-hasqtip="33" aria-describedby="qtip-33">[34]</a></sup></span><span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/27" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span>. Rusko se dokázalo plně zmocnit země Ičkerie teprve v roce 2000<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/27" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span><span onclick=scrollToRef('scite-35') id="scite-ref-35-a" class="scite-citeref-number" title="Трошев Г. Н. Моя война. Чеченский дневник окопного генерала. 2001." data-reference="Моя война. Чеченский дневник окопного генерала 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1129" target="_blank" data-hasqtip="34" aria-describedby="qtip-34">[35]</a></sup></span>.</p><p>V roce 1865, po rusko-kavkazské válce, Ruské impérium pod eskortou <a href="/cs/procedures/C1022.T0127/">vysídlilo pětinu Nochčiů</a>, asi 23 tisíc lidí, do Osmanské říše, na území dnešního Turecka a Sýrie<span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-36') id="scite-ref-36-a" class="scite-citeref-number" title="Болохина Н. И. Политика царизма по переселению горцев Северо-Восточного Кавказа в Турцию. 2010." data-reference="Политика царизма по переселению горцев Северо-Восточного Кавказа в Турцию 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/255" target="_blank" data-hasqtip="35" aria-describedby="qtip-35">[36]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/251" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span><span onclick=scrollToRef('scite-37') id="scite-ref-37-a" class="scite-citeref-number" title="Чапанов А. К. Чеченцы и ингуши в Османской империи во второй половине XIX в.: процессы эмиграции и реэмиграции. 2024." data-reference="Чеченцы и ингуши в Османской империи во второй половине XIX в.: процессы эмиграции и реэмиграции 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/49" target="_blank" data-hasqtip="36" aria-describedby="qtip-36">[37]</a></sup></span><span onclick=scrollToRef('scite-38') id="scite-ref-38-a" class="scite-citeref-number" title="Hamed-Troyansky V. Population Transfer: Negotiating the Resettlement of Chechen Refugees in the Ottoman Empire (1865, 1870). 2023." data-reference="Population Transfer: Negotiating the Resettlement of Chechen Refugees in the Ottoman Empire (1865, 1870) 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4153" target="_blank" data-hasqtip="37" aria-describedby="qtip-37">[38]</a></sup></span>. Během prvního roku zemřela třetina z nich hladem a nemocemi<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/251" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span>. Ruské impérium <a href="/cs/procedures/C1022.T0142/">nepouštělo přeživší domů</a> a jejich potomci tam žijí dodnes<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-37') id="scite-ref-37-a" class="scite-citeref-number" title="Чапанов А. К. Чеченцы и ингуши в Османской империи во второй половине XIX в.: процессы эмиграции и реэмиграции. 2024." data-reference="Чеченцы и ингуши в Османской империи во второй половине XIX в.: процессы эмиграции и реэмиграции 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/49" target="_blank" data-hasqtip="36" aria-describedby="qtip-36">[37]</a></sup></span><span onclick=scrollToRef('scite-39') id="scite-ref-39-a" class="scite-citeref-number" title="Вачагаев М. М. Северокавказцы в Турции – кто они и чем живут. 2021." data-reference="Северокавказцы в Турции – кто они и чем живут 2021"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4154" target="_blank" data-hasqtip="38" aria-describedby="qtip-38">[39]</a></sup></span>. 23. února 1944 SSSR <a href="/cs/procedures/C1180.T0127/">začal vysídlovat celý národ</a>, více než 400 tisíc lidí, na území dnešního Kazachstánu a Kyrgyzstánu<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-40') id="scite-ref-40-a" class="scite-citeref-number" title="Исакиева З. С. Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации. 2024." data-reference="Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/260" target="_blank" data-hasqtip="39" aria-describedby="qtip-39">[40]</a></sup></span>. Cestou SSSR <a href="/cs/procedures/C1180.T0121/">nezajistil vysídleným potraviny</a>, na místě jim <a href="/cs/procedures/C1180.T0142/">zakazoval odjíždět</a> a ubytovával je ve studených barácích, stájích a kůlnách<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-40') id="scite-ref-40-a" class="scite-citeref-number" title="Исакиева З. С. Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации. 2024." data-reference="Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/260" target="_blank" data-hasqtip="39" aria-describedby="qtip-39">[40]</a></sup></span>. Během prvních let zemřela téměř třetina z nich hladem, zimou a nemocemi<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-41') id="scite-ref-41-a" class="scite-citeref-number" title="Эдиев Д. Демографические потери депортированных народов СССР. 2004." data-reference="Демографические потери депортированных народов СССР 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4155" target="_blank" data-hasqtip="40" aria-describedby="qtip-40">[41]</a></sup></span>. Po 11 letech se Nochčiové začali <a href="/cs/procedures/C1181.T0142/">vracet domů navzdory zákazu SSSR</a>, přes kordony sovětské milice, ale nevrátili se všichni: část dodnes žije v Kazachstánu a Kyrgyzstánu<span onclick=scrollToRef('scite-42') id="scite-ref-42-a" class="scite-citeref-number" title="Козлов В. А. Массовые беспорядки в СССР при Хрущеве и Брежневе. 2009." data-reference="Массовые беспорядки в СССР при Хрущеве и Брежневе 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/267" target="_blank" data-hasqtip="41" aria-describedby="qtip-41">[42]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-43') id="scite-ref-43-a" class="scite-citeref-number" title="Бюро национальной статистики Агентства по стратегическому планированию и реформам Республики Казахстан. Численность населения Республики Казахстан по этносам, населенным пунктам и возрасту. Итоги Национальной переписи населения 2021 года в Республике Казахстан. 2025." data-reference="Численность населения Республики Казахстан по этносам, населенным пунктам и возрасту. Итоги Национальной переписи населения 2021 года в Республике Казахстан 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4156" target="_blank" data-hasqtip="42" aria-describedby="qtip-42">[43]</a></sup></span><span onclick=scrollToRef('scite-44') id="scite-ref-44-a" class="scite-citeref-number" title="Национальный статистический комитет Кыргызской Республики. Перепись населения и жилищного фонда Кыргызской Республики 2022 года. Книга II (часть первая) в таблицах: Население Кыргызстана. 2023." data-reference="Перепись населения и жилищного фонда Кыргызской Республики 2022 года. Книга II (часть первая) в таблицах: Население Кыргызстана 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4157" target="_blank" data-hasqtip="43" aria-describedby="qtip-43">[44]</a></sup></span>. 60 let po vysídlení uznal je Evropský parlament za genocidu čečenského národa, kterou spáchal SSSR<span onclick=scrollToRef('scite-45') id="scite-ref-45-a" class="scite-citeref-number" title="Европейский парламент. Рекомендация Европейского парламента по отношениям ЕС-Россия. 2004." data-reference="Рекомендация Европейского парламента по отношениям ЕС-Россия 2004"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/551" target="_blank" data-hasqtip="44" aria-describedby="qtip-44">[45]</a></sup></span>.</p><p>V první a druhé rusko-čečenské válce Rusko zabilo téměř 25 % obyvatel republiky: více než 300 tisíc <a href="/cs/procedures/C1193.T0104/">civilistů</a>, z toho 42 tisíc dětí<span onclick=scrollToRef('scite-46') id="scite-ref-46-a" class="scite-citeref-number" title="Мельник В. Россия подменяет понятия, чтобы освободить себя от норм и правил войны: интервью с Ахмедом Закаевым. 2023." data-reference="Россия подменяет понятия, чтобы освободить себя от норм и правил войны: интервью с Ахмедом Закаевым 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4047" target="_blank" data-hasqtip="45" aria-describedby="qtip-45">[46]</a></sup></span><span onclick=scrollToRef('scite-47') id="scite-ref-47-a" class="scite-citeref-number" title="Закаев А. Ахмед Закаев в Турине. Правда об агрессии РФ с 1992 года прозвучала в Европе. 2026." data-reference="Ахмед Закаев в Турине. Правда об агрессии РФ с 1992 года прозвучала в Европе 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4046" target="_blank" data-hasqtip="46" aria-describedby="qtip-46">[47]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Музаев Т. М. Чеченская Республика Ичкерия. Общий обзор. 1997." data-reference="Чеченская Республика Ичкерия. Общий обзор 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1299" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span><span onclick=scrollToRef('scite-48') id="scite-ref-48-a" class="scite-citeref-number" title="Свинаренко И. Рамзан Кадыров: Сегодня нам необходимо многоженство. 2009." data-reference="Рамзан Кадыров: Сегодня нам необходимо многоженство 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/2378" target="_blank" data-hasqtip="47" aria-describedby="qtip-47">[48]</a></sup></span><span onclick=scrollToRef('scite-49') id="scite-ref-49-a" class="scite-citeref-number" title="Al Jazeera. Official: Chechen wars killed 300,000. 2005." data-reference="Official: Chechen wars killed 300,000 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4048" target="_blank" data-hasqtip="48" aria-describedby="qtip-48">[49]</a></sup></span>. Rusko zabilo nejméně deset vůdců národa. Ruské impérium zabilo imámy Mansura, <a href="/cs/procedures/C1169.T0021/">Bajsangura Benojevského</a> a <a href="/cs/procedures/C1172.T0021/">Alibeka-Hadžiho Aldamova</a><span onclick=scrollToRef('scite-1') id="scite-ref-1-a" class="scite-citeref-number" title="Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002." data-reference="Чечня и Ингушетия в XVIII - начале XIX века 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/66" target="_blank" data-hasqtip="0" aria-describedby="qtip-0">[1]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-13') id="scite-ref-13-a" class="scite-citeref-number" title="Ибрагимова З. Х. Мир чеченцев. XIX век. 2007." data-reference="Мир чеченцев. XIX век 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/251" target="_blank" data-hasqtip="12" aria-describedby="qtip-12">[13]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. SSSR zabil ministra války Severokavkazského emirátu <a href="/cs/procedures/C1178.T0021/">Šitu Istamulova</a> a vůdce Prozatímní lidově revoluční vlády Majrbeka Šeripova a Chasana Israilova<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-28') id="scite-ref-28-a" class="scite-citeref-number" title="Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952." data-reference="Убийство чечено-ингушского народа. Народоубийство в СССР 1952"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/369" target="_blank" data-hasqtip="27" aria-describedby="qtip-27">[28]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/533" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Музаев Т. М. Чеченская Республика Ичкерия. Общий обзор. 1997." data-reference="Чеченская Республика Ичкерия. Общий обзор 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1299" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Ruská federace zabila čtyři prezidenty Ičkerie: <a href="/cs/procedures/C1193.T0021/">Džochara Dudajeva</a>, Zelimchana Jandarbijeva, Aslana Maschadova a Abdul-Chalima Sadulajeva<span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/27" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span><span onclick=scrollToRef('scite-50') id="scite-ref-50-a" class="scite-citeref-number" title="Дудаева А. Миллион первый. 2002." data-reference="Миллион первый 2002"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/712" target="_blank" data-hasqtip="49" aria-describedby="qtip-49">[50]</a></sup></span><span onclick=scrollToRef('scite-51') id="scite-ref-51-a" class="scite-citeref-number" title="NEWSru.co.il. Глава МИД Катара напомнит Путину о &quot;долгах&quot; по делу Зелимхана Яндарбиева. 2006." data-reference="Глава МИД Катара напомнит Путину о "долгах" по делу Зелимхана Яндарбиева 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/3128" target="_blank" data-hasqtip="50" aria-describedby="qtip-50">[51]</a></sup></span><span onclick=scrollToRef('scite-52') id="scite-ref-52-a" class="scite-citeref-number" title="Политковская А. С. Тайна уничтожения Масхадова. 2005." data-reference="Тайна уничтожения Масхадова 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/2017" target="_blank" data-hasqtip="51" aria-describedby="qtip-51">[52]</a></sup></span><span onclick=scrollToRef('scite-53') id="scite-ref-53-a" class="scite-citeref-number" title="Абубакаров С. Год назад в Чечне был убит президент Ичкерии Абдул-Халим Садулаев. 2007." data-reference="Год назад в Чечне был убит президент Ичкерии Абдул-Халим Садулаев 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/3756" target="_blank" data-hasqtip="52" aria-describedby="qtip-52">[53]</a></sup></span><span onclick=scrollToRef('scite-54') id="scite-ref-54-a" class="scite-citeref-number" title="I NEWS. Тектонический сдвиг! Ахмед Закаев в Киеве. 2024." data-reference="Тектонический сдвиг! Ахмед Закаев в Киеве 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4158" target="_blank" data-hasqtip="53" aria-describedby="qtip-53">[54]</a></sup></span>.</p><p>Aby ospravedlnilo útoky, zábory a vysídlení, vykreslovalo Rusko Nochčie jako zločince: v 17. století jako „neposlušníky“ a „zloděje“<span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/82" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-7') id="scite-ref-7-a" class="scite-citeref-number" title="Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019." data-reference="Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/94" target="_blank" data-hasqtip="6" aria-describedby="qtip-6">[7]</a></sup></span>, v 19. století jako „dravce“ a <a href="/cs/procedures/C1106.T0006/">„lupiče“</a><span onclick=scrollToRef('scite-55') id="scite-ref-55-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837) 1881"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/105" target="_blank" data-hasqtip="54" aria-describedby="qtip-54">[55]</a></sup></span><span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/126" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span>, v roce 1944 jako ty, kdo přešli <a href="/cs/procedures/C1180.T0007/">„na stranu fašistických okupantů“</a><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/533" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-40') id="scite-ref-40-a" class="scite-citeref-number" title="Исакиева З. С. Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации. 2024." data-reference="Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации 2024"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/260" target="_blank" data-hasqtip="39" aria-describedby="qtip-39">[40]</a></sup></span>, od 90. let 20. století dodnes jako <a href="/cs/procedures/C1193.T0006/">„teroristy“</a><span onclick=scrollToRef('scite-56') id="scite-ref-56-a" class="scite-citeref-number" title="Центральное телевидение России. Обращение Президента РФ Б. Н. Ельцина к гражданам в связи с ситуацией в Чечне (телеэфир 27 декабря 1994 года). 1994." data-reference="Обращение Президента РФ Б. Н. Ельцина к гражданам в связи с ситуацией в Чечне (телеэфир 27 декабря 1994 года) 1994"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/747" target="_blank" data-hasqtip="55" aria-describedby="qtip-55">[56]</a></sup></span><span onclick=scrollToRef('scite-57') id="scite-ref-57-a" class="scite-citeref-number" title="Государственная Дума Федерального Собрания РФ. Стенограмма заседания 14 сентября 1999 г. 1999." data-reference="Стенограмма заседания 14 сентября 1999 г. 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1560" target="_blank" data-hasqtip="56" aria-describedby="qtip-56">[57]</a></sup></span><span onclick=scrollToRef('scite-58') id="scite-ref-58-a" class="scite-citeref-number" title="Chukharova E. Grozny court recognises the Chechen Republic of Ichkeria as a terrorist organisation. 2026." data-reference="Grozny court recognises the Chechen Republic of Ichkeria as a terrorist organisation 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/2823" target="_blank" data-hasqtip="57" aria-describedby="qtip-57">[58]</a></sup></span>. Ve válkách proti nim si Ruské impérium kladlo za cíl „vyhlazení nepoddajných“<span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/126" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-16') id="scite-ref-16-a" class="scite-citeref-number" title="Правительство Чеченской Республики. Тернистый путь к свободе. Правительственные документы Чеченской Республики, статьи, интервью. 1993." data-reference="Тернистый путь к свободе. Правительственные документы Чеченской Республики, статьи, интервью 1993"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/711" target="_blank" data-hasqtip="15" aria-describedby="qtip-15">[16]</a></sup></span>. Generálové impéria ve svých provoláních <a href="/cs/procedures/C1021.T0022/">hrozili, že vypálí vesnice, zabijí ženy a děti</a>, pokud se Nochčiové nepodrobí<span onclick=scrollToRef('scite-59') id="scite-ref-59-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VI, часть вторая (1816-1827). 1875." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том VI, часть вторая (1816-1827) 1875"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/103" target="_blank" data-hasqtip="58" aria-describedby="qtip-58">[59]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/126" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. Carská vojska <a href="/cs/procedures/C1148.T0121/">vypalovala domy a úrodu</a><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-23') id="scite-ref-23-a" class="scite-citeref-number" title="Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959." data-reference="Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов 1959"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/126" target="_blank" data-hasqtip="22" aria-describedby="qtip-22">[23]</a></sup></span>, ničila dobytek<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>, <a href="/cs/procedures/C1143.T0104/">vyvražďovala celé vesnice</a><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-22') id="scite-ref-22-a" class="scite-citeref-number" title="Ермолов А. П. Записки А.П. Ермолова. 1798-1826 гг. 1991." data-reference="Записки А.П. Ермолова. 1798-1826 гг. 1991"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/96" target="_blank" data-hasqtip="21" aria-describedby="qtip-21">[22]</a></sup></span><span onclick=scrollToRef('scite-60') id="scite-ref-60-a" class="scite-citeref-number" title="Полторацкий В. А. Воспоминания. 1895." data-reference="Воспоминания 1895"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/122" target="_blank" data-hasqtip="59" aria-describedby="qtip-59">[60]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-61') id="scite-ref-61-a" class="scite-citeref-number" title="Покровский Н. И. Кавказские войны и имамат Шамиля. 2009." data-reference="Кавказские войны и имамат Шамиля 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/129" target="_blank" data-hasqtip="60" aria-describedby="qtip-60">[61]</a></sup></span> a <a href="/cs/campaigns/C1144/">silou vyháněla Nochčie z úrodných rovin</a> do hor<span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-62') id="scite-ref-62-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том IX (1837-1844). 1884." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том IX (1837-1844) 1884"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/106" target="_blank" data-hasqtip="61" aria-describedby="qtip-61">[62]</a></sup></span><span onclick=scrollToRef('scite-63') id="scite-ref-63-a" class="scite-citeref-number" title="Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885." data-reference="Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854) 1885"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/107" target="_blank" data-hasqtip="62" aria-describedby="qtip-62">[63]</a></sup></span>. A dnes Rusové nazývají Nochčie „těmi, kdo sestoupili z hor“, tedy divochy<span onclick=scrollToRef('scite-64') id="scite-ref-64-a" class="scite-citeref-number" title="Мокиенко В. М., Никитина Т. Г. Спустились с гор за солью. 2007." data-reference="Спустились с гор за солью 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4159" target="_blank" data-hasqtip="63" aria-describedby="qtip-63">[64]</a></sup></span><span onclick=scrollToRef('scite-65') id="scite-ref-65-a" class="scite-citeref-number" title="Телеканал Дождь. 25 лет. Чеченская война глазами журналистов — с Павлом Лобковым и Вячеславом Измайловым. 2019." data-reference="25 лет. Чеченская война глазами журналистов — с Павлом Лобковым и Вячеславом Измайловым 2019"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4160" target="_blank" data-hasqtip="64" aria-describedby="qtip-64">[65]</a></sup></span><span onclick=scrollToRef('scite-66') id="scite-ref-66-a" class="scite-citeref-number" title="Марков А. II Международная биеннале современного искусства Кавказа открылась в Москве. 2022." data-reference="II Международная биеннале современного искусства Кавказа открылась в Москве 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4161" target="_blank" data-hasqtip="65" aria-describedby="qtip-65">[66]</a></sup></span><span onclick=scrollToRef('scite-67') id="scite-ref-67-a" class="scite-citeref-number" title="Захарченко С. С. Этнофолизмы в контексте ассоциативного эксперимента (представления студенческой молодежи). 2023." data-reference="Этнофолизмы в контексте ассоциативного эксперимента (представления студенческой молодежи) 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4162" target="_blank" data-hasqtip="66" aria-describedby="qtip-66">[67]</a></sup></span><span onclick=scrollToRef('scite-68') id="scite-ref-68-a" class="scite-citeref-number" title="Ицлаев А. О сынах народа на примере одной сельской улицы («Вести республики»). 2012." data-reference="О сынах народа на примере одной сельской улицы («Вести республики») 2012"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4163" target="_blank" data-hasqtip="67" aria-describedby="qtip-67">[68]</a></sup></span>.</p><p>Rusko falšovalo dějiny Nochčiů. V roce 1925 SSSR převedl jejich písmo z arabské abecedy na latinku a o 13 let později - na cyrilici<span onclick=scrollToRef('scite-69') id="scite-ref-69-a" class="scite-citeref-number" title="Хамидова З. Борьба за язык (Проблемы становления и развития чеченского языка). 1999." data-reference="Борьба за язык (Проблемы становления и развития чеченского языка) 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/633" target="_blank" data-hasqtip="68" aria-describedby="qtip-68">[69]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span>. SSSR <a href="/cs/procedures/C1180.T0045.002/">spálil téměř všechny jejich rukopisné kroniky</a> a <a href="/cs/procedures/C1181.T0044/">vyškrtl národ z encyklopedií</a><span onclick=scrollToRef('scite-14') id="scite-ref-14-a" class="scite-citeref-number" title="Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998." data-reference="Чеченцы в Русско-Кавказской войне 1998"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/95" target="_blank" data-hasqtip="13" aria-describedby="qtip-13">[14]</a></sup></span><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-29') id="scite-ref-29-a" class="scite-citeref-number" title="Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011." data-reference="Вайнахи и имперская власть 2011"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/533" target="_blank" data-hasqtip="28" aria-describedby="qtip-28">[29]</a></sup></span><span onclick=scrollToRef('scite-70') id="scite-ref-70-a" class="scite-citeref-number" title="Шнирельман В. А. Быть аланами: интеллектуалы и политика на Северном Кавказе в XX веке. 2006." data-reference="Быть аланами: интеллектуалы и политика на Северном Кавказе в XX веке 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/663" target="_blank" data-hasqtip="69" aria-describedby="qtip-69">[70]</a></sup></span>. Na začátku 80. let 20. století SSSR slavil <a href="/cs/procedures/C1182.T0004/">„200. výročí dobrovolného vstupu Čečensko-Ingušska do Ruska“</a><span onclick=scrollToRef('scite-6') id="scite-ref-6-a" class="scite-citeref-number" title="Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005." data-reference="История Чечни в XIX-XX веках 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/125" target="_blank" data-hasqtip="5" aria-describedby="qtip-5">[6]</a></sup></span><span onclick=scrollToRef('scite-8') id="scite-ref-8-a" class="scite-citeref-number" title="Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997." data-reference="Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/82" target="_blank" data-hasqtip="7" aria-describedby="qtip-7">[8]</a></sup></span><span onclick=scrollToRef('scite-70') id="scite-ref-70-a" class="scite-citeref-number" title="Шнирельман В. А. Быть аланами: интеллектуалы и политика на Северном Кавказе в XX веке. 2006." data-reference="Быть аланами: интеллектуалы и политика на Северном Кавказе в XX веке 2006"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/663" target="_blank" data-hasqtip="69" aria-describedby="qtip-69">[70]</a></sup></span><span onclick=scrollToRef('scite-2') id="scite-ref-2-a" class="scite-citeref-number" title="Музаев Т. М. Чеченская Республика Ичкерия. Общий обзор. 1997." data-reference="Чеченская Республика Ичкерия. Общий обзор 1997"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1299" target="_blank" data-hasqtip="1" aria-describedby="qtip-1">[2]</a></sup></span>. Ruská federace se prohlásila za demokracii<span onclick=scrollToRef('scite-71') id="scite-ref-71-a" class="scite-citeref-number" title="Российская Федерация. Конституция Российской Федерации. Глава 1. Основы конституционного строя. 1993." data-reference="Конституция Российской Федерации. Глава 1. Основы конституционного строя 1993"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4164" target="_blank" data-hasqtip="70" aria-describedby="qtip-70">[71]</a></sup></span>, podepisovala smlouvy o dodržování lidských práv<span onclick=scrollToRef('scite-72') id="scite-ref-72-a" class="scite-citeref-number" title="Parliamentary Assembly of the Council of Europe. Opinion No. 193 (1996) on Russia&#x27;s request for membership of the Council of Europe. 1996." data-reference="Opinion No. 193 (1996) on Russia's request for membership of the Council of Europe 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4165" target="_blank" data-hasqtip="71" aria-describedby="qtip-71">[72]</a></sup></span><span onclick=scrollToRef('scite-73') id="scite-ref-73-a" class="scite-citeref-number" title="Human Rights Watch. «Грязная война»: исчезновения, пытки и внесудебные расправы. 2001." data-reference="«Грязная война»: исчезновения, пытки и внесудебные расправы 2001"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1589" target="_blank" data-hasqtip="72" aria-describedby="qtip-72">[73]</a></sup></span><span onclick=scrollToRef('scite-74') id="scite-ref-74-a" class="scite-citeref-number" title="Skagestad O. G. Chechnia - the OSCE experience 1995-2003. 2008." data-reference="Chechnia - the OSCE experience 1995-2003 2008"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1441" target="_blank" data-hasqtip="73" aria-describedby="qtip-73">[74]</a></sup></span>, ale své války proti Ičkerii a válečné zločiny v nich zakrývala <a href="/cs/procedures/C1193.T0007.001/">lží</a><span onclick=scrollToRef('scite-75') id="scite-ref-75-a" class="scite-citeref-number" title="Правительство Российской Федерации. Распоряжение Правительства Российской Федерации от 1 октября 1999 г. № 1538-р «Об образовании Российского информационного центра (Росинформцентра)». 1999." data-reference="Распоряжение Правительства Российской Федерации от 1 октября 1999 г. № 1538-р «Об образовании Российского информационного центра (Росинформцентра)» 1999"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/1543" target="_blank" data-hasqtip="74" aria-describedby="qtip-74">[75]</a></sup></span><span onclick=scrollToRef('scite-76') id="scite-ref-76-a" class="scite-citeref-number" title="Комиссия ООН по правам человека. Report of the Special Rapporteur on torture: Addendum. Summary of communications transmitted to Governments and replies received (E/CN.4/1996/35/Add.1). 1996." data-reference="Report of the Special Rapporteur on torture: Addendum. Summary of communications transmitted to Governments and replies received (E/CN.4/1996/35/Add.1) 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/738" target="_blank" data-hasqtip="75" aria-describedby="qtip-75">[76]</a></sup></span>, <a href="/cs/procedures/C1193.T0167.004/">jednáními</a>, <a href="/cs/procedures/C1193.T0037/">loutkovými vládami</a><span onclick=scrollToRef('scite-30') id="scite-ref-30-a" class="scite-citeref-number" title="Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010." data-reference="Россия - Чечня - цепь ошибок и преступлений. 1994—1996 2010"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/27" target="_blank" data-hasqtip="29" aria-describedby="qtip-29">[30]</a></sup></span><span onclick=scrollToRef('scite-77') id="scite-ref-77-a" class="scite-citeref-number" title="Международная федерация за права человека, Правозащитный центр «Мемориал». Пытки в Чечне: «стабилизация» кошмара. 2007." data-reference="Пытки в Чечне: «стабилизация» кошмара 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/286" target="_blank" data-hasqtip="76" aria-describedby="qtip-76">[77]</a></sup></span> a <a href="/cs/procedures/C1193.T0109/">„volbami“ pod okupací</a><span onclick=scrollToRef('scite-78') id="scite-ref-78-a" class="scite-citeref-number" title="Joint Publication of the International Helsinki Federation for Human Rights, International Federation for Human Rights, Norwegian Helsinki Committee, Center &quot;Demos&quot;, Human Rights Center &quot;Memorial&quot;. In a Climate of Fear: &quot;Political Process&quot; and Parliamentary Elections in Chechnya. 2005." data-reference="In a Climate of Fear: "Political Process" and Parliamentary Elections in Chechnya 2005"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/941" target="_blank" data-hasqtip="77" aria-describedby="qtip-77">[78]</a></sup></span>. V roce 1995 Evropská unie podepsala s Ruskem obchodní dohodu<span onclick=scrollToRef('scite-79') id="scite-ref-79-a" class="scite-citeref-number" title="Европейское сообщество; Российская Федерация. Временное соглашение о торговле и связанных с торговлей вопросах между Европейским сообществом, Европейским объединением угля и стали и Европейским сообществом по атомной энергии, с одной стороны, и Правительством Российской Федерации, с другой стороны. 1995." data-reference="Временное соглашение о торговле и связанных с торговлей вопросах между Европейским сообществом, Европейским объединением угля и стали и Европейским сообществом по атомной энергии, с одной стороны, и Правительством Российской Федерации, с другой стороны 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4166" target="_blank" data-hasqtip="78" aria-describedby="qtip-78">[79]</a></sup></span>, přestože odsuzovala jeho válku proti Ičkerii<span onclick=scrollToRef('scite-80') id="scite-ref-80-a" class="scite-citeref-number" title="Европейский парламент. Resolution on the situation in Chechnya (European Parliament, 19 January 1995). 1995." data-reference="Resolution on the situation in Chechnya (European Parliament, 19 January 1995) 1995"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/735" target="_blank" data-hasqtip="79" aria-describedby="qtip-79">[80]</a></sup></span><span onclick=scrollToRef('scite-81') id="scite-ref-81-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/656" target="_blank" data-hasqtip="80" aria-describedby="qtip-80">[81]</a></sup></span>. O rok později, uprostřed této války, bylo Rusko přijato do Rady Evropy, organizace, která chrání lidská práva<span onclick=scrollToRef('scite-81') id="scite-ref-81-a" class="scite-citeref-number" title="Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996." data-reference="Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/656" target="_blank" data-hasqtip="80" aria-describedby="qtip-80">[81]</a></sup></span><span onclick=scrollToRef('scite-72') id="scite-ref-72-a" class="scite-citeref-number" title="Parliamentary Assembly of the Council of Europe. Opinion No. 193 (1996) on Russia&#x27;s request for membership of the Council of Europe. 1996." data-reference="Opinion No. 193 (1996) on Russia's request for membership of the Council of Europe 1996"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4165" target="_blank" data-hasqtip="71" aria-describedby="qtip-71">[72]</a></sup></span>. Už více než 20 let Rusko učí školáky podle učebnic, v nichž jsou jeho války proti Ičkerii vydávány za vnitřní „krizi“ a obránci Čečenské republiky nazýváni „ozbrojenci“<span onclick=scrollToRef('scite-82') id="scite-ref-82-a" class="scite-citeref-number" title="Kadykało A. Wojny czeczeńskie – „błąd”, „hańba” czy „narodowa tragedia” Rosji? Obraz konfliktów rosyjsko-czeczeńskich w rosyjskich podręcznikach do historii. 2017." data-reference="Wojny czeczeńskie – „błąd”, „hańba” czy „narodowa tragedia” Rosji? Obraz konfliktów rosyjsko-czeczeńskich w rosyjskich podręcznikach do historii 2017"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4167" target="_blank" data-hasqtip="81" aria-describedby="qtip-81">[82]</a></sup></span><span onclick=scrollToRef('scite-83') id="scite-ref-83-a" class="scite-citeref-number" title="Мединский В. Р., Торкунов А. В. История России. 1945 год - начало XXI века. 11 класс. Базовый уровень: учебник. 2023." data-reference="История России. 1945 год - начало XXI века. 11 класс. Базовый уровень: учебник 2023"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4168" target="_blank" data-hasqtip="82" aria-describedby="qtip-82">[83]</a></sup></span>.</p><p>Rusko dnes okupuje Ičkerii<span onclick=scrollToRef('scite-84') id="scite-ref-84-a" class="scite-citeref-number" title="NEWSru.com. Власти отменили режим контртеррористической операции в Чечне. 2009." data-reference="Власти отменили режим контртеррористической операции в Чечне 2009"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/901" target="_blank" data-hasqtip="83" aria-describedby="qtip-83">[84]</a></sup></span><span onclick=scrollToRef('scite-85') id="scite-ref-85-a" class="scite-citeref-number" title="Путин В. В. Указ Президента Российской Федерации от 15 февраля 2007 г. № 172 «О досрочном прекращении полномочий Президента Чеченской Республики». 2007." data-reference="Указ Президента Российской Федерации от 15 февраля 2007 г. № 172 «О досрочном прекращении полномочий Президента Чеченской Республики» 2007"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/895" target="_blank" data-hasqtip="84" aria-describedby="qtip-84">[85]</a></sup></span>. V roce 2022 parlament Ukrajiny uznal Ičkerii za okupovanou a odsoudil genocidu Nochčiů, kterou páchalo Rusko<span onclick=scrollToRef('scite-86') id="scite-ref-86-a" class="scite-citeref-number" title="Верховна Рада України. Заява Верховної Ради України про засудження збройної агресії проти Чеченської Республіки Ічкерія та геноциду Чеченського народу. 2022." data-reference="Заява Верховної Ради України про засудження збройної агресії проти Чеченської Республіки Ічкерія та геноциду Чеченського народу 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/552" target="_blank" data-hasqtip="85" aria-describedby="qtip-85">[86]</a></sup></span>. Achmed Zakajev stojí v čele vlády Ičkerie v exilu<span onclick=scrollToRef('scite-58') id="scite-ref-58-a" class="scite-citeref-number" title="Chukharova E. Grozny court recognises the Chechen Republic of Ichkeria as a terrorist organisation. 2026." data-reference="Grozny court recognises the Chechen Republic of Ichkeria as a terrorist organisation 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/2823" target="_blank" data-hasqtip="57" aria-describedby="qtip-57">[58]</a></sup></span>. Prapory Nochčiů bojují proti Rusku v Ukrajině od roku 2014<span onclick=scrollToRef('scite-87') id="scite-ref-87-a" class="scite-citeref-number" title="Правозащитный центр «Мемориал». Бюллетень Правозащитного центра «Мемориал». Ситуация в зоне конфликта на Северном Кавказе: оценка правозащитников. Осень 2017 г. 2017." data-reference="Бюллетень Правозащитного центра «Мемориал». Ситуация в зоне конфликта на Северном Кавказе: оценка правозащитников. Осень 2017 г. 2017"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/2969" target="_blank" data-hasqtip="86" aria-describedby="qtip-86">[87]</a></sup></span><span onclick=scrollToRef('scite-88') id="scite-ref-88-a" class="scite-citeref-number" title="Новая газета Европа. Рамзан Кадыров пообещал 1 миллион долларов за информацию о местонахождении батальонов Мансура и Дудаева в Украине. 2022." data-reference="Рамзан Кадыров пообещал 1 миллион долларов за информацию о местонахождении батальонов Мансура и Дудаева в Украине 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/3081" target="_blank" data-hasqtip="87" aria-describedby="qtip-87">[88]</a></sup></span><span onclick=scrollToRef('scite-89') id="scite-ref-89-a" class="scite-citeref-number" title="Медиазона. В Ростове‑на‑Дону заочно назначили 20 и 19 лет заключения Ахмеду Закаеву и Мураду Юсупову по делу о создании чеченского батальона в Украине. 2025." data-reference="В Ростове‑на‑Дону заочно назначили 20 и 19 лет заключения Ахмеду Закаеву и Мураду Юсупову по делу о создании чеченского батальона в Украине 2025"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/2978" target="_blank" data-hasqtip="88" aria-describedby="qtip-88">[89]</a></sup></span>. Od roku 2022 posílá okupační správa Nochčie bojovat proti Ukrajině na straně Ruska, a to i násilím<span onclick=scrollToRef('scite-90') id="scite-ref-90-a" class="scite-citeref-number" title="Отдел расследований «Новой газеты Европа». Чеченский рекрутинг. Провал операции «Танцы на Крещатике». Как устроена «кадыровская армия», обеспечившая чеченскому главе политическое бессмертие. 2026." data-reference="Чеченский рекрутинг. Провал операции «Танцы на Крещатике». Как устроена «кадыровская армия», обеспечившая чеченскому главе политическое бессмертие 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/3723" target="_blank" data-hasqtip="89" aria-describedby="qtip-89">[90]</a></sup></span><span onclick=scrollToRef('scite-91') id="scite-ref-91-a" class="scite-citeref-number" title="The Insider. «Угрожают матери и сестрам». Как в Чечне «добровольцев» насильно отправляют воевать в Украину. 2022." data-reference="«Угрожают матери и сестрам». Как в Чечне «добровольцев» насильно отправляют воевать в Украину 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/3825" target="_blank" data-hasqtip="90" aria-describedby="qtip-90">[91]</a></sup></span><span onclick=scrollToRef('scite-92') id="scite-ref-92-a" class="scite-citeref-number" title="The Insider. Ибрагим Янгулбаев: В Чечне похитили сыновей и мужей выступавших против мобилизации женщин и силой отправили их на войну. 2022." data-reference="Ибрагим Янгулбаев: В Чечне похитили сыновей и мужей выступавших против мобилизации женщин и силой отправили их на войну 2022"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/3014" target="_blank" data-hasqtip="91" aria-describedby="qtip-91">[92]</a></sup></span><span onclick=scrollToRef('scite-93') id="scite-ref-93-a" class="scite-citeref-number" title="Отдел расследований «Новой газеты Европа». Чеченский рекрутинг: подарок падишаха. 2026." data-reference="Чеченский рекрутинг: подарок падишаха 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/3112" target="_blank" data-hasqtip="92" aria-describedby="qtip-92">[93]</a></sup></span>. Do konce září 2026 zahynulo v této válce v řadách ruských vojsk nejméně 1567 lidí z Čečenské republiky<span onclick=scrollToRef('scite-94') id="scite-ref-94-a" class="scite-citeref-number" title="Агентство. Каждая восьмая смерть в ЕАО и каждая девятая на Чукотке оказались связаны с войной. В Москве — лишь каждая 85-я, в Чечне — каждая 21-я. 2026." data-reference="Каждая восьмая смерть в ЕАО и каждая девятая на Чукотке оказались связаны с войной. В Москве — лишь каждая 85-я, в Чечне — каждая 21-я 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4169" target="_blank" data-hasqtip="93" aria-describedby="qtip-93">[94]</a></sup></span><span onclick=scrollToRef('scite-95') id="scite-ref-95-a" class="scite-citeref-number" title="Радио Свобода. Каждая 21 смерть в Чечне связана с войной. Больше всего погибших – на Кубани. 2026." data-reference="Каждая 21 смерть в Чечне связана с войной. Больше всего погибших – на Кубани 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4170" target="_blank" data-hasqtip="94" aria-describedby="qtip-94">[95]</a></sup></span><span onclick=scrollToRef('scite-96') id="scite-ref-96-a" class="scite-citeref-number" title="Центр «Досье». Утечка Росстата. 2026." data-reference="Утечка Росстата 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4171" target="_blank" data-hasqtip="95" aria-describedby="qtip-95">[96]</a></sup></span><span onclick=scrollToRef('scite-97') id="scite-ref-97-a" class="scite-citeref-number" title="Медиазона. Чеченская Республика — список погибших в СВО. 2026." data-reference="Чеченская Республика — список погибших в СВО 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4172" target="_blank" data-hasqtip="96" aria-describedby="qtip-96">[97]</a></sup></span><span onclick=scrollToRef('scite-98') id="scite-ref-98-a" class="scite-citeref-number" title="Медиазона. География войны. Узнайте, кто погиб в вашем родном городе или селе: «Медиазона» публикует карту потерь. 2026." data-reference="География войны. Узнайте, кто погиб в вашем родном городе или селе: «Медиазона» публикует карту потерь 2026"><sup><a rel="nofollow noopener noreferrer" href="https://archive.decolonial.ist/cs/4173" target="_blank" data-hasqtip="97" aria-describedby="qtip-97">[98]</a></sup></span>.</p>
+
+    </div>
+    <div class="pp-cover">
+              <p>Ve znalostní bázi je zatím popsána historie kolonizace Nochčiů Ruskem od roku 1550, ale ne celá. Na webu zatím nejsou podrobné texty o letech 1749-1805, o období od března 1917 do února 1919 a od července 1989 do září 1994 kromě podzimu 1991 ani o době po roce 1996.</p>
+
+    </div>
+  </div>
+  <!--stop-indexing-for-search-->
+  <section class="dc-sec" id="campaigns">
+    <h2>Kampaně<span class="dc-num">78</span></h2>
+    <div class="dc-rows">
+      <details class="pp-g">
+        <summary><span class="dc-key">1991–1996</span><span class="dc-row-t">Ruská federace</span><span class="dc-num">2</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/cs/campaigns/C1193/"><span class="dc-key">1994–1996</span><span class="dc-row-t">První rusko-čečenská válka</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1183/"><span class="dc-key">1991</span><span class="dc-row-t">Neuznání a pokus o vojenskou invazi: odpověď Moskvy na nezávislost Čečenské republiky</span></a>
+        </div>
+      </details>
+      <details class="pp-g">
+        <summary><span class="dc-key">1925–1989</span><span class="dc-row-t">SSSR</span><span class="dc-num">7</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/cs/campaigns/C1182/"><span class="dc-key">1965–1989</span><span class="dc-row-t">„Jen omilostněni“: cizí moc a potlačování národního života Čečenců a Ingušů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1181/"><span class="dc-key">1949–1965</span><span class="dc-row-t">„Posláni do vyhnanství navěky“: život ve zvláštním osídlení a návrat do obsazené vlasti</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1180/"><span class="dc-key">1943–1949</span><span class="dc-row-t">Operace „Čečevica“: totální deportace čečenského národa a režim zvláštního osídlení</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1190/"><span class="dc-key">1941–1942</span><span class="dc-row-t">„Bomby se snesly na auly“: represe a letecké údery na horské Čečensko v předvečer deportace</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1179/"><span class="dc-key">1937–1940</span><span class="dc-row-t">Velký teror v Čečensko-Ingušsku</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1178/"><span class="dc-key">1927–1936</span><span class="dc-row-t">Kolektivizace Čečenska</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1177/"><span class="dc-key">1925</span><span class="dc-row-t">Odzbrojení Čečenska: vojenská operace s dělostřeleckým ostřelováním a bombardováním aulů</span></a>
+        </div>
+      </details>
+      <details class="pp-g">
+        <summary><span class="dc-key">1919–1924</span><span class="dc-row-t">Sovětské Rusko a bílí</span><span class="dc-num">2</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/cs/campaigns/C1176/"><span class="dc-key">1920–1924</span><span class="dc-row-t">Sovětizace Čečenska: revoluční výbory místo sovětů, trestné operace a popravy Čeky</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1174/"><span class="dc-key">1919</span><span class="dc-row-t">Děnikinský teror v Čečensku: zbořené auly a 15 tisíc mrtvých</span></a>
+        </div>
+      </details>
+      <details class="pp-g">
+        <summary><span class="dc-key">1721–1917</span><span class="dc-row-t">Ruské impérium</span><span class="dc-num">49</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/cs/campaigns/C1189/"><span class="dc-key">1914–1917</span><span class="dc-row-t">První světová válka v Čečensku: odvoz „nespolehlivého živlu“ do „Divoké divize“, mimořádná ochrana a mobilizace stávkujících</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1175/"><span class="dc-key">1905–1913</span><span class="dc-row-t">Kolektivní tresty v éře abreků: pokuty, ubytování vojsk a posílání do vyhnanství za Zelimchana</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1172/"><span class="dc-key">1877–1878</span><span class="dc-row-t">„Koste všechno, bijte a věšte bez milosti“: potlačení povstání roku 1877 a popravy v Grozném</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1169/"><span class="dc-key">1860–1864</span><span class="dc-row-t">Potlačení povstání z let 1860-1861, poprava Bajsangura a postřílení zikristů u Šali</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1171/"><span class="dc-key">1860–1917</span><span class="dc-row-t">Pozemková loupež: koloniální přerozdělení půdy, nedostatek půdy a kozácká kolonizace Těrské oblasti</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1170/"><span class="dc-key">1858–1917</span><span class="dc-row-t">„Vojensko-lidová správa“: koloniální režim Těrské oblasti</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1022/"><span class="dc-key">1858–1872</span><span class="dc-row-t">Muhadžirství: vysídlení Čečenců do Osmanské říše, zákaz návratu a nahrazení obyvatelstva</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1168/"><span class="dc-key">1857–1859</span><span class="dc-row-t">Průseky a hlad: podmanění Čečenska Jevdokimovem</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1167/"><span class="dc-key">1852–1857</span><span class="dc-row-t">„Ani orat, ani sít“: pogrom Čečenska, organizovaný hlad, kupování elit a instituce podřízení</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1166/"><span class="dc-key">1847–1851</span><span class="dc-row-t">„Rozsudek smrti“ nad Malým Čečenskem: masakr v Dubově chutoru, průseky, pevnosti, vyvraždění obyvatelstva a stanice na místě vypálených aulů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1173/"><span class="dc-key">1845–1917</span><span class="dc-row-t">Koloniální ropa: zábor grozněnského nerostného bohatství a renta kozáckého vojska</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1165/"><span class="dc-key">1840–1846</span><span class="dc-row-t">„Sevření Čečenska ze všech stran“: blokáda, tajná válka, trestné výpravy a Sunženská linie</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1164/"><span class="dc-key">1838–1840</span><span class="dc-row-t">Nucení Čečenska k podřízení po rozdrcení Achulga a potlačení všeobecného povstání roku 1840</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1162/"><span class="dc-key">1837</span><span class="dc-row-t">Pokus o podplacení Šamila slibem moci nad Dagestánem, aby se dostavil k Mikuláši I. do Tiflisu, a předvolání čečenského imáma Tašu-Hadžiho</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1161/"><span class="dc-key">1837</span><span class="dc-row-t">Nucení Čečenska k přísaze při jarní objížďce Fezeho: amanáti od společenství donucených k přísaze, zničení aulů podél Džalky, pokuta v dobytku</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1160/"><span class="dc-key">1837</span><span class="dc-row-t">Vyhlazení Malého Čečenska výpravou Fezeho: 92 zajatých, více než tisíc vypálených saklí</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1158/"><span class="dc-key">1836</span><span class="dc-row-t">Vyvraždění obyvatel Kiškeroj-Jurtu Pullovým oddílem: 76 zabitých, 40 zajatých, vypálení vesnice i se zásobami</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1159/"><span class="dc-key">1836–1841</span><span class="dc-row-t">Neúspěšný pokus o náboženské podřízení horalů impériu najmutím kazatele Tadž ad-Dina Mustafina</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1163/"><span class="dc-key">1836–1840</span><span class="dc-row-t">Systém amanátů a daní plukovníka Pulla v zabraných aulech Čečenska</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1157/"><span class="dc-key">1836</span><span class="dc-row-t">Nucení zpustošeného Zandaku k podřízení a dani plukovníkem Pullem</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1156/"><span class="dc-key">1835–1836</span><span class="dc-row-t">Tajný průzkum Čečenska Rozenovými topografy a zpustošení Zandaku Pullovým oddílem: zajetí 31 obyvatel a odehnání dobytka</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1155/"><span class="dc-key">1832</span><span class="dc-row-t">Vyhlazení 61 vesnic rovinného Čečenska a horské Ičkerie Rozenovými vojsky, upálení obránců Germenčuku zaživa a vymáhání rukojmí od 80 vesnic</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1154/"><span class="dc-key">1831–1832</span><span class="dc-row-t">Zimní nájezdy Veljaminova na čečenské chutory a vesnice podél Sunže: zajetí žen a zpustošení usedlostí</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1153/"><span class="dc-key">1831</span><span class="dc-row-t">Vražda vůdce čečenského odporu Bejbulata Tajmijeva, připravená imperiálním velením</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1152/"><span class="dc-key">1830–1831</span><span class="dc-row-t">Vypalování rovinného Čečenska výpravou Veljaminova: bourání vesnic od Sunže po Mairtup, zajetí rodiny Astemira, kolektivní postihy čečenských vesnic, posekání prchajících obyvatel Dzulgaj-Jurtu a zničení zimních zásob</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1151/"><span class="dc-key">1830</span><span class="dc-row-t">Instrumentalizace živelní pohromy kolonizátory: Paskevič a Rozen prohlašují zemětřesení za „Boží trest pro národ Nochčiů za neposlušnost vůči impériu“</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1150/"><span class="dc-key">1828–1829</span><span class="dc-row-t">Oklamání a násilné zadržování Bejbulata Tajmijeva Paskevičem, rozštěpení Čečenska na frakce a nucení k přísaze</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1148/"><span class="dc-key">1826</span><span class="dc-row-t">Zpustošení rovinných vesnic Nochčiů při trestné výpravě Jermolova</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1149/"><span class="dc-key">1826–1827</span><span class="dc-row-t">Zničení aulu uprchlíků Uzeni-Jurt, vymáhání rukojmí od Geldigenu a zajetí obyvatel Samašek při žních</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1147/"><span class="dc-key">1825</span><span class="dc-row-t">Masová vražda staršinů svolaných k exemplárnímu potrestání v Gerzel-aulu</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1146/"><span class="dc-key">1821–1822</span><span class="dc-row-t">Potlačení povstání Nochčiů: zpustošení vesnic a nucené kácení lesů Grekovem</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1145/"><span class="dc-key">1820</span><span class="dc-row-t">Noční útok na aul Topli, vypálení Germenčuku a nucení Nochčiů ke kácení vlastních lesů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1144/"><span class="dc-key">1819</span><span class="dc-row-t">Zpustošení kačkalykských vesnic Nochčiů a vytlačení obyvatel za hory po dadi-jurtském teroru</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1143/"><span class="dc-key">1819</span><span class="dc-row-t">Exemplární zničení aulu Dadi-Jurt a stavba pevnosti Vnězapnaja k vytlačení Nochčiů z Kumycké roviny</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1136/"><span class="dc-key">1818</span><span class="dc-row-t">Vykořisťování vesnice Solža (Sunženskaja) jako základny zdrojů a její trestné zpustošení za ozbrojený odpor Nochčiů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1021/"><span class="dc-key">1817–1818</span><span class="dc-row-t">Zničení vesnic Nochčiů na Sunže a stavba pevnosti Groznaja na jejich místě</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1142/"><span class="dc-key">1813–1816</span><span class="dc-row-t">Trestné zpustošení vesnic Nochčiů na Sunže a štvaní sousedních národů proti nim za Rtiščeva</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1141/"><span class="dc-key">1809–1811</span><span class="dc-row-t">Uchycení se v Čečensku: podplácení staršinů, hospodářská kontrola a štvaní sousedů proti sobě</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1140/"><span class="dc-key">1807</span><span class="dc-row-t">Trestná výprava Bulgakova: zpustošení čečenských vesnic a nucení k poddanství</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1139/"><span class="dc-key">1806</span><span class="dc-row-t">Neúspěšný pokus o podplacení staršinů Nochčiů hospodářskými sliby výměnou za poddanství</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1106/"><span class="dc-key">1800–1864</span><span class="dc-row-t">Propagandistická inverze rolí a dehumanizace</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1135/"><span class="dc-key">1741–1748</span><span class="dc-row-t">Rozšíření systému podplácení a nucení horských společenství k poddanství</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1134/"><span class="dc-key">1736–1740</span><span class="dc-row-t">Stavba opevněných stanic, usazování kozáků na hranicích a držení rukojmí</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1133/"><span class="dc-key">1735</span><span class="dc-row-t">Podplácení šlechty a institucionalizace systému rukojmí</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1132/"><span class="dc-key">1732</span><span class="dc-row-t">Ozbrojené povstání na rovině, výprava generála Douglase a rozdrcení trestného oddílu plukovníka Kocha</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1131/"><span class="dc-key">1726–1728</span><span class="dc-row-t">Hospodářská diskriminace a průzkum území</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1130/"><span class="dc-key">1722–1724</span><span class="dc-row-t">Stavba pevnosti Svatého Kříže a nucené přesídlení</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1129/"><span class="dc-key">1722</span><span class="dc-row-t">Potlačení povstání, vojenská intervence a nucené stvrzení poddanství</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1108/"><span class="dc-key">1721</span><span class="dc-row-t">Vnucování obrazu zaostalosti a „civilizační“ mise</span></a>
+        </div>
+      </details>
+      <details class="pp-g">
+        <summary><span class="dc-key">1550–1721</span><span class="dc-row-t">Moskevské carství</span><span class="dc-num">18</span><svg class="dc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="dc-rows">
+          <a class="dc-row" href="/cs/campaigns/C1128/"><span class="dc-key">1718–1721</span><span class="dc-row-t">Loupežné výpravy kozáků a spojeneckých knížat</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1127/"><span class="dc-key">1711–1717</span><span class="dc-row-t">Posílení pohraniční linie a průzkum zdrojů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1126/"><span class="dc-key">1708</span><span class="dc-row-t">Potlačení povstání Murata Kučukova a teror proti původnímu obyvatelstvu</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1124/"><span class="dc-key">1691–1700</span><span class="dc-row-t">Trestné nájezdy a hospodářské škrcení Nochčiů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1123/"><span class="dc-key">1677–1679</span><span class="dc-row-t">Nucená mobilizace Nochčiů do rusko-turecké války</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1122/"><span class="dc-key">1661–1676</span><span class="dc-row-t">Zavedení cizí správy a mobilizace Nochčiů do krymských tažení</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1119/"><span class="dc-key">1658–1660</span><span class="dc-row-t">Komplexní průzkum území a pokus o nucení k poddanství</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1107/"><span class="dc-key">1645–1658</span><span class="dc-row-t">Podplácení elit, nucení k poddanství a braní amanátů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1117/"><span class="dc-key">1631–1640</span><span class="dc-row-t">Policejní evidence a omezení usídlování</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1116/"><span class="dc-key">1626–1628</span><span class="dc-row-t">Využívání Nochčiů ve vojenských výpravách, intervence a uvalení jasaku</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1115/"><span class="dc-key">1617–1622</span><span class="dc-row-t">Hospodářské vykořisťování a vytváření závislosti Nochčiů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1120/"><span class="dc-key">1617–1618</span><span class="dc-row-t">Trestná výprava a zpustošení horských společenství Nochčiů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1114/"><span class="dc-key">1614–1616</span><span class="dc-row-t">Zbavení Nochčiů subjektivity a zavedení cizí správy</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1110/"><span class="dc-key">1588–1623</span><span class="dc-row-t">Založení a opevnění Těrského města</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1112/"><span class="dc-key">1588–1591</span><span class="dc-row-t">Začátek politického podřizování Nochčiů</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1109/"><span class="dc-key">1571–1653</span><span class="dc-row-t">Cyklická obnova a likvidace opevnění na řece Sunže</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1105/"><span class="dc-key">1567</span><span class="dc-row-t">Založení prvního předmostí na řece Sunže</span></a>
+          <a class="dc-row" href="/cs/campaigns/C1104/"><span class="dc-key">1550–1721</span><span class="dc-row-t">Náboženské pomezí a fabrikace historického práva</span></a>
+        </div>
+      </details>
+    </div>
+  </section>
+  <!--start-indexing-for-search-->
+</div>
+
+<section class="pp-mxh" id="matrix">
+  <div class="pp-mxh-in">
+    <h2 class="dc-h2">Matice kolonizace Nochčiů (Čečenců)</h2>
+    <p class="pp-mxh-links"><button type="button" class="dc-mx-help" onclick="start_tour()" hidden>nápověda</button><a id="matrix-navigator-link" href="https://decolonial.ist/navigator/en/#platforms=Nokhchi%20%28Chechens%29" target="_blank">Otevřít v Navigátoru</a></p>
+  </div>
+</section>
+<div id="tour-matrix-container" class="dc-mx-wrap">
+    <div class="dc-mx-pair" style="--dc-mx-n: 6">
+        <div class="dc-mx-hd"><div class="dc-mx-hd-in"><div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0001">Legitimizace nadvlády</a><span class="dc-mx-count"><span class="dc-num">14</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0002">Příprava na zabrání</a><span class="dc-mx-count"><span class="dc-num">9</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0003">Uchvácení správy</a><span class="dc-mx-count"><span class="dc-num">14</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0004">Oslabení obrany</a><span class="dc-mx-count"><span class="dc-num">40</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0005">Upevnění</a><span class="dc-mx-count"><span class="dc-num">41</span></span></div><div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0006">Získávání prospěchu</a><span class="dc-mx-count"><span class="dc-num">14</span></span></div></div></div>
+        <div class="dc-mx-box">
+            <div class="dc-mx">
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0001">Legitimizace nadvlády</a><span class="dc-mx-count"><span class="dc-num">14</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Legitimizace nadvlády">
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0168">Beztrestnost pachatelů</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0006">Dehumanizace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0137">Dezinformace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0166">Fabrikování zločinců</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0160">Fiktivní soudy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0157">Nucené veřejné pokání</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0024">Ospravedlňování náboženstvím</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0003">Pěstování logiky nadřazenosti</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0004">Přepisování dějin</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0005">Přivlastnění statusu oběti agresorem</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0001">Vnucování obrazu zaostalosti</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/cs/techniques/T0007">Vnucování vlastního obrazu reality</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-1" aria-label="Podtechniky: Vnucování vlastního obrazu reality" data-show="zobrazit podtechniky" data-hide="skrýt podtechniky" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-1">
+<li><a href="/cs/techniques/T0007/001">Lži o vlastních činech</a></li><li><a href="/cs/techniques/T0007/002">Okupace jako záchrana</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0008">Zbavování subjektivity</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0158">Značkování území imperiálními symboly</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0002">Příprava na zabrání</a><span class="dc-mx-count"><span class="dc-num">9</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Příprava na zabrání">
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0107">Dopravní blokáda</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0108">Ekonomická blokáda</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0088">Fiktivní smlouvy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0150">Komplexní průzkum území</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0131">Podpora řízené opozice</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0039">Spolčení s třetí stranou za zády národa</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0015">Uplácení elit</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0013">Vytváření sítě agentů vlivu</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0152">Štvaní sousedních národů proti sobě</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0003">Uchvácení správy</a><span class="dc-mx-count"><span class="dc-num">14</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Uchvácení správy">
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0088">Fiktivní smlouvy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0037">Loutková vláda</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0104">Masové vraždění civilistů</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0151">Nastolení cizorodé správy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0147">Nucená formalizace poddanství</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0020">Organizování převratu</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0039">Spolčení s třetí stranou za zády národa</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0105">Totální ničení infrastruktury</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0100">Uchvácení náboženských institucí</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0015">Uplácení elit</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0019">Vojenská intervence</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0153">Vytváření loutkových náboženských institucí</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0154">Výchova kolaborantské elity</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0008">Zbavování subjektivity</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0004">Oslabení obrany</a><span class="dc-mx-count"><span class="dc-num">40</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Oslabení obrany">
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0099">Braní rukojmí</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0139">Budování pevností</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0101">Cenzura</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0127">Deportace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0140">Devastace přírodní krajiny</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0137">Dezinformace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0107">Dopravní blokáda</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0108">Ekonomická blokáda</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0166">Fabrikování zločinců</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0160">Fiktivní soudy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0163">Hanobení mrtvých</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0025">Informační izolace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0159">Kolektivní tresty</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0128">Likvidace národních společenských organizací</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0148">Loupeživé nájezdy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0104">Masové vraždění civilistů</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0165">Nerozlišující útoky</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0021">Neutralizace opozice</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0049">Nucená mobilizace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0155">Nucené odzbrojení</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0157">Nucené veřejné pokání</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0156">Nucené vydávání uprchlých a povstalců</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/cs/techniques/T0162">Násilnosti na zajatcích a zadržených</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-2" aria-label="Podtechniky: Násilnosti na zajatcích a zadržených" data-show="zobrazit podtechniky" data-hide="skrýt podtechniky" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-2">
+<li><a href="/cs/techniques/T0162/001">Odepření pardonu</a></li><li><a href="/cs/techniques/T0162/003">Vraždění zajatců a zadržených</a></li><li><a href="/cs/techniques/T0162/004">Mučení a týrání</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0123">Odříznutí od pitné vody</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0142">Omezování oblastí osídlení</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0164">Plenění</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/cs/techniques/T0167">Proradnost</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-3" aria-label="Podtechniky: Proradnost" data-show="zobrazit podtechniky" data-hide="skrýt podtechniky" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-3">
+<li><a href="/cs/techniques/T0167/001">Falešné záruky bezpečnosti</a></li><li><a href="/cs/techniques/T0167/002">Falešné příměří</a></li><li><a href="/cs/techniques/T0167/003">Falešný koridor</a></li><li><a href="/cs/techniques/T0167/004">Vyjednávání jako zástěrka útoku</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0023">Systém filtračních táborů</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0022">Teror</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0105">Totální ničení infrastruktury</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0077">Trestné výpravy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0121">Umělý hladomor</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0027">Vyhošťování a nevpouštění mezinárodních misí</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0057">Vykořisťování práce</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0141">Vytváření ekonomické bezvýchodnosti</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0134">Využívání jako potravy pro děla</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0111">Využívání lidí jako „živého štítu“</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0122">Zdravotnická a humanitární blokáda</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0053">Únosy lidí</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0152">Štvaní sousedních národů proti sobě</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0005">Upevnění</a><span class="dc-mx-count"><span class="dc-num">41</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Upevnění">
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0146">Administrativní korupce a vydírání</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0168">Beztrestnost pachatelů</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0099">Braní rukojmí</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0139">Budování pevností</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0101">Cenzura</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/cs/techniques/T0117">Demografická asimilace</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-4" aria-label="Podtechniky: Demografická asimilace" data-show="zobrazit podtechniky" data-hide="skrýt podtechniky" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-4">
+<li><a href="/cs/techniques/T0117/001">Migrační nahrazování</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0127">Deportace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0140">Devastace přírodní krajiny</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0159">Kolektivní tresty</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0038">Kontrola nad ekonomikou</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0128">Likvidace národních společenských organizací</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0037">Loutková vláda</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0151">Nastolení cizorodé správy</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/cs/techniques/T0045">Ničení historické paměti</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-5" aria-label="Podtechniky: Ničení historické paměti" data-show="zobrazit podtechniky" data-hide="skrýt podtechniky" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-5">
+<li><a href="/cs/techniques/T0045/001">Ničení svatyní a nekropolí</a></li><li><a href="/cs/techniques/T0045/002">Pálení knih a archivů</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0044">Ničení místních systémů vědění</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0147">Nucená formalizace poddanství</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0035">Nucená pasportizace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0155">Nucené odzbrojení</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0156">Nucené vydávání uprchlých a povstalců</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/cs/techniques/T0116">Náboženská asimilace</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-6" aria-label="Podtechniky: Náboženská asimilace" data-show="zobrazit podtechniky" data-hide="skrýt podtechniky" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-6">
+<li><a href="/cs/techniques/T0116/004">Zákaz náboženské praxe původního národa</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0149">Obchod s otroky</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0142">Omezování oblastí osídlení</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0031">Omezování suverenity</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0032">Právní segregace obyvatelstva</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0109">Předstírání projevu vůle lidu</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0022">Teror</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0100">Uchvácení náboženských institucí</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0121">Umělý hladomor</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0015">Uplácení elit</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0041">Usazování úředníků a vojáků</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0043">Vymazávání a přejmenovávání zeměpisných názvů</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0141">Vytváření ekonomické bezvýchodnosti</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0046">Vytváření ekonomické závislosti</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0153">Vytváření loutkových náboženských institucí</a></li>
+                        <li><div class="dc-mx-row"><a class="dc-mx-t" href="/cs/techniques/T0114">Vzdělávací asimilace</a><button type="button" class="dc-mx-tog" aria-expanded="true" aria-controls="dc-sub-7" aria-label="Podtechniky: Vzdělávací asimilace" data-show="zobrazit podtechniky" data-hide="skrýt podtechniky" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                            <ul class="dc-mx-sub" id="dc-sub-7">
+<li><a href="/cs/techniques/T0114/003">Převádění škol na jazyk metropole</a></li>                            </ul>
+                        </li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0154">Výchova kolaborantské elity</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0036">Zavedení nového systému správy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0008">Zbavování subjektivity</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0158">Značkování území imperiálními symboly</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0053">Únosy lidí</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0030">Územně správní členění</a></li>
+                    </ul>
+                </div>
+                <div class="dc-mx-col">
+                    <div class="dc-mx-h"><a class="dc-mx-name" href="/cs/tactics/TA0006">Získávání prospěchu</a><span class="dc-mx-count"><span class="dc-num">14</span></span></div>
+                    <ul class="dc-mx-list" aria-label="Získávání prospěchu">
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0146">Administrativní korupce a vydírání</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0038">Kontrola nad ekonomikou</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0112">Krádež kulturních statků</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0148">Loupeživé nájezdy</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0049">Nucená mobilizace</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0149">Obchod s otroky</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0142">Omezování oblastí osídlení</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0164">Plenění</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0057">Vykořisťování práce</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0102">Vykořisťování zdrojů</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0141">Vytváření ekonomické bezvýchodnosti</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0134">Využívání jako potravy pro děla</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0056">Zdanění</a></li>
+                        <li><a class="dc-mx-t" href="/cs/techniques/T0052">Zábor zdrojů</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="dc-col">
+          <section class="dc-sec" id="references">
+        <h2>Zdroje</h2>
+        <ol class="dc-refs">
+                    
+        <li>
+            <span  id="scite-1" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-1" href="https://archive.decolonial.ist/cs/66" target="_blank">
+                        Ахмадов Ш. Б. Чечня и Ингушетия в XVIII - начале XIX века. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-2" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-2" href="https://archive.decolonial.ist/cs/1299" target="_blank">
+                        Музаев Т. М. Чеченская Республика Ичкерия. Общий обзор. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-3" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-3" href="https://archive.decolonial.ist/cs/4147" target="_blank">
+                        Ghalichi A. и др. The rise and transformation of Bronze Age pastoralists in the Caucasus. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-4" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-4" href="https://archive.decolonial.ist/cs/4148" target="_blank">
+                        Закаев А. Разговор с Карпенко. Ахмед Закаев указал на ошибки. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-5" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-5" href="https://archive.decolonial.ist/cs/4149" target="_blank">
+                        Закаев А. Ахмед Закаев о главном на украинском канале. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-6" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-6" href="https://archive.decolonial.ist/cs/125" target="_blank">
+                        Ахмадов Я. З., Хасмагомадов Э. Х. История Чечни в XIX-XX веках. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-7" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-7" href="https://archive.decolonial.ist/cs/94" target="_blank">
+                        Ахмадов Я. З. Чечено-русские отношения в XVIII веке. Исследования и материалы. Том I. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-8" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-8" href="https://archive.decolonial.ist/cs/82" target="_blank">
+                        Кушева Е. Н. Русско-чеченские отношения. Вторая пол. XVI-XVII в. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-9" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-9" href="https://archive.decolonial.ist/cs/83" target="_blank">
+                        Кушева Е. Н. Народы Северного Кавказа и их связи с Россией (вторая половина XVI - 30-е годы XVII вв). 1963.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-10" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-10" href="https://archive.decolonial.ist/cs/71" target="_blank">
+                        Khodarkovsky M. Of Christianity, Enlightenment, and Colonialism: Russia in the North Caucasus, 1550–1800. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-11" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-11" href="https://archive.decolonial.ist/cs/70" target="_blank">
+                        Khodarkovsky M. Russia's Steppe Frontier: The Making of a Colonial Empire 1500-1800. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-12" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-12" href="https://archive.decolonial.ist/cs/72" target="_blank">
+                        Yaşar M. The North Caucasus Borderland: Between Muscovy and the Ottoman Empire, 1555–1605. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-13" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-13" href="https://archive.decolonial.ist/cs/251" target="_blank">
+                        Ибрагимова З. Х. Мир чеченцев. XIX век. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-14" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-14" href="https://archive.decolonial.ist/cs/95" target="_blank">
+                        Хожаев Д. А. Чеченцы в Русско-Кавказской войне. 1998.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-15" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-15" href="https://archive.decolonial.ist/cs/4150" target="_blank">
+                        Istratov I. V. Chechnya sees potential for 'nontraditional' deposits. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-16" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-16" href="https://archive.decolonial.ist/cs/711" target="_blank">
+                        Правительство Чеченской Республики. Тернистый путь к свободе. Правительственные документы Чеченской Республики, статьи, интервью. 1993.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-17" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-17" href="https://archive.decolonial.ist/cs/4151" target="_blank">
+                        Сулумов З. Х. Становление и развитие нефтяной промышленности Чечни (ХIХ-ХХ вв.): монография. 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-18" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-18" href="https://archive.decolonial.ist/cs/4152" target="_blank">
+                        Билалов М. Куда уходит чеченская нефть? 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-19" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-19" href="https://archive.decolonial.ist/cs/1490" target="_blank">
+                        Пыльнова Д., Шкрылев Д. Война за чеченскую нефть. Остросюжетный сериал. Премьера. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-20" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-20" href="https://archive.decolonial.ist/cs/85" target="_blank">
+                        Тхамокова И. Х. Терское казачество в этнокультурном пространстве Северного Кавказа. 2017.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-21" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-21" href="https://archive.decolonial.ist/cs/827" target="_blank">
+                        Бутков П. Г. Материалы для новой истории Кавказа с 1722 по 1803 год. Часть вторая (с пятью планами). 1869.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-22" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-22" href="https://archive.decolonial.ist/cs/96" target="_blank">
+                        Ермолов А. П. Записки А.П. Ермолова. 1798-1826 гг. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-23" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-23" href="https://archive.decolonial.ist/cs/126" target="_blank">
+                        Гаджиев В. Г., Рамазанов Х. Х. Движение горцев северо-восточного Кавказа в 20-50 гг. XIX века: сборник документов. 1959.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-24" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-24" href="https://archive.decolonial.ist/cs/368" target="_blank">
+                        Ошаев Х. Д. Очерк начала революционного движения в Чечне. 1928.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-25" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-25" href="https://archive.decolonial.ist/cs/256" target="_blank">
+                        Жупикова Е. Ф. Повстанческое движение на Северном Кавказе в 1920-1925 годах. 2013.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-26" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-26" href="https://archive.decolonial.ist/cs/544" target="_blank">
+                        Дендиев К. Г. Политические репрессии в Чечне 1920-1930-х годов. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-27" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-27" href="https://archive.decolonial.ist/cs/259" target="_blank">
+                        Эльбуздукаева Т. У. Хроника первого разоружения Чечни. 2015.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-28" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-28" href="https://archive.decolonial.ist/cs/369" target="_blank">
+                        Авторханов А. Г. Убийство чечено-ингушского народа. Народоубийство в СССР. 1952.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-29" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-29" href="https://archive.decolonial.ist/cs/533" target="_blank">
+                        Козлов В. А., Бенвенути Ф., Козлова М. Е., Полян П. М., Шеремет В. И. Вайнахи и имперская власть. 2011.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-30" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-30" href="https://archive.decolonial.ist/cs/27" target="_blank">
+                        Орлов О. П., Черкасов А. В. Россия - Чечня - цепь ошибок и преступлений. 1994—1996. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-31" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-31" href="https://archive.decolonial.ist/cs/713" target="_blank">
+                        Яндарбиев З. Чечения - битва за свободу. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-32" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-32" href="https://archive.decolonial.ist/cs/707" target="_blank">
+                        ИНИОН РАН. Чечня 1990-1991: хроника и документы. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-33" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-33" href="https://archive.decolonial.ist/cs/627" target="_blank">
+                        Парламент Чеченской Республики. Постановление Парламента Чеченской Республики № 25 О незаконности Указа Президента РСФСР о введении чрезвычайного положения на территории Чеченской Республики. 1991.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-34" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-34" href="https://archive.decolonial.ist/cs/667" target="_blank">
+                        Российская Федерация; Чеченская Республика Ичкерия. Договор о мире и принципах взаимоотношений между Российской Федерацией и Чеченской Республикой Ичкерия от 12 мая 1997 года. 1997.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-35" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-35" href="https://archive.decolonial.ist/cs/1129" target="_blank">
+                        Трошев Г. Н. Моя война. Чеченский дневник окопного генерала. 2001.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-36" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-36" href="https://archive.decolonial.ist/cs/255" target="_blank">
+                        Болохина Н. И. Политика царизма по переселению горцев Северо-Восточного Кавказа в Турцию. 2010.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-37" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-37" href="https://archive.decolonial.ist/cs/49" target="_blank">
+                        Чапанов А. К. Чеченцы и ингуши в Османской империи во второй половине XIX в.: процессы эмиграции и реэмиграции. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-38" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-38" href="https://archive.decolonial.ist/cs/4153" target="_blank">
+                        Hamed-Troyansky V. Population Transfer: Negotiating the Resettlement of Chechen Refugees in the Ottoman Empire (1865, 1870). 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-39" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-39" href="https://archive.decolonial.ist/cs/4154" target="_blank">
+                        Вачагаев М. М. Северокавказцы в Турции – кто они и чем живут. 2021.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-40" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-40" href="https://archive.decolonial.ist/cs/260" target="_blank">
+                        Исакиева З. С. Из истории насильственного выселения чеченцев и ингушей: к 80-летию депортации. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-41" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-41" href="https://archive.decolonial.ist/cs/4155" target="_blank">
+                        Эдиев Д. Демографические потери депортированных народов СССР. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-42" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-42" href="https://archive.decolonial.ist/cs/267" target="_blank">
+                        Козлов В. А. Массовые беспорядки в СССР при Хрущеве и Брежневе. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-43" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-43" href="https://archive.decolonial.ist/cs/4156" target="_blank">
+                        Бюро национальной статистики Агентства по стратегическому планированию и реформам Республики Казахстан. Численность населения Республики Казахстан по этносам, населенным пунктам и возрасту. Итоги Национальной переписи населения 2021 года в Республике Казахстан. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-44" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-44" href="https://archive.decolonial.ist/cs/4157" target="_blank">
+                        Национальный статистический комитет Кыргызской Республики. Перепись населения и жилищного фонда Кыргызской Республики 2022 года. Книга II (часть первая) в таблицах: Население Кыргызстана. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-45" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-45" href="https://archive.decolonial.ist/cs/551" target="_blank">
+                        Европейский парламент. Рекомендация Европейского парламента по отношениям ЕС-Россия. 2004.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-46" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-46" href="https://archive.decolonial.ist/cs/4047" target="_blank">
+                        Мельник В. Россия подменяет понятия, чтобы освободить себя от норм и правил войны: интервью с Ахмедом Закаевым. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-47" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-47" href="https://archive.decolonial.ist/cs/4046" target="_blank">
+                        Закаев А. Ахмед Закаев в Турине. Правда об агрессии РФ с 1992 года прозвучала в Европе. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-48" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-48" href="https://archive.decolonial.ist/cs/2378" target="_blank">
+                        Свинаренко И. Рамзан Кадыров: Сегодня нам необходимо многоженство. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-49" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-49" href="https://archive.decolonial.ist/cs/4048" target="_blank">
+                        Al Jazeera. Official: Chechen wars killed 300,000. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-50" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-50" href="https://archive.decolonial.ist/cs/712" target="_blank">
+                        Дудаева А. Миллион первый. 2002.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-51" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-51" href="https://archive.decolonial.ist/cs/3128" target="_blank">
+                        NEWSru.co.il. Глава МИД Катара напомнит Путину о "долгах" по делу Зелимхана Яндарбиева. 2006.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-52" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-52" href="https://archive.decolonial.ist/cs/2017" target="_blank">
+                        Политковская А. С. Тайна уничтожения Масхадова. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-53" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-53" href="https://archive.decolonial.ist/cs/3756" target="_blank">
+                        Абубакаров С. Год назад в Чечне был убит президент Ичкерии Абдул-Халим Садулаев. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-54" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-54" href="https://archive.decolonial.ist/cs/4158" target="_blank">
+                        I NEWS. Тектонический сдвиг! Ахмед Закаев в Киеве. 2024.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-55" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-55" href="https://archive.decolonial.ist/cs/105" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VIII (1831-1837). 1881.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-56" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-56" href="https://archive.decolonial.ist/cs/747" target="_blank">
+                        Центральное телевидение России. Обращение Президента РФ Б. Н. Ельцина к гражданам в связи с ситуацией в Чечне (телеэфир 27 декабря 1994 года). 1994.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-57" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-57" href="https://archive.decolonial.ist/cs/1560" target="_blank">
+                        Государственная Дума Федерального Собрания РФ. Стенограмма заседания 14 сентября 1999 г. 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-58" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-58" href="https://archive.decolonial.ist/cs/2823" target="_blank">
+                        Chukharova E. Grozny court recognises the Chechen Republic of Ichkeria as a terrorist organisation. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-59" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-59" href="https://archive.decolonial.ist/cs/103" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том VI, часть вторая (1816-1827). 1875.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-60" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-60" href="https://archive.decolonial.ist/cs/122" target="_blank">
+                        Полторацкий В. А. Воспоминания. 1895.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-61" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-61" href="https://archive.decolonial.ist/cs/129" target="_blank">
+                        Покровский Н. И. Кавказские войны и имамат Шамиля. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-62" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-62" href="https://archive.decolonial.ist/cs/106" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том IX (1837-1844). 1884.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-63" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-63" href="https://archive.decolonial.ist/cs/107" target="_blank">
+                        Кавказская археографическая комиссия. Акты собранные Кавказскою археографическою комиссиею. Том X (1844-1854). 1885.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-64" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-64" href="https://archive.decolonial.ist/cs/4159" target="_blank">
+                        Мокиенко В. М., Никитина Т. Г. Спустились с гор за солью. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-65" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-65" href="https://archive.decolonial.ist/cs/4160" target="_blank">
+                        Телеканал Дождь. 25 лет. Чеченская война глазами журналистов — с Павлом Лобковым и Вячеславом Измайловым. 2019.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-66" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-66" href="https://archive.decolonial.ist/cs/4161" target="_blank">
+                        Марков А. II Международная биеннале современного искусства Кавказа открылась в Москве. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-67" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-67" href="https://archive.decolonial.ist/cs/4162" target="_blank">
+                        Захарченко С. С. Этнофолизмы в контексте ассоциативного эксперимента (представления студенческой молодежи). 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-68" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-68" href="https://archive.decolonial.ist/cs/4163" target="_blank">
+                        Ицлаев А. О сынах народа на примере одной сельской улицы («Вести республики»). 2012.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-69" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-69" href="https://archive.decolonial.ist/cs/633" target="_blank">
+                        Хамидова З. Борьба за язык (Проблемы становления и развития чеченского языка). 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-70" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-70" href="https://archive.decolonial.ist/cs/663" target="_blank">
+                        Шнирельман В. А. Быть аланами: интеллектуалы и политика на Северном Кавказе в XX веке. 2006.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-71" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-71" href="https://archive.decolonial.ist/cs/4164" target="_blank">
+                        Российская Федерация. Конституция Российской Федерации. Глава 1. Основы конституционного строя. 1993.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-72" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-72" href="https://archive.decolonial.ist/cs/4165" target="_blank">
+                        Parliamentary Assembly of the Council of Europe. Opinion No. 193 (1996) on Russia's request for membership of the Council of Europe. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-73" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-73" href="https://archive.decolonial.ist/cs/1589" target="_blank">
+                        Human Rights Watch. «Грязная война»: исчезновения, пытки и внесудебные расправы. 2001.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-74" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-74" href="https://archive.decolonial.ist/cs/1441" target="_blank">
+                        Skagestad O. G. Chechnia - the OSCE experience 1995-2003. 2008.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-75" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-75" href="https://archive.decolonial.ist/cs/1543" target="_blank">
+                        Правительство Российской Федерации. Распоряжение Правительства Российской Федерации от 1 октября 1999 г. № 1538-р «Об образовании Российского информационного центра (Росинформцентра)». 1999.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-76" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-76" href="https://archive.decolonial.ist/cs/738" target="_blank">
+                        Комиссия ООН по правам человека. Report of the Special Rapporteur on torture: Addendum. Summary of communications transmitted to Governments and replies received (E/CN.4/1996/35/Add.1). 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-77" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-77" href="https://archive.decolonial.ist/cs/286" target="_blank">
+                        Международная федерация за права человека, Правозащитный центр «Мемориал». Пытки в Чечне: «стабилизация» кошмара. 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-78" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-78" href="https://archive.decolonial.ist/cs/941" target="_blank">
+                        Joint Publication of the International Helsinki Federation for Human Rights, International Federation for Human Rights, Norwegian Helsinki Committee, Center "Demos", Human Rights Center "Memorial". In a Climate of Fear: "Political Process" and Parliamentary Elections in Chechnya. 2005.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-79" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-79" href="https://archive.decolonial.ist/cs/4166" target="_blank">
+                        Европейское сообщество; Российская Федерация. Временное соглашение о торговле и связанных с торговлей вопросах между Европейским сообществом, Европейским объединением угля и стали и Европейским сообществом по атомной энергии, с одной стороны, и Правительством Российской Федерации, с другой стороны. 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-80" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-80" href="https://archive.decolonial.ist/cs/735" target="_blank">
+                        Европейский парламент. Resolution on the situation in Chechnya (European Parliament, 19 January 1995). 1995.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-81" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-81" href="https://archive.decolonial.ist/cs/656" target="_blank">
+                        Human Rights Watch/Helsinki. Caught in the Crossfire: Civilians in Gudermes and Pervomayskoye. 1996.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-82" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-82" href="https://archive.decolonial.ist/cs/4167" target="_blank">
+                        Kadykało A. Wojny czeczeńskie – „błąd”, „hańba” czy „narodowa tragedia” Rosji? Obraz konfliktów rosyjsko-czeczeńskich w rosyjskich podręcznikach do historii. 2017.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-83" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-83" href="https://archive.decolonial.ist/cs/4168" target="_blank">
+                        Мединский В. Р., Торкунов А. В. История России. 1945 год - начало XXI века. 11 класс. Базовый уровень: учебник. 2023.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-84" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-84" href="https://archive.decolonial.ist/cs/901" target="_blank">
+                        NEWSru.com. Власти отменили режим контртеррористической операции в Чечне. 2009.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-85" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-85" href="https://archive.decolonial.ist/cs/895" target="_blank">
+                        Путин В. В. Указ Президента Российской Федерации от 15 февраля 2007 г. № 172 «О досрочном прекращении полномочий Президента Чеченской Республики». 2007.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-86" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-86" href="https://archive.decolonial.ist/cs/552" target="_blank">
+                        Верховна Рада України. Заява Верховної Ради України про засудження збройної агресії проти Чеченської Республіки Ічкерія та геноциду Чеченського народу. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-87" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-87" href="https://archive.decolonial.ist/cs/2969" target="_blank">
+                        Правозащитный центр «Мемориал». Бюллетень Правозащитного центра «Мемориал». Ситуация в зоне конфликта на Северном Кавказе: оценка правозащитников. Осень 2017 г. 2017.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-88" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-88" href="https://archive.decolonial.ist/cs/3081" target="_blank">
+                        Новая газета Европа. Рамзан Кадыров пообещал 1 миллион долларов за информацию о местонахождении батальонов Мансура и Дудаева в Украине. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-89" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-89" href="https://archive.decolonial.ist/cs/2978" target="_blank">
+                        Медиазона. В Ростове‑на‑Дону заочно назначили 20 и 19 лет заключения Ахмеду Закаеву и Мураду Юсупову по делу о создании чеченского батальона в Украине. 2025.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-90" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-90" href="https://archive.decolonial.ist/cs/3723" target="_blank">
+                        Отдел расследований «Новой газеты Европа». Чеченский рекрутинг. Провал операции «Танцы на Крещатике». Как устроена «кадыровская армия», обеспечившая чеченскому главе политическое бессмертие. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-91" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-91" href="https://archive.decolonial.ist/cs/3825" target="_blank">
+                        The Insider. «Угрожают матери и сестрам». Как в Чечне «добровольцев» насильно отправляют воевать в Украину. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-92" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-92" href="https://archive.decolonial.ist/cs/3014" target="_blank">
+                        The Insider. Ибрагим Янгулбаев: В Чечне похитили сыновей и мужей выступавших против мобилизации женщин и силой отправили их на войну. 2022.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-93" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-93" href="https://archive.decolonial.ist/cs/3112" target="_blank">
+                        Отдел расследований «Новой газеты Европа». Чеченский рекрутинг: подарок падишаха. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-94" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-94" href="https://archive.decolonial.ist/cs/4169" target="_blank">
+                        Агентство. Каждая восьмая смерть в ЕАО и каждая девятая на Чукотке оказались связаны с войной. В Москве — лишь каждая 85-я, в Чечне — каждая 21-я. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-95" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-95" href="https://archive.decolonial.ist/cs/4170" target="_blank">
+                        Радио Свобода. Каждая 21 смерть в Чечне связана с войной. Больше всего погибших – на Кубани. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-96" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-96" href="https://archive.decolonial.ist/cs/4171" target="_blank">
+                        Центр «Досье». Утечка Росстата. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-97" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-97" href="https://archive.decolonial.ist/cs/4172" target="_blank">
+                        Медиазона. Чеченская Республика — список погибших в СВО. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+                    
+        <li>
+            <span  id="scite-98" class="scite-citation">
+                <span class="scite-citation-text">
+                    <a rel="nofollow noopener noreferrer" class="external text" name="scite-98" href="https://archive.decolonial.ist/cs/4173" target="_blank">
+                        Медиазона. География войны. Узнайте, кто погиб в вашем родном городе или селе: «Медиазона» публикует карту потерь. 2026.
+                    </a>
+                </span>
+            </span>
+        </li>
+
+
+        </ol>
+        </section>
+
+  <!--stop-indexing-for-search-->
+<p class="dc-service">
+<span>Upraveno 17. prosince 2026</span> <span>verze 1.0</span> <a href="https://github.com/decolonial-ist/knowledge-base/edit/main/peoples/nokhchi.yml" target="_blank" rel="noopener">Navrhnout úpravu na GitHubu</a></p>
+<!--start-indexing-for-search-->
+
+</div>
+</main>
+    <!--stop-indexing-for-search-->
+    </div>
+    <!-- search overlay for entire page -- not displayed inline -->
+    <div class="overlay search" id="search-overlay" style="display: none;">
+    <div class="overlay-inner">
+        <!-- text input for searching -->
+        <div class="search-header">
+            <div class="search-input">
+                <input type="text" id="search-input" placeholder="Hledat" aria-label="Hledat">
+            </div>
+            <div class="search-icons">
+                <div class="search-parsing-icon spinner-border" style="display: none" id="search-parsing-icon"></div>
+                <div class="close-search-icon" id="close-search-icon">&times;</div>
+            </div>
+        </div>
+        <!-- results and controls for loading more results -->
+        <div id="search-body" class="search-body">
+            <div class="results" id="search-results" data-empty="Nic nenalezeno">
+                <!-- content will be appended here on search -->
+            </div>
+            <div id="load-more-results" class="load-more-results">
+                <button class="btn btn-default" id="load-more-results-button">zobrazit další</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="dc-foot">
+  <div class="dc-foot-in">
+    <p class="dc-foot-links"><a href="/cs/resources/faq/">Otázky a odpovědi</a><a href="/cs/resources/contribute/">Přispět</a><a href="https://github.com/decolonial-ist/knowledge-base" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@decolonial.ist">contact@decolonial.ist</a></p>
+    <p class="dc-foot-small">&copy;&nbsp;2026 decolonial.ist &middot; bez cookies a sledování, statistiky &mdash; <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> &middot; obsah je dostupný pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a> &middot; kód webu &mdash; fork <a href="https://github.com/mitre-attack/attack-website" target="_blank" rel="noopener">MITRE ATT&amp;CK Website</a> (Apache 2.0)</p>
+  </div>
+</footer>
+
+
+<!--stopindex-->
+
+<!--SCRIPTS-->
+    <!--SCRIPTS-->
+    <script src="/cs/theme/scripts/jquery-3.5.1.min.js"></script>
+    <script src="/cs/theme/scripts/popper.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap-select.min.js"></script>
+    <script src="/cs/theme/scripts/bootstrap.bundle.min.js"></script>
+    <script src="/cs/theme/scripts/site.js"></script>
+    <script src="/cs/theme/scripts/settings.js"></script>
+    <script src="/cs/theme/scripts/search_bundle.js"></script>
+    <script src="/cs/theme/scripts/lang-switch.js"></script>
+    <script src="/cs/theme/scripts/theme-switch.js"></script>
+    <script src="/cs/theme/scripts/dc.js"></script>
+
+<script src="/cs/theme/scripts/bootstrap-tourist.js"></script>
+<script src="/cs/theme/scripts/tour/tour-matrices.js"></script>
+    <script>
+    /* копирование диагонального знака: в буфер уходит домен одной строкой */
+    document.addEventListener('copy', function (e) {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed || !s.rangeCount) return;
+        var c = s.getRangeAt(0).commonAncestorContainer;
+        var el = c.nodeType === 1 ? c : c.parentElement;
+        if (el && el.closest && el.closest('.dclst')) {
+            e.clipboardData.setData('text/plain', 'decolonial.ist');
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>
