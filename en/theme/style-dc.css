@@ -105,10 +105,20 @@ body.dc { --dc-col: 700px; --dc-rule: var(--c-body-border); --dc-muted: var(--c-
 .dc-prose p:last-child { margin-bottom: 0; }
 .dc-prose ul, .dc-prose ol { margin: 0 0 17px; padding-left: 24px; }
 .dc-prose li { margin-bottom: 6px; }
-/* номер сноски: зона нажатия шире цифры */
+/* номер сноски: зона нажатия шире цифры; блок в строке заканчивает слово для деления по слогам («нападал[8]» не делится) */
 .dc .scite-citeref-number sup { font-size: 12px; line-height: 0; }
-.dc .scite-citeref-number a { display: inline-block; padding: 6px 4px; margin: -6px -4px; }
-.dc .scite-citeref-number + .scite-citeref-number { margin-left: 3px; }
+/* высота строки здесь нулевая, зону даёт только padding: 12 + 14 = 26px при строках 27 и 28.8px, соседних строк не касается;
+   слева уже, чтобы не забирать последнюю букву слова и край предыдущего номера; margin гасит зону в вёрстке */
+.dc .scite-citeref-number a { display: inline-block; padding: 12px 3px 14px 2px; margin: -12px -3px -14px -2px; }
+.dc .scite-citeref-number a:focus-visible { outline-offset: -2px; } /* рамка внутри зоны: снаружи она перечёркивала соседние номера */
+/* номер сноски не отрывается от слова, точка - от номера: переносы вокруг блока номера запрещает обёртка (keep_citations_with_words) */
+.dc-citeglue { white-space: nowrap; }
+.dc-citeglue-j::before { content: "\2060"; } /* WORD JOINER: номер за ссылкой не переносится отдельно от её последнего слова */
+/* этот знак Chromium считает буквой и делил последнее слово ссылки ближе четырёх букв к номеру («энциклопе-дий[14]»): у ссылки перед номером слоги не делятся */
+.dc :has(+ .dc-citeglue-j) { hyphens: manual; }
+.dc .scite-citeref-number + .scite-citeref-number,
+.dc .dc-citeglue + .scite-citeref-number,
+.dc .scite-citeref-number + .dc-citeglue > .scite-citeref-number:first-child { margin-left: 3px; } /* и на стыках склеенных кусков длинной группы */
 
 .dc-sec { margin-top: 44px; padding-top: 30px; border-top: 1px solid var(--dc-rule); }
 .dc-sec h2, .dc-h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font: 500 22px/28px "Roboto-Medium", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--c-body-on-emph); }
