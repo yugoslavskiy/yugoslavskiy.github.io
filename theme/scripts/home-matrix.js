@@ -139,8 +139,7 @@
     const key = (sel.length > 1
       ? '<span><i class="cx-k cx-k-all"></i>' + esc(T.all2) + '</span><span><i class="cx-k cx-k-part"></i>' + esc(T.part) + '</span>'
       : '<span><i class="cx-k cx-k-all"></i>' + esc(T.all1) + '</span>') +
-      '<span><i class="cx-k cx-k-none"></i>' + esc(T.none) + '</span>' +
-      PEOPLE.filter(([p]) => st.peoples.has(p)).map(([p, n]) => '<span>' + glyph(p) + esc(n) + '</span>').join('');
+      '<span><i class="cx-k cx-k-none"></i>' + esc(T.none) + '</span>';   // значки народов объяснены на переключателях
     if (key !== keyHtml) {
       for (const x of $$('.cx-key > span')) x.parentNode.removeChild(x);
       sortBtn.insertAdjacentHTML('beforebegin', key); keyHtml = key;

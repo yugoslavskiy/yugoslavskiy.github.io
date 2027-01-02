@@ -89,20 +89,33 @@
 
         function stop() {
             wantRun = false;
-            if (timer) { clearInterval(timer); timer = null; }
+            if (timer) { clearTimeout(timer); timer = null; }
             mark(false);
             if (fresh) setTimeout(apply, 0);   // после того, как обработчик покажет выбранный шаг
+        }
+
+        // Прогон: обычный шаг - секунда, переломные даты стоят дольше, около 50 шагов - около минуты.
+        // Дату даёт поле d шага (data-d); от года задержка у последнего его шага. Мало шагов - ровный темп.
+        var HOLD = ['1721', '1917', '1922', '1991', '2014', '2022-02-24'];
+        function pause(i) {
+            if (years.length <= 20) return 1300;
+            var d = years[i].dataset.d || '', next = years[i + 1] ? years[i + 1].dataset.d || '' : '';
+            for (var k = 0; k < HOLD.length; k++) {
+                if (d.indexOf(HOLD[k]) === 0 && next.indexOf(HOLD[k]) !== 0) return 2500;
+            }
+            return 1000;
         }
 
         function start() {
             if (more.getAttribute('aria-expanded') === 'true') more.click();   // на прогоне описание не прочитать
             show(0);
             mark(true);
-            timer = setInterval(function () {
+            timer = setTimeout(function next() {
                 if (current >= years.length - 1) return stop();
                 show(current + 1);
-                if (current >= years.length - 1) stop();
-            }, years.length > 20 ? 500 : 1300);   // около 50 дат - прогон за 25 секунд
+                if (current >= years.length - 1) return stop();
+                timer = setTimeout(next, pause(current));
+            }, pause(0));
         }
 
         // ---------- свежие шаги с сайта карты ----------
